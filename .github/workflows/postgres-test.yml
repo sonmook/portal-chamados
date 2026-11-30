@@ -1,0 +1,72 @@
+name: Ambiente PostgreSQL de testes
+on:
+  pull_request:
+    paths:
+      - core/settings_postgres_test.py
+      - requirements-postgres-test.txt
+      - deploy/postgres-teste/**
+      - iniciar-postgres-teste.ps1
+      - helpdesk/test_postgres_ambiente.py
+      - .github/workflows/postgres-test.yml
+      - docs/postgresql-testes.md
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Preparar credenciais efêmeras e certificado do build
+        run: |
+          python - <<'PY'
+          import os, secrets
+          from pathlib import Path
+          env = Path('deploy/postgres-teste/.env')
+          env.write_text('NEXALTRI_PG_PASSWORD='+secrets.token_urlsafe(36)+'\nNEXALTRI_TEST_SECRET='+secrets.token_urlsafe(48)+'\n')
+          env.chmod(0o600)
+          PY
+          build_ca_dir=$(mktemp -d "$GITHUB_WORKSPACE/.build-ca-XXXXXX")
+          cp "${BUILD_CA_BUNDLE:-/etc/ssl/certs/ca-certificates.crt}" "$build_ca_dir/ca.pem"
+          chmod 600 "$build_ca_dir/ca.pem"
+          echo "PG_TEST_BUILD_CA=$build_ca_dir/ca.pem" >> "$GITHUB_ENV"
+          cat > "$RUNNER_TEMP/pg-build.yml" <<'YAML'
+          services:
+            app:
+              build:
+                secrets:
+                  - proxy_ca
+          secrets:
+            proxy_ca:
+              file: ${PG_TEST_BUILD_CA}
+          YAML
+      - name: Validar Compose e construir ambiente real
+        run: |
+          set -euo pipefail
+          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml -f "$RUNNER_TEMP/pg-build.yml" config --quiet
+          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml -f "$RUNNER_TEMP/pg-build.yml" up -d --build --wait --wait-timeout 180
+      - name: Conferir migrações, login, permissões, reabertura e concorrência
+        run: |
+          set -euo pipefail
+          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python -m pip check
+          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python manage.py migrate --check --noinput
+          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python manage.py makemigrations --check --dry-run
+          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python manage.py test helpdesk.test_postgres_ambiente helpdesk.test_reabertura.ReaberturaTests --verbosity 2
+          curl --fail --silent --output /dev/null http://127.0.0.1:8001/contas/login/
+          echo 'PostgreSQL: ambiente, migrações, login, permissões, reabertura e disputa por duas conexões aprovados.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Validar sintaxe do inicializador Windows
+        shell: pwsh
+        run: |
+          $tokens = $null
+          $parseErrors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $env:GITHUB_WORKSPACE 'iniciar-postgres-teste.ps1'), [ref]$tokens, [ref]$parseErrors) | Out-Null
+          if ($parseErrors.Count) { throw ($parseErrors | Out-String) }
+      - name: Diagnóstico e encerramento do ambiente temporário
+        if: always()
+        run: |
+          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml logs --no-color --tail 100 app banco
+          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml down --volumes
+          rm -f deploy/postgres-teste/.env
+          if test -n "${PG_TEST_BUILD_CA:-}"; then rm -rf -- "$(dirname "$PG_TEST_BUILD_CA")"; fi
+

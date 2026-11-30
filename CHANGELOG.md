@@ -1,5 +1,11 @@
 # Histórico de atualizações
 
+## Preparação PostgreSQL — ambiente isolado de testes
+
+- Perfil de testes PostgreSQL, Compose com banco e portal em volumes próprios e porta local 8001. Configurações SQLite e versão da aplicação preservadas.
+- Inicializador PowerShell gera credenciais locais e permite iniciar, validar e parar sem remover os volumes. Guia Windows inclui criação de administrador e dados fictícios.
+- Complemento de dependências fixado com hashes e CI própria para construir o Compose, aplicar migrações e conferir login, acesso, reabertura e concorrência real. Migração dos dados existentes, recuperação PostgreSQL e homologação completa são entregas posteriores.
+
 ## v1.17.3 — Aviso do responsável pelo atendimento
 
 - Corrige a mensagem “Acesso Bloqueado” exibida para quem podia acompanhar ou responder ao chamado. O banner identifica o responsável pelo nome completo, com fallback para o usuário, e usa ícone informativo.

@@ -1,0 +1,44 @@
+name: nexaltri-postgres-teste
+services:
+  banco:
+    image: postgres:18.7-bookworm
+    environment:
+      POSTGRES_DB: nexaltri_test
+      POSTGRES_USER: nexaltri_test
+      POSTGRES_PASSWORD: ${NEXALTRI_PG_PASSWORD:?Execute iniciar-postgres-teste.ps1}
+    volumes:
+      - banco_teste:/var/lib/postgresql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U nexaltri_test -d nexaltri_test']
+      interval: 3s
+      timeout: 5s
+      retries: 20
+    # Banco acessível apenas pelos serviços deste projeto Compose.
+  app:
+    build:
+      context: ../..
+      dockerfile: deploy/postgres-teste/Dockerfile
+    environment:
+      DJANGO_SETTINGS_MODULE: core.settings_postgres_test
+      DJANGO_SECRET_KEY: ${NEXALTRI_TEST_SECRET:?Execute iniciar-postgres-teste.ps1}
+      NEXALTRI_PG_HOST: banco
+      NEXALTRI_PG_USER: nexaltri_test
+      NEXALTRI_PG_PASSWORD: ${NEXALTRI_PG_PASSWORD:?Execute iniciar-postgres-teste.ps1}
+      NEXALTRI_PG_MEDIA_ROOT: /data/private
+    ports:
+      - '127.0.0.1:8001:8000'
+    volumes:
+      - arquivos_teste:/data
+    depends_on:
+      banco:
+        condition: service_healthy
+    healthcheck:
+      test: ['CMD', 'python', '-c', 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8000/contas/login/", timeout=5)']
+      interval: 5s
+      timeout: 8s
+      retries: 20
+      start_period: 20s
+volumes:
+  banco_teste:
+  arquivos_teste:
+

@@ -156,6 +156,8 @@ A **v1.9.0** permite arrastar os títulos da tabela de chamados para mudar a seq
 
 ## Iniciar no Windows
 
+**Preparação PostgreSQL:** o [ambiente isolado de testes](docs/postgresql-testes.md) inicia banco e portal pelo Docker Desktop, em `http://127.0.0.1:8001/`, com dados próprios. A validação dessa preparação é separada; a migração da instalação atual e o backup PostgreSQL pertencem às próximas entregas.
+
 Com a `.venv` preparada, inicie o portal e os alertas no mesmo terminal:
 
 ```powershell
