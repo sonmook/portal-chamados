@@ -42,7 +42,7 @@ jobs:
         run: |
           set -euo pipefail
           python scripts/check_release.py
-          gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --slurp --jq 'add' > "$RUNNER_TEMP/releases.json"
+          gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --slurp | jq 'add' > "$RUNNER_TEMP/releases.json"
           python scripts/plan_releases.py "$RUNNER_TEMP/releases.json" "${PORTAL_RELEASE:-pendentes}" >> "$GITHUB_OUTPUT"
   validation:
     needs: prepare
