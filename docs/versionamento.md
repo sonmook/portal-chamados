@@ -43,6 +43,8 @@ Abra **Actions → Publicar versão → Run workflow**, selecione **main** e inf
 
 Se tudo já estiver publicado, o planejamento fica vazio e nada é alterado. Se uma validação falhar, corrija a causa antes de repetir. Se a main avançar durante a validação da versão atual, o fluxo encerra essa publicação; execute novamente para validar o novo commit. Rascunhos preexistentes exigem revisão, evitando sobrescrita acidental.
 
+A consulta paginada usa `gh api --paginate --slurp` e consolida as páginas com `jq 'add'` em uma etapa separada do CLI: `--slurp` e `--jq` não podem ser combinados no mesmo comando. Os artefatos visuais incluem o SHA validado no nome para evitar conflitos entre as versões da matriz de recuperação.
+
 Para inspecionar sem publicar:
 
 ```bash
