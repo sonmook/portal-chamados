@@ -1,6 +1,6 @@
 # Ambiente local de testes com PostgreSQL
 
-Esta preparação corresponde ao início da etapa 0 do plano de evolução. O perfil `core.settings_postgres_test` usa um banco novo chamado `nexaltri_test`, arquivos próprios e servidor local em **http://127.0.0.1:8001/**. Instalação operacional, migração de dados SQLite e backup PostgreSQL completo são as próximas entregas da etapa 0.
+Esta preparação corresponde à etapa 0 do plano de evolução. O perfil `core.settings_postgres_test` usa um banco novo chamado `nexaltri_test`, arquivos próprios e servidor local em **http://127.0.0.1:8001/**. O ensaio fictício de migração e a [recuperação PostgreSQL com arquivos privados](backup-postgresql.md) possuem validações próprias; a instalação operacional e a importação de uma base existente continuam como próximas etapas.
 
 ## Recomendação para o Windows
 
@@ -85,7 +85,7 @@ O parser PowerShell verifica a sintaxe do inicializador na CI. A instalação re
 ## Próximas entregas
 
 1. Ensaio automatizado SQLite → PostgreSQL descrito abaixo; a importação de uma instalação existente ainda exige procedimento próprio.
-2. Backup e restauração PostgreSQL com arquivos e teste de recuperação isolada.
+2. [Backup e recuperação PostgreSQL com arquivos privados](backup-postgresql.md), em entrega própria com validação de restauração isolada.
 3. Ampliação da suíte e dos cenários funcionais para a homologação PostgreSQL completa.
 4. Janela de troca da instalação operacional após essas evidências.
 
@@ -107,5 +107,5 @@ Depois da carga, a suíte verifica login, acesso autorizado, recusa a usuário a
 
 O resultado é copiado para `artifacts/ensaio-migracao/relatorio.json`, com contagens e verificações, sem senhas, tokens ou conteúdo de chamados. A origem e os arquivos temporários são conferidos e descartados ao final. A CI executa o mesmo ensaio e publica somente esse relatório como artefato.
 
-Este ensaio demonstra a transferência de uma origem fictícia na revisão atual do schema. Não é um importador de bases arbitrárias ou antigas, não transfere os dados que você digitou no portal e não implementa ainda backup/restauração PostgreSQL. Essas etapas continuam separadas.
+Este ensaio demonstra a transferência de uma origem fictícia na revisão atual do schema. Não é um importador de bases arbitrárias ou antigas e não transfere os dados que você digitou no portal. A recuperação PostgreSQL é validada pela [suíte de backup](backup-postgresql.md), separadamente deste ensaio de importação.
 

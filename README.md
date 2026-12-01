@@ -156,9 +156,11 @@ A **v1.9.0** permite arrastar os títulos da tabela de chamados para mudar a seq
 
 ## Iniciar no Windows
 
-**Preparação PostgreSQL:** o [ambiente isolado de testes](docs/postgresql-testes.md) inicia banco e portal pelo Docker Desktop, em `http://127.0.0.1:8001/`, com dados próprios. A validação dessa preparação é separada; a migração da instalação atual e o backup PostgreSQL pertencem às próximas entregas.
+**Preparação PostgreSQL:** o [ambiente isolado de testes](docs/postgresql-testes.md) inicia banco e portal pelo Docker Desktop, em `http://127.0.0.1:8001/`, com dados próprios. A validação dessa preparação é separada; a importação de uma instalação existente e a homologação operacional continuam como etapas próprias.
 
 O mesmo ambiente oferece um [ensaio SQLite → PostgreSQL com origem fictícia](docs/postgresql-testes.md#ensaio-de-migração-com-dados-fictícios), comparação dos modelos e arquivos, navegação após a carga e relatório automático. O ensaio usa somente o banco temporário da suíte e preserva o portal de testes existente.
+
+O [backup e a recuperação PostgreSQL de testes](docs/backup-postgresql.md) reúnem dump, arquivos privados e manifesto de integridade. A recuperação cria banco e pasta novos e confere conteúdo, sequências e acesso na cópia. Use `-ValidarBackup` no inicializador para executar os cenários automatizados. A homologação operacional continua sendo uma etapa própria.
 
 Com a `.venv` preparada, inicie o portal e os alertas no mesmo terminal:
 

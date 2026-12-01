@@ -1,5 +1,13 @@
 # Histórico de atualizações
 
+## Preparação PostgreSQL — backup e recuperação isolada
+
+- Novo procedimento de cópia lógica PostgreSQL em formato custom, arquivos privados e manifesto com backend, versão, hashes, inventário de tabelas e sequências. Exige escritores parados e recusa cópias incompletas, caminhos inválidos e sobrescrita.
+- Recuperação cria banco e pasta novos; recusa destinos existentes, executa pg_restore transacional e compara conteúdo, sequências e arquivos. Falhas removem somente destinos criados pela própria tentativa.
+- Perfil separado permite navegar na cópia recuperada. Testes cobrem acesso, anexos internos, ciclos, relatórios e novos IDs, além de corrupção e falha de restauração. CI publica somente o relatório do ensaio.
+- Imagem de testes inclui o cliente PostgreSQL 18; inicializador oferece `-ValidarBackup`. Guia documenta pausa dos escritores, cópia externa, recuperação e conferência na porta 8002.
+- Sem nova versão funcional ou alteração dos procedimentos SQLite. A configuração e homologação da instalação operacional permanecem pendentes.
+
 ## Preparação PostgreSQL — ambiente isolado de testes
 
 - Perfil de testes PostgreSQL, Compose com banco e portal em volumes próprios e porta local 8001. Configurações SQLite e versão da aplicação preservadas.
