@@ -1,5 +1,26 @@
 # Histórico de atualizações
 
+## Preparação PostgreSQL — validação no Windows (01/12/2026)
+
+- Após integrar os PRs #67 e #68 e atualizar o clone até `31a7318`, o operador confirmou PostgreSQL e aplicação Healthy no Docker Desktop.
+- A execução local de `-ValidarBackup` aprovou 7 testes em 7,122 s, removeu `test_nexaltri_test` e copiou o relatório para `artifacts/backup-postgresql/relatorio.json`. Evidência: saída de terminal compartilhada pelo operador; o JSON local não foi anexado nem inspecionado separadamente.
+- README, progresso e relatório de recuperação registram a validação local e a CI aprovada com origem CRLF. Próxima etapa: ampliar a homologação funcional PostgreSQL e conferir operação/recuperação da instalação escolhida. Versão funcional permanece 1.17.3.
+
+## Preparação PostgreSQL — clone no Windows (01/12/2026)
+
+- Corrige `start.sh: 2: set: Illegal option -` quando o clone Windows converte o script Linux para CRLF. O build normaliza o arquivo para LF antes de conferir a sintaxe; `.gitattributes` também define LF para scripts `.sh`.
+- Inicializador PowerShell apresenta os logs da aplicação e do banco se o Compose não conseguir iniciar o ambiente.
+- CI PostgreSQL passa a construir a imagem com o script deliberadamente em CRLF, conferir LF dentro do contêiner e executar as suítes existentes sobre esse build. README e guia registram diagnóstico e atualização; sem mudança de versão funcional, dados ou credenciais.
+
+## Preparação PostgreSQL — backup e recuperação isolada
+
+- Validada na revisão do PR #67 em 01/12/2026: 7 testes de backup/recuperação aprovados, 34 tabelas e 4 arquivos conferidos na cópia recuperada. O fluxo PostgreSQL também aprovou os 35 testes iniciais e os 4 do ensaio SQLite. Relatório permanente em `docs/relatorios/recuperacao-postgresql-2026-12-01.md`; a situação da integração pode ser consultada no PR.
+- Novo procedimento de cópia lógica PostgreSQL em formato custom, arquivos privados e manifesto com backend, versão, hashes, inventário de tabelas e sequências. Exige escritores parados e recusa cópias incompletas, caminhos inválidos e sobrescrita.
+- Recuperação cria banco e pasta novos; recusa destinos existentes, executa pg_restore transacional e compara conteúdo, sequências e arquivos. Falhas removem somente destinos criados pela própria tentativa.
+- Perfil separado permite navegar na cópia recuperada. Testes cobrem acesso, anexos internos, ciclos, relatórios e novos IDs, além de corrupção e falha de restauração. CI publica somente o relatório do ensaio.
+- Imagem de testes inclui o cliente PostgreSQL 18; inicializador oferece `-ValidarBackup`. Guia documenta pausa dos escritores, cópia externa, recuperação e conferência na porta 8002.
+- Sem nova versão funcional ou alteração dos procedimentos SQLite. A configuração e homologação da instalação operacional permanecem pendentes.
+
 ## Preparação PostgreSQL — ambiente isolado de testes
 
 - Integrado à main em **01/12/2026**, no PR #65, commit `4ab4374b6cc1593ed76c5daa606ae91f45ea0de4`. A versão funcional permanece 1.17.3.
@@ -7,11 +28,11 @@
 - Verifica login, grupos/permissões, vínculos sociais fictícios, anexos públicos/internos, foto, ciclos, indicadores, CSV, integridade ZIP do Excel e sequências de IDs após a carga. A reconstrução de vínculos preserva a auditoria original.
 - Inicializador oferece `-EnsaiarMigracao`; CI publica relatório sem senhas, tokens ou conteúdo de chamados. A origem SQLite é conferida como inalterada. O importador recusa o banco do portal antes de alterar tabelas.
 - CI PostgreSQL aprovada: 35 testes de ambiente/reabertura e 4 do ensaio. Validação local SQLite: 575 testes, com 3 cenários PostgreSQL ignorados nesse backend. CI principal aprovada em Linux, Windows, dependências, homologação, visual e Excel. Execução do operador no Windows confirmou os 35 testes iniciais.
-- README destaca a entrega; progresso e relatório permanente registrados em `docs/progresso.md` e `docs/relatorios/ensaio-postgresql-2026-12-01.md`. Evidências acessíveis pelos links do relatório; backup/restauração PostgreSQL é a próxima entrega.
+- README destaca a entrega; progresso e relatório permanente registrados em `docs/progresso.md` e `docs/relatorios/ensaio-postgresql-2026-12-01.md`. O backup e a recuperação posteriores possuem registro próprio em `docs/relatorios/recuperacao-postgresql-2026-12-01.md`.
 
 - Perfil de testes PostgreSQL, Compose com banco e portal em volumes próprios e porta local 8001. Configurações SQLite e versão da aplicação preservadas.
 - Inicializador PowerShell gera credenciais locais e permite iniciar, validar e parar sem remover os volumes. Guia Windows inclui criação de administrador e dados fictícios.
-- Complemento de dependências fixado com hashes e CI própria para construir o Compose, aplicar migrações e conferir login, acesso, reabertura e concorrência real. Migração dos dados existentes, recuperação PostgreSQL e homologação completa são entregas posteriores.
+- Complemento de dependências fixado com hashes e CI própria para construir o Compose, aplicar migrações e conferir login, acesso, reabertura e concorrência real. A importação de dados existentes e a homologação operacional completa continuam como entregas próprias.
 
 ## v1.17.3 — Aviso do responsável pelo atendimento
 

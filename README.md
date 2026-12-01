@@ -17,13 +17,19 @@ As capturas das telas do portal mostram a **Nexaltri v1.15.0**; a prévia do rel
 
 ## Atualizações do projeto
 
+### 01/12/2026 — Backup e recuperação PostgreSQL validados no Windows
+
+Os [PRs #67](https://github.com/sonmook/portal-chamados/pull/67) e [#68](https://github.com/sonmook/portal-chamados/pull/68) estão integrados à main: backup com anexos, recuperação em destino novo e correção da inicialização após clone no Windows. Após atualizar o clone, o operador confirmou banco e aplicação **Healthy** e executou `-ValidarBackup`: **7 testes em 7,122 s, resultado OK**, com remoção do banco temporário e cópia do relatório para `artifacts/backup-postgresql/relatorio.json`.
+
+A CI também aprovou o build com script deliberadamente em CRLF e as suítes PostgreSQL de ambiente, migração e recuperação. A etapa de backup automatizado do ambiente local está validada; a próxima etapa é ampliar a homologação funcional PostgreSQL e conferir a operação da instalação escolhida. A versão funcional continua **1.17.3**. [Progresso e pendências](docs/progresso.md) · [Relatório de recuperação](docs/relatorios/recuperacao-postgresql-2026-12-01.md).
+
 ### 01/12/2026 — Preparação PostgreSQL e ensaio de migração integrados
 
 O [PR #65](https://github.com/sonmook/portal-chamados/pull/65) foi integrado à main: ambiente local PostgreSQL com Docker Desktop, inicializador Windows e ensaio SQLite → PostgreSQL com origem fictícia. O ensaio conferiu **223 registros e 4 arquivos**, incluindo IDs, relacionamentos, microssegundos, login, permissões, notas internas e dois ciclos de resolução.
 
 A CI PostgreSQL aprovou **35 testes do ambiente/reabertura e 4 testes do ensaio**; a CI principal também foi aprovada. A execução local do ambiente no Windows foi confirmada pelo operador com 35 testes aprovados. A versão funcional continua **1.17.3**; esta preparação não publica uma nova Release nem migra a instalação operacional.
 
-**Próxima entrega:** backup e restauração PostgreSQL com anexos. [Registro de progresso e pendências](docs/progresso.md) · [Relatório e evidências](docs/relatorios/ensaio-postgresql-2026-12-01.md) · [Como executar](docs/postgresql-testes.md).
+O backup e a recuperação foram acrescentados na entrega posterior, registrada acima. [Registro de progresso e pendências](docs/progresso.md) · [Relatório e evidências do ensaio](docs/relatorios/ensaio-postgresql-2026-12-01.md) · [Como executar](docs/postgresql-testes.md).
 
 ### v1.17.3 — Identificação clara do responsável pelo atendimento
 
@@ -164,9 +170,15 @@ A **v1.9.0** permite arrastar os títulos da tabela de chamados para mudar a seq
 
 ## Iniciar no Windows
 
-**Preparação PostgreSQL:** o [ambiente isolado de testes](docs/postgresql-testes.md) inicia banco e portal pelo Docker Desktop, em `http://127.0.0.1:8001/`, com dados próprios. A validação dessa preparação é separada; a migração da instalação atual e o backup PostgreSQL pertencem às próximas entregas.
+**Preparação PostgreSQL:** o [ambiente isolado de testes](docs/postgresql-testes.md) inicia banco e portal pelo Docker Desktop, em `http://127.0.0.1:8001/`, com dados próprios. A validação dessa preparação é separada; a importação de uma instalação existente e a homologação operacional continuam como etapas próprias.
+
+**Compatibilidade com clone no Windows:** scripts Linux usam LF no Git e o build PostgreSQL normaliza o inicializador antes de executá-lo. Isso corrige a falha `set: Illegal option -` causada por CRLF. O inicializador PowerShell também exibe os logs quando o ambiente falha ao iniciar. [Diagnóstico e atualização](docs/postgresql-testes.md#falha-do-script-ao-iniciar).
 
 O mesmo ambiente oferece um [ensaio SQLite → PostgreSQL com origem fictícia](docs/postgresql-testes.md#ensaio-de-migração-com-dados-fictícios), comparação dos modelos e arquivos, navegação após a carga e relatório automático. O ensaio usa somente o banco temporário da suíte e preserva o portal de testes existente.
+
+O [backup e a recuperação PostgreSQL de testes](docs/backup-postgresql.md) reúnem dump, arquivos privados e manifesto de integridade. A recuperação cria banco e pasta novos e confere conteúdo, sequências e acesso na cópia. Use `-ValidarBackup` no inicializador para executar os cenários automatizados. A homologação operacional continua sendo uma etapa própria.
+
+**Validação de 01/12/2026:** 7 testes de backup/recuperação aprovados no PostgreSQL, com **34 tabelas e 4 arquivos conferidos**, navegação na cópia recuperada e recusas de corrupção/sobrescrita. [Relatório permanente e evidências](docs/relatorios/recuperacao-postgresql-2026-12-01.md). Acompanhe a integração da entrega no [PR #67](https://github.com/sonmook/portal-chamados/pull/67).
 
 Com a `.venv` preparada, inicie o portal e os alertas no mesmo terminal:
 

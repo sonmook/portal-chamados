@@ -1,6 +1,6 @@
 # Ambiente local de testes com PostgreSQL
 
-Esta preparação corresponde ao início da etapa 0 do plano de evolução. O perfil `core.settings_postgres_test` usa um banco novo chamado `nexaltri_test`, arquivos próprios e servidor local em **http://127.0.0.1:8001/**. Instalação operacional, migração de dados SQLite e backup PostgreSQL completo são as próximas entregas da etapa 0.
+Esta preparação corresponde à etapa 0 do plano de evolução. O perfil `core.settings_postgres_test` usa um banco novo chamado `nexaltri_test`, arquivos próprios e servidor local em **http://127.0.0.1:8001/**. O ensaio fictício de migração e a [recuperação PostgreSQL com arquivos privados](backup-postgresql.md) possuem validações próprias; a instalação operacional e a importação de uma base existente continuam como próximas etapas.
 
 ## Recomendação para o Windows
 
@@ -39,6 +39,23 @@ docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/co
 ```
 
 O comando apresenta as senhas das novas contas no seu terminal. Repeti-lo preserva contas, senhas e chamados existentes. Ele não cria um administrador; use a conta criada no passo anterior para a visão administrativa.
+
+## Falha do script ao iniciar
+
+Se o build terminar, mas a aplicação encerrar com `start.sh: 2: set: Illegal option -`, o script Linux recebeu finais de linha CRLF no clone Windows. O repositório define LF para `.sh` e o build normaliza o inicializador, inclusive em checkouts antigos que ainda tenham CRLF. Não é necessário alterar a configuração global do Git.
+
+Após integrar a correção à `main`, execute na pasta do clone:
+
+```powershell
+git pull --ff-only
+powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar-postgres-teste.ps1
+```
+
+O inicializador reconstrói a imagem e preserva os volumes e o `.env` existentes. Se a inicialização falhar, exibe as últimas mensagens da aplicação e do banco. Para consultar o diagnóstico manualmente:
+
+```powershell
+docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml logs --no-color --tail 100 app banco
+```
 
 ## Validar e parar
 
@@ -80,12 +97,14 @@ Os perfis SQLite existentes não passam a usar PostgreSQL com esta preparação.
 
 O workflow **Ambiente PostgreSQL de testes** constrói o mesmo Compose, aguarda banco e portal, confere as migrações e executa os testes acima. A CI normal continua validando o produto atual. O workflow de PostgreSQL só remove os volumes efêmeros criados pelo seu próprio job; o inicializador Windows não remove volumes.
 
+Antes do build, a CI converte deliberadamente o script de início para CRLF, como pode ocorrer no clone Windows. Confere a normalização para LF dentro da imagem e executa as suítes nesse ambiente iniciado; assim o teste cobre a inicialização real após essa conversão.
+
 O parser PowerShell verifica a sintaxe do inicializador na CI. A instalação real do Docker Desktop/WSL no Windows precisa ser conferida na máquina do operador.
 
 ## Próximas entregas
 
 1. Ensaio automatizado SQLite → PostgreSQL descrito abaixo; a importação de uma instalação existente ainda exige procedimento próprio.
-2. Backup e restauração PostgreSQL com arquivos e teste de recuperação isolada.
+2. [Backup e recuperação PostgreSQL com arquivos privados](backup-postgresql.md), em entrega própria com validação de restauração isolada.
 3. Ampliação da suíte e dos cenários funcionais para a homologação PostgreSQL completa.
 4. Janela de troca da instalação operacional após essas evidências.
 
@@ -107,5 +126,5 @@ Depois da carga, a suíte verifica login, acesso autorizado, recusa a usuário a
 
 O resultado é copiado para `artifacts/ensaio-migracao/relatorio.json`, com contagens e verificações, sem senhas, tokens ou conteúdo de chamados. A origem e os arquivos temporários são conferidos e descartados ao final. A CI executa o mesmo ensaio e publica somente esse relatório como artefato.
 
-Este ensaio demonstra a transferência de uma origem fictícia na revisão atual do schema. Não é um importador de bases arbitrárias ou antigas, não transfere os dados que você digitou no portal e não implementa ainda backup/restauração PostgreSQL. Essas etapas continuam separadas.
+Este ensaio demonstra a transferência de uma origem fictícia na revisão atual do schema. Não é um importador de bases arbitrárias ou antigas e não transfere os dados que você digitou no portal. A recuperação PostgreSQL é validada pela [suíte de backup](backup-postgresql.md), separadamente deste ensaio de importação.
 

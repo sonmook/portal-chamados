@@ -2,6 +2,7 @@ name: Ambiente PostgreSQL de testes
 on:
   pull_request:
     paths:
+      - .gitattributes
       - core/settings_postgres_test.py
       - requirements-postgres-test.txt
       - deploy/postgres-teste/**
@@ -10,6 +11,12 @@ on:
       - helpdesk/test_migracao_postgres.py
       - core/settings_ensaio_sqlite.py
       - scripts/dados_ensaio_migracao.py
+      - helpdesk/backups_postgres.py
+      - helpdesk/test_backup_postgres.py
+      - helpdesk/management/commands/backup_postgres_teste.py
+      - core/settings_postgres_restore_test.py
+      - scripts/verificar_restauracao_postgres.py
+      - docs/backup-postgresql.md
       - .github/workflows/postgres-test.yml
       - docs/postgresql-testes.md
   workflow_dispatch:
@@ -44,6 +51,14 @@ jobs:
             proxy_ca:
               file: ${PG_TEST_BUILD_CA}
           YAML
+      - name: Simular script com finais de linha de um clone Windows
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          script = Path('deploy/postgres-teste/start.sh')
+          script.write_bytes(script.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n'))
+          assert b'\r\n' in script.read_bytes()
+          PY
       - name: Validar Compose e construir ambiente real
         run: |
           set -euo pipefail
@@ -52,6 +67,7 @@ jobs:
       - name: Conferir migrações, login, permissões, reabertura e concorrência
         run: |
           set -euo pipefail
+          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python -c "from pathlib import Path; assert b'\r' not in Path('deploy/postgres-teste/start.sh').read_bytes()"
           docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python -m pip check
           docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python manage.py migrate --check --noinput
           docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python manage.py makemigrations --check --dry-run
@@ -78,6 +94,28 @@ jobs:
         with:
           name: nexaltri-ensaio-migracao
           path: artifacts/ensaio-migracao/relatorio.json
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Criar backup PostgreSQL e recuperar banco e arquivos em destino novo
+        run: |
+          set -euo pipefail
+          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python manage.py test helpdesk.test_backup_postgres --verbosity 2
+          mkdir -p artifacts/backup-postgresql
+          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml cp app:/app/artifacts/backup-postgresql/relatorio.json artifacts/backup-postgresql/relatorio.json
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads(Path('artifacts/backup-postgresql/relatorio.json').read_text())
+          assert r['status'] == 'aprovado'
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as out:
+              out.write(f"\n## Recuperação PostgreSQL\n\n{r['tabelas']} tabelas, {r['registros_sql']} registros SQL e {r['arquivos']} arquivos conferidos.\n\n")
+              out.write('\n'.join('- '+v for v in r['verificacoes'])+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nexaltri-backup-postgresql
+          path: artifacts/backup-postgresql/relatorio.json
           if-no-files-found: warn
           retention-days: 14
       - name: Validar sintaxe do inicializador Windows

@@ -1,7 +1,7 @@
-param([switch]$Parar, [switch]$Validar, [switch]$EnsaiarMigracao)
+param([switch]$Parar, [switch]$Validar, [switch]$EnsaiarMigracao, [switch]$ValidarBackup)
 $ErrorActionPreference = 'Stop'
-if (([int]$Parar.IsPresent + [int]$Validar.IsPresent + [int]$EnsaiarMigracao.IsPresent) -gt 1) {
-    throw 'Use -Parar, -Validar ou -EnsaiarMigracao, separadamente.'
+if (([int]$Parar.IsPresent + [int]$Validar.IsPresent + [int]$EnsaiarMigracao.IsPresent + [int]$ValidarBackup.IsPresent) -gt 1) {
+    throw 'Use -Parar, -Validar, -EnsaiarMigracao ou -ValidarBackup, separadamente.'
 }
 if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
     throw 'Instale e abra o Docker Desktop com WSL 2. Consulte docs/postgresql-testes.md.'
@@ -13,7 +13,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Docker Compose indisponivel. Atualize o Docker
 
 $nexaltriEnv = Join-Path $PSScriptRoot 'deploy/postgres-teste/.env'
 if (-not (Test-Path $nexaltriEnv)) {
-    if ($Parar -or $Validar -or $EnsaiarMigracao) { throw 'Inicie primeiro o ambiente com .\iniciar-postgres-teste.ps1.' }
+    if ($Parar -or $Validar -or $EnsaiarMigracao -or $ValidarBackup) { throw 'Inicie primeiro o ambiente com .\iniciar-postgres-teste.ps1.' }
     $nexaltriRng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
     try {
         $nexaltriBytes = New-Object byte[] 48
@@ -36,6 +36,13 @@ if ($Parar) {
     & docker @nexaltriCompose down
 } elseif ($Validar) {
     & docker @nexaltriCompose exec -T app python manage.py test helpdesk.test_postgres_ambiente helpdesk.test_reabertura.ReaberturaTests --verbosity 2
+} elseif ($ValidarBackup) {
+    & docker @nexaltriCompose exec -T app python manage.py test helpdesk.test_backup_postgres --verbosity 2
+    if ($LASTEXITCODE -ne 0) { throw 'A validacao do backup falhou. Confira a mensagem acima.' }
+    $nexaltriRelatorio = Join-Path $PSScriptRoot 'artifacts/backup-postgresql'
+    New-Item -ItemType Directory -Force -Path $nexaltriRelatorio | Out-Null
+    & docker @nexaltriCompose cp app:/app/artifacts/backup-postgresql/relatorio.json (Join-Path $nexaltriRelatorio 'relatorio.json')
+    if ($LASTEXITCODE -eq 0) { Write-Host "Relatorio da recuperacao: $nexaltriRelatorio\relatorio.json" }
 } elseif ($EnsaiarMigracao) {
     & docker @nexaltriCompose exec -T app python manage.py test helpdesk.test_migracao_postgres --verbosity 2
     if ($LASTEXITCODE -ne 0) { throw 'O ensaio de migracao falhou. Confira a mensagem acima.' }
@@ -45,6 +52,11 @@ if ($Parar) {
     if ($LASTEXITCODE -eq 0) { Write-Host "Relatorio do ensaio: $nexaltriRelatorio\relatorio.json" }
 } else {
     & docker @nexaltriCompose up -d --build --wait --wait-timeout 180
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host 'Falha ao iniciar. Ultimas mensagens da aplicacao e do banco:'
+        & docker @nexaltriCompose logs --no-color --tail 100 app banco
+        throw 'O ambiente nao iniciou. Confira os logs acima.'
+    }
     if ($LASTEXITCODE -eq 0) {
         Write-Host 'Nexaltri de testes: http://127.0.0.1:8001/'
         Write-Host 'Crie seu administrador e os dados ficticios conforme docs/postgresql-testes.md.'

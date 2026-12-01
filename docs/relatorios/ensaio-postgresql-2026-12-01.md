@@ -1,9 +1,13 @@
 # Ensaio SQLite → PostgreSQL — 01/12/2026
 
-**Situação:** aprovado na CI e integrado à main.  
-**PR:** [#65 — PostgreSQL de testes e ensaio de migração SQLite](https://github.com/sonmook/portal-chamados/pull/65).  
-**Commit validado:** [`fe8d208`](https://github.com/sonmook/portal-chamados/commit/fe8d208eb04e536f405ef0a2b7f1e24d683aac94).  
-**Merge confirmado:** [`4ab4374`](https://github.com/sonmook/portal-chamados/commit/4ab4374b6cc1593ed76c5daa606ae91f45ea0de4), em 01/12/2026.  
+**Situação:** aprovado na CI e integrado à main.
+
+**PR:** [#65 — PostgreSQL de testes e ensaio de migração SQLite](https://github.com/sonmook/portal-chamados/pull/65).
+
+**Commit validado:** [`fe8d208`](https://github.com/sonmook/portal-chamados/commit/fe8d208eb04e536f405ef0a2b7f1e24d683aac94).
+
+**Merge confirmado:** [`4ab4374`](https://github.com/sonmook/portal-chamados/commit/4ab4374b6cc1593ed76c5daa606ae91f45ea0de4), em 01/12/2026.
+
 **Versão funcional:** 1.17.3, sem nova Release por esta preparação.
 
 ## Execuções e resultados
@@ -37,4 +41,4 @@ O workflow publicou `nexaltri-ensaio-migracao`, com o arquivo `relatorio.json`. 
 
 Este resultado valida o ensaio com origem fictícia na revisão atual do schema. Não representa transferência dos dados da máquina do operador, importação de schemas arbitrários ou antigos, restauração de backup PostgreSQL, homologação completa de produção ou implantação operacional.
 
-A próxima entrega é backup e restauração PostgreSQL junto dos arquivos privados, com recuperação em destino separado. Acompanhar o [progresso](../progresso.md) e o [guia de testes](../postgresql-testes.md).
+Na conclusão deste ensaio, o próximo passo era backup e restauração PostgreSQL com arquivos privados. Essa entrega foi posteriormente integrada nos PRs #67 e #68 e sua suíte de recuperação foi aprovada na máquina Windows do operador. O [relatório de recuperação](recuperacao-postgresql-2026-12-01.md) registra a evidência posterior; acompanhar o [progresso](../progresso.md) e o [guia de testes](../postgresql-testes.md).
