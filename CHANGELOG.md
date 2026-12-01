@@ -1,5 +1,11 @@
 # Histórico de atualizações
 
+## Preparação PostgreSQL — clone no Windows (01/12/2026)
+
+- Corrige `start.sh: 2: set: Illegal option -` quando o clone Windows converte o script Linux para CRLF. O build normaliza o arquivo para LF antes de conferir a sintaxe; `.gitattributes` também define LF para scripts `.sh`.
+- Inicializador PowerShell apresenta os logs da aplicação e do banco se o Compose não conseguir iniciar o ambiente.
+- CI PostgreSQL passa a construir a imagem com o script deliberadamente em CRLF, conferir LF dentro do contêiner e executar as suítes existentes sobre esse build. README e guia registram diagnóstico e atualização; sem mudança de versão funcional, dados ou credenciais.
+
 ## Preparação PostgreSQL — backup e recuperação isolada
 
 - Validada na revisão do PR #67 em 01/12/2026: 7 testes de backup/recuperação aprovados, 34 tabelas e 4 arquivos conferidos na cópia recuperada. O fluxo PostgreSQL também aprovou os 35 testes iniciais e os 4 do ensaio SQLite. Relatório permanente em `docs/relatorios/recuperacao-postgresql-2026-12-01.md`; a situação da integração pode ser consultada no PR.

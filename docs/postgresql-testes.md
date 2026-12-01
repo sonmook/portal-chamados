@@ -40,6 +40,23 @@ docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/co
 
 O comando apresenta as senhas das novas contas no seu terminal. Repeti-lo preserva contas, senhas e chamados existentes. Ele não cria um administrador; use a conta criada no passo anterior para a visão administrativa.
 
+## Falha do script ao iniciar
+
+Se o build terminar, mas a aplicação encerrar com `start.sh: 2: set: Illegal option -`, o script Linux recebeu finais de linha CRLF no clone Windows. O repositório define LF para `.sh` e o build normaliza o inicializador, inclusive em checkouts antigos que ainda tenham CRLF. Não é necessário alterar a configuração global do Git.
+
+Após integrar a correção à `main`, execute na pasta do clone:
+
+```powershell
+git pull --ff-only
+powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar-postgres-teste.ps1
+```
+
+O inicializador reconstrói a imagem e preserva os volumes e o `.env` existentes. Se a inicialização falhar, exibe as últimas mensagens da aplicação e do banco. Para consultar o diagnóstico manualmente:
+
+```powershell
+docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml logs --no-color --tail 100 app banco
+```
+
 ## Validar e parar
 
 Com o ambiente iniciado:
@@ -79,6 +96,8 @@ Os perfis SQLite existentes não passam a usar PostgreSQL com esta preparação.
 ## Validação no GitHub
 
 O workflow **Ambiente PostgreSQL de testes** constrói o mesmo Compose, aguarda banco e portal, confere as migrações e executa os testes acima. A CI normal continua validando o produto atual. O workflow de PostgreSQL só remove os volumes efêmeros criados pelo seu próprio job; o inicializador Windows não remove volumes.
+
+Antes do build, a CI converte deliberadamente o script de início para CRLF, como pode ocorrer no clone Windows. Confere a normalização para LF dentro da imagem e executa as suítes nesse ambiente iniciado; assim o teste cobre a inicialização real após essa conversão.
 
 O parser PowerShell verifica a sintaxe do inicializador na CI. A instalação real do Docker Desktop/WSL no Windows precisa ser conferida na máquina do operador.
 

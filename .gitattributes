@@ -1,0 +1,2 @@
+# Scripts executados pelos contêineres Linux devem manter finais de linha LF.
+*.sh text eol=lf

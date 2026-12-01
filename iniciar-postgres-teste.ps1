@@ -52,6 +52,11 @@ if ($Parar) {
     if ($LASTEXITCODE -eq 0) { Write-Host "Relatorio do ensaio: $nexaltriRelatorio\relatorio.json" }
 } else {
     & docker @nexaltriCompose up -d --build --wait --wait-timeout 180
+    if ($LASTEXITCODE -ne 0) {
+        Write-Host 'Falha ao iniciar. Ultimas mensagens da aplicacao e do banco:'
+        & docker @nexaltriCompose logs --no-color --tail 100 app banco
+        throw 'O ambiente nao iniciou. Confira os logs acima.'
+    }
     if ($LASTEXITCODE -eq 0) {
         Write-Host 'Nexaltri de testes: http://127.0.0.1:8001/'
         Write-Host 'Crie seu administrador e os dados ficticios conforme docs/postgresql-testes.md.'
