@@ -2,6 +2,7 @@ name: Ambiente PostgreSQL de testes
 on:
   pull_request:
     paths:
+      - .gitattributes
       - core/settings_postgres_test.py
       - requirements-postgres-test.txt
       - deploy/postgres-teste/**
@@ -50,6 +51,14 @@ jobs:
             proxy_ca:
               file: ${PG_TEST_BUILD_CA}
           YAML
+      - name: Simular script com finais de linha de um clone Windows
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          script = Path('deploy/postgres-teste/start.sh')
+          script.write_bytes(script.read_bytes().replace(b'\r\n', b'\n').replace(b'\n', b'\r\n'))
+          assert b'\r\n' in script.read_bytes()
+          PY
       - name: Validar Compose e construir ambiente real
         run: |
           set -euo pipefail
@@ -58,6 +67,7 @@ jobs:
       - name: Conferir migrações, login, permissões, reabertura e concorrência
         run: |
           set -euo pipefail
+          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python -c "from pathlib import Path; assert b'\r' not in Path('deploy/postgres-teste/start.sh').read_bytes()"
           docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python -m pip check
           docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python manage.py migrate --check --noinput
           docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python manage.py makemigrations --check --dry-run
