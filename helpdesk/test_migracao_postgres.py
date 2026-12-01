@@ -1,0 +1,221 @@
+"""Ensaio real SQLite → PostgreSQL, somente no banco temporário da suíte."""
+from contextlib import contextmanager
+import datetime
+from io import BytesIO, StringIO
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+from unittest import skipUnless
+from zipfile import ZipFile
+
+from django.conf import settings
+from django.contrib.auth.models import User
+from django.contrib.contenttypes.models import ContentType
+from django.core.management import call_command
+from django.db import connection, transaction
+from django.db.models.signals import m2m_changed
+from django.test import Client, SimpleTestCase, TransactionTestCase, override_settings
+from django.urls import reverse
+
+from scripts.dados_ensaio_migracao import EncoderPreciso, exportar, modelos, normalizar
+from .backups import arquivos, digest
+from .models import Chamado, CicloAtendimento, Comentario, PreferenciaListaChamados
+from .signals import permissoes
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def conferir_destino():
+    if connection.vendor != 'postgresql':
+        raise ValueError('A importação do ensaio exige PostgreSQL temporário.')
+    with connection.cursor() as cursor:
+        cursor.execute('SELECT current_database()')
+        nome = cursor.fetchone()[0]
+    if nome != 'test_nexaltri_test':
+        raise ValueError('A importação só é permitida em test_nexaltri_test.')
+
+
+@contextmanager
+def sem_auditoria_de_importacao():
+    # m2m_changed não recebe raw=True. Reconstituir um vínculo não é nova edição.
+    senders = (User.groups.through, User.user_permissions.through)
+    desconectados = [s for s in senders if m2m_changed.disconnect(permissoes, sender=s)]
+    try:
+        yield
+    finally:
+        for sender in desconectados:
+            m2m_changed.connect(permissoes, sender=sender)
+
+
+def importar_fixture(caminho):
+    conferir_destino()
+    with transaction.atomic(), sem_auditoria_de_importacao():
+        # Apenas o banco temporário criado pelo Django; schema/migrações preservados.
+        tabelas = [t for t in connection.introspection.table_names() if t != 'django_migrations']
+        with connection.cursor() as cursor:
+            cursor.execute('TRUNCATE {} RESTART IDENTITY RESTRICT'.format(
+                ', '.join(connection.ops.quote_name(t) for t in tabelas)))
+        ContentType.objects.clear_cache()
+        call_command('loaddata', str(caminho), verbosity=0, stdout=StringIO())
+        connection.check_constraints()
+    ContentType.objects.clear_cache()
+
+
+class SerializacaoEnsaioTests(SimpleTestCase):
+    def test_mantem_microssegundos_e_a_ordem_de_listas_json(self):
+        instante = datetime.datetime(2026, 12, 1, 12, 34, 56, 123457,
+                                    tzinfo=datetime.timezone.utc)
+        self.assertIn('.123457', json.dumps(instante, cls=EncoderPreciso))
+        item = [{'model': 'helpdesk.preferencialistachamados', 'pk': 1,
+                 'fields': {'usuario': 1, 'ordem': ['status', 'ticket']}}]
+        self.assertEqual(normalizar(json.dumps(item))[0]['fields']['ordem'], ['status', 'ticket'])
+
+    def test_recusa_importacao_fora_do_postgres_antes_de_ler_arquivo(self):
+        from unittest.mock import patch
+        with patch(__name__ + '.connection') as banco:
+            banco.vendor = 'sqlite'
+            with self.assertRaisesRegex(ValueError, 'PostgreSQL temporário'):
+                importar_fixture(Path('arquivo-que-nao-deve-ser-lido.json'))
+
+    def test_recusa_banco_do_portal_antes_de_truncar_qualquer_tabela(self):
+        from unittest.mock import MagicMock, patch
+        banco = MagicMock(vendor='postgresql')
+        cursor = banco.cursor.return_value.__enter__.return_value
+        cursor.fetchone.return_value = ('nexaltri_test',)
+        with patch(__name__ + '.connection', banco):
+            with self.assertRaisesRegex(ValueError, 'só é permitida em test_nexaltri_test'):
+                importar_fixture(Path('arquivo-que-nao-deve-ser-lido.json'))
+        self.assertEqual(cursor.execute.call_count, 1)
+
+
+@skipUnless(connection.vendor == 'postgresql', 'Requer PostgreSQL real.')
+class MigracaoPostgresTests(TransactionTestCase):
+    def test_importa_origem_ficticia_confere_todos_os_modelos_e_navega(self):
+        conferir_destino()
+        saida = Path(os.environ.get('NEXALTRI_ENSAIO_RELATORIO_DIR',
+                                    ROOT / 'artifacts' / 'ensaio-migracao'))
+        saida.mkdir(parents=True, exist_ok=True)
+        relatorio = {'status': 'em_execucao', 'origem': 'sqlite_ficticio',
+                     'destino': 'postgresql_temporario', 'verificacoes': []}
+        try:
+            with tempfile.TemporaryDirectory(prefix='nexaltri-ensaio-') as tmp:
+                origem = Path(tmp)
+                ambiente = os.environ.copy()
+                ambiente.update(DJANGO_SETTINGS_MODULE='core.settings_ensaio_sqlite',
+                                NEXALTRI_ENSAIO_DIR=tmp, PYTHONDONTWRITEBYTECODE='1')
+                processo = subprocess.run([sys.executable, str(ROOT / 'scripts/dados_ensaio_migracao.py')],
+                    env=ambiente, cwd=ROOT, capture_output=True, text=True, timeout=120)
+                self.assertEqual(processo.returncode, 0, processo.stderr[-4000:])
+                resumo = json.loads(processo.stdout)
+                origem_hash = resumo['origem_sha256']
+                dados = (origem / 'dados.json').read_text(encoding='utf-8')
+                refs = json.loads((origem / 'referencias.json').read_text(encoding='utf-8'))
+                antes = normalizar(dados)
+                importar_fixture(origem / 'dados.json')
+                depois = normalizar(exportar())
+                self.assertEqual(antes, depois, 'Dados ou relacionamentos divergem após importar.')
+                relatorio['modelos'] = {
+                    m._meta.label_lower: sum(r['model'] == m._meta.label_lower for r in antes)
+                    for m in modelos()}
+                relatorio['registros'] = len(antes)
+                relatorio['dados_sha256'] = hashlib.sha256(
+                    json.dumps(antes, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+                relatorio['verificacoes'].append('IDs, campos, relacionamentos e M2M de todos os modelos iguais')
+                relatorio['verificacoes'].append('Datas com microssegundos e listas JSON preservadas')
+                media_origem, media_destino = origem / 'origem-media', origem / 'destino-media'
+                shutil.copytree(media_origem, media_destino)
+                hashes = lambda pasta: {p.relative_to(pasta).as_posix(): digest(p) for p in arquivos(pasta)}
+                self.assertEqual(hashes(media_origem), hashes(media_destino))
+                relatorio['arquivos'] = len(hashes(media_origem))
+                with override_settings(MEDIA_ROOT=media_destino):
+                    self.conferir_funcionalidade(refs)
+                self.assertEqual(digest(origem / 'origem.sqlite3'), origem_hash)
+                relatorio['verificacoes'].extend([
+                    'Arquivos, anexos públicos, anexos internos e foto preservados',
+                    'Login local, grupos, permissões e vínculos sociais preservados',
+                    'Solicitante e usuário alheio não recebem conteúdo interno',
+                    'Dois ciclos, indicadores, CSV e Excel consultados após importar',
+                    'Novos usuários, chamados, comentários e ciclos sem colisão de IDs',
+                    'Origem SQLite e arquivos permanecem inalterados',
+                ])
+                self.assertEqual(hashes(media_origem), hashes(media_destino))
+            relatorio['status'] = 'aprovado'
+        except Exception:
+            relatorio['status'] = 'falhou'
+            raise
+        finally:
+            (saida / 'relatorio.json').write_text(
+                json.dumps(relatorio, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+            print('Ensaio SQLite → PostgreSQL: ' + relatorio['status'] +
+                  f"; {relatorio.get('registros', 0)} registros; {relatorio.get('arquivos', 0)} arquivos.")
+
+    def conferir_funcionalidade(self, refs):
+        senha = 'Ensaio-ficticio-784!'
+        cliente = Client()
+        self.assertTrue(cliente.login(username='ensaio.solicitante', password=senha))
+        detalhe = reverse('detalhes_chamado', args=[refs['ativo']])
+        resposta = cliente.get(detalhe)
+        self.assertEqual(resposta.status_code, 200)
+        self.assertNotContains(resposta, 'ENSAIO-NOTA-INTERNA-PRIVADA')
+        anexo_interno = reverse('baixar_anexo_comentario', args=[refs['ativo'], refs['interno']])
+        self.assertEqual(cliente.get(anexo_interno).status_code, 404)
+        publico = cliente.get(reverse('baixar_anexo', args=[refs['ativo']]))
+        self.assertEqual(publico.status_code, 200)
+        self.assertTrue(b''.join(publico.streaming_content).startswith(b'\x89PNG'))
+        publico.close()
+        cliente.logout()
+        self.assertTrue(cliente.login(username='ensaio.tecnico', password=senha))
+        tecnico = User.objects.get(username='ensaio.tecnico')
+        self.assertTrue(tecnico.groups.filter(name='[ENSAIO] Consulta').exists())
+        self.assertTrue(tecnico.has_perm('helpdesk.view_chamado'))
+        foto = cliente.get(reverse('foto_perfil', args=[tecnico.pk]))
+        self.assertEqual(foto.status_code, 200)
+        foto.close()
+        from allauth.socialaccount.models import SocialAccount
+        self.assertEqual(SocialAccount.objects.get(uid='ensaio-001').user.username, 'ensaio.solicitante')
+        resposta = cliente.get(detalhe)
+        self.assertContains(resposta, 'ENSAIO-NOTA-INTERNA-PRIVADA')
+        privado = cliente.get(anexo_interno)
+        self.assertEqual(privado.status_code, 200)
+        self.assertTrue(b''.join(privado.streaming_content).startswith(b'%PDF'))
+        privado.close()
+        from .colunas import COLUNAS
+        self.assertEqual(PreferenciaListaChamados.objects.get(usuario=tecnico).ordem,
+                         list(reversed(COLUNAS)))
+        self.assertEqual(Chamado.objects.get(pk=refs['ativo']).data_criacao.microsecond, 123457)
+        self.assertEqual(list(CicloAtendimento.objects.filter(chamado_id=refs['concluido'])
+                              .order_by('numero').values_list('numero', flat=True)), [1, 2])
+        cliente.logout()
+        self.assertTrue(cliente.login(username='ensaio.alheio', password=senha))
+        self.assertEqual(cliente.get(detalhe).status_code, 404)
+        self.assertEqual(cliente.get(anexo_interno).status_code, 404)
+        cliente.logout()
+        self.assertTrue(cliente.login(username='ensaio.admin', password=senha))
+        self.assertEqual(cliente.get(reverse('indicadores_administracao')).status_code, 200)
+        csv = cliente.get(reverse('exportar_indicadores_csv'), {'periodo': 'sempre'})
+        self.assertEqual(csv.status_code, 200)
+        self.assertIn('Dois ciclos', csv.content.decode('utf-8-sig'))
+        excel = cliente.get(reverse('exportar_indicadores_excel'), {'periodo': 'sempre'})
+        self.assertEqual(excel.status_code, 200)
+        with ZipFile(BytesIO(excel.content)) as livro:
+            self.assertIsNone(livro.testzip())
+        max_usuario = User.objects.order_by('-pk').first().pk
+        novo = User.objects.create_user('ensaio.apos-importacao')
+        self.assertGreater(novo.pk, max_usuario)
+        max_chamado = Chamado.objects.order_by('-pk').first().pk
+        antigo = Chamado.objects.get(pk=refs['ativo'])
+        chamado = Chamado.objects.create(titulo='[ENSAIO] Após importar', descricao='Fixture',
+            solicitante=novo, tecnico=tecnico, equipe=antigo.equipe, status='Em Andamento')
+        self.assertGreater(chamado.pk, max_chamado)
+        max_comentario = Comentario.objects.order_by('-pk').first().pk
+        comentario = Comentario.objects.create(chamado=chamado, autor=tecnico, texto='Novo registro.')
+        self.assertGreater(comentario.pk, max_comentario)
+        max_ciclo = CicloAtendimento.objects.order_by('-pk').first().pk
+        from .atendimento import alterar_situacao
+        alterar_situacao(chamado, tecnico, 'Resolvido', 'Conclusão após importar.')
+        self.assertGreater(CicloAtendimento.objects.get(chamado=chamado).pk, max_ciclo)

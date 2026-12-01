@@ -84,8 +84,28 @@ O parser PowerShell verifica a sintaxe do inicializador na CI. A instalação re
 
 ## Próximas entregas
 
-1. Ensaio de migração SQLite → PostgreSQL, preservando IDs, permissões, histórico e anexos.
+1. Ensaio automatizado SQLite → PostgreSQL descrito abaixo; a importação de uma instalação existente ainda exige procedimento próprio.
 2. Backup e restauração PostgreSQL com arquivos e teste de recuperação isolada.
 3. Ampliação da suíte e dos cenários funcionais para a homologação PostgreSQL completa.
 4. Janela de troca da instalação operacional após essas evidências.
+
+## Ensaio de migração com dados fictícios
+
+A preparação agora inclui um ensaio repetível em banco temporário. O gerador cria uma origem SQLite nova, com quatro usuários fictícios, grupos/permissões, vínculos sociais sem credenciais reais, foto, anexos públicos/internos, notificações e dois ciclos de resolução do mesmo chamado. Também inclui os catálogos criados pelas migrações do produto.
+
+Após atualizar os arquivos desta branch, reconstrua o contêiner com o inicializador normal. Em seguida:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar-postgres-teste.ps1 -EnsaiarMigracao
+```
+
+O ensaio cria e remove `test_nexaltri_test`, como a suíte anterior. Não abre o SQLite da sua instalação e não importa sobre `nexaltri_test`. Não execute duas suítes simultaneamente contra o mesmo banco temporário.
+
+São comparados todos os modelos gerenciados da aplicação, incluindo IDs, campos, relações e associações de grupos/permissões. Listas de JSON mantêm sua ordem; as datas preservam microssegundos. Na carga do ensaio, a restauração das associações não gera eventos administrativos adicionais: o histórico original é comparado integralmente.
+
+Depois da carga, a suíte verifica login, acesso autorizado, recusa a usuário alheio, sigilo de nota/anexo interno, dois ciclos, indicadores, CSV e integridade ZIP do Excel. Também cria novos usuários, chamados, comentários e ciclos para conferir as sequências de IDs. Essa verificação do arquivo Excel não substitui a validação Open XML completa já existente na CI principal.
+
+O resultado é copiado para `artifacts/ensaio-migracao/relatorio.json`, com contagens e verificações, sem senhas, tokens ou conteúdo de chamados. A origem e os arquivos temporários são conferidos e descartados ao final. A CI executa o mesmo ensaio e publica somente esse relatório como artefato.
+
+Este ensaio demonstra a transferência de uma origem fictícia na revisão atual do schema. Não é um importador de bases arbitrárias ou antigas, não transfere os dados que você digitou no portal e não implementa ainda backup/restauração PostgreSQL. Essas etapas continuam separadas.
 

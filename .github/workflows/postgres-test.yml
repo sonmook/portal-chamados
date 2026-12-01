@@ -7,6 +7,9 @@ on:
       - deploy/postgres-teste/**
       - iniciar-postgres-teste.ps1
       - helpdesk/test_postgres_ambiente.py
+      - helpdesk/test_migracao_postgres.py
+      - core/settings_ensaio_sqlite.py
+      - scripts/dados_ensaio_migracao.py
       - .github/workflows/postgres-test.yml
       - docs/postgresql-testes.md
   workflow_dispatch:
@@ -55,6 +58,28 @@ jobs:
           docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python manage.py test helpdesk.test_postgres_ambiente helpdesk.test_reabertura.ReaberturaTests --verbosity 2
           curl --fail --silent --output /dev/null http://127.0.0.1:8001/contas/login/
           echo 'PostgreSQL: ambiente, migrações, login, permissões, reabertura e disputa por duas conexões aprovados.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Ensaiar importação SQLite para PostgreSQL com dados fictícios
+        run: |
+          set -euo pipefail
+          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python manage.py test helpdesk.test_migracao_postgres --verbosity 2
+          mkdir -p artifacts/ensaio-migracao
+          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml cp app:/app/artifacts/ensaio-migracao/relatorio.json artifacts/ensaio-migracao/relatorio.json
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          r = json.loads(Path('artifacts/ensaio-migracao/relatorio.json').read_text())
+          assert r['status'] == 'aprovado'
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as out:
+              out.write(f"\n## Ensaio SQLite → PostgreSQL\n\n{r['registros']} registros e {r['arquivos']} arquivos conferidos.\n\n")
+              out.write('\n'.join('- '+v for v in r['verificacoes'])+'\n')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nexaltri-ensaio-migracao
+          path: artifacts/ensaio-migracao/relatorio.json
+          if-no-files-found: warn
+          retention-days: 14
       - name: Validar sintaxe do inicializador Windows
         shell: pwsh
         run: |

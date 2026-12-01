@@ -1,6 +1,8 @@
-param([switch]$Parar, [switch]$Validar)
+param([switch]$Parar, [switch]$Validar, [switch]$EnsaiarMigracao)
 $ErrorActionPreference = 'Stop'
-if ($Parar -and $Validar) { throw 'Use -Parar ou -Validar, separadamente.' }
+if (([int]$Parar.IsPresent + [int]$Validar.IsPresent + [int]$EnsaiarMigracao.IsPresent) -gt 1) {
+    throw 'Use -Parar, -Validar ou -EnsaiarMigracao, separadamente.'
+}
 if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
     throw 'Instale e abra o Docker Desktop com WSL 2. Consulte docs/postgresql-testes.md.'
 }
@@ -11,7 +13,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Docker Compose indisponivel. Atualize o Docker
 
 $nexaltriEnv = Join-Path $PSScriptRoot 'deploy/postgres-teste/.env'
 if (-not (Test-Path $nexaltriEnv)) {
-    if ($Parar -or $Validar) { throw 'Inicie primeiro o ambiente com .\iniciar-postgres-teste.ps1.' }
+    if ($Parar -or $Validar -or $EnsaiarMigracao) { throw 'Inicie primeiro o ambiente com .\iniciar-postgres-teste.ps1.' }
     $nexaltriRng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
     try {
         $nexaltriBytes = New-Object byte[] 48
@@ -34,6 +36,13 @@ if ($Parar) {
     & docker @nexaltriCompose down
 } elseif ($Validar) {
     & docker @nexaltriCompose exec -T app python manage.py test helpdesk.test_postgres_ambiente helpdesk.test_reabertura.ReaberturaTests --verbosity 2
+} elseif ($EnsaiarMigracao) {
+    & docker @nexaltriCompose exec -T app python manage.py test helpdesk.test_migracao_postgres --verbosity 2
+    if ($LASTEXITCODE -ne 0) { throw 'O ensaio de migracao falhou. Confira a mensagem acima.' }
+    $nexaltriRelatorio = Join-Path $PSScriptRoot 'artifacts/ensaio-migracao'
+    New-Item -ItemType Directory -Force -Path $nexaltriRelatorio | Out-Null
+    & docker @nexaltriCompose cp app:/app/artifacts/ensaio-migracao/relatorio.json (Join-Path $nexaltriRelatorio 'relatorio.json')
+    if ($LASTEXITCODE -eq 0) { Write-Host "Relatorio do ensaio: $nexaltriRelatorio\relatorio.json" }
 } else {
     & docker @nexaltriCompose up -d --build --wait --wait-timeout 180
     if ($LASTEXITCODE -eq 0) {
