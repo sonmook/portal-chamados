@@ -17,6 +17,20 @@ As capturas das telas do portal mostram a **Nexaltri v1.15.0**; a prévia do rel
 
 ## Atualizações do projeto
 
+### 01/12/2026 — Backup e recuperação PostgreSQL validados no Windows
+
+Os [PRs #67](https://github.com/sonmook/portal-chamados/pull/67) e [#68](https://github.com/sonmook/portal-chamados/pull/68) estão integrados à main: backup com anexos, recuperação em destino novo e correção da inicialização após clone no Windows. Após atualizar o clone, o operador confirmou banco e aplicação **Healthy** e executou `-ValidarBackup`: **7 testes em 7,122 s, resultado OK**, com remoção do banco temporário e cópia do relatório para `artifacts/backup-postgresql/relatorio.json`.
+
+A CI também aprovou o build com script deliberadamente em CRLF e as suítes PostgreSQL de ambiente, migração e recuperação. A etapa de backup automatizado do ambiente local está validada; a próxima etapa é ampliar a homologação funcional PostgreSQL e conferir a operação da instalação escolhida. A versão funcional continua **1.17.3**. [Progresso e pendências](docs/progresso.md) · [Relatório de recuperação](docs/relatorios/recuperacao-postgresql-2026-12-01.md).
+
+### 01/12/2026 — Preparação PostgreSQL e ensaio de migração integrados
+
+O [PR #65](https://github.com/sonmook/portal-chamados/pull/65) foi integrado à main: ambiente local PostgreSQL com Docker Desktop, inicializador Windows e ensaio SQLite → PostgreSQL com origem fictícia. O ensaio conferiu **223 registros e 4 arquivos**, incluindo IDs, relacionamentos, microssegundos, login, permissões, notas internas e dois ciclos de resolução.
+
+A CI PostgreSQL aprovou **35 testes do ambiente/reabertura e 4 testes do ensaio**; a CI principal também foi aprovada. A execução local do ambiente no Windows foi confirmada pelo operador com 35 testes aprovados. A versão funcional continua **1.17.3**; esta preparação não publica uma nova Release nem migra a instalação operacional.
+
+O backup e a recuperação foram acrescentados na entrega posterior, registrada acima. [Registro de progresso e pendências](docs/progresso.md) · [Relatório e evidências do ensaio](docs/relatorios/ensaio-postgresql-2026-12-01.md) · [Como executar](docs/postgresql-testes.md).
+
 ### v1.17.3 — Identificação clara do responsável pelo atendimento
 
 A tela do chamado substitui o aviso **“Acesso Bloqueado”** por **“Responsável pelo atendimento”**, com nome completo do técnico ou seu usuário quando não houver nome preenchido. O solicitante autorizado recebe a orientação **“Você pode responder pelo formulário abaixo”**; outros perfis com acesso de consulta recebem a indicação dos perfis que podem responder quando o chamado está ativo. Chamados concluídos mantêm a identificação sem sugerir uma resposta indisponível.

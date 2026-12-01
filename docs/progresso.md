@@ -1,0 +1,65 @@
+# Progresso da evolução do Nexaltri
+
+**Atualizado em:** 01/12/2026
+
+**Versão funcional:** 1.17.3
+
+**Entregas PostgreSQL integradas:** [PR #65](https://github.com/sonmook/portal-chamados/pull/65), [PR #67](https://github.com/sonmook/portal-chamados/pull/67) e [PR #68](https://github.com/sonmook/portal-chamados/pull/68).
+
+**Revisão local informada após atualização:** [`31a7318`](https://github.com/sonmook/portal-chamados/commit/31a7318565f8e24530fed97a7a9033293ccfda43).
+
+## Decisões do projeto
+
+- PostgreSQL é o banco escolhido para a futura instalação operacional.
+- O piloto é planejado para uma empresa por instalação. Lojas/locais, departamentos e equipes pertencem a essa empresa; o atendimento de várias empresas na mesma instalação exige uma evolução própria.
+- O operador informou que a instalação antiga contém apenas dados de teste. A etapa atual usa origem fictícia, sem solicitar ou importar um banco pessoal.
+- A evolução funcional planejada segue a ordem: fechamento estruturado, inventário, problemas e mudanças. Os números de versão abaixo continuam propostos.
+
+## Situação das entregas
+
+| Etapa | Situação em 01/12/2026 | Evidência ou critério de conclusão |
+| --- | --- | --- |
+| Ambiente PostgreSQL local | Validado e integrado à main | Compose, perfil próprio, porta 8001, dados isolados e inicializador PowerShell; CI aprovada |
+| Execução do ambiente no Windows do operador | Inicialização corrigida e confirmada | Saída inicial: 35 testes, `OK`; após clone/atualização, PostgreSQL e aplicação Healthy no Docker Desktop |
+| Ensaio SQLite → PostgreSQL com origem fictícia | Validado e integrado à main | 223 registros e 4 arquivos comparados; 4 testes do ensaio aprovados na CI |
+| Backup/restauração PostgreSQL com arquivos privados | Integrado e validado na CI e no Windows | 7 testes locais em 7,122 s, `OK`, banco temporário removido e relatório copiado; CI confere 34 tabelas e 4 arquivos |
+| Homologação PostgreSQL completa e operação | Pendente — próxima etapa | Ampliar cenários funcionais, conferir cópia externa/recuperação e documentar a instalação operacional |
+| v1.18.0 — fechamento estruturado | Planejado | Sintoma, categoria e diagnóstico preservados por ciclo; relatórios, permissões e recuperação |
+| v1.19.0 — inventário | Planejado | Ativos, locais, responsáveis e histórico de chamados |
+| v1.20.0 — problemas / PRBs | Planejado | Chamados relacionados, investigação, contorno, causa e validação |
+| v1.21.0 — mudanças | Planejado | Plano, risco, aprovação por revisão, execução, validação e reversão |
+
+A etapa 0 de PostgreSQL permanece **em andamento**. O ambiente de testes, o ensaio fictício na CI e a recuperação automatizada local estão validados. A instalação operacional e sua recuperação externa continuam pendentes. O operador confirmou os 35 testes iniciais e os 7 testes de backup; não foi recebida uma saída local separada de `-EnsaiarMigracao`.
+
+## Entregas integradas em 01/12/2026
+
+O PR #65 acrescentou `core.settings_postgres_test`, Compose com PostgreSQL 18.7 e portal, dependências separadas com hashes, inicializador e workflow de testes. A configuração SQLite existente permanece disponível.
+
+O ensaio usa uma origem SQLite temporária com usuários fictícios, grupos/permissões, vínculos sociais sem acesso externo, foto, anexos públicos/internos, notificações e dois ciclos. A importação é limitada a `test_nexaltri_test`; o banco do portal de testes não é o destino do ensaio.
+
+Foram conferidos IDs, campos, relações/M2M, microssegundos e ordem de listas JSON, preservação de histórico e arquivos, login, sigilo de notas/anexos, indicadores, CSV e integridade ZIP do Excel. Novos registros foram criados para conferir as sequências de IDs. O ensaio do PR #65 não é um importador de schemas antigos ou arbitrários.
+
+O PR #67 acrescentou backup lógico PostgreSQL com arquivos privados e manifesto, recuperação em banco/pasta novos, comparação de tabelas/sequências/arquivos e navegação automatizada na cópia. A suíte também recusa corrupção, referência de arquivo ausente e destino existente, e confere a limpeza de uma tentativa de recuperação que falha.
+
+O PR #68 corrigiu CRLF no script Linux após clone Windows e acrescentou logs automáticos na falha de inicialização. A CI constrói deliberadamente com CRLF e confere a normalização dentro do contêiner. Após atualizar o clone, o operador confirmou a inicialização e aprovou a suíte de backup/restauração no Docker Desktop.
+
+## Validação e registros
+
+| Registro | Resultado | Referência |
+| --- | --- | --- |
+| CI PostgreSQL após correção CRLF | Aprovada: 35 testes iniciais + 4 do ensaio + 7 de backup/recuperação | [Execução 46744123436](https://github.com/sonmook/portal-chamados/actions/runs/46744123436) |
+| CI principal da mesma revisão | Aprovada: Linux, Windows, dependências, homologação, interface e Excel | [Execução 46744123492](https://github.com/sonmook/portal-chamados/actions/runs/46744123492) |
+| Validação local SQLite da entrega de backup | Aprovada: 582 testes, 4 cenários PostgreSQL ignorados nesse backend | [Relatório de recuperação](relatorios/recuperacao-postgresql-2026-12-01.md) |
+| Operador no Windows — ambiente inicial | Aprovada: 35 testes em 4,585 s | Saída compartilhada pelo operador em 01/12/2026 |
+| Operador no Windows — inicialização após clone | Banco e aplicação Healthy | Saída do build após atualização até `31a7318` |
+| Operador no Windows — backup/recuperação | Aprovada: 7 testes em 7,122 s; limpeza do banco e cópia do JSON confirmadas | Saída compartilhada pelo operador em 01/12/2026; JSON local não anexado nem inspecionado separadamente |
+
+Os relatórios permanentes de [migração fictícia](relatorios/ensaio-postgresql-2026-12-01.md) e [recuperação PostgreSQL](relatorios/recuperacao-postgresql-2026-12-01.md) reúnem o escopo e as evidências. O guia [PostgreSQL de testes](postgresql-testes.md) descreve a execução e os limites. O workflow publica os JSONs como artefatos temporários, com retenção de 14 dias.
+
+## Próxima etapa
+
+Ampliar os cenários funcionais para a homologação PostgreSQL completa e conferir a configuração, a operação e a recuperação da instalação escolhida. A validação local automatizada não conclui a transferência externa de backup, agendamento, retenção ou preparação da infraestrutura operacional. Após concluir essa base, iniciar o fechamento estruturado preservado por ciclo, conforme o planejamento funcional.
+
+## Padrão de acompanhamento
+
+A cada entrega, atualizar este arquivo, o destaque do README e o CHANGELOG. Registrar o resultado do teste realmente executado, seu PR/commit e o próximo passo. Corrigir a situação após merge ou implantação confirmada, mantendo os relatórios anteriores. Seguir também o [guia de versionamento](versionamento.md).

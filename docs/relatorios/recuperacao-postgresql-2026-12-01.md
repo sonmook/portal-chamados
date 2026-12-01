@@ -1,8 +1,11 @@
 # Recuperação PostgreSQL com arquivos — 01/12/2026
 
-**Resultado do ensaio:** aprovado na revisão indicada abaixo. A situação da integração pode ser consultada no PR.  
-**Entrega:** [PR #67](https://github.com/sonmook/portal-chamados/pull/67).  
-**Commit de código validado:** [`e9f7350`](https://github.com/sonmook/portal-chamados/commit/e9f7350ef5c3e7dd6ae5a68840c85d8307939f83).  
+**Resultado do ensaio:** aprovado na CI e na execução local compartilhada pelo operador; entrega integrada à main.
+
+**Entrega:** [PR #67](https://github.com/sonmook/portal-chamados/pull/67).
+
+**Commit de código validado:** [`e9f7350`](https://github.com/sonmook/portal-chamados/commit/e9f7350ef5c3e7dd6ae5a68840c85d8307939f83).
+
 **Versão funcional:** 1.17.3; preparação técnica da etapa 0.
 
 ## Resultados observados
@@ -16,6 +19,23 @@
 | Validação local SQLite | 582 testes, `OK (skipped=4)`; os cenários exclusivos de PostgreSQL foram ignorados nesse backend |
 
 Evidência: [execução PostgreSQL 46720228849](https://github.com/sonmook/portal-chamados/actions/runs/46720228849). A [CI principal 46720228820](https://github.com/sonmook/portal-chamados/actions/runs/46720228820) verifica os demais cenários em Linux, Windows, homologação, interface, dependências e Excel. Os tempos descrevem essas execuções e não representam garantia de desempenho.
+
+## Validação na máquina Windows do operador
+
+Em 01/12/2026, o operador atualizou o clone até `31a7318`, após os merges dos PRs #67 e #68. O Docker Desktop reconstruiu a imagem e apresentou banco e aplicação `Healthy`; o inicializador informou o portal disponível na porta 8001. Isso confirma a inicialização corrigida no ambiente do operador.
+
+Na sequência, executou `iniciar-postgres-teste.ps1 -ValidarBackup` e compartilhou:
+
+```text
+Ran 7 tests in 7.122s
+
+OK
+Destroying test database for alias 'default' ('test_nexaltri_test')...
+```
+
+O Compose confirmou a cópia de `relatorio.json`, e o inicializador informou `artifacts/backup-postgresql/relatorio.json` na pasta local do clone. A evidência é a saída do terminal fornecida pelo operador; o JSON não foi anexado nem inspecionado separadamente. Os 7 testes aprovados correspondem à suíte automatizada de criação/verificação/recuperação, com origem fictícia, bancos e diretórios temporários.
+
+A [CI PostgreSQL posterior à correção CRLF](https://github.com/sonmook/portal-chamados/actions/runs/46744123436) também aprovou 35 testes iniciais, 4 de migração e 7 de backup/recuperação. Conferiu 223 registros e 4 arquivos no ensaio e 34 tabelas e 4 arquivos na recuperação. A [CI principal da mesma revisão](https://github.com/sonmook/portal-chamados/actions/runs/46744123492) foi aprovada. Essas contagens detalhadas provêm da CI; a saída local compartilhada comprova os 7 testes, seu tempo, limpeza do banco e cópia do relatório.
 
 ## Recuperação efetivamente executada
 
@@ -38,10 +58,10 @@ O relatório automático `nexaltri-backup-postgresql` publica somente o resumo J
 
 ## Limites e próximo passo
 
-A execução ocorreu no Compose Linux da CI, com dados fictícios. A validação automatizada não confirma execução do backup na máquina Windows do operador nem recuperação em infraestrutura externa. O guia inclui comandos manuais que ainda devem ser conferidos na instalação escolhida, inclusive a transferência de uma cópia externa e a navegação na porta 8002.
+A suíte foi aprovada no Compose Linux da CI e no Docker Desktop da máquina Windows do operador, com dados fictícios. Isso valida o procedimento automatizado local de testes; a transferência de uma cópia externa, a navegação manual na porta 8002 e a recuperação da instalação operacional ainda devem ser conferidas separadamente.
 
 O procedimento exige pausa de todos os escritores para manter banco e arquivos consistentes. Usa banco e pasta novos; não substitui a instalação atual. Roles/grants globais do PostgreSQL e configuração de infraestrutura são preparados separadamente. Agendamento, retenção externa, PITR e homologação operacional continuam pendentes.
 
-Após merge, a sequência recomendada é ampliar a homologação funcional PostgreSQL e conferir configuração, operação e recuperação da instalação escolhida antes da entrega de fechamento estruturado.
+A sequência recomendada é ampliar a homologação funcional PostgreSQL e conferir configuração, operação e recuperação da instalação escolhida antes da entrega de fechamento estruturado.
 
 Guia: [backup e recuperação PostgreSQL de testes](../backup-postgresql.md).

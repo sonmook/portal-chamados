@@ -1,5 +1,11 @@
 # Histórico de atualizações
 
+## Preparação PostgreSQL — validação no Windows (01/12/2026)
+
+- Após integrar os PRs #67 e #68 e atualizar o clone até `31a7318`, o operador confirmou PostgreSQL e aplicação Healthy no Docker Desktop.
+- A execução local de `-ValidarBackup` aprovou 7 testes em 7,122 s, removeu `test_nexaltri_test` e copiou o relatório para `artifacts/backup-postgresql/relatorio.json`. Evidência: saída de terminal compartilhada pelo operador; o JSON local não foi anexado nem inspecionado separadamente.
+- README, progresso e relatório de recuperação registram a validação local e a CI aprovada com origem CRLF. Próxima etapa: ampliar a homologação funcional PostgreSQL e conferir operação/recuperação da instalação escolhida. Versão funcional permanece 1.17.3.
+
 ## Preparação PostgreSQL — clone no Windows (01/12/2026)
 
 - Corrige `start.sh: 2: set: Illegal option -` quando o clone Windows converte o script Linux para CRLF. O build normaliza o arquivo para LF antes de conferir a sintaxe; `.gitattributes` também define LF para scripts `.sh`.
@@ -17,9 +23,16 @@
 
 ## Preparação PostgreSQL — ambiente isolado de testes
 
+- Integrado à main em **01/12/2026**, no PR #65, commit `4ab4374b6cc1593ed76c5daa606ae91f45ea0de4`. A versão funcional permanece 1.17.3.
+- Ensaio SQLite → PostgreSQL cria origem fictícia e importa somente no banco temporário da suíte. Compara todos os modelos gerenciados, IDs, campos, relações/M2M, microssegundos e listas JSON; confere 223 registros e 4 arquivos.
+- Verifica login, grupos/permissões, vínculos sociais fictícios, anexos públicos/internos, foto, ciclos, indicadores, CSV, integridade ZIP do Excel e sequências de IDs após a carga. A reconstrução de vínculos preserva a auditoria original.
+- Inicializador oferece `-EnsaiarMigracao`; CI publica relatório sem senhas, tokens ou conteúdo de chamados. A origem SQLite é conferida como inalterada. O importador recusa o banco do portal antes de alterar tabelas.
+- CI PostgreSQL aprovada: 35 testes de ambiente/reabertura e 4 do ensaio. Validação local SQLite: 575 testes, com 3 cenários PostgreSQL ignorados nesse backend. CI principal aprovada em Linux, Windows, dependências, homologação, visual e Excel. Execução do operador no Windows confirmou os 35 testes iniciais.
+- README destaca a entrega; progresso e relatório permanente registrados em `docs/progresso.md` e `docs/relatorios/ensaio-postgresql-2026-12-01.md`. O backup e a recuperação posteriores possuem registro próprio em `docs/relatorios/recuperacao-postgresql-2026-12-01.md`.
+
 - Perfil de testes PostgreSQL, Compose com banco e portal em volumes próprios e porta local 8001. Configurações SQLite e versão da aplicação preservadas.
 - Inicializador PowerShell gera credenciais locais e permite iniciar, validar e parar sem remover os volumes. Guia Windows inclui criação de administrador e dados fictícios.
-- Complemento de dependências fixado com hashes e CI própria para construir o Compose, aplicar migrações e conferir login, acesso, reabertura e concorrência real. Migração dos dados existentes, recuperação PostgreSQL e homologação completa são entregas posteriores.
+- Complemento de dependências fixado com hashes e CI própria para construir o Compose, aplicar migrações e conferir login, acesso, reabertura e concorrência real. A importação de dados existentes e a homologação operacional completa continuam como entregas próprias.
 
 ## v1.17.3 — Aviso do responsável pelo atendimento
 
