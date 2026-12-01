@@ -1,0 +1,111 @@
+# Ambiente local de testes com PostgreSQL
+
+Esta preparação corresponde ao início da etapa 0 do plano de evolução. O perfil `core.settings_postgres_test` usa um banco novo chamado `nexaltri_test`, arquivos próprios e servidor local em **http://127.0.0.1:8001/**. Instalação operacional, migração de dados SQLite e backup PostgreSQL completo são as próximas entregas da etapa 0.
+
+## Recomendação para o Windows
+
+Use **Docker Desktop com WSL 2 e contêineres Linux**. O Compose inicia PostgreSQL 18.7 e o Nexaltri com Python 3.12; não é necessário instalar PostgreSQL ou as dependências Python diretamente no Windows para este caminho.
+
+Confira a versão de Windows suportada, WSL 2, virtualização habilitada e pelo menos 8 GB de RAM na [documentação oficial do Docker](https://docs.docker.com/desktop/setup/install/windows-install/). A licença do Docker Desktop permite uso pessoal gratuito; uso profissional depende das condições da organização, conforme a [licença oficial](https://docs.docker.com/subscription-billing/desktop-license/).
+
+Após instalar, abra o Docker Desktop e aguarde o mecanismo Linux ficar pronto. No PowerShell, confira:
+
+```powershell
+docker version
+docker compose version
+wsl --version
+```
+
+## Iniciar o Nexaltri de testes
+
+No PowerShell, na pasta deste checkout do projeto:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar-postgres-teste.ps1
+```
+
+O parâmetro de execução vale somente para esse processo; não altera a política permanente do Windows. A primeira execução gera senha e chave locais aleatórias em `deploy/postgres-teste/.env`, arquivo ignorado pelo Git e pelo build. O banco aplica as migrações em um volume novo; repetir a inicialização preserva esse volume. Não apague o `.env` enquanto quiser reutilizar os dados: uma senha nova não altera automaticamente a senha de um volume PostgreSQL existente.
+
+Abra **http://127.0.0.1:8001/**. Para criar seu primeiro administrador de teste:
+
+```powershell
+docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec app python manage.py createsuperuser
+```
+
+Informe usuário, e-mail e senha de teste. Para acrescentar as seis contas e os doze chamados fictícios já disponíveis no projeto:
+
+```powershell
+docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec app python manage.py criar_dados_demo
+```
+
+O comando apresenta as senhas das novas contas no seu terminal. Repeti-lo preserva contas, senhas e chamados existentes. Ele não cria um administrador; use a conta criada no passo anterior para a visão administrativa.
+
+## Validar e parar
+
+Com o ambiente iniciado:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar-postgres-teste.ps1 -Validar
+```
+
+Essa validação cria o banco temporário `test_nexaltri_test`. Confere conexão PostgreSQL real, autenticação, restrição de acesso, duas conexões disputando a mesma transição e os cenários existentes da classe de reabertura. O banco temporário é removido pelo Django ao final. Isso não representa ainda a homologação de todos os módulos nem a validação da migração de dados existentes.
+
+Para encerrar preservando os dados fictícios:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar-postgres-teste.ps1 -Parar
+```
+
+O banco não publica porta no Windows. Para consultá-lo pelo terminal do próprio contêiner:
+
+```powershell
+docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec banco psql -U nexaltri_test -d nexaltri_test
+```
+
+## O que fica separado
+
+| Item | Ambiente de testes |
+| --- | --- |
+| Configuração Django | `core.settings_postgres_test` |
+| Banco do portal | PostgreSQL `nexaltri_test` |
+| Banco da suíte | PostgreSQL temporário `test_nexaltri_test` |
+| Dados e arquivos | Volumes próprios do projeto `nexaltri-postgres-teste` |
+| Acesso ao portal | Loopback do Windows, porta 8001 |
+| Dependências | Complemento `requirements-postgres-test.txt`, com versões e hashes |
+| E-mail | Backend de memória; não envia mensagens reais |
+
+Os perfis SQLite existentes não passam a usar PostgreSQL com esta preparação. Não use os comandos de backup SQLite como cópia do novo banco. O PostgreSQL do contêiner e seu usuário administrador são exclusivos de testes; o perfil e o servidor de desenvolvimento não são uma implantação de produção.
+
+## Validação no GitHub
+
+O workflow **Ambiente PostgreSQL de testes** constrói o mesmo Compose, aguarda banco e portal, confere as migrações e executa os testes acima. A CI normal continua validando o produto atual. O workflow de PostgreSQL só remove os volumes efêmeros criados pelo seu próprio job; o inicializador Windows não remove volumes.
+
+O parser PowerShell verifica a sintaxe do inicializador na CI. A instalação real do Docker Desktop/WSL no Windows precisa ser conferida na máquina do operador.
+
+## Próximas entregas
+
+1. Ensaio automatizado SQLite → PostgreSQL descrito abaixo; a importação de uma instalação existente ainda exige procedimento próprio.
+2. Backup e restauração PostgreSQL com arquivos e teste de recuperação isolada.
+3. Ampliação da suíte e dos cenários funcionais para a homologação PostgreSQL completa.
+4. Janela de troca da instalação operacional após essas evidências.
+
+## Ensaio de migração com dados fictícios
+
+A preparação agora inclui um ensaio repetível em banco temporário. O gerador cria uma origem SQLite nova, com quatro usuários fictícios, grupos/permissões, vínculos sociais sem credenciais reais, foto, anexos públicos/internos, notificações e dois ciclos de resolução do mesmo chamado. Também inclui os catálogos criados pelas migrações do produto.
+
+Após atualizar os arquivos desta branch, reconstrua o contêiner com o inicializador normal. Em seguida:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar-postgres-teste.ps1 -EnsaiarMigracao
+```
+
+O ensaio cria e remove `test_nexaltri_test`, como a suíte anterior. Não abre o SQLite da sua instalação e não importa sobre `nexaltri_test`. Não execute duas suítes simultaneamente contra o mesmo banco temporário.
+
+São comparados todos os modelos gerenciados da aplicação, incluindo IDs, campos, relações e associações de grupos/permissões. Listas de JSON mantêm sua ordem; as datas preservam microssegundos. Na carga do ensaio, a restauração das associações não gera eventos administrativos adicionais: o histórico original é comparado integralmente.
+
+Depois da carga, a suíte verifica login, acesso autorizado, recusa a usuário alheio, sigilo de nota/anexo interno, dois ciclos, indicadores, CSV e integridade ZIP do Excel. Também cria novos usuários, chamados, comentários e ciclos para conferir as sequências de IDs. Essa verificação do arquivo Excel não substitui a validação Open XML completa já existente na CI principal.
+
+O resultado é copiado para `artifacts/ensaio-migracao/relatorio.json`, com contagens e verificações, sem senhas, tokens ou conteúdo de chamados. A origem e os arquivos temporários são conferidos e descartados ao final. A CI executa o mesmo ensaio e publica somente esse relatório como artefato.
+
+Este ensaio demonstra a transferência de uma origem fictícia na revisão atual do schema. Não é um importador de bases arbitrárias ou antigas, não transfere os dados que você digitou no portal e não implementa ainda backup/restauração PostgreSQL. Essas etapas continuam separadas.
+
