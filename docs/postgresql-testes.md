@@ -40,7 +40,7 @@ docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/co
 
 O comando apresenta as senhas das novas contas no seu terminal. Repeti-lo preserva contas, senhas e chamados existentes. Ele não cria um administrador; use a conta criada no passo anterior para a visão administrativa.
 
-## Falha `set: Illegal option -` ao iniciar
+## Falha do script ao iniciar
 
 Se o build terminar, mas a aplicação encerrar com `start.sh: 2: set: Illegal option -`, o script Linux recebeu finais de linha CRLF no clone Windows. O repositório define LF para `.sh` e o build normaliza o inicializador, inclusive em checkouts antigos que ainda tenham CRLF. Não é necessário alterar a configuração global do Git.
 
