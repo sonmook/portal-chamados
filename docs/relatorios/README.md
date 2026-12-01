@@ -8,5 +8,6 @@
 | [Ensaio PostgreSQL — 01/12/2026](ensaio-postgresql-2026-12-01.md) | Origem SQLite fictícia, comparação no PostgreSQL e execução inicial Windows |
 | [Recuperação PostgreSQL — 01/12/2026](recuperacao-postgresql-2026-12-01.md) | Dump e arquivos, destino separado, CI e 7 testes aprovados na máquina do operador |
 | [Revisão de documentação — 01/12/2026](revisao-documentacao-2026-12-01.md) | Conferência do README e organização dos guias contra código e comandos atuais |
+| [Regressão Django PostgreSQL — 01/12/2026](regressao-postgresql-2026-12-01.md) | Suíte inteira com PostgreSQL padrão: 588 testes aprovados, nenhum ignorado; diferenças de fixtures corrigidas |
 
 Os relatórios são registros da revisão indicada, com origem da evidência e limites. Preserve resultados antigos quando surgirem novas validações. Artefatos de CI podem expirar; os resumos e capturas versionados continuam disponíveis.

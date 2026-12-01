@@ -1,4 +1,6 @@
 import json
+from contextlib import redirect_stdout
+from io import StringIO
 from pathlib import Path
 import tempfile
 from types import SimpleNamespace
@@ -32,7 +34,7 @@ class ProtecaoRegressaoPostgresqlTests(SimpleTestCase):
                 patch('core.runner_postgresql.settings', SimpleNamespace(
                     DATABASES={'default': CONFIG}, SETTINGS_MODULE='core.settings_postgres_test')), \
                 patch('django.test.runner.DiscoverRunner.run_tests') as executar:
-            with self.assertRaisesRegex(ValueError, 'sem filtros'):
+            with redirect_stdout(StringIO()), self.assertRaisesRegex(ValueError, 'sem filtros'):
                 RunnerPostgresql(verbosity=0).run_tests(['helpdesk.test_postgres_ambiente'])
             executar.assert_not_called()
             dados = json.loads((Path(tmp) / 'artifacts/postgresql-completo/relatorio.json').read_text())
@@ -48,7 +50,7 @@ class ProtecaoRegressaoPostgresqlTests(SimpleTestCase):
             destino = Path(tmp) / 'artifacts/postgresql-completo/relatorio.json'
             destino.parent.mkdir(parents=True)
             destino.write_text('{"status":"aprovado"}')
-            with self.assertRaises(ValueError):
+            with redirect_stdout(StringIO()), self.assertRaises(ValueError):
                 RunnerPostgresql(verbosity=0).run_tests([])
             executar.assert_not_called()
             self.assertEqual(json.loads(destino.read_text())['status'], 'falhou')

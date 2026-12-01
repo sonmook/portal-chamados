@@ -1,0 +1,47 @@
+# Regressão Django com PostgreSQL — 01/12/2026
+
+[Índice](../README.md) · [Progresso](../progresso.md) · [PR #70](https://github.com/sonmook/portal-chamados/pull/70)
+
+**Resultado:** aprovado na CI na revisão [`2c20017`](https://github.com/sonmook/portal-chamados/commit/2c2001766b70240ad27e5be04ab96b69dd3adcb7). A integração pode ser acompanhada no PR. Versão funcional 1.17.3.
+
+## Evidências
+
+| Verificação | Resultado observado |
+| --- | --- |
+| Suíte Django com PostgreSQL como banco padrão | 588 testes, `OK`, nenhum ignorado; tempo da suíte 123,707 s |
+| Ensaio SQLite fictício → PostgreSQL | Aprovado dentro da suíte; 223 registros e 4 arquivos |
+| Backup/recuperação PostgreSQL | Aprovado dentro da suíte; 34 tabelas e 4 arquivos |
+| Comando real de alertas em PostgreSQL | Execução única e contínua aprovadas, com reciclagem real de conexões, aviso persistido e heartbeat |
+| Validação local SQLite | 588 testes em 52,029 s, `OK (skipped=6)`; cenários exclusivos PostgreSQL ignorados nesse backend |
+| Testes locais das fixtures ajustadas | 98 testes aprovados |
+| CI principal da revisão | Linux, Windows, dependências, homologação HTTPS, interface e Excel aprovados |
+
+Execuções: [PostgreSQL 46754098597](https://github.com/sonmook/portal-chamados/actions/runs/46754098597) e [CI principal 46754098765](https://github.com/sonmook/portal-chamados/actions/runs/46754098765). Os tempos pertencem a essas execuções; não são garantias de desempenho. A revisão registrada é a cabeça do PR; a CI testa a revisão de merge preparada pelo GitHub, identificada no JSON quando informada ao processo.
+
+## Escopo executado
+
+O runner descobre toda a suíte Django, sem limitar a seleção aos grupos iniciais. A execução usa PostgreSQL real como banco Django padrão e o banco temporário `test_nexaltri_test`. Inclui autorização, equipes, transferências, ciclos, SLA, notas internas, indicadores, exportações, perfis, conquistas, administração, auditoria, migrações e os testes das ferramentas do projeto.
+
+Alguns testes de helpers SQLite continuam usando arquivos SQLite temporários independentes. Testes de publicação criam repositórios Git fictícios; os cenários de concorrência PostgreSQL usam conexões reais. Isso descreve uma regressão completa do projeto sob esse perfil, sem afirmar que cada teste individual faça uma consulta PostgreSQL.
+
+## Diferenças encontradas e corrigidas
+
+A [primeira execução ampla](https://github.com/sonmook/portal-chamados/actions/runs/46752720859) executou 586 testes e revelou 45 erros concentrados em três causas:
+
+- Fechamento de downloads e limpeza do comando de alertas encerravam a conexão da transação controlada por `TestCase`. As fixtures passaram a preservar a conexão do framework ao liberar respostas; testes unitários isolam a limpeza, e dois testes PostgreSQL em `TransactionTestCase` exercitam o comando real em autocommit.
+- A fixture Excel gravava NUL em texto, aceito pelo SQLite e recusado pelo PostgreSQL. A verificação de exportação usa outro controle inválido para XML, persistível nos dois bancos, e NUL continua coberto diretamente no serializador.
+- A imagem não possuía Git, exigido pelos testes reais das ferramentas de publicação. Git foi acrescentado à imagem de testes, sem ignorar esses cenários.
+
+Nenhum cenário foi removido para conseguir aprovação. Não foram alteradas regras de atendimento ou migrações para contornar as diferenças das fixtures. Recusas de constraints podem aparecer nos logs do banco durante testes negativos; o resultado consolidado identifica a aprovação da suíte.
+
+## Proteção e relatório
+
+O runner exige o perfil `core.settings_postgres_test`, origem `nexaltri_test` e destino temporário `test_nexaltri_test`. Recusa filtros, keepdb, paralelismo e resultado vazio. A tentativa escreve um novo estado antes de executar, para não reutilizar uma aprovação antiga. Os testes das guardas confirmam recusa antes de preparar o banco e ausência de segredo no JSON.
+
+O relatório em `artifacts/postgresql-completo/relatorio.json` registra versão, revisão informada, tempo, contagem, IDs das falhas/erros e motivos dos ignorados. Não publica mensagens de exceção, tracebacks, credenciais ou fixtures. A CI publica esse resumo como `nexaltri-regressao-postgresql`, junto dos relatórios de migração/backup, por 14 dias. Artefatos locais são excluídos do contexto de build.
+
+## Próxima validação
+
+Após integração e reconstrução da imagem, executar `-ValidarCompleto` no Docker Desktop do operador. Essa execução ainda não foi confirmada. O resultado anterior de 7 testes de backup no Windows permanece registrado no [relatório de recuperação](recuperacao-postgresql-2026-12-01.md).
+
+O fluxo Chromium atual continua SQLite; sua ampliação ao PostgreSQL e a recuperação pelo navegador são as próximas validações funcionais. SMTP/OAuth reais, carga, cópia externa, retenção, agendamento e configuração operacional continuam separados. [Como executar a suíte](../postgresql-testes.md#regressão-django-completa).

@@ -2,6 +2,7 @@
 
 ## Preparação PostgreSQL — regressão Django completa
 
+- Validada na CI na revisão `2c20017`: 588 testes aprovados, nenhum ignorado, em 123,707 s de suíte; migração com 223 registros/4 arquivos e recuperação com 34 tabelas/4 arquivos. CI principal aprovada; relatório permanente em `docs/relatorios/regressao-postgresql-2026-12-01.md`. Execução completa no Windows do operador permanece pendente.
 - Novo `-ValidarCompleto` executa checks/migrações de modelos e toda a suíte Django com PostgreSQL como banco padrão; copia resumo JSON com versão/revisão, testes, falhas, erros e ignorados. Não equivale à homologação Chromium ou operacional completa.
 - Runner exige o perfil de testes e os nomes fixos de banco; recusa filtros, keepdb, paralelismo e execução vazia. Uma tentativa nova substitui relatório antigo e não publica tracebacks, credenciais ou fixtures no JSON.
 - CI PostgreSQL amplia os gatilhos para código/modelos/testes e executa a suíte inteira uma vez, preservando os relatórios de migração/backup e acrescentando o resumo da regressão. Artefatos locais deixam de entrar no contexto do build.
