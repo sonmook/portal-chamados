@@ -13,6 +13,7 @@ from django.utils import timezone
 from . import test_exportacao_indicadores as fixtures
 from .atendimento import alterar_situacao, reabrir_atendimento
 from .models import Chamado, Comentario, Equipe, IntegranteEquipe
+from .relatorio_excel import _valor
 
 S = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
 C = '{http://schemas.openxmlformats.org/drawingml/2006/chart}'
@@ -174,17 +175,23 @@ class RelatorioExcelTests(TestCase):
         self.assertEqual(dados['K9'], 'Sem dados de SLA')
 
     def test_texto_literal_nao_vira_formula_url_ou_xml_e_notas_nao_vazam(self):
-        titulo = '=HYPERLINK("https://example.invalid") <&>\nSão Paulo\x00'
+        # U+0001 é persistível em ambos os bancos e inválido no XML. NUL,
+        # recusado pelo PostgreSQL, é conferido diretamente no serializador.
+        titulo = '=HYPERLINK("https://example.invalid") <&>\nSão Paulo\x01'
         c = self.ciclo()
         Chamado.objects.filter(pk=c.chamado_id).update(titulo=titulo)
         Comentario.objects.create(chamado=c.chamado, autor=self.tecnico, interna=True, texto='Segredo interno fora da planilha')
         livro = self.livro()
-        self.assertEqual(livro.celulas(3)['D9'], titulo.replace('\x00', '\ufffd'))
+        self.assertEqual(livro.celulas(3)['D9'], titulo.replace('\x01', '\ufffd'))
         celula = next(c for c in livro.xml('xl/worksheets/sheet3.xml').iter(S+'c') if c.get('r') == 'D9')
         self.assertEqual(celula.get('t'), 'inlineStr')
         self.assertIsNone(celula.find(S+'f'))
         self.assertFalse(any('externalLinks' in p or p.endswith('vbaProject.bin') for p in livro.partes))
         self.assertFalse(any(b'Segredo interno fora da planilha' in conteudo or 'Descrição que não deve ser exportada'.encode() in conteudo for conteudo in livro.partes.values()))
+        celula_nul = ET.Element(S+'c')
+        _valor(celula_nul, 'Antes\x00depois')
+        self.assertEqual(''.join(celula_nul.itertext()), 'Antes\ufffddepois')
+        ET.fromstring(ET.tostring(celula_nul))
 
     def test_graficos_nativos_caches_e_identidade_visual(self):
         self.ciclo()

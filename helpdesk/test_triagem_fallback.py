@@ -1,5 +1,6 @@
 from datetime import timedelta
 from io import StringIO
+from unittest.mock import patch
 
 from django.contrib.auth.models import User
 from django.core.management import call_command
@@ -14,6 +15,11 @@ from .sla import processar_alertas_sla
 
 class TriagemFallbackTests(TestCase):
     def setUp(self):
+        # A conexão da fixture pertence ao TestCase; o comando real em
+        # autocommit é verificado por AmbientePostgresTests.
+        limpeza = patch('helpdesk.management.commands.processar_alertas_sla.close_old_connections')
+        limpeza.start()
+        self.addCleanup(limpeza.stop)
         self.equipe = Equipe.objects.get(triagem_padrao=True)
         self.admin = User.objects.create_user('admin-fallback', is_staff=True, is_superuser=True)
         self.coordenador = User.objects.create_user('coord-fallback', is_staff=True)

@@ -1,4 +1,4 @@
-from .test_helpers import dados_situacao
+from .test_helpers import dados_situacao, fechar_resposta_fixture
 import tempfile
 from unittest.mock import patch
 
@@ -75,7 +75,7 @@ class ChamadosEquipeTests(TestCase):
             self.assertEqual(self.client.get(reverse('detalhes_chamado', args=[self.t2.pk])).status_code, 200)
             resposta = self.client.get(reverse('baixar_anexo_comentario', args=[self.t2.pk, self.comentario.pk]))
             self.assertEqual(resposta.status_code, 200)
-            resposta.close()
+            fechar_resposta_fixture(resposta)
 
     def test_tecnico_solicitante_fora_da_equipe_comenta_sem_atuar_como_responsavel(self):
         Chamado.objects.filter(pk=self.t2.pk).update(solicitante=self.tec1)

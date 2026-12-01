@@ -15,6 +15,11 @@ from .test_helpers import dados_atribuicao
 
 class AlertasSLATests(TestCase):
     def setUp(self):
+        # O TestCase é dono da transação. Reciclagem real é conferida em
+        # AmbientePostgresTests, fora do atomic que envolve estas fixtures.
+        limpeza = patch('helpdesk.management.commands.processar_alertas_sla.close_old_connections')
+        limpeza.start()
+        self.addCleanup(limpeza.stop)
         self.agora=timezone.now()
         self.equipe=Equipe.objects.get(triagem_padrao=True)
         self.tec=User.objects.create_user('sla-tecnico',is_staff=True)

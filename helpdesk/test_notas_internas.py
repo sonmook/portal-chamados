@@ -330,7 +330,8 @@ class NotasInternasTests(TestCase):
         self.assertContains(self.client.get(self.detalhes), nota.texto)
         anexo = self.client.get(reverse('baixar_anexo_comentario', args=[self.ticket.pk, nota.pk]))
         self.assertEqual(anexo.status_code, 200)
-        anexo.close()
+        from .test_helpers import fechar_resposta_fixture
+        fechar_resposta_fixture(anexo)
 
     def test_admin_queryset_respeita_visibilidade_e_nao_permite_editar(self):
         nota = self.criar_nota()
