@@ -2,6 +2,7 @@
 
 ## Preparação PostgreSQL — backup e recuperação isolada
 
+- Validada na revisão do PR #67 em 01/12/2026: 7 testes de backup/recuperação aprovados, 34 tabelas e 4 arquivos conferidos na cópia recuperada. O fluxo PostgreSQL também aprovou os 35 testes iniciais e os 4 do ensaio SQLite. Relatório permanente em `docs/relatorios/recuperacao-postgresql-2026-12-01.md`; a situação da integração pode ser consultada no PR.
 - Novo procedimento de cópia lógica PostgreSQL em formato custom, arquivos privados e manifesto com backend, versão, hashes, inventário de tabelas e sequências. Exige escritores parados e recusa cópias incompletas, caminhos inválidos e sobrescrita.
 - Recuperação cria banco e pasta novos; recusa destinos existentes, executa pg_restore transacional e compara conteúdo, sequências e arquivos. Falhas removem somente destinos criados pela própria tentativa.
 - Perfil separado permite navegar na cópia recuperada. Testes cobrem acesso, anexos internos, ciclos, relatórios e novos IDs, além de corrupção e falha de restauração. CI publica somente o relatório do ensaio.

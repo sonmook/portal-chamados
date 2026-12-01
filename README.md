@@ -162,6 +162,8 @@ O mesmo ambiente oferece um [ensaio SQLite → PostgreSQL com origem fictícia](
 
 O [backup e a recuperação PostgreSQL de testes](docs/backup-postgresql.md) reúnem dump, arquivos privados e manifesto de integridade. A recuperação cria banco e pasta novos e confere conteúdo, sequências e acesso na cópia. Use `-ValidarBackup` no inicializador para executar os cenários automatizados. A homologação operacional continua sendo uma etapa própria.
 
+**Validação de 01/12/2026:** 7 testes de backup/recuperação aprovados no PostgreSQL, com **34 tabelas e 4 arquivos conferidos**, navegação na cópia recuperada e recusas de corrupção/sobrescrita. [Relatório permanente e evidências](docs/relatorios/recuperacao-postgresql-2026-12-01.md). Acompanhe a integração da entrega no [PR #67](https://github.com/sonmook/portal-chamados/pull/67).
+
 Com a `.venv` preparada, inicie o portal e os alertas no mesmo terminal:
 
 ```powershell
