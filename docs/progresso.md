@@ -19,7 +19,8 @@
 
 | Etapa | Situação em 01/12/2026 | Evidência ou critério de conclusão |
 | --- | --- | --- |
-| Organização profissional da documentação | Implementada na branch `docs/organizacao-profissional`, aguardando integração | README, índices, guias e modelo de PR; [relatório da revisão](relatorios/revisao-documentacao-2026-12-01.md) |
+| Organização profissional da documentação | Validada e integrada à main no PR #69 | README, índices, guias e modelo de PR; [relatório da revisão](relatorios/revisao-documentacao-2026-12-01.md) |
+| Regressão Django inteira com PostgreSQL | Em validação na branch `test/regressao-postgresql-completa` | Novo `-ValidarCompleto`, guardas do runner e relatório por execução; [escopo](postgresql-testes.md#regressão-django-completa) |
 | Ambiente PostgreSQL local | Validado e integrado à main | Compose, perfil próprio, porta 8001, dados isolados e inicializador PowerShell; CI aprovada |
 | Execução do ambiente no Windows do operador | Inicialização corrigida e confirmada | Saída inicial: 35 testes, `OK`; após clone/atualização, PostgreSQL e aplicação Healthy no Docker Desktop |
 | Ensaio SQLite → PostgreSQL com origem fictícia | Validado e integrado à main | 223 registros e 4 arquivos comparados; 4 testes do ensaio aprovados na CI |

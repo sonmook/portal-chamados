@@ -21,3 +21,6 @@ backups
 .build-ca-*
 
 .portal-local.lock
+
+# Resultados, dados temporários e uploads dos ensaios são gerados em execução.
+artifacts/

@@ -3,22 +3,17 @@ on:
   pull_request:
     paths:
       - .gitattributes
-      - core/settings_postgres_test.py
-      - requirements-postgres-test.txt
+      - .dockerignore
+      - core/**
+      - helpdesk/**
+      - scripts/**
+      - requirements*.txt
+      - requirements.in
       - deploy/postgres-teste/**
       - iniciar-postgres-teste.ps1
-      - helpdesk/test_postgres_ambiente.py
-      - helpdesk/test_migracao_postgres.py
-      - core/settings_ensaio_sqlite.py
-      - scripts/dados_ensaio_migracao.py
-      - helpdesk/backups_postgres.py
-      - helpdesk/test_backup_postgres.py
-      - helpdesk/management/commands/backup_postgres_teste.py
-      - core/settings_postgres_restore_test.py
-      - scripts/verificar_restauracao_postgres.py
       - docs/backup-postgresql.md
-      - .github/workflows/postgres-test.yml
       - docs/postgresql-testes.md
+      - .github/workflows/postgres-test.yml
   workflow_dispatch:
 permissions:
   contents: read
@@ -64,31 +59,50 @@ jobs:
           set -euo pipefail
           docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml -f "$RUNNER_TEMP/pg-build.yml" config --quiet
           docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml -f "$RUNNER_TEMP/pg-build.yml" up -d --build --wait --wait-timeout 180
-      - name: Conferir migrações, login, permissões, reabertura e concorrência
+      - name: Conferir ambiente e executar toda a regressão Django no PostgreSQL
+        id: regressao
         run: |
           set -euo pipefail
           docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python -c "from pathlib import Path; assert b'\r' not in Path('deploy/postgres-teste/start.sh').read_bytes()"
           docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python -m pip check
+          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python scripts/check_release.py
+          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python manage.py check --fail-level WARNING
           docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python manage.py migrate --check --noinput
           docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python manage.py makemigrations --check --dry-run
-          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python manage.py test helpdesk.test_postgres_ambiente helpdesk.test_reabertura.ReaberturaTests --verbosity 2
+          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T -e NEXALTRI_VALIDACAO_COMMIT="$GITHUB_SHA" app python manage.py test --testrunner core.runner_postgresql.RunnerPostgresql --noinput --verbosity 2
           curl --fail --silent --output /dev/null http://127.0.0.1:8001/contas/login/
-          echo 'PostgreSQL: ambiente, migrações, login, permissões, reabertura e disputa por duas conexões aprovados.' >> "$GITHUB_STEP_SUMMARY"
-      - name: Ensaiar importação SQLite para PostgreSQL com dados fictícios
+      - name: Reunir relatórios da regressão, migração e recuperação
+        if: always() && steps.regressao.outcome != 'skipped'
+        env:
+          REGRESSAO_RESULTADO: ${{ steps.regressao.outcome }}
         run: |
-          set -euo pipefail
-          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python manage.py test helpdesk.test_migracao_postgres --verbosity 2
-          mkdir -p artifacts/ensaio-migracao
-          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml cp app:/app/artifacts/ensaio-migracao/relatorio.json artifacts/ensaio-migracao/relatorio.json
-          python - <<'PY'
+          for pasta in postgresql-completo ensaio-migracao backup-postgresql; do
+            mkdir -p "artifacts/$pasta"
+            if ! docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml cp "app:/app/artifacts/$pasta/relatorio.json" "artifacts/$pasta/relatorio.json"; then
+              echo "Relatório $pasta indisponível; conferir o resultado e os logs da execução."
+            fi
+          done
+          python - <<'PY_SUMMARY'
           import json, os
           from pathlib import Path
-          r = json.loads(Path('artifacts/ensaio-migracao/relatorio.json').read_text())
-          assert r['status'] == 'aprovado'
-          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as out:
-              out.write(f"\n## Ensaio SQLite → PostgreSQL\n\n{r['registros']} registros e {r['arquivos']} arquivos conferidos.\n\n")
-              out.write('\n'.join('- '+v for v in r['verificacoes'])+'\n')
-          PY
+          destino = Path('artifacts/postgresql-completo/relatorio.json')
+          if os.environ['REGRESSAO_RESULTADO'] == 'success':
+              assert destino.is_file(), 'Relatório da regressão aprovada ausente.'
+              assert json.loads(destino.read_text())['status'] == 'aprovado'
+          if destino.is_file():
+              r = json.loads(destino.read_text())
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as out:
+                  out.write(f"\n## Regressão Django com PostgreSQL\n\n{r['status']}: {r['testes']} testes; {len(r['falhas'])} falhas, {len(r['erros'])} erros e {len(r['ignorados'])} ignorados.\n")
+                  for item in r['ignorados']:
+                      out.write(f"- Ignorado: {item['teste']}: {item['motivo']}\n")
+          PY_SUMMARY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nexaltri-regressao-postgresql
+          path: artifacts/postgresql-completo/relatorio.json
+          if-no-files-found: warn
+          retention-days: 14
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -96,21 +110,6 @@ jobs:
           path: artifacts/ensaio-migracao/relatorio.json
           if-no-files-found: warn
           retention-days: 14
-      - name: Criar backup PostgreSQL e recuperar banco e arquivos em destino novo
-        run: |
-          set -euo pipefail
-          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec -T app python manage.py test helpdesk.test_backup_postgres --verbosity 2
-          mkdir -p artifacts/backup-postgresql
-          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml cp app:/app/artifacts/backup-postgresql/relatorio.json artifacts/backup-postgresql/relatorio.json
-          python - <<'PY'
-          import json, os
-          from pathlib import Path
-          r = json.loads(Path('artifacts/backup-postgresql/relatorio.json').read_text())
-          assert r['status'] == 'aprovado'
-          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as out:
-              out.write(f"\n## Recuperação PostgreSQL\n\n{r['tabelas']} tabelas, {r['registros_sql']} registros SQL e {r['arquivos']} arquivos conferidos.\n\n")
-              out.write('\n'.join('- '+v for v in r['verificacoes'])+'\n')
-          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
