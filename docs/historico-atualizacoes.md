@@ -72,4 +72,3 @@ Agora o administrador pode baixar as resoluções do relatório para analisar no
 **Validação da entrega:** 553 testes, 42 verificações visuais e os cinco jobs da CI aprovados, incluindo o download em desktop, tablet e celular. [Execução validada](https://github.com/sonmook/portal-chamados/actions/runs/44757295256).
 
 **Atualização da instalação:** sem nova migração ou dependência de execução. As [notas da v1.16.0](releases/v1.16.0.md) descrevem a atualização; o [guia de exportação](indicadores-administracao.md#exportar-resoluções-para-csv-v1160) detalha colunas, filtros e formato.
-
