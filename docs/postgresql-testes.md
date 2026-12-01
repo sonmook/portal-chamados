@@ -1,5 +1,7 @@
 # Ambiente local de testes com PostgreSQL
 
+[Índice](README.md) · [Configuração](configuracao.md) · [Atualização e troca de pasta](atualizacao.md)
+
 Esta preparação corresponde à etapa 0 do plano de evolução. O perfil `core.settings_postgres_test` usa um banco novo chamado `nexaltri_test`, arquivos próprios e servidor local em **http://127.0.0.1:8001/**. O ensaio fictício de migração e a [recuperação PostgreSQL com arquivos privados](backup-postgresql.md) possuem validações próprias; a instalação operacional e a importação de uma base existente continuam como próximas etapas.
 
 ## Recomendação para o Windows
@@ -17,6 +19,8 @@ wsl --version
 ```
 
 ## Iniciar o Nexaltri de testes
+
+Clone a main em uma pasta nova conforme o [README](../README.md#iniciar-no-windows-com-postgresql). Se já usava um pacote ZIP ou outro checkout, preserve o arquivo `deploy/postgres-teste/.env` antes de iniciar o clone: o projeto Compose tem nome fixo e reutiliza os mesmos volumes. [Trocar um ZIP por um clone](atualizacao.md#trocar-um-zip-por-um-clone).
 
 No PowerShell, na pasta deste checkout do projeto:
 
@@ -101,18 +105,17 @@ Antes do build, a CI converte deliberadamente o script de início para CRLF, com
 
 O parser PowerShell verifica a sintaxe do inicializador na CI. A instalação real do Docker Desktop/WSL no Windows precisa ser conferida na máquina do operador.
 
-## Próximas entregas
+## Escopo validado e próximas entregas
 
-1. Ensaio automatizado SQLite → PostgreSQL descrito abaixo; a importação de uma instalação existente ainda exige procedimento próprio.
-2. [Backup e recuperação PostgreSQL com arquivos privados](backup-postgresql.md), em entrega própria com validação de restauração isolada.
-3. Ampliação da suíte e dos cenários funcionais para a homologação PostgreSQL completa.
-4. Janela de troca da instalação operacional após essas evidências.
+O ambiente, o ensaio fictício e a [recuperação automatizada com arquivos](backup-postgresql.md) estão integrados. A suíte de backup também foi aprovada no Docker Desktop do operador. Consulte as evidências no [progresso](progresso.md).
+
+Permanecem como próximas etapas a ampliação da homologação funcional PostgreSQL, a conferência de recuperação externa/configuração operacional e, depois, a janela de troca da instalação escolhida. O ensaio não importa a base já digitada pelo operador.
 
 ## Ensaio de migração com dados fictícios
 
 A preparação agora inclui um ensaio repetível em banco temporário. O gerador cria uma origem SQLite nova, com quatro usuários fictícios, grupos/permissões, vínculos sociais sem credenciais reais, foto, anexos públicos/internos, notificações e dois ciclos de resolução do mesmo chamado. Também inclui os catálogos criados pelas migrações do produto.
 
-Após atualizar os arquivos desta branch, reconstrua o contêiner com o inicializador normal. Em seguida:
+Após atualizar os arquivos do checkout, reconstrua o contêiner com o inicializador normal. Em seguida:
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar-postgres-teste.ps1 -EnsaiarMigracao

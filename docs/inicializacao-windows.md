@@ -1,5 +1,9 @@
 # Iniciar o portal no Windows
 
+[Índice](README.md) · [Desenvolvimento](desenvolvimento.md) · [Atualização](atualizacao.md)
+
+Este inicializador usa Python e SQLite na porta 8000. Para Docker Desktop com PostgreSQL na porta 8001, use [o guia PostgreSQL](postgresql-testes.md).
+
 Com o ambiente preparado, um comando mantém portal e alertas de SLA no mesmo terminal:
 
 ```powershell
@@ -36,13 +40,15 @@ Pare pelo Ctrl+C, faça backup de banco e uploads e atualize a main aprovada. Co
 
 ```powershell
 git switch main
-git pull origin main
+git pull --ff-only
 .\.venv\Scripts\python.exe -m pip install --require-hashes -r requirements.txt
 .\.venv\Scripts\python.exe manage.py migrate
 .\iniciar-portal.cmd
 ```
 
 Não recrie a conta administrativa nem remova o banco para atualizar.
+
+Para a sequência completa com backup, revisão das alterações locais e validação, siga [atualização e recuperação](atualizacao.md).
 
 ## Verificações e erros
 

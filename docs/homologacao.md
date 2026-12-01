@@ -1,5 +1,9 @@
 # Homologação: preparação e publicação
 
+[Índice](README.md) · [Configuração](configuracao.md) · [Operação](operacao.md)
+
+Este guia descreve o Compose HTTPS com **SQLite**. O ambiente local PostgreSQL usa [outro Compose e procedimento](postgresql-testes.md); os comandos de backup de cada backend são diferentes.
+
 ## Estado e custos
 
 Esta entrega prepara Docker, Gunicorn e Caddy para um servidor Linux. Não contrata

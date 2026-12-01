@@ -1,4 +1,16 @@
-# Auditoria de dependências — 01/11/2026
+# Dependências e auditorias
+
+[Índice](README.md) · [Desenvolvimento](desenvolvimento.md) · [Validação](validacao-atualizacoes.md)
+
+## Manutenção atual
+
+Use Python 3.12. `requirements.in` declara dependências diretas, `requirements.txt` fixa versões e hashes e `requirements-postgres-test.txt` acrescenta o driver do ambiente PostgreSQL de testes. Instale com `python -m pip install --require-hashes -r requirements.txt`, usando o Python da venv; o build PostgreSQL instala seu complemento com o mesmo modo de hashes.
+
+Para atualizar o lockfile principal, use um ambiente de ferramentas com pip-tools 7.6.2 e `pip-compile --generate-hashes --strip-extras --upgrade --no-emit-index-url --no-emit-trusted-host --output-file requirements.txt requirements.in`. Revise o diff, confira compatibilidade/auditoria e valide os backends afetados; não edite hashes para contornar falhas.
+
+Os registros abaixo são históricos. Contagens de pacotes/testes e resultados de vulnerabilidades correspondem à data e revisão indicadas. A CI repete a consulta de dependências e as verificações de instalação Linux/Windows; isso não representa uma varredura de toda a infraestrutura ou das bibliotecas de CDN.
+
+## Auditoria de dependências — 01/11/2026
 
 Ferramenta: pip-audit 2.10.1, serviço PyPI. Escopo: dependências Python de execução,
 incluindo transitivas. A consulta inicial encontrou 25 registros em Django 6.0.4,

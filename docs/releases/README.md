@@ -1,0 +1,33 @@
+# Versões e notas de Release
+
+[Voltar à documentação](../README.md) · [Releases no GitHub](https://github.com/sonmook/portal-chamados/releases) · [Versionamento e publicação](../versionamento.md)
+
+A versão funcional atual é **1.17.3**, definida em [VERSION](../../VERSION). As preparações PostgreSQL posteriores são registradas no [progresso](../progresso.md) e no [CHANGELOG](../../CHANGELOG.md), sem novo número de versão. As notas abaixo descrevem o comportamento e a atualização de cada versão; não são instruções para instalar uma versão antiga sobre dados atuais.
+
+| Versão | Principais atualizações |
+| --- | --- |
+| [v1.17.3](v1.17.3.md) | Identifica o responsável e orienta a resposta conforme o perfil, corrigindo o aviso de bloqueio na tela do chamado. |
+| [v1.17.2](v1.17.2.md) | Libera recursos SQLite nos backups, trata privilégio de symlink nos testes e executa a suíte completa no Windows. |
+| [v1.17.1](v1.17.1.md) | Corrige margens duplicadas no Excel e adiciona validação do formato com Open XML SDK. |
+| [v1.17.0](v1.17.0.md) | Relatório Excel com identidade Nexaltri, resumo visual, gráficos, desempenho e ciclos detalhados. |
+| [v1.16.0](v1.16.0.md) | Exportação CSV dos indicadores, com filtros, todos os ciclos concluídos e acesso administrativo. |
+| [v1.15.0](v1.15.0.md) | Identidade Nexaltri, fontes locais, login e navegação renovados, validação visual e galeria histórica. |
+| [v1.14.0](v1.14.0.md) | Notas e anexos internos da TI, com permissões, notificações e histórico técnico. |
+| [v1.13.0](v1.13.0.md) | Reabertura com justificativa, ciclos de atendimento e preservação dos resultados anteriores. |
+| [v1.12.0](v1.12.0.md) | Aguardando solicitante e Aguardando fornecedor, com motivo e histórico das transições. |
+| [v1.11.0](v1.11.0.md) | Calendário de SLA com fuso, expediente e feriados; cobertura administrativa da triagem. |
+| [v1.10.1](v1.10.1.md) | Busca por número, categoria visível, períodos consistentes e validação das atualizações em um comando. |
+| [v1.10.0](v1.10.0.md) | Respostas prontas e relatório de performance administrativo. |
+| [v1.9.0](v1.9.0.md) | Ordem pessoal das colunas, persistida na conta e ajustável por arraste ou teclado. |
+| [v1.8.0](v1.8.0.md) | Resumo operacional clicável da fila e inicialização conjunta do portal e alertas no Windows. |
+| [v1.7.0](v1.7.0.md) | Central de Administração e consulta de auditoria no portal. |
+| [v1.6.0](v1.6.0.md) | Alertas de SLA próximo ou vencido e filtros por prazo. |
+| [v1.5.0](v1.5.0.md) | Sino, contador e central de notificações pessoais. |
+| [v1.4.0](v1.4.0.md) | Catálogo de conquistas, perfis completos e melhorias na apresentação das medalhas. |
+| [v1.3.0](v1.3.0.md) | Conquistas individuais e por equipe, com progresso e regras de concessão. |
+| [v1.2.0](v1.2.0.md) | Meu Perfil, edição de dados profissionais e enquadramento da foto. |
+| [v1.1.0](v1.1.0.md) | Atendimento por equipes, encaminhamento por categoria e primeira identidade visual do Portal de TI. |
+
+## Evidências e imagens
+
+Os [destaques históricos](../historico-atualizacoes.md) preservam os resumos e links das entregas anteriores. A [evolução visual](../evolucao-visual.md) reúne as capturas por revisão; a data da imagem não muda quando a documentação é atualizada.

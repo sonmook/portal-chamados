@@ -37,6 +37,8 @@ A execução manual continua disponível: `python manage.py runserver` e, em out
 
 ## Docker / homologação
 
+Esta seção se refere ao Compose HTTPS/SQLite em `deploy/compose.yml`. O Compose PostgreSQL de testes contém apenas app e banco; para processamento pontual nesse ambiente, veja [operação](operacao.md#alertas-de-sla).
+
 O Compose inclui `alertas_sla`, com a mesma imagem, banco e usuário sem privilégios da aplicação, sem porta pública. Inicia após a saúde do app confirmar que as migrações terminaram e reinicia conforme a política do Compose. O healthcheck verifica uma execução bem-sucedida nos últimos três minutos; falhas persistentes deixam o serviço sem saúde e devem ser investigadas pelos logs.
 
 ```bash

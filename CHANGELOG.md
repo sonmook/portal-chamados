@@ -1,5 +1,12 @@
 # Histórico de atualizações
 
+## Organização da documentação — 01/12/2026
+
+- README passa a apresentar produto, estado real dos ambientes, funcionalidades, imagens identificadas, início rápido, validação e próximos passos. Destaques anteriores e tabela das 21 versões são preservados em índices próprios, junto das notas e imagens existentes.
+- Novo índice por finalidade e guias de arquitetura, configuração, desenvolvimento, atualização, acesso/auditoria e equipes. Guias operacionais deixam de misturar instruções atuais com etapas antigas de migração; distinguem SQLite local, PostgreSQL de testes e homologação HTTPS SQLite.
+- Documentada a preservação do `.env` ao trocar ZIP por clone, o uso de `git pull --ff-only`, os processos de alertas por ambiente e os contratos efetivos de acesso/vinculação social. Acrescentados contribuição e modelo de PR; licença e canal privado de segurança permanecem como decisões do mantenedor.
+- Revisão documental com conferência de links/âncoras locais, metadados, opções reais dos comandos e preservação do histórico. Relatório em `docs/relatorios/revisao-documentacao-2026-12-01.md`. Sem alteração do código da aplicação, dependências, migrações ou versão funcional 1.17.3.
+
 ## Preparação PostgreSQL — validação no Windows (01/12/2026)
 
 - Após integrar os PRs #67 e #68 e atualizar o clone até `31a7318`, o operador confirmou PostgreSQL e aplicação Healthy no Docker Desktop.
