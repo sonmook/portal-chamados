@@ -2,6 +2,13 @@
 
 ## Preparação PostgreSQL — ambiente isolado de testes
 
+- Integrado à main em **01/12/2026**, no PR #65, commit `4ab4374b6cc1593ed76c5daa606ae91f45ea0de4`. A versão funcional permanece 1.17.3.
+- Ensaio SQLite → PostgreSQL cria origem fictícia e importa somente no banco temporário da suíte. Compara todos os modelos gerenciados, IDs, campos, relações/M2M, microssegundos e listas JSON; confere 223 registros e 4 arquivos.
+- Verifica login, grupos/permissões, vínculos sociais fictícios, anexos públicos/internos, foto, ciclos, indicadores, CSV, integridade ZIP do Excel e sequências de IDs após a carga. A reconstrução de vínculos preserva a auditoria original.
+- Inicializador oferece `-EnsaiarMigracao`; CI publica relatório sem senhas, tokens ou conteúdo de chamados. A origem SQLite é conferida como inalterada. O importador recusa o banco do portal antes de alterar tabelas.
+- CI PostgreSQL aprovada: 35 testes de ambiente/reabertura e 4 do ensaio. Validação local SQLite: 575 testes, com 3 cenários PostgreSQL ignorados nesse backend. CI principal aprovada em Linux, Windows, dependências, homologação, visual e Excel. Execução do operador no Windows confirmou os 35 testes iniciais.
+- README destaca a entrega; progresso e relatório permanente registrados em `docs/progresso.md` e `docs/relatorios/ensaio-postgresql-2026-12-01.md`. Evidências acessíveis pelos links do relatório; backup/restauração PostgreSQL é a próxima entrega.
+
 - Perfil de testes PostgreSQL, Compose com banco e portal em volumes próprios e porta local 8001. Configurações SQLite e versão da aplicação preservadas.
 - Inicializador PowerShell gera credenciais locais e permite iniciar, validar e parar sem remover os volumes. Guia Windows inclui criação de administrador e dados fictícios.
 - Complemento de dependências fixado com hashes e CI própria para construir o Compose, aplicar migrações e conferir login, acesso, reabertura e concorrência real. Migração dos dados existentes, recuperação PostgreSQL e homologação completa são entregas posteriores.

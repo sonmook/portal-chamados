@@ -18,6 +18,9 @@ Toda entrega deve ter uma descrição visível no README, além do registro deta
 - **Histórico das versões:** acrescente uma linha por versão, em ordem da mais recente para a mais antiga, com resumo e link para as notas. Preserve as versões anteriores.
 - **CHANGELOG:** registre correções, melhorias e ajustes de documentação na versão correspondente. Atualizações anteriores ao versionamento continuam nesse histórico.
 - **Notas da versão:** mantenha comportamento, formato dos dados, dependências, migrações e instruções de atualização. Só cite testes ou verificações realmente executados, com a evidência correspondente.
+- **Progresso:** atualize [o registro de evolução](progresso.md) a cada entrega, com situação real, PR/commit, evidências de validação e próximo passo. Use estados distintos para planejado, implementado em branch, validado, integrado à main e implantado. Uma aprovação na CI ou um merge não registra, por si só, implantação na máquina do usuário.
+
+Preparações técnicas e ensaios também recebem uma entrada datada em **Atualizações do projeto** e no CHANGELOG, mesmo sem alterar VERSION. Relatórios permanentes devem resumir as evidências relevantes e apontar para as execuções originais; artefatos temporários da CI podem expirar. Quando uma entrega mudar a versão funcional, manter também a linha no histórico, as notas e a publicação em Releases.
 
 Antes de concluir o PR, confira se a versão do topo, o destaque, a linha da tabela, o CHANGELOG e as notas correspondem à entrega. Revise os links locais e mantenha identificada a versão das capturas: uma mudança apenas no texto não transforma uma imagem antiga em captura da versão atual.
 
