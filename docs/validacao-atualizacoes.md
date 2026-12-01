@@ -28,6 +28,8 @@ Não instala pacotes, aplica migrações de atualização, publica código ou al
 
 ## Validação no GitHub
 
+O [índice](README.md) reúne os guias. Para PostgreSQL, execute também os [cenários específicos](postgresql-testes.md) no perfil adequado; a validação padrão SQLite pode ignorar testes exclusivos desse backend. A homologação funcional de navegador atual é descrita com SQLite no [guia próprio](homologacao-funcional.md).
+
 O workflow Validação executa automaticamente em pull requests, atualizações na main e no agendamento semanal já existente. O job `tests` usa o comando único e registra uma tabela no resumo da execução. As demais etapas validam produção e estáticos; os jobs separados conferem vulnerabilidades das dependências, Docker/HTTPS/restauração, interface, formato Excel e Windows. Na **v1.17.2 em diante**, o job Windows executa a mesma validação completa em pasta com espaços e também confere a inicialização a partir de outra pasta. Revisões anteriores mantêm a verificação de inicialização que já possuíam.
 
 Falhas impedem o sucesso do workflow. O merge exige conferir todos os checks; impedir tecnicamente o merge com checks vermelhos depende das regras configuradas no repositório. Este fluxo não altera essas regras.

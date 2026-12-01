@@ -1,0 +1,61 @@
+# Documentação do Nexaltri
+
+[Apresentação do projeto](../README.md) · [Versão e Releases](releases/README.md) · [Progresso](progresso.md)
+
+## Começar e manter o ambiente
+
+| Guia | Quando usar |
+| --- | --- |
+| [PostgreSQL de testes](postgresql-testes.md) | Docker Desktop, porta 8001, validações e diagnóstico |
+| [Desenvolvimento local](desenvolvimento.md) | Python 3.12, SQLite e execução no Windows/Linux/macOS |
+| [Inicialização Windows](inicializacao-windows.md) | Portal + alertas na porta 8000, verificação e solução de erros |
+| [Atualização e recuperação](atualizacao.md) | Git, troca de ZIP por clone, preservação de configuração e retorno após falha |
+| [Configuração](configuracao.md) | Perfis, variáveis, arquivos locais e valores obrigatórios |
+| [Dados fictícios](dados-demonstracao.md) | Contas e chamados para explorar o portal |
+
+## Usar e administrar
+
+| Tema | Guias |
+| --- | --- |
+| Fila | [Minha fila](minha-fila.md), [resumo operacional](resumo-operacional.md), [ordem das colunas](ordem-colunas.md) |
+| Atendimento | [Respostas prontas](respostas-prontas.md), [estados de espera](estados-espera.md), [reabertura e ciclos](reabertura-chamados.md) |
+| Equipes | [Equipes, triagem e encaminhamento](equipes-encaminhamento.md) |
+| Comunicação | [Notas internas](notas-internas.md), [notificações](notificacoes.md), [alertas de SLA](alertas-sla.md) |
+| Prazos | [Calendário e fuso de SLA](calendario-sla.md) |
+| Indicadores | [Relatório administrativo e CSV](indicadores-administracao.md), [Excel](relatorio-excel.md) |
+| Pessoas | [Perfis e fotos](perfis.md), [conquistas](conquistas.md) |
+| Administração | [Central administrativa](administracao.md), [acesso e auditoria](acesso-auditoria.md) |
+
+## Desenvolver e validar
+
+| Guia | Conteúdo |
+| --- | --- |
+| [Arquitetura](arquitetura.md) | Componentes, módulos, dados e contratos de integração |
+| [Contribuição](../CONTRIBUTING.md) | Branches, PRs, validação e documentação |
+| [Validação de atualizações](validacao-atualizacoes.md) | Comando único e checks no GitHub |
+| [Homologação funcional](homologacao-funcional.md) | Fluxo Chromium com SQLite, recuperação e evidências |
+| [Auditoria visual](auditoria-visual.md) | Verificação responsiva de desktop, tablet e celular |
+| [Dependências](dependencias.md) | Registros históricos de auditoria e manutenção dos lockfiles |
+
+## Operar e recuperar
+
+| Guia | Conteúdo |
+| --- | --- |
+| [Operação](operacao.md) | Rotina, observação, persistência, processos e limites atuais |
+| [Homologação Docker/HTTPS](homologacao.md) | Compose SQLite, Caddy, Gunicorn, SMTP, OAuth e recuperação |
+| [Backup PostgreSQL](backup-postgresql.md) | Dump, arquivos privados, integridade e restauração em banco/pasta novos |
+| [Configuração](configuracao.md) | Comparação dos perfis e variáveis de infraestrutura |
+
+## Evidências, versões e identidade
+
+- [Progresso e planejamento](progresso.md): situação real das entregas e próximos módulos.
+- [Relatórios permanentes](relatorios/README.md): resultados, backend, revisão e limites de cada ensaio.
+- [CHANGELOG](../CHANGELOG.md), [notas das versões](releases/README.md), [destaques históricos](historico-atualizacoes.md) e [publicação](versionamento.md).
+- [Identidade visual](identidade-visual.md), [evolução visual](evolucao-visual.md) e [acervo de imagens](imagens/README.md).
+- [Imagens v1.15.0](imagens/v1.15.0/README.md), [prévia Excel v1.17.0](imagens/v1.17.0/README.md) e [fontes locais](../helpdesk/static/helpdesk/fonts/README.md).
+
+## Como interpretar a documentação
+
+O README apresenta o estado atual. Os guias explicam operação e regras; as notas e relatórios preservam o comportamento e as evidências da revisão identificada. Tempos e contagens de testes históricos não são metas de desempenho nem contagens fixas para futuras versões.
+
+A documentação descreve o código versionado. Merge, Release, execução local e implantação externa são estados diferentes. Consulte o [progresso](progresso.md) antes de considerar um módulo disponível ou uma instalação homologada.

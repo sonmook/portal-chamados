@@ -19,6 +19,7 @@
 
 | Etapa | Situação em 01/12/2026 | Evidência ou critério de conclusão |
 | --- | --- | --- |
+| Organização profissional da documentação | Implementada na branch `docs/organizacao-profissional`, aguardando integração | README, índices, guias e modelo de PR; [relatório da revisão](relatorios/revisao-documentacao-2026-12-01.md) |
 | Ambiente PostgreSQL local | Validado e integrado à main | Compose, perfil próprio, porta 8001, dados isolados e inicializador PowerShell; CI aprovada |
 | Execução do ambiente no Windows do operador | Inicialização corrigida e confirmada | Saída inicial: 35 testes, `OK`; após clone/atualização, PostgreSQL e aplicação Healthy no Docker Desktop |
 | Ensaio SQLite → PostgreSQL com origem fictícia | Validado e integrado à main | 223 registros e 4 arquivos comparados; 4 testes do ensaio aprovados na CI |
@@ -62,4 +63,4 @@ Ampliar os cenários funcionais para a homologação PostgreSQL completa e confe
 
 ## Padrão de acompanhamento
 
-A cada entrega, atualizar este arquivo, o destaque do README e o CHANGELOG. Registrar o resultado do teste realmente executado, seu PR/commit e o próximo passo. Corrigir a situação após merge ou implantação confirmada, mantendo os relatórios anteriores. Seguir também o [guia de versionamento](versionamento.md).
+A cada entrega, atualizar este arquivo, o destaque do README e o CHANGELOG. Registrar o resultado do teste realmente executado, seu PR/commit e o próximo passo. Corrigir a situação após merge ou implantação confirmada, mantendo os relatórios anteriores. Preservar os destaques antigos no [histórico](historico-atualizacoes.md) e manter o [índice de versões](releases/README.md). Seguir também o [guia de versionamento](versionamento.md).
