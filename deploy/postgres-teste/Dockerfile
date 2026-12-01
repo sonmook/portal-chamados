@@ -4,7 +4,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
 # Cliente da mesma versão principal do servidor de testes. O certificado
 # adicional permanece no secret do build e não é copiado para a imagem.
-RUN --mount=type=secret,id=proxy_ca \
+RUN --mount=type=secret,id=proxy_ca,mode=0444 \
     set -eu; \
     if [ -s /run/secrets/proxy_ca ]; then \
       export CURL_CA_BUNDLE=/run/secrets/proxy_ca; \
