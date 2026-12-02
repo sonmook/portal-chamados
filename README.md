@@ -31,6 +31,12 @@ O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL 
 
 ## Atualizações do projeto
 
+### 01/12/2026 — Regressão Django completa com PostgreSQL
+
+O inicializador oferece `-ValidarCompleto` para executar toda a suíte Django com PostgreSQL como banco padrão, incluindo migração fictícia e recuperação. Um relatório identifica revisão, contagens, falhas e casos ignorados; o runner recusa outros perfis/bancos e filtros de testes. O escopo é regressão Django; navegação Chromium e preparação operacional continuam etapas próprias. [Execução e limites](docs/postgresql-testes.md#regressão-django-completa).
+
+**CI aprovada:** 588 testes, nenhum ignorado, com migração e recuperação incluídas. [Relatório permanente](docs/relatorios/regressao-postgresql-2026-12-01.md) · [Entrega e integração no PR #70](https://github.com/sonmook/portal-chamados/pull/70). A execução de `-ValidarCompleto` no Windows do operador ainda precisa ser confirmada.
+
 ### 01/12/2026 — Documentação organizada por finalidade
 
 README reorganizado como entrada do projeto, com índice de guias, arquitetura, configuração, desenvolvimento, atualização e contribuição. Os destaques antigos e a tabela de versões foram preservados em [histórico de atualizações](docs/historico-atualizacoes.md) e [notas por versão](docs/releases/README.md). [Escopo da revisão](docs/relatorios/revisao-documentacao-2026-12-01.md).
@@ -120,6 +126,7 @@ Esse inicializador usa a porta 8000 e verifica dependências/migrações. O [gui
 | --- | --- |
 | Metadados, dependências, checks, migrações e suíte Django | `python scripts/validar_atualizacao.py`, com o Python da venv |
 | Ambiente PostgreSQL e reabertura | Inicializador PostgreSQL com `-Validar` |
+| Toda a suíte Django com PostgreSQL | Inicializador PostgreSQL com `-ValidarCompleto`; relatório de falhas/ignorados |
 | Ensaio SQLite → PostgreSQL | Inicializador PostgreSQL com `-EnsaiarMigracao` |
 | Backup/recuperação PostgreSQL | Inicializador PostgreSQL com `-ValidarBackup` |
 | Interface e fluxo no navegador | [Auditoria visual](docs/auditoria-visual.md) e [homologação funcional](docs/homologacao-funcional.md) |

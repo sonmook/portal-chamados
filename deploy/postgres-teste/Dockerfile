@@ -19,7 +19,7 @@ RUN --mount=type=secret,id=proxy_ca,mode=0444 \
     printf 'deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt bookworm-pgdg main\n' \
       > /etc/apt/sources.list.d/pgdg.list; \
     apt-get update; \
-    apt-get install -y --no-install-recommends postgresql-client-18; \
+    apt-get install -y --no-install-recommends postgresql-client-18 git; \
     rm -rf /var/lib/apt/lists/* /tmp/apt-ca.conf
 COPY requirements.txt requirements-postgres-test.txt ./
 RUN --mount=type=secret,id=proxy_ca \

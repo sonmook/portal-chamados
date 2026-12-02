@@ -1,6 +1,25 @@
 from .models import Equipe, IntegranteEquipe
 
 
+def fechar_resposta_fixture(resposta):
+    """Libera o arquivo sem encerrar a conexão da transação do TestCase.
+
+    Equivale ao cuidado do ClientHandler ao fechar respostas de streaming.
+    O encerramento manual também emite request_finished; CONN_MAX_AGE=0 no
+    PostgreSQL fecharia a conexão que o framework ainda usa para a fixture.
+    """
+    from django.core.signals import request_finished
+    from django.db import close_old_connections
+    if resposta.closed:
+        return
+    conectada = request_finished.disconnect(close_old_connections)
+    try:
+        resposta.close()
+    finally:
+        if conectada:
+            request_finished.connect(close_old_connections)
+
+
 def integrar_triagem(*usuarios):
     """Técnicos das fixtures de atendimento pertencem explicitamente à mesma equipe."""
     equipe = Equipe.objects.get(triagem_padrao=True)

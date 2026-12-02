@@ -63,6 +63,8 @@ docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/co
 
 ## Validar e parar
 
+Para executar toda a suíte Django, veja [regressão completa](#regressão-django-completa). O comando `-Validar` abaixo mantém o conjunto inicial de ambiente/reabertura para verificações direcionadas.
+
 Com o ambiente iniciado:
 
 ```powershell
@@ -83,6 +85,24 @@ O banco não publica porta no Windows. Para consultá-lo pelo terminal do própr
 docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml exec banco psql -U nexaltri_test -d nexaltri_test
 ```
 
+## Regressão Django completa
+
+Após atualizar o código e reconstruir a imagem com o inicializador normal, execute:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar-postgres-teste.ps1 -ValidarCompleto
+```
+
+O comando confere configuração/modelos e executa `manage.py test` com `core.runner_postgresql.RunnerPostgresql`. Não seleciona apenas os três grupos iniciais: descobre todos os testes Django do projeto, incluindo os ensaios de migração/recuperação e as verificações de acesso, administração, equipes, SLA, indicadores, perfil, conquistas e auditoria.
+
+O banco padrão da execução é PostgreSQL. Alguns testes de helpers SQLite continuam criando arquivos SQLite temporários próprios; isso não muda o backend dos cenários Django. O relatório lista explicitamente casos ignorados. Aprovação não transforma um caso ignorado em cenário executado.
+
+O runner só aceita `core.settings_postgres_test`, origem `nexaltri_test` e banco temporário `test_nexaltri_test`. Recusa outros perfis/nomes, filtros de casos/tags/padrão, keepdb, paralelismo e execução sem testes. O Django cria/migra e remove seu banco temporário; os ensaios criam/remove seus destinos próprios. Não execute essa suíte ao mesmo tempo que `-Validar`, `-EnsaiarMigracao` ou `-ValidarBackup`: compartilham o mesmo banco temporário.
+
+O JSON é copiado para `artifacts/postgresql-completo/relatorio.json`, inclusive quando os testes retornam falha e produziram relatório. Registra versão, revisão do clone quando disponível, tempo, contagens e identificação de falhas/erros/ignorados. Não inclui mensagens de exceção, tracebacks, conexão ou dados de fixtures. Uma execução nova não reutiliza o status aprovado de uma tentativa antiga.
+
+Essa entrega amplia a regressão automatizada com PostgreSQL. O roteiro Chromium existente ainda usa SQLite, e OAuth/SMTP reais, carga, cópia externa e operação da instalação continuam validações separadas. Consulte [progresso](progresso.md).
+
 ## O que fica separado
 
 | Item | Ambiente de testes |
@@ -99,7 +119,7 @@ Os perfis SQLite existentes não passam a usar PostgreSQL com esta preparação.
 
 ## Validação no GitHub
 
-O workflow **Ambiente PostgreSQL de testes** constrói o mesmo Compose, aguarda banco e portal, confere as migrações e executa os testes acima. A CI normal continua validando o produto atual. O workflow de PostgreSQL só remove os volumes efêmeros criados pelo seu próprio job; o inicializador Windows não remove volumes.
+O workflow **Ambiente PostgreSQL de testes** constrói o mesmo Compose, aguarda banco e portal, confere as migrações e executa toda a suíte Django uma vez. Os ensaios de migração e backup fazem parte dessa execução e mantêm seus relatórios próprios, sem repetir os três grupos separadamente. O resumo da regressão é publicado como `nexaltri-regressao-postgresql`, com retenção de 14 dias. A CI normal continua validando o produto atual. O workflow de PostgreSQL só remove os volumes efêmeros criados pelo seu próprio job; o inicializador Windows não remove volumes.
 
 Antes do build, a CI converte deliberadamente o script de início para CRLF, como pode ocorrer no clone Windows. Confere a normalização para LF dentro da imagem e executa as suítes nesse ambiente iniciado; assim o teste cobre a inicialização real após essa conversão.
 

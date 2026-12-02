@@ -57,6 +57,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar-postgres-teste.ps1
 
 Execute as suítes **separadamente e em sequência**; usam o mesmo banco temporário. Não execute duas ao mesmo tempo. Os ensaios usam origem fictícia e não substituem os dados digitados no portal de testes. `-Parar` encerra sem remover volumes. A exclusão de volumes é uma operação diferente e não faz parte da atualização.
 
+Para uma validação ampla, use `-ValidarCompleto` no lugar desses três grupos: ele executa toda a suíte Django, que já inclui ambiente, migração e recuperação, e publica o resumo da regressão. [Execução e limites](postgresql-testes.md#regressão-django-completa).
+
 ## Atualizar SQLite local
 
 Pare o inicializador com Ctrl+C e aguarde o encerramento do portal/alertas. Pare também outros processos que gravem banco/uploads. Antes de atualizar, crie uma cópia completa com o Python da venv e um destino novo:

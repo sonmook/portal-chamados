@@ -1,7 +1,7 @@
-param([switch]$Parar, [switch]$Validar, [switch]$EnsaiarMigracao, [switch]$ValidarBackup)
+param([switch]$Parar, [switch]$Validar, [switch]$EnsaiarMigracao, [switch]$ValidarBackup, [switch]$ValidarCompleto)
 $ErrorActionPreference = 'Stop'
-if (([int]$Parar.IsPresent + [int]$Validar.IsPresent + [int]$EnsaiarMigracao.IsPresent + [int]$ValidarBackup.IsPresent) -gt 1) {
-    throw 'Use -Parar, -Validar, -EnsaiarMigracao ou -ValidarBackup, separadamente.'
+if (([int]$Parar.IsPresent + [int]$Validar.IsPresent + [int]$EnsaiarMigracao.IsPresent + [int]$ValidarBackup.IsPresent + [int]$ValidarCompleto.IsPresent) -gt 1) {
+    throw 'Use -Parar, -Validar, -EnsaiarMigracao, -ValidarBackup ou -ValidarCompleto, separadamente.'
 }
 if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
     throw 'Instale e abra o Docker Desktop com WSL 2. Consulte docs/postgresql-testes.md.'
@@ -13,7 +13,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Docker Compose indisponivel. Atualize o Docker
 
 $nexaltriEnv = Join-Path $PSScriptRoot 'deploy/postgres-teste/.env'
 if (-not (Test-Path $nexaltriEnv)) {
-    if ($Parar -or $Validar -or $EnsaiarMigracao -or $ValidarBackup) { throw 'Inicie primeiro o ambiente com .\iniciar-postgres-teste.ps1.' }
+    if ($Parar -or $Validar -or $EnsaiarMigracao -or $ValidarBackup -or $ValidarCompleto) { throw 'Inicie primeiro o ambiente com .\iniciar-postgres-teste.ps1.' }
     $nexaltriRng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
     try {
         $nexaltriBytes = New-Object byte[] 48
@@ -36,6 +36,24 @@ if ($Parar) {
     & docker @nexaltriCompose down
 } elseif ($Validar) {
     & docker @nexaltriCompose exec -T app python manage.py test helpdesk.test_postgres_ambiente helpdesk.test_reabertura.ReaberturaTests --verbosity 2
+} elseif ($ValidarCompleto) {
+    & docker @nexaltriCompose exec -T app python manage.py check --fail-level WARNING
+    if ($LASTEXITCODE -ne 0) { throw 'A configuracao falhou; a suite completa nao foi iniciada.' }
+    & docker @nexaltriCompose exec -T app python manage.py makemigrations --check --dry-run
+    if ($LASTEXITCODE -ne 0) { throw 'Ha inconsistencias de migracao; a suite completa nao foi iniciada.' }
+    $nexaltriCommit = ''
+    if (Get-Command git -ErrorAction SilentlyContinue) {
+        $nexaltriRevisao = & git -C $PSScriptRoot rev-parse HEAD 2>$null
+        if ($LASTEXITCODE -eq 0) { $nexaltriCommit = $nexaltriRevisao }
+    }
+    & docker @nexaltriCompose exec -T -e "NEXALTRI_VALIDACAO_COMMIT=$nexaltriCommit" app python manage.py test --testrunner core.runner_postgresql.RunnerPostgresql --noinput --verbosity 2
+    $nexaltriResultado = $LASTEXITCODE
+    $nexaltriRelatorio = Join-Path $PSScriptRoot 'artifacts/postgresql-completo'
+    New-Item -ItemType Directory -Force -Path $nexaltriRelatorio | Out-Null
+    & docker @nexaltriCompose cp app:/app/artifacts/postgresql-completo/relatorio.json (Join-Path $nexaltriRelatorio 'relatorio.json')
+    if ($LASTEXITCODE -ne 0) { throw 'Nao foi possivel copiar o relatorio da suite completa. Confira a saida dos testes.' }
+    Write-Host "Relatorio da regressao: $nexaltriRelatorio\relatorio.json"
+    if ($nexaltriResultado -ne 0) { throw 'A regressao PostgreSQL falhou. Confira os testes e o relatorio.' }
 } elseif ($ValidarBackup) {
     & docker @nexaltriCompose exec -T app python manage.py test helpdesk.test_backup_postgres --verbosity 2
     if ($LASTEXITCODE -ne 0) { throw 'A validacao do backup falhou. Confira a mensagem acima.' }

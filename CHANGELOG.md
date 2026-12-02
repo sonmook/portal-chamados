@@ -1,5 +1,14 @@
 # Histórico de atualizações
 
+## Preparação PostgreSQL — regressão Django completa
+
+- Validada na CI na revisão `2c20017`: 588 testes aprovados, nenhum ignorado, em 123,707 s de suíte; migração com 223 registros/4 arquivos e recuperação com 34 tabelas/4 arquivos. CI principal aprovada; relatório permanente em `docs/relatorios/regressao-postgresql-2026-12-01.md`. Execução completa no Windows do operador permanece pendente.
+- Novo `-ValidarCompleto` executa checks/migrações de modelos e toda a suíte Django com PostgreSQL como banco padrão; copia resumo JSON com versão/revisão, testes, falhas, erros e ignorados. Não equivale à homologação Chromium ou operacional completa.
+- Runner exige o perfil de testes e os nomes fixos de banco; recusa filtros, keepdb, paralelismo e execução vazia. Uma tentativa nova substitui relatório antigo e não publica tracebacks, credenciais ou fixtures no JSON.
+- CI PostgreSQL amplia os gatilhos para código/modelos/testes e executa a suíte inteira uma vez, preservando os relatórios de migração/backup e acrescentando o resumo da regressão. Artefatos locais deixam de entrar no contexto do build.
+- Ajustadas fixtures que fechavam a conexão do TestCase ao liberar downloads ou chamar o comando de alertas; novos cenários PostgreSQL verificam o comando real em autocommit e o heartbeat. O teste Excel mantém a verificação de XML inválido em texto persistível e cobre NUL diretamente no serializador. A imagem de testes inclui Git para os cenários reais de publicação.
+- README, progresso e guia documentam o comando, o banco temporário compartilhado e os limites. Versão funcional continua 1.17.3.
+
 ## Organização da documentação — 01/12/2026
 
 - README passa a apresentar produto, estado real dos ambientes, funcionalidades, imagens identificadas, início rápido, validação e próximos passos. Destaques anteriores e tabela das 21 versões são preservados em índices próprios, junto das notas e imagens existentes.
