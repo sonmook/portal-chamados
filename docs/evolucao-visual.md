@@ -259,3 +259,10 @@ Os arquivos antigos permanecem no repositório e continuam atendendo às página
 Use uma pasta por versão, documente commit/data/viewport e dados de demonstração, revise as telas e atualize esta linha do tempo. Preserve os bytes das capturas anteriores. Não recrie uma tela moderna e a apresente como se fosse uma captura antiga. Quando não houver imagem preservada, mantenha essa ausência explícita.
 
 O processo de [publicação de versões](versionamento.md) vincula as Releases aos commits e às notas correspondentes.
+
+
+## v1.18.0 — Fechamento estruturado
+
+[PR #75](https://github.com/sonmook/portal-chamados/pull/75). Capturas de desenvolvimento validadas em 02/12/2026 na CI Chromium/PostgreSQL, origem `2dc4515`; a data não afirma integração ou implantação. Formulário desktop/celular com ações visíveis, catálogo administrativo e dois resultados históricos. [Galeria e manifesto](imagens/v1.18.0/README.md) · [Evidências](relatorios/v1.18.0-2026-12-02.md).
+
+![Formulário de fechamento estruturado — v1.18.0](imagens/v1.18.0/fechamento-desktop.png)

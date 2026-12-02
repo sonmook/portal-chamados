@@ -1,6 +1,6 @@
 # Planejamento do fechamento estruturado
 
-**Atualizado em:** 02/12/2026. **Situação atual:** implementado em branch v1.18.0, validação em andamento; integração/publicação pendentes. O plano abaixo registra o escopo original. Consulte o [guia da implementação](fechamento-estruturado.md) e o [progresso](progresso.md).
+**Atualizado em:** 02/12/2026. **Situação atual:** implementado e validado na CI da v1.18.0 no [PR #75](https://github.com/sonmook/portal-chamados/pull/75); integração/publicação e implantação local acompanhadas no progresso. O plano abaixo registra o escopo original. Consulte o [guia da implementação](fechamento-estruturado.md) e o [progresso](progresso.md).
 
 ## Ambiente e objetivo
 

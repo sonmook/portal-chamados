@@ -21,11 +21,11 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 
 | Área | Situação |
 | --- | --- |
-| Produto | Código v1.18.0 em branch; integração/publicação pendentes. Releases anteriores preservadas |
+| Produto | Código v1.18.0; validação e integração no [PR #75](https://github.com/sonmook/portal-chamados/pull/75). Publicações no histórico de Releases |
 | Desenvolvimento local | SQLite, perfil `core.settings`, porta 8000 |
 | PostgreSQL | Ambiente isolado de testes na porta 8001; banco, migração fictícia e recuperação automatizada validados |
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
-| Próximas funcionalidades | Fechamento estruturado, inventário, problemas e mudanças, conforme [planejamento](docs/progresso.md) |
+| Próximas funcionalidades | Inventário, problemas e mudanças, conforme [planejamento](docs/progresso.md) |
 
 O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O fluxo Chromium com PostgreSQL foi aprovado na CI e no Windows/Docker Desktop do operador. O uso atual é individual e local, com dados fictícios. O [fechamento estruturado](docs/fechamento-estruturado.md) está implementado em branch para validação; a abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
 
@@ -33,7 +33,7 @@ O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL 
 
 ### v1.18.0 — Fechamento estruturado por ciclo
 
-Novas conclusões registram sintoma, categoria de fechamento e diagnóstico, com indicação de causa confirmada e solução pública. O histórico preserva os dados de cada ciclo; o catálogo permite renomear/desativar categorias sem mudar resultados anteriores. Indicadores, CSV e Excel incorporam os dados técnicos com acesso administrativo. [Guia](docs/fechamento-estruturado.md) · [Notas e atualização](docs/releases/v1.18.0.md). Implementado em branch, aguardando validação/integração; ainda sem Release publicada.
+Novas conclusões registram sintoma, categoria de fechamento e diagnóstico, com indicação de causa confirmada e solução pública. O histórico preserva os dados de cada ciclo; o catálogo permite renomear/desativar categorias sem mudar resultados anteriores. Indicadores, CSV e Excel incorporam os dados técnicos com acesso administrativo. [Guia](docs/fechamento-estruturado.md) · [Notas e atualização](docs/releases/v1.18.0.md). **Validado na CI no [PR #75](https://github.com/sonmook/portal-chamados/pull/75):** 617 testes PostgreSQL sem ignorados, 15 cenários Chromium em cada backend e Excel sem erros Open XML. [Evidências](docs/relatorios/v1.18.0-2026-12-02.md) · [Capturas v1.18.0](docs/imagens/v1.18.0/README.md). A instalação local da nova versão aguarda confirmação após integração.
 
 ### 02/12/2026 — Continuidade local e próxima entrega funcional
 
@@ -81,7 +81,13 @@ O detalhe identifica o técnico responsável e orienta a resposta conforme o ace
 | Pessoas | [Perfil com foto](docs/perfis.md), [conquistas](docs/conquistas.md) e [administração](docs/administracao.md) |
 | Controle e recuperação | [Acesso e auditoria](docs/acesso-auditoria.md), backup SQLite e [backup PostgreSQL de testes](docs/backup-postgresql.md) |
 
-## Prévia do portal
+## Prévia da v1.18.0
+
+Formulário real de fechamento, com dados fictícios, capturado no Chromium/PostgreSQL da CI. [Galeria da versão e origem](docs/imagens/v1.18.0/README.md).
+
+![Fechamento estruturado de chamado — v1.18.0](docs/imagens/v1.18.0/fechamento-desktop.png)
+
+## Prévias anteriores do portal
 
 As capturas usam dados fictícios. As telas abaixo pertencem à **v1.15.0**; a prévia Excel pertence à **v1.17.0**. Elas documentam essas revisões e não são novas capturas da v1.17.3. Todas as imagens anteriores permanecem na [evolução visual](docs/evolucao-visual.md).
 

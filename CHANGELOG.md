@@ -5,7 +5,7 @@
 - Campos obrigatórios de sintoma e categoria de fechamento; diagnóstico opcional, confirmação de causa e solução preservados no resultado do ciclo. Solução pública permanece na conversa; dados técnicos seguem o acesso interno atual.
 - Catálogo administrativo com nomes normalizados, edição com versão e desativação. Nome histórico preservado; novas conclusões revalidam a disponibilidade da categoria sob lock.
 - Indicadores, CSV e Excel acrescentam filtros/campos técnicos; resoluções mantêm critério por ciclo, e as demais bases continuam próprias. Catálogo e novos resultados entram nos ensaios de migração e recuperação.
-- Migração 0030 mantém legados sem inferir dados de comentários; cinco categorias iniciais. Novos testes cobrem validação, acesso, reabertura, atomicidade, concorrência PostgreSQL, catálogo e exportações. Guias e notas atualizados; resultados de CI e imagens serão registrados após execução.
+- Migração 0030 mantém legados sem inferir dados de comentários; cinco categorias iniciais. Novos testes cobrem validação, acesso, reabertura, atomicidade, concorrência PostgreSQL, catálogo e exportações. Guias e notas atualizados; evidências em `docs/relatorios/v1.18.0-2026-12-02.md` e capturas reais em `docs/imagens/v1.18.0/`. CI da revisão `2dc4515` aprovada: 617 testes PostgreSQL sem ignorados, 15 cenários Chromium por backend, dois Excel de cada backend com zero erros Open XML e 45 verificações visuais. No celular, rolagem interna preserva os botões visíveis. Migração fictícia confere 235 registros/quatro arquivos; recuperação confere 35 tabelas/quatro arquivos na suíte e dois arquivos no roteiro de navegador.
 
 ## Planejamento — testes individuais locais (02/12/2026)
 

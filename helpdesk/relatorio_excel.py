@@ -147,7 +147,7 @@ def gerar_excel(relatorio, gerado_em):
     gerado = f"Gerado em {timezone.localtime(gerado_em):%d/%m/%Y %H:%M}. Fuso: {timezone.get_current_timezone_name()}. Nexaltri {VERSION}"
     marcadores = {'{{escopo}}': escopo, '{{gerado}}': gerado,
         '{{situacao}}': f"{resumo['dentro_sla']} resoluções dentro do SLA, {resumo['fora_sla']} fora e {resumo['sem_sla']} sem dados de SLA. Taxa calculada sobre {resumo['sla_conhecidos']} resoluções com prazo e fechamento conhecidos.",
-        '{{criterios}}': 'Equipes e analistas contam ciclos pela data de fechamento. Solicitantes contam aberturas no período. Vínculos são históricos; nomes exibem o cadastro atual.'}
+        '{{criterios}}': 'Equipes e analistas contam ciclos pela data de fechamento. Solicitantes contam aberturas no período. Equipes e pessoas exibem o cadastro atual; a categoria de fechamento preserva o nome da conclusão.'}
     for folha in folhas:
         for celula in folha.iter(_tag('c')):
             valor = celula.find(_tag('v'))

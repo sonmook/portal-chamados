@@ -1,0 +1,46 @@
+{
+  "versao": "1.18.0",
+  "backend": "postgresql",
+  "origem": "Chromium na CI, com dados fictícios",
+  "commit_origem": "2dc45157653dfe78216448b33b340d268739448a",
+  "commit_executado": "1a64d43a9045d4cdaf9e4b3e0ea56b15f663e961",
+  "execucao": "https://github.com/sonmook/portal-chamados/actions/runs/46905071520",
+  "capturas": [
+    {
+      "arquivo": "fechamento-desktop.png",
+      "origem": "08-fechamento-estruturado.png",
+      "dimensoes": [
+        1440,
+        1200
+      ],
+      "sha256": "fa9fa36e781feac6d5a6dce5d1da28580b217d6af9035fb4bac91b580e51a733"
+    },
+    {
+      "arquivo": "fechamento-celular.png",
+      "origem": "10-fechamento-celular.png",
+      "dimensoes": [
+        390,
+        844
+      ],
+      "sha256": "3981515469e4f21cfa14494713f92321825998c6ebff54ba53fd470fe855d7e0"
+    },
+    {
+      "arquivo": "categorias-fechamento.png",
+      "origem": "09-categorias-fechamento.png",
+      "dimensoes": [
+        1440,
+        1000
+      ],
+      "sha256": "067350e77c033e4fe07d286ce68fa56fda37f42fa619b0e906693b9b60dc825a"
+    },
+    {
+      "arquivo": "historico-fechamento.png",
+      "origem": "11-historico-fechamento.png",
+      "dimensoes": [
+        1440,
+        2345
+      ],
+      "sha256": "8b479ae1710ebe2c836d5af612b00923c997d6479315dbb49f6014c4e9d542c5"
+    }
+  ]
+}

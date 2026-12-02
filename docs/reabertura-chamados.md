@@ -40,3 +40,7 @@ A migração registra o ciclo 1 dos chamados já finalizados com os valores exis
 Sem dependência nova. Após usar ciclos adicionais, uma recuperação para código anterior requer backup compatível com aquela versão; reverter a migração removeria os resultados históricos dos ciclos.
 
 Desde a v1.14.0, [notas internas](notas-internas.md) acompanham o chamado e são consultadas conforme o acesso técnico atual. Não alteram o ciclo nem seus resultados. Em chamados finalizados, o histórico pode ser consultado, mas novas notas exigem reabertura.
+
+## Fechamento estruturado — v1.18.0
+
+Novas conclusões guardam categoria histórica, sintoma, diagnóstico, confirmação da causa e solução no resultado do ciclo. Reabrir mantém esse retrato e exige preencher outro resultado na próxima conclusão. Os campos técnicos seguem o acesso interno atual da equipe; a solução pública permanece na conversa. [Guia de fechamento](fechamento-estruturado.md).

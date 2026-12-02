@@ -68,3 +68,7 @@ dotnet run --project scripts/validar-openxml -- helpdesk/report_templates/indica
 ```
 
 O portal continua exigindo apenas suas dependências Python; .NET não é necessário para usar ou exportar o relatório. A checagem estrutural pelo SDK complementa os testes de dados, download no navegador e apresentação, e não representa automação do aplicativo Microsoft Excel.
+
+## Fechamento estruturado — v1.18.0
+
+A aba Resoluções acrescenta as colunas M a Q: Categoria de fechamento, Sintoma, Diagnóstico, Causa e Solução. O filtro de fechamento/causa é compartilhado com a tela e o CSV; os dados técnicos são administrativos. O modelo visual versionado continua sendo a base; a aplicação estende a tabela de dados durante a exportação, mantendo os estilos existentes. [Fechamento por ciclo](fechamento-estruturado.md).

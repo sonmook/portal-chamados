@@ -63,3 +63,8 @@ A demonstração usa o fuso UTC, indicado no cabeçalho do relatório.
 Os oito chamados e a conta de teste servem apenas para ilustrar a interface.
 A imagem inclui resumo, SLA, categorias, equipes, rankings e detalhamento das
 resoluções; nenhum banco, cookie ou credencial acompanha a captura.
+
+
+## Fechamento estruturado — v1.18.0
+
+[Quatro capturas reais e manifesto](v1.18.0/README.md) produzidos no Chromium/PostgreSQL da CI, com formulário em desktop/celular, catálogo e histórico por ciclo. Dados fictícios; capturas anteriores preservadas.
