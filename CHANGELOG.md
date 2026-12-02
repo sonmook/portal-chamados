@@ -7,7 +7,7 @@
 - Vínculos a vários chamados e ativos da mesma equipe, sem duplicatas. Remoção preserva histórico; transferências revogam o acesso e redigem referências a chamados sem permissão atual. Ativos conservam somente o rótulo histórico autorizado no contexto do PRB.
 - Sessão, POST/CSRF, autorização revalidada, versão e transações em todas as mutações; pendências impedem retirar técnico ou equipe sem redistribuir. Admin somente para consulta administrativa. Não altera atendimento, SLA, conversa, notificações ou conquistas dos chamados relacionados.
 - Migração aditiva 0032, fixtures de migração/recuperação com todos os novos modelos e testes de disputa PostgreSQL. Orquestrador preserva os 21 cenários anteriores e executa oito cenários PRB em processo/massa separados, com resumo conjunto e evidência de limpeza.
-- Guia, README, arquitetura, progresso, notas de Release e índices atualizados. Documentação Windows da v1.19.1 do PR #79 incorporada à branch, preservando a evidência anterior. Implementação e validação integrada em revisão no PR #81; publicação após merge e checks.
+- Guia, README, arquitetura, progresso, notas de Release e índices atualizados. Documentação Windows da v1.19.1 do PR #79 incorporada à branch, preservando a evidência anterior. Implementação no PR #81; CI da revisão `ceaeb05` aprovada com 693 testes PostgreSQL sem ignorados, 29 cenários por backend, 45 verificações visuais e Excel sem erros Open XML. Capturas da fonte `d35d3bd` preservadas com manifesto; relatório identifica as revisões. Publicação após merge e checks.
 
 ## Planejamento — Problemas/PRBs (02/12/2026)
 

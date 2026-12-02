@@ -1,6 +1,6 @@
 # Problemas / PRBs
 
-[Documentação](README.md) · [Plano aprovado](planejamento-problemas-prb.md) · [Notas v1.20.0](releases/v1.20.0.md)
+[Documentação](README.md) · [Plano aprovado](planejamento-problemas-prb.md) · [Notas v1.20.0](releases/v1.20.0.md) · [Validação e limites](relatorios/v1.20.0-2026-12-02.md)
 
 O módulo registra uma investigação interna da TI sobre falhas recorrentes ou uma causa comum a vários atendimentos. Cada PRB tem número próprio, equipe, responsável opcional, investigação, notas, vínculos e resultados preservados por ciclo.
 

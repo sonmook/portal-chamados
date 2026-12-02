@@ -33,7 +33,7 @@ O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL 
 
 ### v1.20.0 — Problemas / PRBs
 
-Investigação interna por equipe, contorno, causa confirmada e solução validada, com notas, múltiplos chamados/ativos e resultados preservados por ciclo. Cancelamento e reabertura próprios, controle de pendências, CSV administrativo e recuperação. Resolver um PRB preserva o atendimento e o SLA dos chamados relacionados. [Guia do módulo](docs/problemas-prb.md) · [Notas e atualização](docs/releases/v1.20.0.md). Implementação em revisão no [PR #81](https://github.com/sonmook/portal-chamados/pull/81); publicação após integração e checks. Os 21 cenários anteriores são preservados e recebem oito cenários independentes de PRBs.
+Investigação interna por equipe, contorno, causa confirmada e solução validada, com notas, múltiplos chamados/ativos e resultados preservados por ciclo. Cancelamento e reabertura próprios, controle de pendências, CSV administrativo e recuperação. Resolver um PRB preserva o atendimento e o SLA dos chamados relacionados. [Guia do módulo](docs/problemas-prb.md) · [Notas e atualização](docs/releases/v1.20.0.md). Implementação em revisão no [PR #81](https://github.com/sonmook/portal-chamados/pull/81); publicação após integração e checks. Os 21 cenários anteriores são preservados e recebem oito cenários independentes de PRBs. **CI aprovada:** 693 testes PostgreSQL sem ignorados, 29 cenários Chromium por backend, 45 verificações visuais e os quatro downloads Excel sem erros Open XML. [Revisões, evidências e limites](docs/relatorios/v1.20.0-2026-12-02.md).
 
 ### v1.19.1 — Acesso e consulta do inventário
 
@@ -99,6 +99,12 @@ Concluir a revisão e a integração dos [Problemas/PRBs](docs/problemas-prb.md)
 | Indicadores | Dashboard e [relatório administrativo](docs/indicadores-administracao.md), com CSV e [Excel formatado](docs/relatorio-excel.md) |
 | Pessoas | [Perfil com foto](docs/perfis.md), [conquistas](docs/conquistas.md) e [administração](docs/administracao.md) |
 | Controle e recuperação | [Acesso e auditoria](docs/acesso-auditoria.md), backup SQLite e [backup PostgreSQL de testes](docs/backup-postgresql.md) |
+
+## Prévia da v1.20.0
+
+Fila real de Problemas/PRBs, capturada no Chromium/PostgreSQL com dados fictícios. [Galeria, captura no celular e origem](docs/imagens/v1.20.0/README.md).
+
+![Fila de Problemas/PRBs — v1.20.0](docs/imagens/v1.20.0/fila-problemas-desktop.png)
 
 ## Prévia da v1.18.0
 
@@ -172,7 +178,7 @@ Esse inicializador usa a porta 8000 e verifica dependências/migrações. O [gui
 | Toda a suíte Django com PostgreSQL | Inicializador PostgreSQL com `-ValidarCompleto`; relatório de falhas/ignorados |
 | Ensaio SQLite → PostgreSQL | Inicializador PostgreSQL com `-EnsaiarMigracao` |
 | Backup/recuperação PostgreSQL | Inicializador PostgreSQL com `-ValidarBackup` |
-| 15 cenários Chromium com PostgreSQL e recuperação | Inicializador PostgreSQL com `-HomologarNavegador`; [guia](docs/homologacao-postgresql.md) |
+| 29 cenários Chromium com PostgreSQL e recuperação (21 de atendimento/inventário + 8 PRBs) | Inicializador PostgreSQL com `-HomologarNavegador`; [guia](docs/homologacao-postgresql.md) |
 | Interface e fluxo no navegador | [Auditoria visual](docs/auditoria-visual.md) e [homologação funcional](docs/homologacao-funcional.md) |
 | Docker/HTTPS, e-mail e operação | [Homologação](docs/homologacao.md) e [evidências permanentes](docs/relatorios/README.md) |
 

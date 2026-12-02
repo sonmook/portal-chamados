@@ -6,6 +6,8 @@ As datas abaixo são registros de integração no Git, no fuso **America/Sao_Pau
 
 ## Linha do tempo
 
+A implementação de Problemas/PRBs da **v1.20.0**, no [PR #81](https://github.com/sonmook/portal-chamados/pull/81), tem [capturas próprias de desktop e celular](imagens/v1.20.0/README.md), com fonte Chromium/PostgreSQL e manifesto. A tabela histórica abaixo preserva as integrações anteriores; a nova publicação depende da integração e dos checks.
+
 | Versão | Registro da integração | Evolução | Documentação visual |
 | --- | --- | --- | --- |
 | [v1.1.0](releases/v1.1.0.md) | [03/11/2026](https://github.com/sonmook/portal-chamados/commit/82e16574ca32c010c29ae18f0434884e0cfd018a) | Identidade Portal de TI e telas iniciais | [Ver capturas](#v110) |

@@ -105,7 +105,7 @@ Essa entrega amplia a regressão automatizada com PostgreSQL. O [roteiro Chromiu
 
 ## Navegador com PostgreSQL
 
-Com o ambiente iniciado, execute `powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar-postgres-teste.ps1 -HomologarNavegador`. O serviço opcional executa 15 cenários em bancos próprios e navega na cópia recuperada. Consulte [pré-requisitos, isolamento, evidências e limites](homologacao-postgresql.md).
+Com o ambiente iniciado, execute `powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar-postgres-teste.ps1 -HomologarNavegador`. O serviço opcional executa dois roteiros independentes: 21 cenários de atendimento/inventário e oito de PRBs, com navegação nas cópias recuperadas e resumo dos 29 em `resumo.json`. Consulte [pré-requisitos, isolamento, evidências e limites](homologacao-postgresql.md).
 
 ## O que fica separado
 
@@ -123,7 +123,7 @@ Os perfis SQLite existentes não passam a usar PostgreSQL com esta preparação.
 
 ## Validação no GitHub
 
-O workflow **Ambiente PostgreSQL de testes** constrói o mesmo Compose, aguarda banco e portal, confere as migrações e executa toda a suíte Django uma vez. Os ensaios de migração e backup fazem parte dessa execução e mantêm seus relatórios próprios, sem repetir os três grupos separadamente. O resumo da regressão é publicado como `nexaltri-regressao-postgresql`, com retenção de 14 dias. O mesmo workflow também executa os 15 cenários Chromium com PostgreSQL e valida os dois downloads Excel com Open XML SDK; publica as evidências como `nexaltri-navegador-postgresql`. A CI normal continua validando o produto atual com SQLite. O workflow de PostgreSQL só remove os volumes efêmeros criados pelo seu próprio job; o inicializador Windows não remove volumes.
+O workflow **Ambiente PostgreSQL de testes** constrói o mesmo Compose, aguarda banco e portal, confere as migrações e executa toda a suíte Django uma vez. Os ensaios de migração e backup fazem parte dessa execução e mantêm seus relatórios próprios, sem repetir os três grupos separadamente. O resumo da regressão é publicado como `nexaltri-regressao-postgresql`, com retenção de 14 dias. O mesmo workflow também executa os 29 cenários Chromium com PostgreSQL (21 de atendimento/inventário e oito de PRBs) e valida os dois downloads Excel com Open XML SDK; publica as evidências como `nexaltri-navegador-postgresql`. A CI normal continua validando o produto atual com SQLite. O workflow de PostgreSQL só remove os volumes efêmeros criados pelo seu próprio job; o inicializador Windows não remove volumes.
 
 Antes do build, a CI converte deliberadamente o script de início para CRLF, como pode ocorrer no clone Windows. Confere a normalização para LF dentro da imagem e executa as suítes nesse ambiente iniciado; assim o teste cobre a inicialização real após essa conversão.
 

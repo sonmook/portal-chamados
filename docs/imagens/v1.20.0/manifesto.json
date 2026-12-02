@@ -1,0 +1,28 @@
+{
+  "versao": "1.20.0",
+  "capturado_em": "2026-12-02T17:22:00.846127-03:00",
+  "backend": "postgresql",
+  "dados": "Fictícios",
+  "head_sha": "d35d3bd28453fe58066a652488ed2b84bffb9928",
+  "commit_validado": "a03bb8d0366d27f32bf0e3d800cf39a28ce5d338",
+  "workflow_run": 46961428306,
+  "url_execucao": "https://github.com/sonmook/portal-chamados/actions/runs/46961428306",
+  "artefato_id": 15649786115,
+  "artefato_sha256": "da5877b2b00a2f838022db229e661cd51232068f68a8707d21a9307f03ee2366",
+  "imagens": [
+    {
+      "arquivo": "fila-problemas-desktop.png",
+      "arquivo_original": "04-fila-filtrada.png",
+      "sha256": "09e93d6d6f275a649b705ec19896cefaca77742bc9f399ca57569ed24fe792c2",
+      "largura": 1440,
+      "altura": 1000
+    },
+    {
+      "arquivo": "problema-celular.png",
+      "arquivo_original": "02-contexto-celular.png",
+      "sha256": "3c1aba8748057cb1ec8ce0a4af274a97484cfca38bda89c1ad061dd14050a7b0",
+      "largura": 390,
+      "altura": 844
+    }
+  ]
+}

@@ -96,6 +96,8 @@ Sequência definida: domínio e migração aditiva; telas/vínculos; consulta/re
 
 Implementação funcional em revisão no PR #81, a partir do plano aprovado no PR #80. Migração 0032 acrescenta seis modelos sem inferir investigações de chamados legados. Fila, formulários, notas, atribuição/transferência, vínculos, investigação, transições, ciclos e CSV têm autorização atual e proteção de versão.
 
-A regressão local SQLite executou 686 testes, com 13 exclusivos de PostgreSQL ignorados nesse backend. A CI está validando o PostgreSQL real e o Chromium; resultados finais e capturas serão registrados após a execução, sem aprovação antecipada. O ambiente local não disponibilizou o download do Chromium; por isso não se declara execução local desses cenários.
+A validação local da atualização aprovou metadados, dependências, configuração, migrações e 693 testes SQLite em 99,711 s, com 13 exclusivos de PostgreSQL ignorados nesse backend. A revisão `ceaeb05` foi aprovada na CI: 693 testes PostgreSQL sem ignorados, 29 cenários Chromium por backend, 45 verificações visuais e quatro downloads Excel sem erros Open XML. Migração: 333 registros/quatro arquivos; backup: 45 tabelas/quatro arquivos. [Relatório e limites](relatorios/v1.20.0-2026-12-02.md). O ambiente local não disponibilizou o download do Chromium; por isso não se declara execução local desses cenários.
 
 A documentação do PR #79 foi integrada somente à branch de trabalho, mantendo a evidência Windows de 650 testes/21 cenários e seus limites. A integração na main e a publicação da nova versão permanecem pelo PR.
+
+As capturas da v1.20.0 usam a fonte PostgreSQL `d35d3bd`/integração `a03bb8d`, com PNGs originais e manifesto de hashes. A revisão posterior amplia a conferência de sequências e os testes negativos do resumo; a origem das imagens permanece identificada. Os ajustes finais de documentação e mensagens do inicializador não equivalem a uma nova execução no Windows do operador.
