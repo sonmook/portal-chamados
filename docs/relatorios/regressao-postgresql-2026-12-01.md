@@ -2,7 +2,7 @@
 
 [Índice](../README.md) · [Progresso](../progresso.md) · [PR #70](https://github.com/sonmook/portal-chamados/pull/70)
 
-**Resultado:** aprovado na CI na revisão [`2c20017`](https://github.com/sonmook/portal-chamados/commit/2c2001766b70240ad27e5be04ab96b69dd3adcb7). A integração pode ser acompanhada no PR. Versão funcional 1.17.3.
+**Resultado:** aprovado na CI na revisão [`2c20017`](https://github.com/sonmook/portal-chamados/commit/2c2001766b70240ad27e5be04ab96b69dd3adcb7) e na execução local compartilhada pelo operador, com 588 testes e nenhum ignorado. O PR #70 está integrado. Versão funcional 1.17.3.
 
 ## Evidências
 
@@ -15,8 +15,25 @@
 | Validação local SQLite | 588 testes em 52,029 s, `OK (skipped=6)`; cenários exclusivos PostgreSQL ignorados nesse backend |
 | Testes locais das fixtures ajustadas | 98 testes aprovados |
 | CI principal da revisão | Linux, Windows, dependências, homologação HTTPS, interface e Excel aprovados |
+| Operador Windows/Docker Desktop — PostgreSQL | 588 testes em 113,357 s, `OK`, nenhum ignorado; banco temporário removido e relatório copiado |
 
 Execuções: [PostgreSQL 46754098597](https://github.com/sonmook/portal-chamados/actions/runs/46754098597) e [CI principal 46754098765](https://github.com/sonmook/portal-chamados/actions/runs/46754098765). Os tempos pertencem a essas execuções; não são garantias de desempenho. A revisão registrada é a cabeça do PR; a CI testa a revisão de merge preparada pelo GitHub, identificada no JSON quando informada ao processo.
+
+## Confirmação na máquina Windows do operador
+
+Em 01/12/2026, o operador compartilhou a saída da suíte completa executada no clone local:
+
+```text
+Ran 588 tests in 113.357s
+
+OK
+Destroying test database for alias 'default' ('test_nexaltri_test')...
+Regressão PostgreSQL: aprovado; 588 testes; 0 ignorados. Relatório: /app/artifacts/postgresql-completo/relatorio.json
+```
+
+O Compose confirmou a cópia, e o inicializador informou `artifacts/postgresql-completo/relatorio.json` na pasta local do clone. A evidência é a saída fornecida pelo operador; o JSON não foi anexado nem inspecionado separadamente. O hash exato da revisão local não foi informado nessa saída. A integração do PR #70 foi conferida separadamente no repositório.
+
+O tempo de 113,357 s pertence a essa execução local e é distinto dos tempos de CI e SQLite da tabela. A aprovação confirma a regressão Django no Docker Desktop do operador, incluindo os cenários de migração/recuperação que integram a suíte.
 
 ## Escopo executado
 
@@ -42,6 +59,6 @@ O relatório em `artifacts/postgresql-completo/relatorio.json` registra versão,
 
 ## Próxima validação
 
-Após integração e reconstrução da imagem, executar `-ValidarCompleto` no Docker Desktop do operador. Essa execução ainda não foi confirmada. O resultado anterior de 7 testes de backup no Windows permanece registrado no [relatório de recuperação](recuperacao-postgresql-2026-12-01.md).
+A suíte `-ValidarCompleto` já foi confirmada no Docker Desktop do operador, conforme a saída acima. O resultado anterior de 7 testes de backup no Windows permanece registrado no [relatório de recuperação](recuperacao-postgresql-2026-12-01.md).
 
 O fluxo Chromium atual continua SQLite; sua ampliação ao PostgreSQL e a recuperação pelo navegador são as próximas validações funcionais. SMTP/OAuth reais, carga, cópia externa, retenção, agendamento e configuração operacional continuam separados. [Como executar a suíte](../postgresql-testes.md#regressão-django-completa).

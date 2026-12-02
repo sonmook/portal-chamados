@@ -4,9 +4,9 @@
 
 **Versão funcional:** 1.17.3
 
-**Entregas PostgreSQL integradas:** [PR #65](https://github.com/sonmook/portal-chamados/pull/65), [PR #67](https://github.com/sonmook/portal-chamados/pull/67) e [PR #68](https://github.com/sonmook/portal-chamados/pull/68).
+**Entregas PostgreSQL integradas:** [PR #65](https://github.com/sonmook/portal-chamados/pull/65), [PR #67](https://github.com/sonmook/portal-chamados/pull/67), [PR #68](https://github.com/sonmook/portal-chamados/pull/68) e [PR #70](https://github.com/sonmook/portal-chamados/pull/70).
 
-**Revisão local informada após atualização:** [`31a7318`](https://github.com/sonmook/portal-chamados/commit/31a7318565f8e24530fed97a7a9033293ccfda43).
+**Revisão local informada na correção do clone:** [`31a7318`](https://github.com/sonmook/portal-chamados/commit/31a7318565f8e24530fed97a7a9033293ccfda43).
 
 ## Decisões do projeto
 
@@ -20,7 +20,7 @@
 | Etapa | Situação em 01/12/2026 | Evidência ou critério de conclusão |
 | --- | --- | --- |
 | Organização profissional da documentação | Validada e integrada à main no PR #69 | README, índices, guias e modelo de PR; [relatório da revisão](relatorios/revisao-documentacao-2026-12-01.md) |
-| Regressão Django inteira com PostgreSQL | Validada na CI; integração acompanhada no [PR #70](https://github.com/sonmook/portal-chamados/pull/70) | 588 testes aprovados, nenhum ignorado; `-ValidarCompleto` e guardas do runner; [relatório](relatorios/regressao-postgresql-2026-12-01.md) |
+| Regressão Django inteira com PostgreSQL | Integrada no [PR #70](https://github.com/sonmook/portal-chamados/pull/70), validada na CI e no Windows do operador | 588 testes, nenhum ignorado; execução local em 113,357 s com limpeza e cópia do relatório confirmadas; [evidência](relatorios/regressao-postgresql-2026-12-01.md) |
 | Ambiente PostgreSQL local | Validado e integrado à main | Compose, perfil próprio, porta 8001, dados isolados e inicializador PowerShell; CI aprovada |
 | Execução do ambiente no Windows do operador | Inicialização corrigida e confirmada | Saída inicial: 35 testes, `OK`; após clone/atualização, PostgreSQL e aplicação Healthy no Docker Desktop |
 | Ensaio SQLite → PostgreSQL com origem fictícia | Validado e integrado à main | 223 registros e 4 arquivos comparados; 4 testes do ensaio aprovados na CI |
@@ -31,7 +31,7 @@
 | v1.20.0 — problemas / PRBs | Planejado | Chamados relacionados, investigação, contorno, causa e validação |
 | v1.21.0 — mudanças | Planejado | Plano, risco, aprovação por revisão, execução, validação e reversão |
 
-A etapa 0 de PostgreSQL permanece **em andamento**. O ambiente de testes, o ensaio fictício na CI e a recuperação automatizada local estão validados. A instalação operacional e sua recuperação externa continuam pendentes. O operador confirmou os 35 testes iniciais e os 7 testes de backup; não foi recebida uma saída local separada de `-EnsaiarMigracao`.
+A etapa 0 de PostgreSQL permanece **em andamento**. O ambiente de testes e a suíte Django inteira, incluindo migração fictícia e recuperação automatizada, estão validados na CI e no Windows do operador. As saídas locais registram os 35 testes iniciais, os 7 de backup e, depois, os 588 testes completos sem ignorados. A instalação operacional, a navegação Chromium com PostgreSQL e a recuperação externa continuam pendentes.
 
 ## Entregas integradas em 01/12/2026
 
@@ -56,13 +56,13 @@ O PR #68 corrigiu CRLF no script Linux após clone Windows e acrescentou logs au
 | Operador no Windows — inicialização após clone | Banco e aplicação Healthy | Saída do build após atualização até `31a7318` |
 | Operador no Windows — backup/recuperação | Aprovada: 7 testes em 7,122 s; limpeza do banco e cópia do JSON confirmadas | Saída compartilhada pelo operador em 01/12/2026; JSON local não anexado nem inspecionado separadamente |
 | CI — regressão Django inteira no PostgreSQL | Aprovada: 588 testes, nenhum ignorado | [Execução 46754098597](https://github.com/sonmook/portal-chamados/actions/runs/46754098597) |
-| Operador no Windows — regressão inteira | Pendente | Após integrar o PR #70 e reconstruir a imagem, executar `-ValidarCompleto` |
+| Operador no Windows — regressão inteira | Aprovada: 588 testes em 113,357 s, nenhum ignorado | Saída fornecida pelo operador; banco temporário removido e relatório copiado; JSON local não anexado nem inspecionado separadamente |
 
 Os relatórios permanentes de [migração fictícia](relatorios/ensaio-postgresql-2026-12-01.md) e [recuperação PostgreSQL](relatorios/recuperacao-postgresql-2026-12-01.md) reúnem o escopo e as evidências. O guia [PostgreSQL de testes](postgresql-testes.md) descreve a execução e os limites. O workflow publica os JSONs como artefatos temporários, com retenção de 14 dias.
 
 ## Próxima etapa
 
-Confirmar `-ValidarCompleto` no Windows do operador e ampliar o fluxo Chromium para PostgreSQL, incluindo navegação e recuperação da cópia. Conferir a configuração, a operação e a recuperação da instalação escolhida. A regressão Django aprovada não conclui a transferência externa de backup, agendamento, retenção ou preparação da infraestrutura operacional. Após concluir essa base, iniciar o fechamento estruturado preservado por ciclo, conforme o planejamento funcional.
+Ampliar o fluxo Chromium para PostgreSQL, incluindo navegação e recuperação da cópia. A suíte Django inteira já foi aprovada na CI e no Windows do operador. Conferir a configuração, a operação e a recuperação da instalação escolhida. A regressão Django aprovada não conclui a transferência externa de backup, agendamento, retenção ou preparação da infraestrutura operacional. Após concluir essa base, iniciar o fechamento estruturado preservado por ciclo, conforme o planejamento funcional.
 
 ## Padrão de acompanhamento
 
