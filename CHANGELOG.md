@@ -1,10 +1,16 @@
 # Histórico de atualizações
 
+## Preparação PostgreSQL — Chromium aprovado no Windows (02/12/2026)
+
+- Operador confirmou `-HomologarNavegador` no Docker Desktop: HF-01 a HF-15 aprovados, incluindo backup/restauração e navegação na aplicação recuperada; contêiner encerrado com código 0 e evidências copiadas para pasta local nova.
+- Conferido o merge do PR #72 à `main`. README, progresso e guias registram a execução local; relatório permanente em `docs/relatorios/homologacao-postgresql-windows-2026-12-02.md`. JSON, capturas e downloads locais não foram anexados nem inspecionados separadamente; validação Open XML permanece evidência da CI.
+- Documentadas as mensagens esperadas de 404/403/PermissionDenied e o encerramento Compose com código 0. Próxima etapa: instalação do piloto, configuração operacional e recuperação externa. Sem alteração de código, versão funcional ou migração.
+
 ## Preparação PostgreSQL — homologação no navegador
 
 - O mesmo roteiro Chromium de 15 cenários passa a aceitar PostgreSQL, com bancos UUID exclusivos e navegação na cópia recuperada por `pg_dump`/`pg_restore`. Compara inventário, sequências e arquivos; aprovação exige limpeza dos bancos criados pela execução.
 - Cinco testes protegem perfil, consultas, propriedade dos bancos e colisões na criação/recuperação. Validação local SQLite: 593 testes aprovados, 6 cenários específicos PostgreSQL ignorados; Chromium local indisponível por bloqueio HTTP 403 no download.
-- Inicializador Windows oferece `-HomologarNavegador`, imagem Docker opcional e evidências em pasta nova por execução. A imagem padrão continua sem Playwright/Chromium. CI PostgreSQL acrescenta navegador, artefatos e validação dos dois Excel com Open XML SDK. CI aprovada na revisão `b277137`: 593 testes PostgreSQL sem ignorados, 15 cenários Chromium, dois bancos temporários criados/removidos e dois Excel com zero erros Open XML. CI principal aprovada, incluindo os 15 cenários SQLite; relatório permanente em `docs/relatorios/homologacao-postgresql-2026-12-01.md`. Integração e execução Windows pendentes neste registro.
+- Inicializador Windows oferece `-HomologarNavegador`, imagem Docker opcional e evidências em pasta nova por execução. A imagem padrão continua sem Playwright/Chromium. CI PostgreSQL acrescenta navegador, artefatos e validação dos dois Excel com Open XML SDK. CI aprovada na revisão `b277137`: 593 testes PostgreSQL sem ignorados, 15 cenários Chromium, dois bancos temporários criados/removidos e dois Excel com zero erros Open XML. CI principal aprovada, incluindo os 15 cenários SQLite; relatório permanente em `docs/relatorios/homologacao-postgresql-2026-12-01.md`. Entrega integrada no PR #72; execução Windows confirmada em 02/12/2026, conforme o registro acima.
 - README, índices e guias documentam execução, isolamento e limites. Sem alteração de versão funcional ou migração de dados do operador.
 
 ## Preparação PostgreSQL — regressão Django completa

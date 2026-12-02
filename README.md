@@ -27,13 +27,17 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
 | Próximas funcionalidades | Fechamento estruturado, inventário, problemas e mudanças, conforme [planejamento](docs/progresso.md) |
 
-O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O fluxo Chromium com PostgreSQL foi aprovado na CI; sua execução no Windows do operador e a preparação operacional continuam pendentes, conforme o [progresso](docs/progresso.md).
+O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O fluxo Chromium com PostgreSQL foi aprovado na CI e no Windows/Docker Desktop do operador. A preparação operacional continua em andamento, conforme o [progresso](docs/progresso.md).
 
 ## Atualizações do projeto
 
+### 02/12/2026 — Chromium com PostgreSQL aprovado no Windows
+
+O operador executou `-HomologarNavegador` no Docker Desktop e aprovou **os 15 cenários**, incluindo backup, recuperação e navegação na cópia restaurada. O contêiner terminou com **código 0**, e o inicializador confirmou a cópia para `artifacts/homologacao-postgresql/20261202-103248-159/`. O PR #72 está integrado à `main`. Os avisos de acesso negado são esperados nos testes de permissões. [Evidência local e limites](docs/relatorios/homologacao-postgresql-windows-2026-12-02.md). A próxima etapa é preparar a instalação do piloto e conferir recuperação externa/configuração operacional.
+
 ### 01/12/2026 — Homologação funcional no Chromium com PostgreSQL
 
-O inicializador oferece `-HomologarNavegador`: os 15 cenários do atendimento usam bancos PostgreSQL temporários próprios, incluindo backup e navegação na cópia recuperada. A imagem opcional instala Chromium dentro do Docker e copia capturas, JSON, CSV e Excel para uma pasta nova por execução. [Execução, isolamento e limites](docs/homologacao-postgresql.md). **CI aprovada no [PR #72](https://github.com/sonmook/portal-chamados/pull/72):** 593 testes Django sem ignorados, 15 cenários Chromium com recuperação e os dois Excel sem erros Open XML. Integração e execução Windows pendentes neste registro. [Relatório permanente](docs/relatorios/homologacao-postgresql-2026-12-01.md).
+O inicializador oferece `-HomologarNavegador`: os 15 cenários do atendimento usam bancos PostgreSQL temporários próprios, incluindo backup e navegação na cópia recuperada. A imagem opcional instala Chromium dentro do Docker e copia capturas, JSON, CSV e Excel para uma pasta nova por execução. [Execução, isolamento e limites](docs/homologacao-postgresql.md). **CI aprovada no [PR #72](https://github.com/sonmook/portal-chamados/pull/72):** 593 testes Django sem ignorados, 15 cenários Chromium com recuperação e os dois Excel sem erros Open XML. Entrega integrada; a [execução Windows foi confirmada em 02/12/2026](docs/relatorios/homologacao-postgresql-windows-2026-12-02.md). [Relatório permanente](docs/relatorios/homologacao-postgresql-2026-12-01.md).
 
 ### 01/12/2026 — Regressão Django completa com PostgreSQL
 

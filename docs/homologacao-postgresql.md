@@ -2,11 +2,11 @@
 
 O roteiro compartilhado de [15 cenários funcionais](homologacao-funcional.md#cobertura-do-roteiro) também pode executar com PostgreSQL: abertura, anexos, acesso, atendimento, notas internas, espera, transferência, dois ciclos, indicadores, CSV, Excel, auditoria, backup e navegação na cópia recuperada.
 
-A [CI foi aprovada no PR #72](relatorios/homologacao-postgresql-2026-12-01.md): 15 cenários, dois bancos temporários criados/removidos e ambos os Excel sem erros Open XML. A integração e a execução no Windows do operador permanecem pendentes neste registro.
+A [CI foi aprovada no PR #72](relatorios/homologacao-postgresql-2026-12-01.md): 15 cenários, dois bancos temporários criados/removidos e ambos os Excel sem erros Open XML. O PR está integrado à `main`; o [operador confirmou os 15 cenários no Windows em 02/12/2026](relatorios/homologacao-postgresql-windows-2026-12-02.md), com código 0 e cópia das evidências. Open XML é uma validação da CI, separada desse comando local.
 
 ## Executar no Windows
 
-Após integrar a entrega à `main`, com Git e Docker Desktop abertos, na pasta do clone, execute um comando por vez e pare se houver erro:
+Com a entrega já integrada à `main`, Git e Docker Desktop abertos, na pasta do clone, execute um comando por vez e pare se houver erro:
 
 ```powershell
 git pull --ff-only
@@ -17,6 +17,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar-postgres-teste.ps1
 O primeiro build da imagem opcional instala Playwright 1.62.0, Chromium e suas bibliotecas; pode levar alguns minutos. Não exige instalar Python ou navegador no Windows. O build normal do portal continua sem essas ferramentas. É necessário acesso aos repositórios de dependências, ao download oficial do Chromium e aos recursos CDN usados nas páginas, com TLS validado.
 
 O comando usa o serviço `navegador`, perfil Compose `homologacao`. Aguarde concluir uma execução antes de iniciar outra; o inicializador recusa substituir um contêiner de homologação em execução. Não execute outros comandos de validação simultaneamente.
+
+## Mensagens esperadas
+
+O roteiro testa tentativas deliberadas de acesso sem permissão. Por isso, `Not Found` (404), `Forbidden` (403) e o traceback de `PermissionDenied` podem aparecer antes de `PASS`, especialmente em HF-02, HF-05, HF-07 e HF-15. Nesses cenários, o bloqueio é o resultado esperado. Confira os `PASS`, o resultado consolidado dos 15 cenários e o código de saída; mensagens semelhantes fora desses testes precisam de diagnóstico próprio.
+
+`Aborting on container exit...` é a mensagem normal do Compose usado com `--abort-on-container-exit` depois que o serviço termina. Uma execução aprovada encerra `navegador-1` com código 0 e informa a pasta copiada para o Windows.
 
 ## Isolamento e recuperação
 
