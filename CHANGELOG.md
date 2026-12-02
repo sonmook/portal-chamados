@@ -4,7 +4,7 @@
 
 - O mesmo roteiro Chromium de 15 cenários passa a aceitar PostgreSQL, com bancos UUID exclusivos e navegação na cópia recuperada por `pg_dump`/`pg_restore`. Compara inventário, sequências e arquivos; aprovação exige limpeza dos bancos criados pela execução.
 - Cinco testes protegem perfil, consultas, propriedade dos bancos e colisões na criação/recuperação. Validação local SQLite: 593 testes aprovados, 6 cenários específicos PostgreSQL ignorados; Chromium local indisponível por bloqueio HTTP 403 no download.
-- Inicializador Windows oferece `-HomologarNavegador`, imagem Docker opcional e evidências em pasta nova por execução. A imagem padrão continua sem Playwright/Chromium. CI PostgreSQL acrescenta navegador, artefatos e validação dos dois Excel com Open XML SDK. Resultado real da CI e integração são acompanhados no progresso.
+- Inicializador Windows oferece `-HomologarNavegador`, imagem Docker opcional e evidências em pasta nova por execução. A imagem padrão continua sem Playwright/Chromium. CI PostgreSQL acrescenta navegador, artefatos e validação dos dois Excel com Open XML SDK. CI aprovada na revisão `b277137`: 593 testes PostgreSQL sem ignorados, 15 cenários Chromium, dois bancos temporários criados/removidos e dois Excel com zero erros Open XML. CI principal aprovada, incluindo os 15 cenários SQLite; relatório permanente em `docs/relatorios/homologacao-postgresql-2026-12-01.md`. Integração e execução Windows pendentes neste registro.
 - README, índices e guias documentam execução, isolamento e limites. Sem alteração de versão funcional ou migração de dados do operador.
 
 ## Preparação PostgreSQL — regressão Django completa

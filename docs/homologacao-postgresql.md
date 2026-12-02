@@ -2,9 +2,11 @@
 
 O roteiro compartilhado de [15 cenários funcionais](homologacao-funcional.md#cobertura-do-roteiro) também pode executar com PostgreSQL: abertura, anexos, acesso, atendimento, notas internas, espera, transferência, dois ciclos, indicadores, CSV, Excel, auditoria, backup e navegação na cópia recuperada.
 
+A [CI foi aprovada no PR #72](relatorios/homologacao-postgresql-2026-12-01.md): 15 cenários, dois bancos temporários criados/removidos e ambos os Excel sem erros Open XML. A integração e a execução no Windows do operador permanecem pendentes neste registro.
+
 ## Executar no Windows
 
-Com Git e Docker Desktop abertos, na pasta do clone, execute um comando por vez e pare se houver erro:
+Após integrar a entrega à `main`, com Git e Docker Desktop abertos, na pasta do clone, execute um comando por vez e pare se houver erro:
 
 ```powershell
 git pull --ff-only

@@ -61,4 +61,4 @@ O relatório em `artifacts/postgresql-completo/relatorio.json` registra versão,
 
 A suíte `-ValidarCompleto` já foi confirmada no Docker Desktop do operador, conforme a saída acima. O resultado anterior de 7 testes de backup no Windows permanece registrado no [relatório de recuperação](recuperacao-postgresql-2026-12-01.md).
 
-O fluxo Chromium atual continua SQLite; sua ampliação ao PostgreSQL e a recuperação pelo navegador são as próximas validações funcionais. SMTP/OAuth reais, carga, cópia externa, retenção, agendamento e configuração operacional continuam separados. [Como executar a suíte](../postgresql-testes.md#regressão-django-completa).
+Na revisão deste relatório, o fluxo Chromium ainda usava SQLite. Posteriormente, o [PR #72](https://github.com/sonmook/portal-chamados/pull/72) aprovou o roteiro PostgreSQL na CI, conforme o [novo relatório](homologacao-postgresql-2026-12-01.md); a execução local desse roteiro permanece uma validação própria. SMTP/OAuth reais, carga, cópia externa, retenção, agendamento e configuração operacional continuam separados. [Como executar a suíte](../postgresql-testes.md#regressão-django-completa).
