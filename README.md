@@ -27,9 +27,13 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
 | Próximas funcionalidades | Fechamento estruturado, inventário, problemas e mudanças, conforme [planejamento](docs/progresso.md) |
 
-O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. A homologação funcional completa e a operação PostgreSQL permanecem em andamento.
+O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O fluxo Chromium com PostgreSQL foi aprovado na CI; sua execução no Windows do operador e a preparação operacional continuam pendentes, conforme o [progresso](docs/progresso.md).
 
 ## Atualizações do projeto
+
+### 01/12/2026 — Homologação funcional no Chromium com PostgreSQL
+
+O inicializador oferece `-HomologarNavegador`: os 15 cenários do atendimento usam bancos PostgreSQL temporários próprios, incluindo backup e navegação na cópia recuperada. A imagem opcional instala Chromium dentro do Docker e copia capturas, JSON, CSV e Excel para uma pasta nova por execução. [Execução, isolamento e limites](docs/homologacao-postgresql.md). **CI aprovada no [PR #72](https://github.com/sonmook/portal-chamados/pull/72):** 593 testes Django sem ignorados, 15 cenários Chromium com recuperação e os dois Excel sem erros Open XML. Integração e execução Windows pendentes neste registro. [Relatório permanente](docs/relatorios/homologacao-postgresql-2026-12-01.md).
 
 ### 01/12/2026 — Regressão Django completa com PostgreSQL
 
@@ -131,10 +135,11 @@ Esse inicializador usa a porta 8000 e verifica dependências/migrações. O [gui
 | Toda a suíte Django com PostgreSQL | Inicializador PostgreSQL com `-ValidarCompleto`; relatório de falhas/ignorados |
 | Ensaio SQLite → PostgreSQL | Inicializador PostgreSQL com `-EnsaiarMigracao` |
 | Backup/recuperação PostgreSQL | Inicializador PostgreSQL com `-ValidarBackup` |
+| 15 cenários Chromium com PostgreSQL e recuperação | Inicializador PostgreSQL com `-HomologarNavegador`; [guia](docs/homologacao-postgresql.md) |
 | Interface e fluxo no navegador | [Auditoria visual](docs/auditoria-visual.md) e [homologação funcional](docs/homologacao-funcional.md) |
 | Docker/HTTPS, e-mail e operação | [Homologação](docs/homologacao.md) e [evidências permanentes](docs/relatorios/README.md) |
 
-O workflow [Validação](.github/workflows/ci.yml) confere Linux, Windows, dependências, homologação, interface e Excel. O workflow [PostgreSQL de testes](.github/workflows/postgres-test.yml) executa os cenários do novo banco nas alterações relevantes ou por acionamento manual. Confira o backend e o commit de cada relatório: a homologação de navegador existente usa SQLite. OAuth real, SMTP externo e capacidade de produção exigem validação da instalação.
+O workflow [Validação](.github/workflows/ci.yml) confere Linux, Windows, dependências, homologação, interface e Excel. O workflow [PostgreSQL de testes](.github/workflows/postgres-test.yml) executa os cenários do novo banco nas alterações relevantes ou por acionamento manual. Confira o backend e o commit de cada relatório: o workflow principal usa SQLite no navegador; o de PostgreSQL acrescenta o mesmo roteiro no novo banco e valida os dois downloads Excel. OAuth real, SMTP externo e capacidade de produção exigem validação da instalação.
 
 ## Arquitetura e configuração
 

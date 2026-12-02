@@ -54,6 +54,8 @@ O calendário padrão conta 24 horas por dia útil. Uma configuração de expedi
 
 O banco não publica porta no Windows. O Compose usa volumes persistentes para banco e arquivos. O e-mail do perfil é em memória e não envia mensagens reais. [Guia de execução](postgresql-testes.md) · [Recuperação](backup-postgresql.md).
 
+O serviço opcional `navegador` reaproveita a conexão do servidor de testes para criar bancos UUID exclusivos, com uploads temporários internos. `NEXALTRI_VALIDACAO_COMMIT` identifica a revisão nas evidências e é preenchido pelo inicializador/CI; não é credencial. [Homologação PostgreSQL](homologacao-postgresql.md).
+
 ## Perfil de produção existente (SQLite)
 
 | Variável | Requisito |

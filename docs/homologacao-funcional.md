@@ -1,10 +1,10 @@
-# Homologação funcional da v1.17.2
+# Homologação funcional no navegador
 
 [Resultado aprovado em 24/11/2026, com capturas e uma observação de interface](relatorios/homologacao-v1.17.2-2026-11-24.md).
 
 O comando `scripts/validar_fluxo_atendimento.py` complementa os testes Django, a validação visual e a homologação Docker/HTTPS. Executa os formulários reais no Chromium com CSRF e sessões independentes: um solicitante, outro solicitante sem acesso, um técnico coordenador da equipe inicial, um técnico da equipe de destino e uma administradora.
 
-Todas as contas, chamados e arquivos são fictícios. Banco, uploads e backup são criados em diretório temporário exclusivo. O roteiro não lê nem modifica o banco da instalação.
+Todas as contas, chamados e arquivos são fictícios. O modo padrão usa SQLite em diretório temporário exclusivo; `--postgresql` usa dois bancos temporários próprios, pelo serviço Docker de [homologação PostgreSQL](homologacao-postgresql.md). Uploads e backup também são temporários. O roteiro não lê nem modifica o banco da instalação.
 
 ## Cobertura do roteiro
 
@@ -42,9 +42,9 @@ python -m playwright install --with-deps chromium
 python scripts/validar_fluxo_atendimento.py
 ```
 
-Use o Python da venv. Playwright e Chromium são ferramentas de teste; o portal não depende deles para executar. A verificação exige disponibilidade dos recursos CDN já usados pelas páginas, com TLS validado. A CI instala essas ferramentas somente no job visual.
+Use o Python da venv. Playwright e Chromium são ferramentas de teste; o portal não depende deles para executar. A verificação exige disponibilidade dos recursos CDN já usados pelas páginas, com TLS validado. No workflow principal, a CI instala essas ferramentas no job visual. A imagem opcional do workflow PostgreSQL também as instala para o mesmo roteiro.
 
-As evidências ficam em `artifacts/homologacao-funcional/`: relatório `resultados.json` com versão, commit e resultados por cenário; capturas com hashes; CSV e dois Excel. Esse diretório é ignorado pelo Git. O artefato `nexaltri-visual` da CI reúne essas evidências e as capturas responsivas por 14 dias. Uma falha interrompe o roteiro e produz resultado parcial e capturas de diagnóstico quando o navegador já iniciou.
+No modo SQLite, as evidências ficam em `artifacts/homologacao-funcional/`: relatório `resultados.json` com versão, commit e resultados por cenário; capturas com hashes; CSV e dois Excel. Esse diretório é ignorado pelo Git. O artefato `nexaltri-visual` da CI reúne essas evidências e as capturas responsivas por 14 dias. Uma falha interrompe o roteiro e produz resultado parcial e capturas de diagnóstico quando o navegador já iniciou.
 
 ## Interpretação dos resultados
 

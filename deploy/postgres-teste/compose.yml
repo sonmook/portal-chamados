@@ -18,7 +18,8 @@ services:
     build:
       context: ../..
       dockerfile: deploy/postgres-teste/Dockerfile
-    environment:
+      target: app
+    environment: &ambiente_teste
       DJANGO_SETTINGS_MODULE: core.settings_postgres_test
       DJANGO_SECRET_KEY: ${NEXALTRI_TEST_SECRET:?Execute iniciar-postgres-teste.ps1}
       NEXALTRI_PG_HOST: banco
@@ -38,6 +39,18 @@ services:
       timeout: 8s
       retries: 20
       start_period: 20s
+  navegador:
+    profiles: [homologacao]
+    build:
+      context: ../..
+      dockerfile: deploy/postgres-teste/Dockerfile
+      target: navegador
+    environment:
+      <<: *ambiente_teste
+      NEXALTRI_VALIDACAO_COMMIT: ${NEXALTRI_VALIDACAO_COMMIT:-}
+    depends_on:
+      banco:
+        condition: service_healthy
 volumes:
   banco_teste:
   arquivos_teste:

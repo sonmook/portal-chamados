@@ -1,7 +1,7 @@
-param([switch]$Parar, [switch]$Validar, [switch]$EnsaiarMigracao, [switch]$ValidarBackup, [switch]$ValidarCompleto)
+param([switch]$Parar, [switch]$Validar, [switch]$EnsaiarMigracao, [switch]$ValidarBackup, [switch]$ValidarCompleto, [switch]$HomologarNavegador)
 $ErrorActionPreference = 'Stop'
-if (([int]$Parar.IsPresent + [int]$Validar.IsPresent + [int]$EnsaiarMigracao.IsPresent + [int]$ValidarBackup.IsPresent + [int]$ValidarCompleto.IsPresent) -gt 1) {
-    throw 'Use -Parar, -Validar, -EnsaiarMigracao, -ValidarBackup ou -ValidarCompleto, separadamente.'
+if (([int]$Parar.IsPresent + [int]$Validar.IsPresent + [int]$EnsaiarMigracao.IsPresent + [int]$ValidarBackup.IsPresent + [int]$ValidarCompleto.IsPresent + [int]$HomologarNavegador.IsPresent) -gt 1) {
+    throw 'Use -Parar, -Validar, -EnsaiarMigracao, -ValidarBackup, -ValidarCompleto ou -HomologarNavegador, separadamente.'
 }
 if (-not (Get-Command docker -ErrorAction SilentlyContinue)) {
     throw 'Instale e abra o Docker Desktop com WSL 2. Consulte docs/postgresql-testes.md.'
@@ -13,7 +13,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Docker Compose indisponivel. Atualize o Docker
 
 $nexaltriEnv = Join-Path $PSScriptRoot 'deploy/postgres-teste/.env'
 if (-not (Test-Path $nexaltriEnv)) {
-    if ($Parar -or $Validar -or $EnsaiarMigracao -or $ValidarBackup -or $ValidarCompleto) { throw 'Inicie primeiro o ambiente com .\iniciar-postgres-teste.ps1.' }
+    if ($Parar -or $Validar -or $EnsaiarMigracao -or $ValidarBackup -or $ValidarCompleto -or $HomologarNavegador) { throw 'Inicie primeiro o ambiente com .\iniciar-postgres-teste.ps1.' }
     $nexaltriRng = [System.Security.Cryptography.RandomNumberGenerator]::Create()
     try {
         $nexaltriBytes = New-Object byte[] 48
@@ -36,6 +36,38 @@ if ($Parar) {
     & docker @nexaltriCompose down
 } elseif ($Validar) {
     & docker @nexaltriCompose exec -T app python manage.py test helpdesk.test_postgres_ambiente helpdesk.test_reabertura.ReaberturaTests --verbosity 2
+} elseif ($HomologarNavegador) {
+    & docker @nexaltriCompose exec -T banco pg_isready -U nexaltri_test -d postgres
+    if ($LASTEXITCODE -ne 0) { throw 'Inicie primeiro o ambiente PostgreSQL com o inicializador normal.' }
+    $nexaltriEmExecucao = & docker @nexaltriCompose --profile homologacao ps --status running -q navegador
+    if ($LASTEXITCODE -ne 0) { throw 'Nao foi possivel conferir o servico de homologacao.' }
+    if ($nexaltriEmExecucao) { throw 'Ja existe uma homologacao no navegador em execucao. Aguarde sua conclusao.' }
+    $nexaltriContainerAnterior = & docker @nexaltriCompose --profile homologacao ps -a -q navegador
+    if ($LASTEXITCODE -ne 0) { throw 'Nao foi possivel identificar a execucao anterior.' }
+    $nexaltriCommitAnterior = $env:NEXALTRI_VALIDACAO_COMMIT
+    try {
+        $env:NEXALTRI_VALIDACAO_COMMIT = ''
+        if (Get-Command git -ErrorAction SilentlyContinue) {
+            $nexaltriRevisao = & git -C $PSScriptRoot rev-parse HEAD 2>$null
+            if ($LASTEXITCODE -eq 0) { $env:NEXALTRI_VALIDACAO_COMMIT = $nexaltriRevisao }
+        }
+        & docker @nexaltriCompose --profile homologacao up --build --no-deps --force-recreate --abort-on-container-exit --exit-code-from navegador navegador
+        $nexaltriResultado = $LASTEXITCODE
+    } finally {
+        $env:NEXALTRI_VALIDACAO_COMMIT = $nexaltriCommitAnterior
+    }
+    $nexaltriContainerAtual = & docker @nexaltriCompose --profile homologacao ps -a -q navegador
+    if ($LASTEXITCODE -ne 0 -or -not $nexaltriContainerAtual -or $nexaltriContainerAtual -eq $nexaltriContainerAnterior) {
+        throw 'A nova execucao nao foi criada. Confira o build; evidencias antigas nao serao copiadas.'
+    }
+    $nexaltriPasta = 'artifacts/homologacao-postgresql/' + (Get-Date -Format 'yyyyMMdd-HHmmss-fff')
+    $nexaltriRelatorio = Join-Path $PSScriptRoot $nexaltriPasta
+    New-Item -ItemType Directory -Force -Path (Join-Path $PSScriptRoot 'artifacts/homologacao-postgresql') | Out-Null
+    New-Item -ItemType Directory -Path $nexaltriRelatorio | Out-Null
+    & docker @nexaltriCompose --profile homologacao cp navegador:/app/artifacts/homologacao-postgresql/. $nexaltriRelatorio
+    if ($LASTEXITCODE -ne 0) { throw 'A homologacao nao produziu evidencias copiaveis. Confira o build e os logs acima.' }
+    Write-Host "Evidencias do navegador: $nexaltriRelatorio"
+    if ($nexaltriResultado -ne 0) { throw 'A homologacao no navegador falhou. Confira os logs e resultados.json.' }
 } elseif ($ValidarCompleto) {
     & docker @nexaltriCompose exec -T app python manage.py check --fail-level WARNING
     if ($LASTEXITCODE -ne 0) { throw 'A configuracao falhou; a suite completa nao foi iniciada.' }

@@ -3,7 +3,8 @@
 Executa os formulários reais, com CSRF e sessões independentes. Usa banco, uploads
 e backups temporários próprios; não consulta a instalação do operador.
 """
-from contextlib import closing, contextmanager
+from contextlib import contextmanager
+import argparse
 from datetime import datetime
 import hashlib
 import io
@@ -12,7 +13,6 @@ import os
 from pathlib import Path
 import re
 import secrets
-import sqlite3
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -34,20 +34,6 @@ SOLUCOES = ('Perfil de acesso corrigido e conferido com o solicitante.',
 S = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
 
 
-def ler(banco, consulta, parametros=()):
-    with closing(sqlite3.connect(banco.as_uri()+'?mode=ro', uri=True)) as db:
-        db.row_factory = sqlite3.Row
-        with closing(db.execute(consulta, parametros)) as cursor:
-            return [dict(r) for r in cursor.fetchall()]
-
-
-def retrato(banco):
-    """Compara todas as tabelas sem escrever dados ou credenciais no relatório."""
-    tabelas = ler(banco, "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name")
-    return {t['name']: hashlib.sha256(json.dumps(ler(banco, f'SELECT * FROM "{t["name"]}" ORDER BY rowid'),
-        ensure_ascii=False, sort_keys=True).encode()).hexdigest() for t in tabelas}
-
-
 def celulas(arquivo, numero):
     with ZipFile(arquivo) as z:
         strings = [''.join(n.itertext()) for n in ET.fromstring(z.read('xl/sharedStrings.xml'))]
@@ -67,10 +53,24 @@ class Silencioso(WSGIRequestHandler):
 
 
 def main():
+    parser = argparse.ArgumentParser(description='Homologa o atendimento no Chromium com dados temporários.')
+    parser.add_argument('--postgresql', action='store_true', help='Usa bancos PostgreSQL temporários próprios.')
+    args = parser.parse_args()
+    global SAIDA
+    SAIDA = ROOT/'artifacts'/('homologacao-postgresql' if args.postgresql else 'homologacao-funcional')
+    from scripts.banco_homologacao import ambiente_temporario
     from playwright.sync_api import sync_playwright, expect
+    concluido, dados = False, None
     resultados, capturas, erros_js = [], [], []
     SAIDA.mkdir(parents=True, exist_ok=True)
-    commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    commit = os.environ.get('NEXALTRI_VALIDACAO_COMMIT')
+    if not commit:
+        try:
+            commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True, stderr=subprocess.DEVNULL).strip()
+        except (OSError, subprocess.CalledProcessError):
+            commit = None
+    if commit and not re.fullmatch(r'[0-9a-f]{40}', commit):
+        commit = None
 
     @contextmanager
     def etapa(codigo, nome):
@@ -89,12 +89,11 @@ def main():
         capturas.append({'arquivo': nome+'.png', 'sha256': hashlib.sha256(dados).hexdigest()})
 
     try:
-        with TemporaryDirectory(prefix='nexaltri-homologacao-') as temp:
+        with TemporaryDirectory(prefix='nexaltri-homologacao-') as temp, ambiente_temporario(Path(temp), args.postgresql) as dados:
             tmp = Path(temp)
-            banco, midia = tmp/'origem.sqlite3', tmp/'media'
-            os.environ['DJANGO_SETTINGS_MODULE'] = 'core.settings'
+            banco, midia = dados.origem, dados.midia
+            ler, retrato = dados.ler, dados.retrato
             from django.conf import settings
-            settings.DATABASES = {'default': {'ENGINE': 'django.db.backends.sqlite3', 'NAME': banco}}
             settings.MEDIA_ROOT = midia
             settings.SECRET_KEY = secrets.token_urlsafe(64)
             settings.ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'testserver']
@@ -109,7 +108,7 @@ def main():
             from django.db import connections
             from django.test import override_settings
             from django.urls import reverse
-            from helpdesk.backups import criar_backup, restaurar_backup, digest
+            from helpdesk.backups import digest
             from helpdesk.models import Equipe, IntegranteEquipe, RegraEncaminhamento
             from PIL import Image
             call_command('migrate', interactive=False, verbosity=0)
@@ -253,7 +252,7 @@ def main():
                         tecnico.locator('#id_nota-anexo').set_input_files(arquivo_evidencia)
                         tecnico.get_by_role('button', name='Salvar nota interna', exact=True).click()
                         expect(tecnico.get_by_text(PRIVADO, exact=True)).to_be_visible()
-                        nota_id = ler(banco, 'SELECT id FROM helpdesk_comentario WHERE interna=1')[0]['id']
+                        nota_id = ler(banco, 'SELECT id FROM helpdesk_comentario WHERE interna')[0]['id']
                         privado_url = url+f'comentario/{nota_id}/anexo/'
                         cliente.reload(); expect(cliente.get_by_text(PRIVADO, exact=True)).to_have_count(0)
                         assert cliente_ctx.request.get(base+privado_url).status == 404
@@ -348,12 +347,10 @@ def main():
 
             with etapa('HF-14', 'Backup e restauração isolada preservam todas as tabelas e arquivos privados'):
                 esperado = retrato(banco)
-                hash_origem = digest(banco)
-                criar_backup(banco, midia, tmp/'backup')
-                restaurar_backup(tmp/'backup', tmp/'restaurado')
-                restaurado, media_restaurada = tmp/'restaurado/db.sqlite3', tmp/'restaurado/media'
+                hash_origem = dados.assinatura(banco)
+                restaurado, media_restaurada = dados.recuperar(tmp)
                 assert retrato(restaurado) == esperado
-                assert digest(banco) == hash_origem
+                assert dados.assinatura(banco) == hash_origem
                 arquivos = {p.relative_to(midia).as_posix(): digest(p) for p in midia.rglob('*') if p.is_file()}
                 assert arquivos == {p.relative_to(media_restaurada).as_posix(): digest(p) for p in media_restaurada.rglob('*') if p.is_file()}
 
@@ -384,8 +381,12 @@ def main():
                         assert retrato(banco) == esperado, 'A navegação restaurada não deve escrever na origem'
                 finally:
                     browser.close()
+        assert len(resultados) == 15 and all(r['resultado'] == 'aprovado' for r in resultados)
+        concluido = True
     finally:
-        relatorio = {'versao': (ROOT/'VERSION').read_text().strip(), 'commit': commit,
+        relatorio = {'status': 'aprovado' if concluido else 'falhou',
+            'ambiente': dados.informacoes if dados is not None else {'backend': 'postgresql' if args.postgresql else 'sqlite'},
+            'versao': (ROOT/'VERSION').read_text().strip(), 'commit': commit,
             'executado_em': datetime.now(ZoneInfo('America/Sao_Paulo')).isoformat(),
             'dados': 'Fictícios, com banco, uploads e backup temporários próprios.',
             'resultados': resultados, 'capturas': capturas,

@@ -1,0 +1,44 @@
+# Homologação no Chromium com PostgreSQL
+
+O roteiro compartilhado de [15 cenários funcionais](homologacao-funcional.md#cobertura-do-roteiro) também pode executar com PostgreSQL: abertura, anexos, acesso, atendimento, notas internas, espera, transferência, dois ciclos, indicadores, CSV, Excel, auditoria, backup e navegação na cópia recuperada.
+
+A [CI foi aprovada no PR #72](relatorios/homologacao-postgresql-2026-12-01.md): 15 cenários, dois bancos temporários criados/removidos e ambos os Excel sem erros Open XML. A integração e a execução no Windows do operador permanecem pendentes neste registro.
+
+## Executar no Windows
+
+Após integrar a entrega à `main`, com Git e Docker Desktop abertos, na pasta do clone, execute um comando por vez e pare se houver erro:
+
+```powershell
+git pull --ff-only
+powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar-postgres-teste.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar-postgres-teste.ps1 -HomologarNavegador
+```
+
+O primeiro build da imagem opcional instala Playwright 1.62.0, Chromium e suas bibliotecas; pode levar alguns minutos. Não exige instalar Python ou navegador no Windows. O build normal do portal continua sem essas ferramentas. É necessário acesso aos repositórios de dependências, ao download oficial do Chromium e aos recursos CDN usados nas páginas, com TLS validado.
+
+O comando usa o serviço `navegador`, perfil Compose `homologacao`. Aguarde concluir uma execução antes de iniciar outra; o inicializador recusa substituir um contêiner de homologação em execução. Não execute outros comandos de validação simultaneamente.
+
+## Isolamento e recuperação
+
+- Exige o perfil `core.settings_postgres_test` e a configuração dos bancos de testes esperada pelo projeto.
+- Cria um banco `nexaltri_browser_<UUID>` para o roteiro e outro `nexaltri_restore_browser_<UUID>` para a recuperação. Não utiliza o conteúdo de `nexaltri_test` nem de `test_nexaltri_test`.
+- Usuários, chamados, senha, anexos e uploads são fictícios e temporários. O serviço não publica portas nem monta o volume privado do portal. O servidor do roteiro escuta somente no loopback do próprio contêiner.
+- Após encerrar os escritores, usa os helpers reais de `pg_dump`/`pg_restore`. Compara inventário de tabelas, sequências e hashes dos arquivos; depois abre nova instância na cópia recuperada e repete a navegação de conferência.
+- Ao sair, inclusive em falhas normais, tenta remover somente os bancos cuja criação foi confirmada por essa execução. Uma colisão com nome existente não autoriza sua exclusão. Aprovação exige também a limpeza bem-sucedida.
+
+Encerramento forçado do contêiner ou indisponibilidade do servidor pode impedir a limpeza. Nessa situação, examine os logs e os bancos temporários antes de remover qualquer item; nunca exclua os bancos compartilhados ou volumes para tentar obter um resultado aprovado.
+
+## Evidências
+
+O inicializador copia as evidências para uma pasta nova em `artifacts/homologacao-postgresql/AAAAmmdd-HHMMSS-mmm/`, sem reutilizar o resultado de uma execução anterior:
+
+- `resultados.json`: status, backend, versão/revisão quando disponível, 15 resultados, hashes das capturas e contagens de bancos criados/removidos.
+- Capturas PNG e downloads de CSV e dois Excel, incluindo a exportação da cópia recuperada.
+
+Falhas podem produzir evidência parcial; confira o status geral e o código de saída. O diretório é ignorado pelo Git. Dumps, mídia privada e credenciais não são copiados como evidência.
+
+Na CI, o workflow [PostgreSQL](../.github/workflows/postgres-test.yml) executa a suíte Django completa e o serviço opcional. Confere 15 cenários aprovados e dois bancos criados/removidos, valida os dois Excel com Open XML SDK e publica `nexaltri-navegador-postgresql` por 14 dias. O parser PowerShell também confere a sintaxe do inicializador; a execução real no Docker Desktop depende da máquina do operador.
+
+## Limites
+
+A navegação automatizada usa cinco perfis fictícios e o servidor WSGI de testes. Não mede carga nem homologa HTTPS, OAuth real, SMTP externo, alertas contínuos, agendamento/retenção, transferência externa de backup ou infraestrutura de produção. A validação desses itens continua no [plano de evolução](progresso.md). A versão funcional permanece 1.17.3.

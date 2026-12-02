@@ -101,7 +101,11 @@ O runner só aceita `core.settings_postgres_test`, origem `nexaltri_test` e banc
 
 O JSON é copiado para `artifacts/postgresql-completo/relatorio.json`, inclusive quando os testes retornam falha e produziram relatório. Registra versão, revisão do clone quando disponível, tempo, contagens e identificação de falhas/erros/ignorados. Não inclui mensagens de exceção, tracebacks, conexão ou dados de fixtures. Uma execução nova não reutiliza o status aprovado de uma tentativa antiga.
 
-Essa entrega amplia a regressão automatizada com PostgreSQL. O roteiro Chromium existente ainda usa SQLite, e OAuth/SMTP reais, carga, cópia externa e operação da instalação continuam validações separadas. Consulte [progresso](progresso.md).
+Essa entrega amplia a regressão automatizada com PostgreSQL. O [roteiro Chromium também pode usar PostgreSQL](homologacao-postgresql.md) com `-HomologarNavegador`. OAuth/SMTP reais, carga, cópia externa e operação da instalação continuam validações separadas. Consulte [progresso](progresso.md).
+
+## Navegador com PostgreSQL
+
+Com o ambiente iniciado, execute `powershell -NoProfile -ExecutionPolicy Bypass -File .\iniciar-postgres-teste.ps1 -HomologarNavegador`. O serviço opcional executa 15 cenários em bancos próprios e navega na cópia recuperada. Consulte [pré-requisitos, isolamento, evidências e limites](homologacao-postgresql.md).
 
 ## O que fica separado
 
@@ -119,7 +123,7 @@ Os perfis SQLite existentes não passam a usar PostgreSQL com esta preparação.
 
 ## Validação no GitHub
 
-O workflow **Ambiente PostgreSQL de testes** constrói o mesmo Compose, aguarda banco e portal, confere as migrações e executa toda a suíte Django uma vez. Os ensaios de migração e backup fazem parte dessa execução e mantêm seus relatórios próprios, sem repetir os três grupos separadamente. O resumo da regressão é publicado como `nexaltri-regressao-postgresql`, com retenção de 14 dias. A CI normal continua validando o produto atual. O workflow de PostgreSQL só remove os volumes efêmeros criados pelo seu próprio job; o inicializador Windows não remove volumes.
+O workflow **Ambiente PostgreSQL de testes** constrói o mesmo Compose, aguarda banco e portal, confere as migrações e executa toda a suíte Django uma vez. Os ensaios de migração e backup fazem parte dessa execução e mantêm seus relatórios próprios, sem repetir os três grupos separadamente. O resumo da regressão é publicado como `nexaltri-regressao-postgresql`, com retenção de 14 dias. O mesmo workflow também executa os 15 cenários Chromium com PostgreSQL e valida os dois downloads Excel com Open XML SDK; publica as evidências como `nexaltri-navegador-postgresql`. A CI normal continua validando o produto atual com SQLite. O workflow de PostgreSQL só remove os volumes efêmeros criados pelo seu próprio job; o inicializador Windows não remove volumes.
 
 Antes do build, a CI converte deliberadamente o script de início para CRLF, como pode ocorrer no clone Windows. Confere a normalização para LF dentro da imagem e executa as suítes nesse ambiente iniciado; assim o teste cobre a inicialização real após essa conversão.
 
@@ -129,7 +133,7 @@ O parser PowerShell verifica a sintaxe do inicializador na CI. A instalação re
 
 O ambiente, o ensaio fictício e a [recuperação automatizada com arquivos](backup-postgresql.md) estão integrados. A suíte de backup também foi aprovada no Docker Desktop do operador. Consulte as evidências no [progresso](progresso.md).
 
-Permanecem como próximas etapas a ampliação da homologação funcional PostgreSQL, a conferência de recuperação externa/configuração operacional e, depois, a janela de troca da instalação escolhida. O ensaio não importa a base já digitada pelo operador.
+Permanecem como próximas etapas a execução do novo roteiro funcional PostgreSQL na máquina do operador, a conferência de recuperação externa/configuração operacional e, depois, a janela de troca da instalação escolhida. O ensaio não importa a base já digitada pelo operador.
 
 ## Ensaio de migração com dados fictícios
 

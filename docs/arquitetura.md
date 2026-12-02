@@ -60,6 +60,6 @@ SQL direto, operações em lote e gravações que evitem os serviços podem não
 
 Código e estáticos versionados são separados do banco, uploads e configuração local. SQLite fica em arquivo; PostgreSQL de testes usa volume do Compose. Fotos e anexos ficam em `MEDIA_ROOT` privado e são servidos pelas views autorizadas, sem publicação direta de `/media/`.
 
-O portal local SQLite pode ser supervisionado junto do comando de alertas por `scripts/iniciar_local.py`. No Compose HTTPS, `app`, `alertas_sla` e `proxy` são serviços separados. No Compose PostgreSQL atual existem apenas `app` e `banco`; o servidor é `runserver`, destinado a testes.
+O portal local SQLite pode ser supervisionado junto do comando de alertas por `scripts/iniciar_local.py`. No Compose HTTPS, `app`, `alertas_sla` e `proxy` são serviços separados. O Compose PostgreSQL inicia `app` e `banco`; o servidor é `runserver`, destinado a testes. O serviço opcional `navegador`, perfil `homologacao`, usa a imagem Chromium para o roteiro funcional em bancos próprios, sem publicar portas ou montar os uploads do portal.
 
 Não há troca automática de SQLite para PostgreSQL. Os ensaios geram dados fictícios próprios e não importam a base existente do operador. [Estado da evolução](progresso.md).
