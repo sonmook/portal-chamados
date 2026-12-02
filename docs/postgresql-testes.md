@@ -133,7 +133,7 @@ O parser PowerShell verifica a sintaxe do inicializador na CI. A instalação re
 
 O ambiente, o ensaio fictício e a [recuperação automatizada com arquivos](backup-postgresql.md) estão integrados. A suíte de backup também foi aprovada no Docker Desktop do operador. Consulte as evidências no [progresso](progresso.md).
 
-O [roteiro funcional PostgreSQL foi aprovado no Windows do operador](relatorios/homologacao-postgresql-windows-2026-12-02.md). Permanecem como próximas etapas a definição da instalação do piloto, a conferência de recuperação externa/configuração operacional e, depois, a janela de troca da instalação escolhida. O ensaio não importa a base já digitada pelo operador.
+O [roteiro funcional PostgreSQL foi aprovado no Windows do operador](relatorios/homologacao-postgresql-windows-2026-12-02.md). Em 02/12/2026, o operador confirmou que continuará testando sozinho no próprio computador. A próxima evolução funcional local é o [fechamento estruturado](planejamento-fechamento-estruturado.md), ainda planejado. A entrada de outros testadores, a instalação operacional, a recuperação externa e uma eventual janela de troca serão preparadas em uma etapa futura. O ensaio não importa a base já digitada pelo operador.
 
 ## Ensaio de migração com dados fictícios
 

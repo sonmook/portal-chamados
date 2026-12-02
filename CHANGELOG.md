@@ -1,5 +1,11 @@
 # Histórico de atualizações
 
+## Planejamento — testes individuais locais (02/12/2026)
+
+- Operador confirmou testes somente no próprio Windows por enquanto; entrada de outras pessoas será planejada posteriormente. Mantido o ambiente Docker/PostgreSQL existente, acesso loopback e dados fictícios.
+- Base local já validada permite prosseguir para a próxima entrega funcional: fechamento estruturado por ciclo. Plano documenta sintoma, categoria, diagnóstico e solução, histórico, acesso, concorrência, indicadores e recuperação; implementação e versão v1.18.0 permanecem propostas.
+- README, progresso e índice/guia atualizados. Preparação operacional e acesso de outros testadores permanecem como etapas futuras. Revisão somente documental, sem alterações de código, banco, rede ou versão funcional.
+
 ## Preparação PostgreSQL — Chromium aprovado no Windows (02/12/2026)
 
 - Operador confirmou `-HomologarNavegador` no Docker Desktop: HF-01 a HF-15 aprovados, incluindo backup/restauração e navegação na aplicação recuperada; contêiner encerrado com código 0 e evidências copiadas para pasta local nova.
