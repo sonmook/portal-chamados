@@ -27,13 +27,17 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
 | Próximas funcionalidades | Fechamento estruturado, inventário, problemas e mudanças, conforme [planejamento](docs/progresso.md) |
 
-O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O fluxo Chromium com PostgreSQL foi aprovado na CI e no Windows/Docker Desktop do operador. A preparação operacional continua em andamento, conforme o [progresso](docs/progresso.md).
+O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O fluxo Chromium com PostgreSQL foi aprovado na CI e no Windows/Docker Desktop do operador. O uso atual é individual e local, com dados fictícios. A próxima evolução funcional é o [fechamento estruturado](docs/planejamento-fechamento-estruturado.md); a abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
 
+### 02/12/2026 — Continuidade local e próxima entrega funcional
+
+O operador confirmou testes somente no próprio computador por enquanto. O ambiente continua em `http://127.0.0.1:8001/`, com Docker/PostgreSQL e dados fictícios. O próximo escopo funcional planejado é o fechamento estruturado: sintoma, categoria de fechamento, diagnóstico e solução preservados por ciclo, com histórico, permissões, indicadores e recuperação. [Plano e critérios de aceite](docs/planejamento-fechamento-estruturado.md). Hospedagem e entrada de outros testadores ficam para uma etapa futura; a funcionalidade ainda não está implementada.
+
 ### 02/12/2026 — Chromium com PostgreSQL aprovado no Windows
 
-O operador executou `-HomologarNavegador` no Docker Desktop e aprovou **os 15 cenários**, incluindo backup, recuperação e navegação na cópia restaurada. O contêiner terminou com **código 0**, e o inicializador confirmou a cópia para `artifacts/homologacao-postgresql/20261202-103248-159/`. O PR #72 está integrado à `main`. Os avisos de acesso negado são esperados nos testes de permissões. [Evidência local e limites](docs/relatorios/homologacao-postgresql-windows-2026-12-02.md). A próxima etapa é preparar a instalação do piloto e conferir recuperação externa/configuração operacional.
+O operador executou `-HomologarNavegador` no Docker Desktop e aprovou **os 15 cenários**, incluindo backup, recuperação e navegação na cópia restaurada. O contêiner terminou com **código 0**, e o inicializador confirmou a cópia para `artifacts/homologacao-postgresql/20261202-103248-159/`. O PR #72 está integrado à `main`. Os avisos de acesso negado são esperados nos testes de permissões. [Evidência local e limites](docs/relatorios/homologacao-postgresql-windows-2026-12-02.md). A confirmação posterior de uso individual/local e a próxima entrega estão no [planejamento](docs/progresso.md#próxima-etapa).
 
 ### 01/12/2026 — Homologação funcional no Chromium com PostgreSQL
 

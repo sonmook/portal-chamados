@@ -32,6 +32,7 @@
 | --- | --- |
 | [Arquitetura](arquitetura.md) | Componentes, módulos, dados e contratos de integração |
 | [Contribuição](../CONTRIBUTING.md) | Branches, PRs, validação e documentação |
+| [Fechamento estruturado — planejamento](planejamento-fechamento-estruturado.md) | Próxima entrega local proposta, regras e critérios de aceite; ainda sem implementação |
 | [Validação de atualizações](validacao-atualizacoes.md) | Comando único e checks no GitHub |
 | [Homologação funcional](homologacao-funcional.md) | Roteiro Chromium compartilhado, cobertura e evidências históricas SQLite |
 | [Chromium com PostgreSQL](homologacao-postgresql.md) | Execução Docker no Windows, bancos temporários e navegação após recuperação |
