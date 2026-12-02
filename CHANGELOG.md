@@ -6,7 +6,7 @@
 - Histórico de movimentações com motivo, autor e valores anteriores/posteriores. Versões e transações protegem alterações simultâneas. Baixa e inativação preservam referências.
 - TI consulta somente ativos das próprias equipes ativas; movimentação revoga acesso da equipe anterior. Responsabilidade de uso não concede acesso interno.
 - Vínculo opcional ao chamado com histórico e snapshot por ciclo; troca e reabertura preservam resultados anteriores. Sem alteração do prazo ou da conversa.
-- Migração 0031 preserva chamados/ciclos antigos sem inferir equipamentos. Modelos incluídos nos dados fictícios de migração/recuperação; 6 cenários de inventário ampliam o roteiro Chromium para 21 cenários. Guia, notas e índices atualizados. Entrega em validação.
+- Migração 0031 preserva chamados/ciclos antigos sem inferir equipamentos. Modelos incluídos nos dados fictícios de migração/recuperação; 6 cenários de inventário ampliam o roteiro Chromium para 21 cenários. Guia, notas, índices, relatório e capturas atualizados no PR #77. Primeira revisão: 649 testes PostgreSQL sem ignorados, 21 cenários Chromium por backend e Excel sem erros Open XML. Revisão acrescenta proteção/teste do painel Django (650 testes totais) e tabela legível com rolagem no celular; checks finais identificados no PR.
 
 ## v1.18.0 — Fechamento estruturado por ciclo
 

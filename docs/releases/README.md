@@ -6,7 +6,7 @@ A versão do código é **1.19.0**, definida em [VERSION](../../VERSION). As pre
 
 | Versão | Principais atualizações |
 | --- | --- |
-| [v1.19.0](v1.19.0.md) | Inventário de ativos, movimentações e vínculos preservados por ciclo; entrega em validação. |
+| [v1.19.0](v1.19.0.md) | Inventário de ativos, movimentações e vínculos preservados por ciclo; CI, evidências e integração no PR #77. |
 | [v1.18.0](v1.18.0.md) | Fechamento estruturado por ciclo, catálogo com nomes históricos e exportações técnicas; consulte a publicação em Releases. |
 | [v1.17.3](v1.17.3.md) | Identifica o responsável e orienta a resposta conforme o perfil, corrigindo o aviso de bloqueio na tela do chamado. |
 | [v1.17.2](v1.17.2.md) | Libera recursos SQLite nos backups, trata privilégio de symlink nos testes e executa a suíte completa no Windows. |

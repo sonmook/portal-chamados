@@ -21,7 +21,7 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 
 | Área | Situação |
 | --- | --- |
-| Produto | Código v1.19.0 com inventário em validação; v1.18.0 publicada e validada no Windows |
+| Produto | Código v1.19.0 com inventário no [PR #77](https://github.com/sonmook/portal-chamados/pull/77), CI e revisão antes da integração; v1.18.0 publicada e validada no Windows |
 | Desenvolvimento local | SQLite, perfil `core.settings`, porta 8000 |
 | PostgreSQL | Ambiente isolado de testes na porta 8001; banco, migração fictícia e recuperação automatizada validados |
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
@@ -33,7 +33,7 @@ O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL 
 
 ### v1.19.0 — Inventário de ativos
 
-Cadastro de equipamentos, locais e responsáveis, histórico de movimentações, consulta por equipe e vínculo aos chamados com referência preservada por ciclo. Busca, filtros e CSV administrativo. [Guia](docs/inventario-ativos.md) · [Notas e atualização](docs/releases/v1.19.0.md). Entrega em validação; publicação após integração.
+Cadastro de equipamentos, locais e responsáveis, histórico de movimentações, consulta por equipe e vínculo aos chamados com referência preservada por ciclo. Busca, filtros e CSV administrativo. [Guia](docs/inventario-ativos.md) · [Notas e atualização](docs/releases/v1.19.0.md). [Evidências de validação](docs/relatorios/v1.19.0-2026-12-02.md) e [capturas reais](docs/imagens/v1.19.0/README.md). Publicação após integração; atualização no seu Windows será confirmada separadamente.
 
 ### v1.18.0 — Fechamento estruturado por ciclo
 

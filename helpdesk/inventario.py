@@ -19,7 +19,7 @@ from .audit import registrar
 from .ativos import (CAMPOS, ROTULOS, ConflitoInventario, ativos_acessiveis, candidatos_ao_vinculo,
     pode_vincular_ativo, salvar_ativo, alterar_vinculo, exigir_admin, nome_usuario)
 from .indicadores import celula_csv
-from .models import Ativo, LocalAtivo, Equipe, Chamado, HistoricoAtivoChamado, normalizar_inventario
+from .models import Ativo, LocalAtivo, Equipe, HistoricoAtivoChamado, normalizar_inventario
 
 
 class UsuarioAtivoChoice(forms.ModelChoiceField):
@@ -129,9 +129,11 @@ def exigir_ti(usuario):
 def listar(request):
     exigir_ti(request.user)
     form, ativos = selecionar_ativos(request.user, request.GET)
+    parametros = request.GET.copy()
+    parametros.pop('page', None)
     return render(request, 'helpdesk/inventario/lista.html', {'form': form,
         'page_obj': Paginator(ativos, 25).get_page(request.GET.get('page')),
-        'filtros': request.GET.urlencode(), 'total': ativos.count()}, status=200 if form.is_valid() else 400)
+        'filtros': parametros.urlencode(), 'total': ativos.count()}, status=200 if form.is_valid() else 400)
 
 
 @login_required

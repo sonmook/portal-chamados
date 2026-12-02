@@ -44,3 +44,5 @@ A migração **0031_inventario_ativos** acrescenta quatro tabelas e referências
 Os novos modelos participam do ensaio fictício SQLite → PostgreSQL, backup e restauração. O roteiro Chromium acrescenta IN-01 a IN-06 aos 15 cenários do atendimento: cadastro, vínculo, movimentação/revogação, troca entre ciclos/baixa, CSV/locais e navegação/edição isolada na cópia recuperada. [Executar no PostgreSQL](homologacao-postgresql.md).
 
 Esta entrega é um inventário manual. Descoberta automática, agentes, importação em massa, dependências de CMDB, depreciação financeira e manutenção preventiva ficam para evoluções próprias. Problemas/PRBs e mudanças continuam planejados.
+
+[Capturas reais](imagens/v1.19.0/README.md) · [Evidências de validação](relatorios/v1.19.0-2026-12-02.md) · [PR #77](https://github.com/sonmook/portal-chamados/pull/77). A instalação do operador deve ser atualizada e confirmada após o merge.

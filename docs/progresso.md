@@ -2,7 +2,7 @@
 
 **Atualizado em:** 02/12/2026
 
-**Versão do código:** 1.19.0, inventário em validação na branch `feat/inventario-ativos`. A v1.18.0 está integrada no [PR #75](https://github.com/sonmook/portal-chamados/pull/75), [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.18.0) e com validações automatizadas confirmadas no Windows do operador. [Evidências de CI e execução local](relatorios/v1.18.0-2026-12-02.md).
+**Versão do código:** 1.19.0, inventário no [PR #77](https://github.com/sonmook/portal-chamados/pull/77), com implementação, evidências e refinamentos para revisão. A v1.18.0 está integrada no [PR #75](https://github.com/sonmook/portal-chamados/pull/75), [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.18.0) e com validações automatizadas confirmadas no Windows do operador. [Evidências de CI e execução local](relatorios/v1.18.0-2026-12-02.md).
 
 **Entregas PostgreSQL integradas:** [PR #65](https://github.com/sonmook/portal-chamados/pull/65), [PR #67](https://github.com/sonmook/portal-chamados/pull/67), [PR #68](https://github.com/sonmook/portal-chamados/pull/68), [PR #70](https://github.com/sonmook/portal-chamados/pull/70), [PR #72](https://github.com/sonmook/portal-chamados/pull/72) e [PR #75](https://github.com/sonmook/portal-chamados/pull/75).
 
@@ -30,7 +30,7 @@
 | Uso individual no próprio computador | Confirmado pelo operador em 02/12/2026 | Docker Desktop/PostgreSQL em `http://127.0.0.1:8001/`; dados fictícios e testes locais |
 | Operação PostgreSQL, acesso de outros testadores e recuperação externa | Planejados para etapa futura | Definir a instalação e o acesso, conferir cópia externa/recuperação e documentar a operação antes da adoção operacional |
 | v1.18.0 — fechamento estruturado | Integrado no [PR #75](https://github.com/sonmook/portal-chamados/pull/75), publicado e validado na CI e no Windows do operador | Windows: 617 testes sem ignorados e 15 cenários Chromium, código 0 e evidências copiadas. Excel/Open XML permanece validação da CI; [registro](relatorios/v1.18.0-2026-12-02.md) |
-| v1.19.0 — inventário | Implementado em branch; validação em andamento | [Guia](inventario-ativos.md): ativos, locais, responsáveis, movimentações, permissões e snapshots por ciclo |
+| v1.19.0 — inventário | Implementado no [PR #77](https://github.com/sonmook/portal-chamados/pull/77); integrar após checks finais | [Guia](inventario-ativos.md) · [Evidências](relatorios/v1.19.0-2026-12-02.md): primeira CI com 649 testes PG sem ignorados e 21 cenários por backend; teste adicional eleva a suíte final a 650 |
 | v1.20.0 — problemas / PRBs | Planejado | Chamados relacionados, investigação, contorno, causa e validação |
 | v1.21.0 — mudanças | Planejado | Plano, risco, aprovação por revisão, execução, validação e reversão |
 
