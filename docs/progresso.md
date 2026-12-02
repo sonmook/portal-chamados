@@ -2,9 +2,9 @@
 
 **Atualizado em:** 02/12/2026
 
-**Versão do código:** 1.18.0, validada na CI do [PR #75](https://github.com/sonmook/portal-chamados/pull/75). Integração, publicação e atualização da instalação do operador são estados acompanhados separadamente.
+**Versão do código:** 1.18.0, integrada no [PR #75](https://github.com/sonmook/portal-chamados/pull/75), [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.18.0) e com validações automatizadas confirmadas no Windows do operador. [Evidências de CI e execução local](relatorios/v1.18.0-2026-12-02.md).
 
-**Entregas PostgreSQL integradas:** [PR #65](https://github.com/sonmook/portal-chamados/pull/65), [PR #67](https://github.com/sonmook/portal-chamados/pull/67), [PR #68](https://github.com/sonmook/portal-chamados/pull/68), [PR #70](https://github.com/sonmook/portal-chamados/pull/70) e [PR #72](https://github.com/sonmook/portal-chamados/pull/72).
+**Entregas PostgreSQL integradas:** [PR #65](https://github.com/sonmook/portal-chamados/pull/65), [PR #67](https://github.com/sonmook/portal-chamados/pull/67), [PR #68](https://github.com/sonmook/portal-chamados/pull/68), [PR #70](https://github.com/sonmook/portal-chamados/pull/70), [PR #72](https://github.com/sonmook/portal-chamados/pull/72) e [PR #75](https://github.com/sonmook/portal-chamados/pull/75).
 
 **Revisão local informada na correção do clone:** [`31a7318`](https://github.com/sonmook/portal-chamados/commit/31a7318565f8e24530fed97a7a9033293ccfda43).
 
@@ -21,7 +21,7 @@
 | Etapa | Situação em 02/12/2026 | Evidência ou critério de conclusão |
 | --- | --- | --- |
 | Organização profissional da documentação | Validada e integrada à main no PR #69 | README, índices, guias e modelo de PR; [relatório da revisão](relatorios/revisao-documentacao-2026-12-01.md) |
-| Regressão Django inteira com PostgreSQL | Integrada no [PR #70](https://github.com/sonmook/portal-chamados/pull/70), validada na CI e no Windows do operador | 588 testes, nenhum ignorado; execução local em 113,357 s com limpeza e cópia do relatório confirmadas; [evidência](relatorios/regressao-postgresql-2026-12-01.md) |
+| Regressão Django inteira com PostgreSQL | Integrada no PR #70 e ampliada na v1.18.0; validada na CI e no Windows do operador | Windows v1.18.0: 617 testes em 105,126 s, nenhum ignorado, limpeza e cópia do relatório confirmadas; [evidência atual](relatorios/v1.18.0-2026-12-02.md). A execução anterior de 588 testes permanece no histórico |
 | Ambiente PostgreSQL local | Validado e integrado à main | Compose, perfil próprio, porta 8001, dados isolados e inicializador PowerShell; CI aprovada |
 | Execução do ambiente no Windows do operador | Inicialização corrigida e confirmada | Saída inicial: 35 testes, `OK`; após clone/atualização, PostgreSQL e aplicação Healthy no Docker Desktop |
 | Ensaio SQLite → PostgreSQL com origem fictícia | Validado e integrado à main | 223 registros e 4 arquivos comparados; 4 testes do ensaio aprovados na CI |
@@ -29,7 +29,7 @@
 | Chromium com PostgreSQL e cópia recuperada | Integrado no [PR #72](https://github.com/sonmook/portal-chamados/pull/72); validado na CI e no Windows do operador | Windows: 15 cenários aprovados, código 0 e cópia das evidências confirmada; [registro local](relatorios/homologacao-postgresql-windows-2026-12-02.md). CI: limpeza de dois bancos e dois Excel com zero erros Open XML |
 | Uso individual no próprio computador | Confirmado pelo operador em 02/12/2026 | Docker Desktop/PostgreSQL em `http://127.0.0.1:8001/`; dados fictícios e testes locais |
 | Operação PostgreSQL, acesso de outros testadores e recuperação externa | Planejados para etapa futura | Definir a instalação e o acesso, conferir cópia externa/recuperação e documentar a operação antes da adoção operacional |
-| v1.18.0 — fechamento estruturado | Implementado e validado na CI do [PR #75](https://github.com/sonmook/portal-chamados/pull/75); integração/instalação local pendentes | 617 testes PostgreSQL sem ignorados, 15 cenários Chromium por backend, recuperação e Excel aprovados; [evidências](relatorios/v1.18.0-2026-12-02.md) |
+| v1.18.0 — fechamento estruturado | Integrado no [PR #75](https://github.com/sonmook/portal-chamados/pull/75), publicado e validado na CI e no Windows do operador | Windows: 617 testes sem ignorados e 15 cenários Chromium, código 0 e evidências copiadas. Excel/Open XML permanece validação da CI; [registro](relatorios/v1.18.0-2026-12-02.md) |
 | v1.19.0 — inventário | Planejado | Ativos, locais, responsáveis e histórico de chamados |
 | v1.20.0 — problemas / PRBs | Planejado | Chamados relacionados, investigação, contorno, causa e validação |
 | v1.21.0 — mudanças | Planejado | Plano, risco, aprovação por revisão, execução, validação e reversão |
@@ -63,14 +63,15 @@ O PR #72 acrescentou o roteiro Chromium com PostgreSQL, bancos temporários pró
 | CI — regressão Django inteira no PostgreSQL | Aprovada: 588 testes, nenhum ignorado | [Execução 46754098597](https://github.com/sonmook/portal-chamados/actions/runs/46754098597) |
 | CI — Chromium com PostgreSQL e regressão ampliada | Aprovada: 15 cenários, dois bancos temporários removidos, dois Excel com zero erros; 593 testes Django sem ignorados | [Execução 46786186152](https://github.com/sonmook/portal-chamados/actions/runs/46786186152) · [Relatório](relatorios/homologacao-postgresql-2026-12-01.md) |
 | Operador no Windows — Chromium com PostgreSQL | Aprovado: 15 cenários, código 0 e cópia das evidências confirmada | [Saída compartilhada em 02/12/2026](relatorios/homologacao-postgresql-windows-2026-12-02.md); JSON/capturas/downloads locais não inspecionados separadamente |
-| CI — v1.18.0, fechamento estruturado | Aprovada: 617 testes PostgreSQL, 15 cenários por backend, recuperação e Excel | [Relatório e capturas](relatorios/v1.18.0-2026-12-02.md); atualização desta versão no Windows do operador ainda pendente |
+| CI — v1.18.0, fechamento estruturado | Aprovada: 617 testes PostgreSQL, 15 cenários por backend, recuperação e Excel | [Relatório e capturas](relatorios/v1.18.0-2026-12-02.md) |
+| Operador no Windows — v1.18.0 | Aprovada: 617 testes em 105,126 s, nenhum ignorado; 15 cenários Chromium e código 0 | [Saídas compartilhadas em 02/12/2026](relatorios/v1.18.0-2026-12-02.md); limpeza/cópias confirmadas, JSONs/arquivos locais não inspecionados separadamente |
 | Operador no Windows — regressão inteira | Aprovada: 588 testes em 113,357 s, nenhum ignorado | Saída fornecida pelo operador; banco temporário removido e relatório copiado; JSON local não anexado nem inspecionado separadamente |
 
 Os relatórios permanentes de [migração fictícia](relatorios/ensaio-postgresql-2026-12-01.md) e [recuperação PostgreSQL](relatorios/recuperacao-postgresql-2026-12-01.md) reúnem o escopo e as evidências. O guia [PostgreSQL de testes](postgresql-testes.md) descreve a execução e os limites. O workflow publica os JSONs como artefatos temporários, com retenção de 14 dias.
 
 ## Próxima etapa
 
-Integrar o [PR #75](https://github.com/sonmook/portal-chamados/pull/75), acompanhar a publicação da v1.18.0 e atualizar o ambiente local com a migração 0030. Confirmar `-ValidarCompleto` e `-HomologarNavegador` na instalação do operador antes de marcar essa atualização local como implantada. O [guia](fechamento-estruturado.md) descreve os campos e regras, e as [evidências](relatorios/v1.18.0-2026-12-02.md) registram a CI. Depois, seguir para o planejamento do inventário.
+Planejar o inventário de ativos proposto para a v1.19.0: equipamentos, locais, responsáveis, histórico e vínculo com chamados. O fechamento estruturado v1.18.0 já foi integrado e publicado; a regressão completa e o fluxo Chromium foram confirmados no ambiente local do operador. O [guia](fechamento-estruturado.md) descreve as regras disponíveis, e as [evidências](relatorios/v1.18.0-2026-12-02.md) distinguem CI e saídas locais. Inventário permanece planejado, ainda sem implementação.
 
 Manter a regressão Django e o roteiro Chromium nos dois backends, com evidências de backup/recuperação e exportações. Quando outros testadores forem incluídos, definir rede ou hospedagem e preparar a instalação correspondente, com acesso HTTPS conforme o cenário, recuperação externa, agendamento e retenção. A aprovação dos testes locais não equivale à homologação operacional dessa futura instalação.
 

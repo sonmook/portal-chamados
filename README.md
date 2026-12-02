@@ -21,7 +21,7 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 
 | Área | Situação |
 | --- | --- |
-| Produto | Código v1.18.0; validação e integração no [PR #75](https://github.com/sonmook/portal-chamados/pull/75). Publicações no histórico de Releases |
+| Produto | [v1.18.0 publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.18.0); fechamento estruturado integrado e validações automatizadas aprovadas no Windows |
 | Desenvolvimento local | SQLite, perfil `core.settings`, porta 8000 |
 | PostgreSQL | Ambiente isolado de testes na porta 8001; banco, migração fictícia e recuperação automatizada validados |
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
@@ -33,7 +33,7 @@ O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL 
 
 ### v1.18.0 — Fechamento estruturado por ciclo
 
-Novas conclusões registram sintoma, categoria de fechamento e diagnóstico, com indicação de causa confirmada e solução pública. O histórico preserva os dados de cada ciclo; o catálogo permite renomear/desativar categorias sem mudar resultados anteriores. Indicadores, CSV e Excel incorporam os dados técnicos com acesso administrativo. [Guia](docs/fechamento-estruturado.md) · [Notas e atualização](docs/releases/v1.18.0.md). **Validado na CI no [PR #75](https://github.com/sonmook/portal-chamados/pull/75):** 617 testes PostgreSQL sem ignorados, 15 cenários Chromium em cada backend e Excel sem erros Open XML. [Evidências](docs/relatorios/v1.18.0-2026-12-02.md) · [Capturas v1.18.0](docs/imagens/v1.18.0/README.md). A instalação local da nova versão aguarda confirmação após integração.
+Novas conclusões registram sintoma, categoria de fechamento e diagnóstico, com indicação de causa confirmada e solução pública. O histórico preserva os dados de cada ciclo; o catálogo permite renomear/desativar categorias sem mudar resultados anteriores. Indicadores, CSV e Excel incorporam os dados técnicos com acesso administrativo. [Guia](docs/fechamento-estruturado.md) · [Notas e atualização](docs/releases/v1.18.0.md). **Validado na CI no [PR #75](https://github.com/sonmook/portal-chamados/pull/75):** 617 testes PostgreSQL sem ignorados, 15 cenários Chromium em cada backend e Excel sem erros Open XML. [Evidências](docs/relatorios/v1.18.0-2026-12-02.md) · [Capturas v1.18.0](docs/imagens/v1.18.0/README.md). **Windows do operador confirmado em 02/12/2026:** 617 testes em 105,126 s, nenhum ignorado; 15 cenários Chromium aprovados, código 0 e evidências copiadas para `artifacts/homologacao-postgresql/20261202-121633-511/`. O PR #75 está integrado e a [Release v1.18.0 está publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.18.0). [Registro local e limites](docs/relatorios/v1.18.0-2026-12-02.md).
 
 ### 02/12/2026 — Continuidade local e próxima entrega funcional
 
