@@ -584,3 +584,8 @@ class RespostaPronta(models.Model):
 
     def __str__(self):
         return self.nome
+
+
+# Mantém o módulo de investigação separado, com registro no mesmo app Django.
+from .models_problemas import (Problema, EventoProblema, NotaProblema,
+    VinculoProblemaChamado, VinculoProblemaAtivo, CicloProblema)  # noqa: E402,F401

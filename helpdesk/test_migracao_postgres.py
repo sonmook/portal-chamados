@@ -161,6 +161,8 @@ class MigracaoPostgresTests(TransactionTestCase):
         detalhe = reverse('detalhes_chamado', args=[refs['ativo']])
         resposta = cliente.get(detalhe)
         self.assertEqual(resposta.status_code, 200)
+        self.assertNotContains(resposta, 'ENSAIO-SINTOMA-PRB-PRIVADO')
+        self.assertEqual(cliente.get(reverse('detalhe_problema', args=[refs['problema']])).status_code, 404)
         self.assertNotContains(resposta, 'ENSAIO-NOTA-INTERNA-PRIVADA')
         anexo_interno = reverse('baixar_anexo_comentario', args=[refs['ativo'], refs['interno']])
         self.assertEqual(cliente.get(anexo_interno).status_code, 404)
@@ -188,15 +190,23 @@ class MigracaoPostgresTests(TransactionTestCase):
         self.assertEqual(PreferenciaListaChamados.objects.get(usuario=tecnico).ordem,
                          list(reversed(COLUNAS)))
         self.assertEqual(Chamado.objects.get(pk=refs['ativo']).data_criacao.microsecond, 123457)
+        from .models import Problema, CicloProblema
+        prb_url = reverse('detalhe_problema', args=[refs['problema']])
+        self.assertContains(cliente.get(prb_url), 'ENSAIO-NOTA-PRB-PRIVADA')
+        prb = Problema.objects.get(pk=refs['problema'])
+        self.assertEqual(list(prb.ciclos.order_by('numero').values_list('solucao', flat=True)), ['Solução PRB ciclo 1', 'Solução PRB ciclo 2'])
+        self.assertEqual((prb.vinculos_chamados.count(), prb.vinculos_ativos.count()), (2, 2))
         self.assertEqual(list(CicloAtendimento.objects.filter(chamado_id=refs['concluido'])
                               .order_by('numero').values_list('numero', flat=True)), [1, 2])
         cliente.logout()
         self.assertTrue(cliente.login(username='ensaio.alheio', password=senha))
         self.assertEqual(cliente.get(detalhe).status_code, 404)
+        self.assertEqual(cliente.get(prb_url).status_code, 404)
         self.assertEqual(cliente.get(anexo_interno).status_code, 404)
         cliente.logout()
         self.assertTrue(cliente.login(username='ensaio.admin', password=senha))
         self.assertEqual(cliente.get(reverse('indicadores_administracao')).status_code, 200)
+        self.assertEqual(cliente.get(reverse('exportar_problemas')).status_code, 200)
         csv = cliente.get(reverse('exportar_indicadores_csv'), {'periodo': 'sempre'})
         self.assertEqual(csv.status_code, 200)
         self.assertIn('Dois ciclos', csv.content.decode('utf-8-sig'))
@@ -219,3 +229,12 @@ class MigracaoPostgresTests(TransactionTestCase):
         from .atendimento import alterar_situacao
         alterar_situacao(chamado, tecnico, 'Resolvido', 'Conclusão após importar.')
         self.assertGreater(CicloAtendimento.objects.get(chamado=chamado).pk, max_ciclo)
+        from .problemas import criar_problema, transicionar_problema
+        max_prb = Problema.objects.order_by('-pk').first().pk
+        novo_prb = criar_problema(User.objects.get(username='ensaio.admin'), dict(titulo='[ENSAIO] PRB após importar',
+            descricao='Nova investigação fictícia.', sintoma='Falha fictícia.', impacto='', prioridade='Normal',
+            equipe=antigo.equipe, responsavel=tecnico, versao_atual=0))
+        self.assertGreater(novo_prb.pk, max_prb)
+        max_ciclo_prb = CicloProblema.objects.order_by('-pk').first().pk
+        transicionar_problema(novo_prb.pk, tecnico, {'versao_atual': novo_prb.versao, 'destino': 'cancelado', 'motivo': 'Somente ensaio de sequência.'})
+        self.assertGreater(CicloProblema.objects.get(problema=novo_prb).pk, max_ciclo_prb)

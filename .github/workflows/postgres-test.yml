@@ -154,17 +154,25 @@ jobs:
               assert all(c['resultado'] == 'aprovado' for c in r['resultados'])
               assert r['ambiente']['backend'] == 'postgresql'
               assert r['ambiente']['bancos_temporarios_criados'] == r['ambiente']['bancos_temporarios_removidos'] == 2
+              prb = json.loads(Path('artifacts/homologacao-postgresql/prbs/resultados.json').read_text())
+              assert prb['status'] == 'aprovado'
+              assert len(prb['resultados']) == 8 and {c['codigo'] for c in prb['resultados']} == {f'PRB-{n:02}' for n in range(1, 9)}
+              assert all(c['resultado'] == 'aprovado' for c in prb['resultados'])
+              assert prb['ambiente']['backend'] == 'postgresql'
+              assert prb['ambiente']['bancos_temporarios_criados'] == prb['ambiente']['bancos_temporarios_removidos'] == 2
+              resumo = json.loads(Path('artifacts/homologacao-postgresql/resumo.json').read_text())
+              assert resumo['status'] == 'aprovado' and resumo['total_cenarios'] == 29
               with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as out:
-                  out.write('\n## Chromium + PostgreSQL\n\n21 cenários aprovados; banco e cópia recuperada removidos após a navegação.\n')
+                  out.write('\n## Chromium + PostgreSQL\n\n29 cenários aprovados: 21 de atendimento/inventário e 8 de PRBs; quatro bancos temporários removidos após a navegação.\n')
           PY_BROWSER
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: nexaltri-navegador-postgresql
           path: |
-            artifacts/homologacao-postgresql/*.json
-            artifacts/homologacao-postgresql/*.png
-            artifacts/homologacao-postgresql/*.csv
+            artifacts/homologacao-postgresql/**/*.json
+            artifacts/homologacao-postgresql/**/*.png
+            artifacts/homologacao-postgresql/**/*.csv
             artifacts/homologacao-postgresql/*.xlsx
           if-no-files-found: warn
           retention-days: 14

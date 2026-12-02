@@ -51,7 +51,7 @@ RUN --mount=type=secret,id=proxy_ca,mode=0444 \
     chmod -R a+rX /opt/nexaltri-playwright; \
     rm -rf /var/lib/apt/lists/* /tmp/apt-browser-ca.conf
 USER portal
-CMD ["python", "scripts/validar_fluxo_atendimento.py", "--postgresql"]
+CMD ["python", "scripts/homologar_navegador.py", "--postgresql"]
 
 # O build padrão continua sem instalar Chromium.
 FROM base AS app

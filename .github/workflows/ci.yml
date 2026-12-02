@@ -120,7 +120,9 @@ jobs:
       - name: Homologar atendimento e recuperação no navegador
         if: steps.suporte.outputs.habilitado == 'true'
         run: |
-          if [ -f scripts/validar_fluxo_atendimento.py ]; then
+          if [ -f scripts/homologar_navegador.py ]; then
+            python scripts/homologar_navegador.py
+          elif [ -f scripts/validar_fluxo_atendimento.py ]; then
             python scripts/validar_fluxo_atendimento.py
           fi
       - uses: actions/setup-dotnet@v4

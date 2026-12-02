@@ -11,6 +11,7 @@ from django.views.decorators.http import require_GET
 from .models import RegistroAuditoria
 
 OBJETOS = {
+    'helpdesk.problema': 'Problema / PRB',
     'helpdesk.ativo': 'Ativo do inventário', 'helpdesk.localativo': 'Local de ativo',
     'helpdesk.categoriafechamento': 'Categoria de fechamento',
     'helpdesk.cicloatendimento': 'Ciclo de atendimento',
@@ -21,6 +22,12 @@ OBJETOS = {
     'helpdesk.conquista': 'Conquista', 'helpdesk.perfil': 'Perfil',
 }
 ACOES = {
+    'editado': 'Cadastro de PRB alterado', 'investigacao': 'Investigação de PRB',
+    'nota': 'Nota interna de PRB', 'atribuido': 'Responsabilidade de PRB', 'transferido': 'Transferência de PRB',
+    'assumido': 'PRB assumido', 'iniciado': 'Investigação iniciada', 'tratamento': 'Tratamento de PRB',
+    'resolvido': 'Resolução de PRB', 'encerrado': 'Encerramento de PRB', 'cancelado': 'Cancelamento de PRB',
+    'vinc_chamado': 'Chamado relacionado a PRB', 'desv_chamado': 'Chamado desvinculado de PRB',
+    'vinc_ativo': 'Ativo relacionado a PRB', 'desv_ativo': 'Ativo desvinculado de PRB',
     'ativo_vinculado': 'Vínculo de ativo alterado',
     'criado': 'Criação', 'alterado': 'Alteração', 'excluido': 'Exclusão',
     'permissoes': 'Permissões alteradas', 'redistribuido': 'Redistribuição', 'reaberto': 'Reabertura',

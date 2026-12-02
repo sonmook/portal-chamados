@@ -136,6 +136,7 @@
                 </div>
 
                 {% include 'helpdesk/componentes/ativo_chamado.html' %}
+                {% if pode_ver_fechamento %}{% include 'helpdesk/problemas/relacionados.html' %}{% endif %}
                 {% include 'helpdesk/componentes/ciclos_atendimento.html' %}
                 {% include 'helpdesk/componentes/historico_status.html' %}
                 <h6 class="fw-bold mb-3 text-muted text-uppercase small"><i class="bi bi-chat-text"></i> Histórico de Interações</h6>

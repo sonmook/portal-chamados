@@ -1,0 +1,8 @@
+<dl class="row text-break mb-0">
+ <dt class="col-md-3">Diagnóstico</dt><dd class="col-md-9">{{ dados.diagnostico|default:'Não registrado'|linebreaksbr }}</dd>
+ <dt class="col-md-3">Contorno</dt><dd class="col-md-9">{{ dados.contorno|default:'Não registrado'|linebreaksbr }}</dd>
+ <dt class="col-md-3">Causa raiz</dt><dd class="col-md-9">{{ dados.causa_raiz|default:'Não registrada'|linebreaksbr }}</dd>
+ <dt class="col-md-3">Confirmação</dt><dd class="col-md-9">{% if dados.causa_confirmada %}Causa confirmada{% else %}Hipótese / causa não confirmada{% endif %}{% if dados.erro_conhecido %} · Erro conhecido com contorno{% endif %}</dd>
+ <dt class="col-md-3">Solução definitiva</dt><dd class="col-md-9">{{ dados.solucao|default:'Não registrada'|linebreaksbr }}</dd>
+ <dt class="col-md-3">Validação da solução</dt><dd class="col-md-9">{{ dados.validacao|default:'Não registrada'|linebreaksbr }}</dd>
+</dl>

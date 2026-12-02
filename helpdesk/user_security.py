@@ -1,9 +1,12 @@
 from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
-from .models import Chamado
+from .models import Chamado, Problema
+from .estados_problemas import PENDENTES
 
 
 def validar_pendencias(pk, ativo, staff):
+    if pk and not (ativo and staff) and Problema.objects.filter(responsavel_id=pk, estado__in=PENDENTES).exists():
+        raise ValidationError('Redistribua os problemas/PRBs pendentes antes de desativar ou retirar o acesso de técnico.')
     if pk and not (ativo and staff) and Chamado.objects.filter(tecnico_id=pk).exclude(
         status__in=('Resolvido', 'Fechado')
     ).exists():

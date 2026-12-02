@@ -144,11 +144,32 @@ def preparar_origem():
     vincular_equipamento(concluido, reserva)
     alterar_situacao(concluido, tecnico, 'Resolvido', 'Segunda resolução fictícia.', fechamento=resultado(2))
     Comentario.objects.create(chamado=concluido, autor=tecnico, texto='Solução fictícia do ciclo 2.')
+    from helpdesk.problemas import (criar_problema, editar_problema, registrar_nota,
+        transicionar_problema, vincular_problema)
+    prb = criar_problema(admin, dict(titulo='[ENSAIO] Investigação de dois ciclos', descricao='Investigação interna fictícia.',
+        sintoma='ENSAIO-SINTOMA-PRB-PRIVADO', impacto='Dois equipamentos fictícios.', prioridade='Alta',
+        equipe=equipe, responsavel=tecnico, versao_atual=0))
+    def prb_dados(**extras):
+        prb.refresh_from_db()
+        return {'versao_atual': prb.versao, **extras}
+    for ticket in (ativo, concluido):
+        vincular_problema(prb.pk, tecnico, prb_dados(motivo='Referência fictícia do ensaio.'), 'chamado', ticket.pk)
+    for bem in (equipamento, reserva):
+        vincular_problema(prb.pk, tecnico, prb_dados(motivo='Equipamento fictício investigado.'), 'ativo', bem.pk)
+    registrar_nota(prb.pk, tecnico, prb_dados(texto='ENSAIO-NOTA-PRB-PRIVADA'))
+    transicionar_problema(prb.pk, tecnico, prb_dados(destino='investigacao', motivo='Iniciar análise fictícia.'))
+    for numero in (1, 2):
+        if numero == 2:
+            transicionar_problema(prb.pk, tecnico, prb_dados(destino='reabrir', motivo='Retorno fictício da recorrência.'))
+        editar_problema(prb.pk, tecnico, prb_dados(diagnostico=f'Diagnóstico PRB ciclo {numero}',
+            contorno='Contorno fictício', causa_raiz=f'Causa PRB ciclo {numero}', causa_confirmada=True,
+            solucao=f'Solução PRB ciclo {numero}', validacao=f'Evidência PRB ciclo {numero}'), investigacao=True)
+        transicionar_problema(prb.pk, tecnico, prb_dados(destino='resolvido', motivo='Validação fictícia concluída.'))
     Notificacao.objects.filter(destinatario=solicitante).update(lida_em=momento)
     destino = banco.parent
     (destino / 'dados.json').write_text(exportar(), encoding='utf-8')
     referencias = {'ativo': ativo.pk, 'concluido': concluido.pk,
-                   'publico': publico.pk, 'interno': interno.pk}
+                   'publico': publico.pk, 'interno': interno.pk, 'problema': prb.pk}
     (destino / 'referencias.json').write_text(json.dumps(referencias), encoding='utf-8')
     connections.close_all()
     verificar_sqlite(banco)

@@ -55,6 +55,7 @@
                                 {% if total_pendentes > 20 %}<p>Exibindo os primeiros 20. Os demais aparecerão após a redistribuição.</p>{% endif %}
                             </div>
                             {% endif %}
+                            {% if total_problemas_pendentes %}<div class="alert alert-warning"><p>Este colaborador possui {{ total_problemas_pendentes }} problema(s)/PRB(s) pendente(s). Redistribua-os antes de desativar ou retirar o acesso de técnico.</p><ul>{% for problema in problemas_pendentes %}<li><a href="{% url 'distribuir_problema' problema.pk %}">PRB #{{ problema.pk }} — {{ problema.titulo }}</a></li>{% endfor %}</ul>{% if total_problemas_pendentes > 20 %}<p>Exibindo os primeiros 20. Os demais aparecerão após a redistribuição.</p>{% endif %}</div>{% endif %}
                             {% csrf_token %}
                             {{ form.non_field_errors }}
                             
