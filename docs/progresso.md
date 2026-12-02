@@ -25,13 +25,14 @@
 | Execução do ambiente no Windows do operador | Inicialização corrigida e confirmada | Saída inicial: 35 testes, `OK`; após clone/atualização, PostgreSQL e aplicação Healthy no Docker Desktop |
 | Ensaio SQLite → PostgreSQL com origem fictícia | Validado e integrado à main | 223 registros e 4 arquivos comparados; 4 testes do ensaio aprovados na CI |
 | Backup/restauração PostgreSQL com arquivos privados | Integrado e validado na CI e no Windows | 7 testes locais em 7,122 s, `OK`, banco temporário removido e relatório copiado; CI confere 34 tabelas e 4 arquivos |
-| Homologação PostgreSQL completa e operação | Pendente — próxima etapa | Ampliar cenários funcionais, conferir cópia externa/recuperação e documentar a instalação operacional |
+| Chromium com PostgreSQL e cópia recuperada | Implementado em branch; validação CI em andamento, execução Windows pendente | 15 cenários compartilhados, bancos UUID exclusivos e evidências; [guia](homologacao-postgresql.md) |
+| Operação PostgreSQL e recuperação externa | Pendente | Conferir cópia externa/recuperação e documentar a instalação operacional |
 | v1.18.0 — fechamento estruturado | Planejado | Sintoma, categoria e diagnóstico preservados por ciclo; relatórios, permissões e recuperação |
 | v1.19.0 — inventário | Planejado | Ativos, locais, responsáveis e histórico de chamados |
 | v1.20.0 — problemas / PRBs | Planejado | Chamados relacionados, investigação, contorno, causa e validação |
 | v1.21.0 — mudanças | Planejado | Plano, risco, aprovação por revisão, execução, validação e reversão |
 
-A etapa 0 de PostgreSQL permanece **em andamento**. O ambiente de testes e a suíte Django inteira, incluindo migração fictícia e recuperação automatizada, estão validados na CI e no Windows do operador. As saídas locais registram os 35 testes iniciais, os 7 de backup e, depois, os 588 testes completos sem ignorados. A instalação operacional, a navegação Chromium com PostgreSQL e a recuperação externa continuam pendentes.
+A etapa 0 de PostgreSQL permanece **em andamento**. O ambiente de testes e a suíte Django inteira, incluindo migração fictícia e recuperação automatizada, estão validados na CI e no Windows do operador. As saídas locais registram os 35 testes iniciais, os 7 de backup e, depois, os 588 testes completos sem ignorados. O roteiro Chromium com PostgreSQL está implementado em branch e aguarda a CI e a execução Windows. A instalação operacional e a recuperação externa continuam pendentes.
 
 ## Entregas integradas em 01/12/2026
 
@@ -62,7 +63,7 @@ Os relatórios permanentes de [migração fictícia](relatorios/ensaio-postgresq
 
 ## Próxima etapa
 
-Ampliar o fluxo Chromium para PostgreSQL, incluindo navegação e recuperação da cópia. A suíte Django inteira já foi aprovada na CI e no Windows do operador. Conferir a configuração, a operação e a recuperação da instalação escolhida. A regressão Django aprovada não conclui a transferência externa de backup, agendamento, retenção ou preparação da infraestrutura operacional. Após concluir essa base, iniciar o fechamento estruturado preservado por ciclo, conforme o planejamento funcional.
+Concluir a CI do fluxo Chromium com PostgreSQL e, após integrar o PR, executá-lo no Docker Desktop do operador com `-HomologarNavegador`. A suíte Django inteira já foi aprovada na CI e no Windows do operador. Conferir a configuração, a operação e a recuperação da instalação escolhida. A regressão Django aprovada não conclui a transferência externa de backup, agendamento, retenção ou preparação da infraestrutura operacional. Após concluir essa base, iniciar o fechamento estruturado preservado por ciclo, conforme o planejamento funcional.
 
 ## Padrão de acompanhamento
 

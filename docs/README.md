@@ -33,7 +33,8 @@
 | [Arquitetura](arquitetura.md) | Componentes, módulos, dados e contratos de integração |
 | [Contribuição](../CONTRIBUTING.md) | Branches, PRs, validação e documentação |
 | [Validação de atualizações](validacao-atualizacoes.md) | Comando único e checks no GitHub |
-| [Homologação funcional](homologacao-funcional.md) | Fluxo Chromium com SQLite, recuperação e evidências |
+| [Homologação funcional](homologacao-funcional.md) | Roteiro Chromium compartilhado, cobertura e evidências históricas SQLite |
+| [Chromium com PostgreSQL](homologacao-postgresql.md) | Execução Docker no Windows, bancos temporários e navegação após recuperação |
 | [Auditoria visual](auditoria-visual.md) | Verificação responsiva de desktop, tablet e celular |
 | [Dependências](dependencias.md) | Registros históricos de auditoria e manutenção dos lockfiles |
 

@@ -20,7 +20,7 @@ permissions:
 jobs:
   compose:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - name: Preparar credenciais efêmeras e certificado do build
@@ -34,7 +34,7 @@ jobs:
           PY
           build_ca_dir=$(mktemp -d "$GITHUB_WORKSPACE/.build-ca-XXXXXX")
           cp "${BUILD_CA_BUNDLE:-/etc/ssl/certs/ca-certificates.crt}" "$build_ca_dir/ca.pem"
-          chmod 600 "$build_ca_dir/ca.pem"
+          chmod 644 "$build_ca_dir/ca.pem"
           echo "PG_TEST_BUILD_CA=$build_ca_dir/ca.pem" >> "$GITHUB_ENV"
           cat > "$RUNNER_TEMP/pg-build.yml" <<'YAML'
           services:
@@ -42,6 +42,14 @@ jobs:
               build:
                 secrets:
                   - proxy_ca
+            navegador:
+              build:
+                secrets:
+                  - proxy_ca
+              secrets:
+                - proxy_ca
+              environment:
+                SSL_CERT_FILE: /run/secrets/proxy_ca
           secrets:
             proxy_ca:
               file: ${PG_TEST_BUILD_CA}
@@ -117,6 +125,53 @@ jobs:
           path: artifacts/backup-postgresql/relatorio.json
           if-no-files-found: warn
           retention-days: 14
+      - name: Homologar 15 cenários no Chromium e recuperar PostgreSQL
+        id: navegador
+        env:
+          NEXALTRI_VALIDACAO_COMMIT: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml -f "$RUNNER_TEMP/pg-build.yml" --profile homologacao up --build --no-deps --force-recreate --abort-on-container-exit --exit-code-from navegador navegador
+      - name: Reunir evidências do navegador PostgreSQL
+        if: always() && steps.navegador.outcome != 'skipped'
+        env:
+          NAVEGADOR_RESULTADO: ${{ steps.navegador.outcome }}
+        run: |
+          mkdir -p artifacts/homologacao-postgresql
+          if ! docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml --profile homologacao cp navegador:/app/artifacts/homologacao-postgresql/. artifacts/homologacao-postgresql/; then
+            echo 'Sem evidências do navegador; conferir o build e os logs.'
+          fi
+          python - <<'PY_BROWSER'
+          import json, os
+          from pathlib import Path
+          path = Path('artifacts/homologacao-postgresql/resultados.json')
+          if os.environ['NAVEGADOR_RESULTADO'] == 'success':
+              assert path.is_file(), 'Relatório do navegador ausente.'
+              r = json.loads(path.read_text())
+              assert r['status'] == 'aprovado'
+              assert len(r['resultados']) == 15
+              assert all(c['resultado'] == 'aprovado' for c in r['resultados'])
+              assert r['ambiente']['backend'] == 'postgresql'
+              assert r['ambiente']['bancos_temporarios_criados'] == r['ambiente']['bancos_temporarios_removidos'] == 2
+              with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as out:
+                  out.write('\n## Chromium + PostgreSQL\n\n15 cenários aprovados; banco e cópia recuperada removidos após a navegação.\n')
+          PY_BROWSER
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: nexaltri-navegador-postgresql
+          path: |
+            artifacts/homologacao-postgresql/*.json
+            artifacts/homologacao-postgresql/*.png
+            artifacts/homologacao-postgresql/*.csv
+            artifacts/homologacao-postgresql/*.xlsx
+          if-no-files-found: warn
+          retention-days: 14
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - name: Validar os dois Excel baixados no PostgreSQL com Open XML SDK
+        run: dotnet run --project scripts/validar-openxml -- artifacts/homologacao-postgresql/indicadores.xlsx artifacts/homologacao-postgresql/indicadores-restaurado.xlsx
       - name: Validar sintaxe do inicializador Windows
         shell: pwsh
         run: |
@@ -127,8 +182,8 @@ jobs:
       - name: Diagnóstico e encerramento do ambiente temporário
         if: always()
         run: |
-          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml logs --no-color --tail 100 app banco
-          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml down --volumes
+          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml --profile homologacao logs --no-color --tail 100 app banco navegador
+          docker compose --env-file deploy/postgres-teste/.env -f deploy/postgres-teste/compose.yml --profile homologacao down --volumes
           rm -f deploy/postgres-teste/.env
           if test -n "${PG_TEST_BUILD_CA:-}"; then rm -rf -- "$(dirname "$PG_TEST_BUILD_CA")"; fi
 

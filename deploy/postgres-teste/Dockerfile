@@ -1,5 +1,5 @@
 # syntax=docker/dockerfile:1
-FROM python:3.12-slim-bookworm
+FROM python:3.12-slim-bookworm AS base
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 WORKDIR /app
 # Cliente da mesma versão principal do servidor de testes. O certificado
@@ -33,4 +33,26 @@ RUN sed -i 's/\r$//' deploy/postgres-teste/start.sh \
 USER portal
 EXPOSE 8000
 CMD ["sh", "deploy/postgres-teste/start.sh"]
+
+# Ferramentas de navegador ficam somente no alvo opcional de homologação.
+FROM base AS navegador
+USER root
+ENV PLAYWRIGHT_BROWSERS_PATH=/opt/nexaltri-playwright
+RUN --mount=type=secret,id=proxy_ca,mode=0444 \
+    set -eu; \
+    if [ -s /run/secrets/proxy_ca ]; then \
+      export PIP_CERT=/run/secrets/proxy_ca; \
+      export NODE_EXTRA_CA_CERTS=/run/secrets/proxy_ca; \
+      export APT_CONFIG=/tmp/apt-browser-ca.conf; \
+      printf 'Acquire::https::CaInfo "/run/secrets/proxy_ca";\n' > "$APT_CONFIG"; \
+    fi; \
+    python -m pip install --no-cache-dir playwright==1.62.0; \
+    python -m playwright install --with-deps chromium; \
+    chmod -R a+rX /opt/nexaltri-playwright; \
+    rm -rf /var/lib/apt/lists/* /tmp/apt-browser-ca.conf
+USER portal
+CMD ["python", "scripts/validar_fluxo_atendimento.py", "--postgresql"]
+
+# O build padrão continua sem instalar Chromium.
+FROM base AS app
 
