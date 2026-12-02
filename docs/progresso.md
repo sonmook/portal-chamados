@@ -79,3 +79,11 @@ Manter a regressão Django e o roteiro Chromium nos dois backends, com evidênci
 ## Padrão de acompanhamento
 
 A cada entrega, atualizar este arquivo, o destaque do README e o CHANGELOG. Registrar o resultado do teste realmente executado, seu PR/commit e o próximo passo. Corrigir a situação após merge ou implantação confirmada, mantendo os relatórios anteriores. Preservar os destaques antigos no [histórico](historico-atualizacoes.md) e manter o [índice de versões](releases/README.md). Seguir também o [guia de versionamento](versionamento.md).
+
+## Planejamento de Problemas/PRBs — 02/12/2026
+
+O operador autorizou iniciar o planejamento do próximo módulo. O [plano do MVP v1.20.0](planejamento-problemas-prb.md) define cadastro e investigação interna, equipe/responsável, contorno, causa confirmada, solução validada, vínculos a vários chamados/ativos, estados, cancelamento e reabertura por ciclo.
+
+A proposta inclui matriz de acesso, regras de revogação após transferências, proteção de pendências, concorrência, CSV administrativo e recuperação. Vinte critérios de aceite e oito cenários de navegador são propostos; o novo roteiro usará outra massa temporária, preservando os 21 cenários atuais e as contagens do atendimento. Resolver PRB não encerra chamados nem modifica seus prazos/conversas.
+
+Sequência definida: domínio e migração aditiva; telas/vínculos; consulta/recuperação; validação integrada; PR funcional e Release após merge. O uso continua individual/local no PostgreSQL de testes. A versão do código permanece 1.19.1; v1.20.0 e seus modelos ainda não foram implementados nesta revisão documental. O registro das validações Windows permanece no [PR #79](https://github.com/sonmook/portal-chamados/pull/79), acompanhado separadamente deste plano.

@@ -75,6 +75,10 @@ Os PRs #65, #67 e #68 integraram o ambiente de testes PostgreSQL, o ensaio SQLit
 
 O detalhe identifica o técnico responsável e orienta a resposta conforme o acesso do usuário. A versão corrige o aviso de bloqueio encontrado na homologação anterior, com validação de solicitante, técnico e administrador. [Notas da v1.17.3](docs/releases/v1.17.3.md).
 
+## Próxima entrega planejada
+
+O [plano de Problemas/PRBs](docs/planejamento-problemas-prb.md) define o MVP proposto para a v1.20.0: investigação interna ligada a chamados e ativos, contorno, causa, solução validada, ciclos, permissões e recuperação. É planejamento; o código disponível continua na v1.19.1.
+
 ## Funcionalidades
 
 - [Inventário de ativos](docs/inventario-ativos.md): equipamentos, locais, responsáveis, movimentações e vínculos com chamados.

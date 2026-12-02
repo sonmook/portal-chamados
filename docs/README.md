@@ -34,7 +34,8 @@
 | --- | --- |
 | [Arquitetura](arquitetura.md) | Componentes, módulos, dados e contratos de integração |
 | [Contribuição](../CONTRIBUTING.md) | Branches, PRs, validação e documentação |
-| [Fechamento estruturado — planejamento](planejamento-fechamento-estruturado.md) | Próxima entrega local proposta, regras e critérios de aceite; ainda sem implementação |
+| [Problemas/PRBs — planejamento](planejamento-problemas-prb.md) | MVP proposto para v1.20.0: fluxo, acesso, vínculos, ciclos e critérios de aceite; ainda sem implementação |
+| [Fechamento estruturado — planejamento](planejamento-fechamento-estruturado.md) | Plano histórico da entrega implementada na v1.18.0; comportamento atual no guia do módulo |
 | [Validação de atualizações](validacao-atualizacoes.md) | Comando único e checks no GitHub |
 | [Homologação funcional](homologacao-funcional.md) | Roteiro Chromium compartilhado, cobertura e evidências históricas SQLite |
 | [Chromium com PostgreSQL](homologacao-postgresql.md) | Execução Docker no Windows, bancos temporários e navegação após recuperação |
