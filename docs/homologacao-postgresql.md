@@ -1,6 +1,6 @@
 # Homologação no Chromium com PostgreSQL
 
-Desde a v1.19.0, o roteiro inclui IN-01 a IN-06 para o inventário. A execução dessa versão no Windows será confirmada separadamente.
+Desde a v1.19.0, o roteiro inclui IN-01 a IN-06 para o inventário. Na validação da v1.19.1, o operador confirmou os **21 cenários aprovados no Windows/Docker Desktop**, código 0 e cópia das evidências para pasta nova. A regressão também aprovou 650 testes sem ignorados. [Registro local e limites](relatorios/v1.19.1-windows-2026-12-02.md).
 
 O roteiro compartilhado de [21 cenários funcionais](homologacao-funcional.md#cobertura-do-roteiro) também pode executar com PostgreSQL: abertura, anexos, acesso, atendimento, notas internas, espera, transferência, dois ciclos, indicadores, CSV, Excel, auditoria, backup e navegação na cópia recuperada.
 
@@ -22,7 +22,7 @@ O comando usa o serviço `navegador`, perfil Compose `homologacao`. Aguarde conc
 
 ## Mensagens esperadas
 
-O roteiro testa tentativas deliberadas de acesso sem permissão. Por isso, `Not Found` (404), `Forbidden` (403) e o traceback de `PermissionDenied` podem aparecer antes de `PASS`, especialmente em HF-02, HF-05, HF-07 e HF-15. Nesses cenários, o bloqueio é o resultado esperado. Confira os `PASS`, o resultado consolidado dos 21 cenários e o código de saída; mensagens semelhantes fora desses testes precisam de diagnóstico próprio.
+O roteiro testa tentativas deliberadas de acesso sem permissão. Por isso, `Not Found` (404), `Forbidden` (403) e o traceback de `PermissionDenied` podem aparecer antes de `PASS`, especialmente em HF-02, HF-05, HF-07, HF-15, IN-03, IN-05 e IN-06. Nesses cenários, o bloqueio é o resultado esperado. Confira os `PASS`, o resultado consolidado dos 21 cenários e o código de saída; mensagens semelhantes fora desses testes precisam de diagnóstico próprio.
 
 `Aborting on container exit...` é a mensagem normal do Compose usado com `--abort-on-container-exit` depois que o serviço termina. Uma execução aprovada encerra `navegador-1` com código 0 e informa a pasta copiada para o Windows.
 

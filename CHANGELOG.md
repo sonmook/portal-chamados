@@ -2,9 +2,11 @@
 
 ## v1.19.1 — Acesso e consulta do inventário
 
+- Em 02/12/2026, confirmado o merge do PR #78 e a publicação da Release v1.19.1. O operador compartilhou 650 testes PostgreSQL em 126,278 s, zero ignorados, banco temporário removido e relatório copiado; o ensaio aprovou 271 registros/quatro arquivos e o backup, 39 tabelas/quatro arquivos. Chromium aprovou os 21 cenários, código 0 e cópia para `artifacts/homologacao-postgresql/20261202-135141-508/`. README, progresso e relatório permanente registram a saída local, sem atribuir hash ao clone ou alegar inspeção dos arquivos locais. Próxima etapa: explorar o inventário com dados fictícios e registrar observações antes do planejamento de PRBs.
+
 - Painel Django oculta os campos internos do ativo ao solicitante com `is_staff` e permissão de consulta. A TI autorizada conserva a referência histórica; o FK para o cadastro atual fica restrito ao administrador, evitando revelar dados de outra equipe após movimentação.
 - Teste adicional de autorização leva a suíte a 650 casos. A tabela do inventário mantém nomes legíveis com rolagem horizontal acessível no celular, conferida em IN-01; paginação deixa de acumular parâmetros `page`.
-- Evidências da v1.19.0 e dos refinamentos registradas, com quatro capturas originais do Chromium/PostgreSQL e manifesto. README, progresso, guias e notas atualizados. Sem nova migração ou dependência; correção em revisão após integração/publicação da v1.19.0.
+- Evidências da v1.19.0 e dos refinamentos registradas, com quatro capturas originais do Chromium/PostgreSQL e manifesto. README, progresso, guias e notas atualizados. Sem nova migração ou dependência; correção integrada e publicada após a v1.19.0.
 
 ## v1.19.0 — Inventário de ativos
 

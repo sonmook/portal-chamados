@@ -2,7 +2,7 @@
 
 **Atualizado em:** 02/12/2026
 
-**Versão do código:** 1.19.1, correção em revisão na branch `fix/inventario-acesso-admin`. O inventário v1.19.0 foi integrado no [PR #77](https://github.com/sonmook/portal-chamados/pull/77) e [publicado em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.19.0). A v1.18.0 está integrada no [PR #75](https://github.com/sonmook/portal-chamados/pull/75), [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.18.0) e com validações automatizadas confirmadas no Windows do operador. [Evidências de CI e execução local](relatorios/v1.18.0-2026-12-02.md).
+**Versão do código:** 1.19.1, integrada no [PR #78](https://github.com/sonmook/portal-chamados/pull/78), [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.19.1) e com regressão PostgreSQL/Chromium aprovados no Windows do operador. [Registro local e limites](relatorios/v1.19.1-windows-2026-12-02.md). O inventário v1.19.0 foi integrado no [PR #77](https://github.com/sonmook/portal-chamados/pull/77) e [publicado em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.19.0). A v1.18.0 está integrada no [PR #75](https://github.com/sonmook/portal-chamados/pull/75), [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.18.0) e com validações automatizadas confirmadas no Windows do operador. [Evidências de CI e execução local](relatorios/v1.18.0-2026-12-02.md).
 
 **Entregas PostgreSQL integradas:** [PR #65](https://github.com/sonmook/portal-chamados/pull/65), [PR #67](https://github.com/sonmook/portal-chamados/pull/67), [PR #68](https://github.com/sonmook/portal-chamados/pull/68), [PR #70](https://github.com/sonmook/portal-chamados/pull/70), [PR #72](https://github.com/sonmook/portal-chamados/pull/72) e [PR #75](https://github.com/sonmook/portal-chamados/pull/75).
 
@@ -21,7 +21,7 @@
 | Etapa | Situação em 02/12/2026 | Evidência ou critério de conclusão |
 | --- | --- | --- |
 | Organização profissional da documentação | Validada e integrada à main no PR #69 | README, índices, guias e modelo de PR; [relatório da revisão](relatorios/revisao-documentacao-2026-12-01.md) |
-| Regressão Django inteira com PostgreSQL | Integrada no PR #70 e ampliada na v1.18.0; validada na CI e no Windows do operador | Windows v1.18.0: 617 testes em 105,126 s, nenhum ignorado, limpeza e cópia do relatório confirmadas; [evidência atual](relatorios/v1.18.0-2026-12-02.md). A execução anterior de 588 testes permanece no histórico |
+| Regressão Django inteira com PostgreSQL | Integrada no PR #70 e ampliada até a v1.19.1; validada na CI e no Windows do operador | Windows: 650 testes em 126,278 s, nenhum ignorado, limpeza e cópia confirmadas; [evidência atual](relatorios/v1.19.1-windows-2026-12-02.md). Execuções anteriores de 588 e 617 testes preservadas no histórico |
 | Ambiente PostgreSQL local | Validado e integrado à main | Compose, perfil próprio, porta 8001, dados isolados e inicializador PowerShell; CI aprovada |
 | Execução do ambiente no Windows do operador | Inicialização corrigida e confirmada | Saída inicial: 35 testes, `OK`; após clone/atualização, PostgreSQL e aplicação Healthy no Docker Desktop |
 | Ensaio SQLite → PostgreSQL com origem fictícia | Validado e integrado à main | 223 registros e 4 arquivos comparados; 4 testes do ensaio aprovados na CI |
@@ -31,7 +31,7 @@
 | Operação PostgreSQL, acesso de outros testadores e recuperação externa | Planejados para etapa futura | Definir a instalação e o acesso, conferir cópia externa/recuperação e documentar a operação antes da adoção operacional |
 | v1.18.0 — fechamento estruturado | Integrado no [PR #75](https://github.com/sonmook/portal-chamados/pull/75), publicado e validado na CI e no Windows do operador | Windows: 617 testes sem ignorados e 15 cenários Chromium, código 0 e evidências copiadas. Excel/Open XML permanece validação da CI; [registro](relatorios/v1.18.0-2026-12-02.md) |
 | v1.19.0 — inventário | Integrado no [PR #77](https://github.com/sonmook/portal-chamados/pull/77) e publicado em Releases | [Guia](inventario-ativos.md) · [Evidências](relatorios/v1.19.0-2026-12-02.md): CI com 649 testes PG sem ignorados e 21 cenários por backend |
-| v1.19.1 — acesso e consulta do inventário | Correção em revisão | Painel Django, rolagem no celular, paginação, teste adicional (650 casos) e documentação das evidências |
+| v1.19.1 — acesso e consulta do inventário | Integrada no [PR #78](https://github.com/sonmook/portal-chamados/pull/78), publicada e validada na CI e no Windows | 650 testes locais sem ignorados e 21 cenários Chromium, código 0 e cópia confirmada; [registro](relatorios/v1.19.1-windows-2026-12-02.md) |
 | v1.20.0 — problemas / PRBs | Planejado | Chamados relacionados, investigação, contorno, causa e validação |
 | v1.21.0 — mudanças | Planejado | Plano, risco, aprovação por revisão, execução, validação e reversão |
 
@@ -53,6 +53,8 @@ O PR #72 acrescentou o roteiro Chromium com PostgreSQL, bancos temporários pró
 
 ## Validação e registros
 
+Validação local mais recente: **650 testes PostgreSQL em 126,278 s, zero ignorados**, ensaio de 271 registros/quatro arquivos, backup de 39 tabelas/quatro arquivos e 21 cenários Chromium com código 0. [Evidências do operador em 02/12/2026](relatorios/v1.19.1-windows-2026-12-02.md).
+
 | Registro | Resultado | Referência |
 | --- | --- | --- |
 | CI PostgreSQL após correção CRLF | Aprovada: 35 testes iniciais + 4 do ensaio + 7 de backup/recuperação | [Execução 46744123436](https://github.com/sonmook/portal-chamados/actions/runs/46744123436) |
@@ -72,7 +74,7 @@ Os relatórios permanentes de [migração fictícia](relatorios/ensaio-postgresq
 
 ## Próxima etapa
 
-Concluir a validação/revisão da correção v1.19.1, integrar por PR e confirmar a atualização individual no Windows com `-ValidarCompleto` e `-HomologarNavegador`. A v1.18.0 já foi integrada/publicada e validada localmente. Depois, planejar problemas/PRBs v1.20.0, relacionando chamados e ativos à investigação, contorno e causa. [Guia do inventário](inventario-ativos.md).
+Explorar o inventário v1.19.1 com equipamentos fictícios e registrar observações: cadastro, movimentação, vínculo ao chamado, histórico e CSV. As validações automatizadas foram aprovadas no Windows do operador. Depois, planejar problemas/PRBs v1.20.0, relacionando chamados e ativos à investigação, contorno e causa. [Guia do inventário](inventario-ativos.md) · [Validação local](relatorios/v1.19.1-windows-2026-12-02.md).
 
 Manter a regressão Django e o roteiro Chromium nos dois backends, com evidências de backup/recuperação e exportações. Quando outros testadores forem incluídos, definir rede ou hospedagem e preparar a instalação correspondente, com acesso HTTPS conforme o cenário, recuperação externa, agendamento e retenção. A aprovação dos testes locais não equivale à homologação operacional dessa futura instalação.
 
