@@ -3,12 +3,12 @@ from threading import Barrier
 from unittest import skipUnless
 
 from django.contrib.auth.models import User
-from django.db import connection, connections, IntegrityError, transaction
+from django.db import connection, connections
 from django.db.migrations.executor import MigrationExecutor
 from django.test import TransactionTestCase
 from django.utils import timezone
 
-from .models import Problema, Equipe, IntegranteEquipe, Chamado, Ativo, LocalAtivo, CicloProblema
+from .models import Equipe, IntegranteEquipe, Chamado, CicloProblema
 from .problemas import (criar_problema, editar_problema, transicionar_problema,
     distribuir_problema, vincular_problema, registrar_nota, ConflitoProblema)
 from .test_helpers import restaurar_migracoes_atuais

@@ -22,7 +22,7 @@ from .forms_problemas import (CadastroProblemaForm, InvestigacaoProblemaForm, No
 from .indicadores import celula_csv
 from .inventario import erros_form, exigir_ti
 from .models import Problema, VinculoProblemaChamado, VinculoProblemaAtivo
-from .problemas import (problemas_acessiveis, permissoes, ROTULOS, ACOES, INVESTIGACAO_CAMPOS,
+from .problemas import (problemas_acessiveis, permissoes, ROTULOS, ACOES,
     ConflitoProblema, criar_problema, editar_problema, registrar_nota,
     distribuir_problema, transicionar_problema, vincular_problema)
 

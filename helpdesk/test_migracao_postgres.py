@@ -229,12 +229,28 @@ class MigracaoPostgresTests(TransactionTestCase):
         from .atendimento import alterar_situacao
         alterar_situacao(chamado, tecnico, 'Resolvido', 'Conclusão após importar.')
         self.assertGreater(CicloAtendimento.objects.get(chamado=chamado).pk, max_ciclo)
-        from .problemas import criar_problema, transicionar_problema
+        from .problemas import criar_problema, transicionar_problema, registrar_nota, vincular_problema
+        from .models import NotaProblema, EventoProblema, VinculoProblemaChamado, VinculoProblemaAtivo, Ativo
         max_prb = Problema.objects.order_by('-pk').first().pk
+        max_evento_prb = EventoProblema.objects.order_by('-pk').first().pk
         novo_prb = criar_problema(User.objects.get(username='ensaio.admin'), dict(titulo='[ENSAIO] PRB após importar',
             descricao='Nova investigação fictícia.', sintoma='Falha fictícia.', impacto='', prioridade='Normal',
             equipe=antigo.equipe, responsavel=tecnico, versao_atual=0))
         self.assertGreater(novo_prb.pk, max_prb)
+        self.assertGreater(novo_prb.eventos.get().pk, max_evento_prb)
+        def dados_prb(**extras):
+            novo_prb.refresh_from_db()
+            return {'versao_atual': novo_prb.versao, **extras}
+        max_nota = NotaProblema.objects.order_by('-pk').first().pk
+        registrar_nota(novo_prb.pk, tecnico, dados_prb(texto='Nota após importar/restaurar.'))
+        self.assertGreater(novo_prb.notas.get().pk, max_nota)
+        max_vinculo_chamado = VinculoProblemaChamado.objects.order_by('-pk').first().pk
+        vincular_problema(novo_prb.pk, tecnico, dados_prb(motivo='Vínculo após importar/restaurar.'), 'chamado', chamado.pk)
+        self.assertGreater(novo_prb.vinculos_chamados.get().pk, max_vinculo_chamado)
+        max_vinculo_ativo = VinculoProblemaAtivo.objects.order_by('-pk').first().pk
+        bem = Ativo.objects.filter(equipe=antigo.equipe).exclude(status='baixado').first()
+        vincular_problema(novo_prb.pk, tecnico, dados_prb(motivo='Ativo após importar/restaurar.'), 'ativo', bem.pk)
+        self.assertGreater(novo_prb.vinculos_ativos.get().pk, max_vinculo_ativo)
         max_ciclo_prb = CicloProblema.objects.order_by('-pk').first().pk
-        transicionar_problema(novo_prb.pk, tecnico, {'versao_atual': novo_prb.versao, 'destino': 'cancelado', 'motivo': 'Somente ensaio de sequência.'})
+        transicionar_problema(novo_prb.pk, tecnico, dados_prb(destino='cancelado', motivo='Somente ensaio de sequência.'))
         self.assertGreater(CicloProblema.objects.get(problema=novo_prb).pk, max_ciclo_prb)
