@@ -2,7 +2,7 @@
 
 ![Marca Nexaltri](helpdesk/static/helpdesk/brand/logo.svg)
 
-**Versão do código: 1.19.0** · [Notas da versão](docs/releases/v1.18.0.md) · [Releases oficiais](https://github.com/sonmook/portal-chamados/releases) · [Documentação](docs/README.md) · [Progresso](docs/progresso.md)
+**Versão do código: 1.19.1** · [Notas da versão](docs/releases/v1.18.0.md) · [Releases oficiais](https://github.com/sonmook/portal-chamados/releases) · [Documentação](docs/README.md) · [Progresso](docs/progresso.md)
 
 Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, equipes, prazos de SLA, conversas, notas internas, indicadores e auditoria em uma aplicação web em português.
 
@@ -21,19 +21,23 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 
 | Área | Situação |
 | --- | --- |
-| Produto | Código v1.19.0 com inventário em validação; v1.18.0 publicada e validada no Windows |
+| Produto | [Inventário v1.19.0 publicado](https://github.com/sonmook/portal-chamados/releases/tag/v1.19.0); v1.19.1 em revisão com ajustes de acesso e celular |
 | Desenvolvimento local | SQLite, perfil `core.settings`, porta 8000 |
 | PostgreSQL | Ambiente isolado de testes na porta 8001; banco, migração fictícia e recuperação automatizada validados |
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
 | Próximas funcionalidades | Problemas/PRBs e mudanças, conforme [planejamento](docs/progresso.md) |
 
-O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O fluxo Chromium com PostgreSQL foi aprovado na CI e no Windows/Docker Desktop do operador. O uso atual é individual e local, com dados fictícios. O [inventário](docs/inventario-ativos.md) está implementado em branch para validação; a abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
+O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O fluxo Chromium com PostgreSQL foi aprovado na CI e no Windows/Docker Desktop do operador. O uso atual é individual e local, com dados fictícios. O [inventário](docs/inventario-ativos.md) foi integrado no PR #77; os ajustes da v1.19.1 estão em revisão; a abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
 
+### v1.19.1 — Acesso e consulta do inventário
+
+O painel Django preserva o sigilo do ativo para solicitantes com permissão de consulta e evita revelar o cadastro atual de um equipamento movido para outra equipe. Tabela do inventário com rolagem no celular, paginação ajustada, capturas reais e evidências organizadas. [Notas da correção](docs/releases/v1.19.1.md).
+
 ### v1.19.0 — Inventário de ativos
 
-Cadastro de equipamentos, locais e responsáveis, histórico de movimentações, consulta por equipe e vínculo aos chamados com referência preservada por ciclo. Busca, filtros e CSV administrativo. [Guia](docs/inventario-ativos.md) · [Notas e atualização](docs/releases/v1.19.0.md). Entrega em validação; publicação após integração.
+Cadastro de equipamentos, locais e responsáveis, histórico de movimentações, consulta por equipe e vínculo aos chamados com referência preservada por ciclo. Busca, filtros e CSV administrativo. [Guia](docs/inventario-ativos.md) · [Notas e atualização](docs/releases/v1.19.0.md). [Evidências de validação](docs/relatorios/v1.19.0-2026-12-02.md) e [capturas reais](docs/imagens/v1.19.0/README.md). Integrado no [PR #77](https://github.com/sonmook/portal-chamados/pull/77) e [publicado em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.19.0). Atualização no Windows do operador será confirmada separadamente.
 
 ### v1.18.0 — Fechamento estruturado por ciclo
 

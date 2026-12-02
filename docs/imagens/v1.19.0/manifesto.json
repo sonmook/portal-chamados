@@ -1,0 +1,42 @@
+{
+  "versao": "1.19.0",
+  "origem": "Chromium headless + PostgreSQL; dados fictícios",
+  "commit_origem": "7a6015105275c995a1faa2cc0eb4dec75da022e6",
+  "commit_executado": "a7f22f7dd40d15e2028b8d426c6afeb6228e27a0",
+  "executado_em": "2026-12-02T13:00:09.033073-03:00",
+  "workflow": "https://github.com/sonmook/portal-chamados/actions/runs/46920382507",
+  "arquivos": [
+    {
+      "arquivo": "inventario-desktop.png",
+      "origem": "13-inventario-desktop.png",
+      "largura": 1440,
+      "altura": 1000,
+      "sha256": "17aa9cd54c44f446f9589d16e72583129ce2db03e703697ed3a8f4f16f59ed28",
+      "conteudo": "Lista, filtros e exportação administrativa"
+    },
+    {
+      "arquivo": "cadastro-ativo.png",
+      "origem": "12-cadastro-ativo.png",
+      "largura": 1440,
+      "altura": 1181,
+      "sha256": "b2d5d5e944f47d47baef69e8d4b3d2dd6e750e38e4909d0d3cfd5a4727bf907f",
+      "conteudo": "Cadastro de equipamento, local, equipe e responsável"
+    },
+    {
+      "arquivo": "vinculo-chamado.png",
+      "origem": "15-vinculo-chamado.png",
+      "largura": 1440,
+      "altura": 2094,
+      "sha256": "8893c5dab69f5e59955399160389ca2d0100c1934a5f4e754c4706a165c8be64",
+      "conteudo": "Vínculo e histórico internos no atendimento"
+    },
+    {
+      "arquivo": "historico-movimentacao.png",
+      "origem": "16-historico-movimentacao.png",
+      "largura": 1440,
+      "altura": 2194,
+      "sha256": "31fdc93280326b7ea547161a02c3a2fcffdc0d7e0c451cb028852c8f7c2c428e",
+      "conteudo": "Transferência de local, equipe e responsável, com antes/depois"
+    }
+  ]
+}

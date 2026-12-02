@@ -266,3 +266,7 @@ O processo de [publicação de versões](versionamento.md) vincula as Releases a
 [PR #75](https://github.com/sonmook/portal-chamados/pull/75). Capturas de desenvolvimento validadas em 02/12/2026 na CI Chromium/PostgreSQL, origem `2dc4515`; a data não afirma integração ou implantação. Formulário desktop/celular com ações visíveis, catálogo administrativo e dois resultados históricos. [Galeria e manifesto](imagens/v1.18.0/README.md) · [Evidências](relatorios/v1.18.0-2026-12-02.md).
 
 ![Formulário de fechamento estruturado — v1.18.0](imagens/v1.18.0/fechamento-desktop.png)
+
+## v1.19.0 — Inventário de ativos
+
+Cadastro, lista filtrada, vínculo ao chamado e histórico de movimentações, com dados fictícios e capturas reais do Chromium/PostgreSQL. [Galeria e manifesto](imagens/v1.19.0/README.md) · [Evidências e revisões](relatorios/v1.19.0-2026-12-02.md). A tabela no celular usa uma região com rolagem horizontal e nomes legíveis; IN-01 confere esse comportamento na correção v1.19.1.

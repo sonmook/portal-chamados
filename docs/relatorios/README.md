@@ -5,6 +5,7 @@
 | Registro | Escopo e origem da evidência |
 | --- | --- |
 | [Homologação v1.17.2 — 24/11/2026](homologacao-v1.17.2-2026-11-24.md) | Fluxo Chromium, responsividade, Excel e recuperação SQLite naquela revisão |
+| [Inventário v1.19.0 — 02/12/2026](v1.19.0-2026-12-02.md) | 649 testes PostgreSQL na primeira revisão, 21 cenários por backend, recuperação, permissões e capturas reais; refinamentos e checks finais identificados |
 | [Fechamento estruturado v1.18.0 — 02/12/2026](v1.18.0-2026-12-02.md) | 617 testes PostgreSQL, dois ciclos no Chromium, sigilo, catálogo, recuperação, Excel e capturas reais |
 | [Chromium PostgreSQL no Windows — 02/12/2026](homologacao-postgresql-windows-2026-12-02.md) | 15 cenários aprovados no Docker Desktop, código 0, cópia de evidências e mensagens de acesso esperadas |
 | [Ensaio PostgreSQL — 01/12/2026](ensaio-postgresql-2026-12-01.md) | Origem SQLite fictícia, comparação no PostgreSQL e execução inicial Windows |

@@ -280,6 +280,24 @@ class InventarioTests(TestCase):
         self.assertNotIn('ativo', form.base_fields)
         self.assertNotIn('versao_ativo', form.base_fields)
 
+    def test_admin_django_nao_revela_ativo_ao_solicitante_staff_ou_cadastro_movido(self):
+        from django.contrib.auth.models import Permission
+        self.vincular()
+        Ativo.objects.filter(pk=self.ativo.pk).update(nome='NOME-ATUAL-DE-OUTRA-EQUIPE', equipe=self.destino)
+        self.cliente.is_staff = True; self.cliente.save()
+        permissao = Permission.objects.get(content_type__app_label='helpdesk', codename='view_chamado')
+        url = reverse('admin:helpdesk_chamado_change', args=[self.ticket.pk])
+        for usuario, interno in ((self.cliente, False), (self.tecnico, True)):
+            usuario.user_permissions.add(permissao)
+            self.client.force_login(usuario)
+            resposta = self.client.get(url)
+            self.assertEqual(resposta.status_code, 200)
+            self.assertNotContains(resposta, 'NOME-ATUAL-DE-OUTRA-EQUIPE')
+            if interno:
+                self.assertContains(resposta, 'TI-0001')
+            else:
+                self.assertNotContains(resposta, 'TI-0001')
+
     def test_csrf_post_e_cache_dos_dados_privados(self):
         client = Client(enforce_csrf_checks=True); client.force_login(self.admin)
         self.assertEqual(client.post(self.editar, self.dados).status_code, 403)

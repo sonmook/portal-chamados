@@ -554,3 +554,7 @@ form label { color: var(--portal-ink); }
 .portal-login .form-control:focus { border-color: #0f766e !important; }
 @media (max-width: 1399.98px) { .portal-navbar .portal-account { border-top-color: var(--portal-line); } }
 @media (max-width: 767.98px) { .portal-login .login-form-panel { padding: 32px 24px !important; } .portal-login .login-form-heading { font-size: 1.6rem; } }
+
+/* Mantém nomes legíveis; a região da tabela oferece rolagem em telas pequenas. */
+.inventario-tabela { min-width: 900px; }
+.inventario-tabela th:first-child { min-width: 230px; }
