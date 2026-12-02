@@ -8,7 +8,7 @@ from .models import Ativo, LocalAtivo, HistoricoAtivo, HistoricoAtivoChamado
 from .models import CategoriaFechamento, Chamado, Comentario, RegistroAuditoria, Equipe, IntegranteEquipe, RegraEncaminhamento, RegraConquista, Conquista, ResolucaoConquista, PlanoConquista, Notificacao, HistoricoStatus, CicloAtendimento
 from .encaminhamento import criar_chamado_encaminhado
 from .user_security import bloquear_administradores, validar_administrador, validar_pendencias
-from .acesso import chamados_acessiveis, comentarios_acessiveis
+from .acesso import chamados_acessiveis, comentarios_acessiveis, pode_ver_notas
 
 
 class UsuarioProtegidoForm(UserChangeForm):
@@ -48,6 +48,17 @@ class ChamadoAdmin(admin.ModelAdmin):
 
     def get_queryset(self, request):
         return super().get_queryset(request).filter(pk__in=chamados_acessiveis(request.user).values('pk'))
+
+    def get_fields(self, request, obj=None):
+        campos = super().get_fields(request, obj)
+        if request.user.is_superuser:
+            return campos
+        # O FK mostra o cadastro atual. Somente snapshots podem aparecer à TI
+        # sem abrir dados de um equipamento já movido para outra equipe.
+        ocultos = {'ativo'}
+        if obj is None or not pode_ver_notas(request.user, obj):
+            ocultos |= {'ativo_patrimonio', 'ativo_nome', 'versao_ativo'}
+        return [campo for campo in campos if campo not in ocultos]
 
     def has_add_permission(self, request):
         return request.user.is_active and request.user.is_superuser

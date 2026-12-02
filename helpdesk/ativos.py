@@ -9,7 +9,7 @@ from .acesso import equipes_acessiveis, integrante_ativo, pode_distribuir
 from .audit import registrar
 from .estados import FINALIZADOS
 from .models import (Ativo, LocalAtivo, Equipe, Chamado, HistoricoAtivo,
-                     HistoricoAtivoChamado, normalizar_inventario)
+                     HistoricoAtivoChamado)
 
 CAMPOS = ('patrimonio', 'nome', 'tipo', 'fabricante', 'modelo', 'numero_serie',
           'status', 'local', 'equipe', 'responsavel', 'observacoes')

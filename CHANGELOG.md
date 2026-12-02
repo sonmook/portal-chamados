@@ -1,12 +1,18 @@
 # Histórico de atualizações
 
+## v1.19.1 — Acesso e consulta do inventário
+
+- Painel Django oculta os campos internos do ativo ao solicitante com `is_staff` e permissão de consulta. A TI autorizada conserva a referência histórica; o FK para o cadastro atual fica restrito ao administrador, evitando revelar dados de outra equipe após movimentação.
+- Teste adicional de autorização leva a suíte a 650 casos. A tabela do inventário mantém nomes legíveis com rolagem horizontal acessível no celular, conferida em IN-01; paginação deixa de acumular parâmetros `page`.
+- Evidências da v1.19.0 e dos refinamentos registradas, com quatro capturas originais do Chromium/PostgreSQL e manifesto. README, progresso, guias e notas atualizados. Sem nova migração ou dependência; correção em revisão após integração/publicação da v1.19.0.
+
 ## v1.19.0 — Inventário de ativos
 
 - Cadastro administrativo de equipamentos, locais, responsáveis pelo uso e situações; busca, filtros e CSV administrativo.
 - Histórico de movimentações com motivo, autor e valores anteriores/posteriores. Versões e transações protegem alterações simultâneas. Baixa e inativação preservam referências.
 - TI consulta somente ativos das próprias equipes ativas; movimentação revoga acesso da equipe anterior. Responsabilidade de uso não concede acesso interno.
 - Vínculo opcional ao chamado com histórico e snapshot por ciclo; troca e reabertura preservam resultados anteriores. Sem alteração do prazo ou da conversa.
-- Migração 0031 preserva chamados/ciclos antigos sem inferir equipamentos. Modelos incluídos nos dados fictícios de migração/recuperação; 6 cenários de inventário ampliam o roteiro Chromium para 21 cenários. Guia, notas e índices atualizados. Entrega em validação.
+- Migração 0031 preserva chamados/ciclos antigos sem inferir equipamentos. Modelos incluídos nos dados fictícios de migração/recuperação; 6 cenários de inventário ampliam o roteiro Chromium para 21 cenários. Guia, notas e índices integrados no PR #77; Release v1.19.0 publicada em 02/12/2026. CI: 649 testes PostgreSQL sem ignorados, 21 cenários Chromium por backend e Excel sem erros Open XML. O relatório e as capturas são acrescentados na revisão v1.19.1.
 
 ## v1.18.0 — Fechamento estruturado por ciclo
 
