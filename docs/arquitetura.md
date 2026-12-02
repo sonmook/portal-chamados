@@ -71,3 +71,11 @@ Não há troca automática de SQLite para PostgreSQL. Os ensaios geram dados fic
 ## Inventário de ativos — v1.19.0
 
 [Guia do módulo](inventario-ativos.md). `LocalAtivo`, `Ativo`, `HistoricoAtivo` e `HistoricoAtivoChamado` registram cadastros, movimentações e vínculos. Edição e CSV são administrativos; consulta é por equipe ativa, e responsabilidade de uso não concede acesso. Chamados e ciclos preservam patrimônio/nome históricos. O painel Django permite somente consulta dos novos modelos.
+
+## Investigação de Problemas/PRBs
+
+A v1.20.0 acrescenta [models_problemas.py](../helpdesk/models_problemas.py), registrado pelo módulo de modelos do app, e [problemas.py](../helpdesk/problemas.py) para serviços transacionais. [Formulários](../helpdesk/forms_problemas.py) e [views](../helpdesk/views_problemas.py) aplicam escopo por equipe e apresentação autorizada de referências.
+
+Seis modelos separam cadastro, notas, eventos, resultado de ciclo e pares de vínculo com chamados/ativos. Não há tabela de notificações ou SLA de PRB. Resolver o problema não chama os serviços de transição do atendimento. Resultados congelam campos técnicos, autoria/equipe e referências; a apresentação dos chamados é reavaliada conforme o acesso atual.
+
+[homologar_navegador.py](../scripts/homologar_navegador.py) executa os roteiros de atendimento/inventário e PRBs em processos e massas independentes. O relatório conjunto só aprova depois dos dois processos e das verificações de recuperação/limpeza. O [guia](problemas-prb.md) descreve o protocolo de bloqueios e os limites.

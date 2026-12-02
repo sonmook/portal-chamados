@@ -267,6 +267,9 @@ def _contexto_detalhes(usuario, chamado, *, form=None, resolucao_form=None, situ
     }
 
     if pode_ver_notas(usuario, chamado):
+        from .problemas import problemas_acessiveis
+        contexto['problemas_relacionados'] = problemas_acessiveis(usuario).filter(
+            vinculos_chamados__chamado=chamado).distinct().order_by('-pk')
         from .ativos import ativos_acessiveis, pode_vincular_ativo
         from .inventario import VinculoAtivoForm
         contexto.update(
@@ -601,8 +604,12 @@ def editar_usuario(request, user_id):
         form = EditarUsuarioForm(instance=usuario)
         
     pendentes = Chamado.objects.filter(tecnico_id=user_id).exclude(status__in=FINALIZADOS).order_by('pk')
+    from .models import Problema
+    from .estados_problemas import PENDENTES
+    problemas_pendentes = Problema.objects.filter(responsavel_id=user_id, estado__in=PENDENTES).order_by('pk')
     return render(request, 'helpdesk/editar_usuario.html', {
         'form': form, 'usuario': usuario, 'pendentes': pendentes[:20], 'total_pendentes': pendentes.count(),
+        'problemas_pendentes': problemas_pendentes[:20], 'total_problemas_pendentes': problemas_pendentes.count(),
     })
 
 

@@ -1,5 +1,14 @@
 # Histórico de atualizações
 
+## v1.20.0 — Problemas / PRBs
+
+- Cadastro e investigação interna por equipe, responsável técnico opcional, diagnóstico, contorno, causa raiz confirmada, solução definitiva e validação. Notas privadas, fila, filtros, contadores e CSV administrativo do ciclo atual.
+- Transições de investigação/tratamento, resolução, aceite, cancelamento e reabertura justificada; resultados e referências preservados por ciclo. Novas investigações não herdam causa ou solução do ciclo anterior.
+- Vínculos a vários chamados e ativos da mesma equipe, sem duplicatas. Remoção preserva histórico; transferências revogam o acesso e redigem referências a chamados sem permissão atual. Ativos conservam somente o rótulo histórico autorizado no contexto do PRB.
+- Sessão, POST/CSRF, autorização revalidada, versão e transações em todas as mutações; pendências impedem retirar técnico ou equipe sem redistribuir. Admin somente para consulta administrativa. Não altera atendimento, SLA, conversa, notificações ou conquistas dos chamados relacionados.
+- Migração aditiva 0032, fixtures de migração/recuperação com todos os novos modelos e testes de disputa PostgreSQL. Orquestrador preserva os 21 cenários anteriores e executa oito cenários PRB em processo/massa separados, com resumo conjunto e evidência de limpeza.
+- Guia, README, arquitetura, progresso, notas de Release e índices atualizados. Documentação Windows da v1.19.1 do PR #79 incorporada à branch, preservando a evidência anterior. Implementação no PR #81; CI da revisão `ceaeb05` aprovada com 693 testes PostgreSQL sem ignorados, 29 cenários por backend, 45 verificações visuais e Excel sem erros Open XML. Capturas da fonte `d35d3bd` preservadas com manifesto; relatório identifica as revisões. Publicação após merge e checks.
+
 ## Planejamento — Problemas/PRBs (02/12/2026)
 
 - Plano do MVP proposto para v1.20.0: cadastro, investigação, contorno, causa confirmada, solução/validação, estados, cancelamento e reabertura com resultados preservados por ciclo.
@@ -9,9 +18,11 @@
 
 ## v1.19.1 — Acesso e consulta do inventário
 
+- Em 02/12/2026, confirmado o merge do PR #78 e a publicação da Release v1.19.1. O operador compartilhou 650 testes PostgreSQL em 126,278 s, zero ignorados, banco temporário removido e relatório copiado; o ensaio aprovou 271 registros/quatro arquivos e o backup, 39 tabelas/quatro arquivos. Chromium aprovou os 21 cenários, código 0 e cópia para `artifacts/homologacao-postgresql/20261202-135141-508/`. README, progresso e relatório permanente registram a saída local, sem atribuir hash ao clone ou alegar inspeção dos arquivos locais. Próxima etapa: explorar o inventário com dados fictícios e registrar observações antes do planejamento de PRBs.
+
 - Painel Django oculta os campos internos do ativo ao solicitante com `is_staff` e permissão de consulta. A TI autorizada conserva a referência histórica; o FK para o cadastro atual fica restrito ao administrador, evitando revelar dados de outra equipe após movimentação.
 - Teste adicional de autorização leva a suíte a 650 casos. A tabela do inventário mantém nomes legíveis com rolagem horizontal acessível no celular, conferida em IN-01; paginação deixa de acumular parâmetros `page`.
-- Evidências da v1.19.0 e dos refinamentos registradas, com quatro capturas originais do Chromium/PostgreSQL e manifesto. README, progresso, guias e notas atualizados. Sem nova migração ou dependência; correção em revisão após integração/publicação da v1.19.0.
+- Evidências da v1.19.0 e dos refinamentos registradas, com quatro capturas originais do Chromium/PostgreSQL e manifesto. README, progresso, guias e notas atualizados. Sem nova migração ou dependência; correção integrada e publicada após a v1.19.0.
 
 ## v1.19.0 — Inventário de ativos
 

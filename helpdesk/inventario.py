@@ -148,7 +148,10 @@ def detalhe(request, ativo_id):
                          for campo, valor in evento.alteracoes.items()]
     referencias = HistoricoAtivoChamado.objects.filter(Q(ativo_anterior=ativo) | Q(ativo_novo=ativo)).values('chamado_id')
     chamados = chamados_acessiveis(request.user).filter(Q(ativo=ativo) | Q(pk__in=referencias)).order_by('-pk')
+    from .problemas import problemas_acessiveis
+    problemas = problemas_acessiveis(request.user).filter(vinculos_ativos__ativo=ativo).distinct().order_by('-pk')
     return render(request, 'helpdesk/inventario/detalhe.html', {'ativo': ativo, 'historico': pagina,
+        'problemas_relacionados': problemas,
         'chamados_ativo': Paginator(chamados, 15).get_page(request.GET.get('chamados_page'))})
 
 

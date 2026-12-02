@@ -1,0 +1,68 @@
+"""Uma parte aprovada ou um relatório antigo não aprovam a homologação inteira."""
+import json
+import os
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import time
+from types import SimpleNamespace
+from unittest.mock import patch
+
+from django.test import SimpleTestCase
+from scripts import homologar_navegador as conjunto
+
+
+class HomologacaoConjuntaTests(SimpleTestCase):
+    codigos = {f'HF-{i:02}' for i in range(1, 16)} | {f'IN-{i:02}' for i in range(1, 7)}
+
+    def relatorio(self, backend='postgresql'):
+        return {'status': 'aprovado', 'versao': '1.20.0', 'commit': 'a'*40,
+            'resultados': [{'codigo': c, 'resultado': 'aprovado'} for c in sorted(self.codigos)],
+            'ambiente': {'backend': backend, 'recuperacao_verificada': True,
+                'bancos_temporarios_criados': 2, 'bancos_temporarios_removidos': 2}}
+
+    def test_cenario_ignorado_duplicado_ou_versao_antiga_nao_aprova(self):
+        with TemporaryDirectory() as tmp:
+            caminho = Path(tmp)/'resultados.json'
+            casos = []
+            r = self.relatorio(); r['resultados'][0]['resultado'] = 'ignorado'; casos.append(r)
+            r = self.relatorio(); r['resultados'][1]['codigo'] = r['resultados'][0]['codigo']; casos.append(r)
+            r = self.relatorio(); r['versao'] = '1.19.1'; casos.append(r)
+            for r in casos:
+                caminho.write_text(json.dumps(r))
+                with self.assertRaises(ValueError):
+                    conjunto.conferir_relatorio(caminho, self.codigos, 'postgresql', time.time(), '1.20.0')
+
+    def test_recuperacao_limpeza_e_relatorio_novo_sao_obrigatorios(self):
+        with TemporaryDirectory() as tmp:
+            caminho = Path(tmp)/'resultados.json'
+            for mudanca in ({'recuperacao_verificada': False}, {'bancos_temporarios_removidos': 1}, {'backend': 'sqlite'}):
+                r = self.relatorio(); r['ambiente'].update(mudanca)
+                caminho.write_text(json.dumps(r))
+                with self.assertRaises(ValueError):
+                    conjunto.conferir_relatorio(caminho, self.codigos, 'postgresql', time.time(), '1.20.0')
+            caminho.write_text(json.dumps(self.relatorio()))
+            os.utime(caminho, (time.time()-60, time.time()-60))
+            with self.assertRaisesRegex(ValueError, 'novo'):
+                conjunto.conferir_relatorio(caminho, self.codigos, 'postgresql', time.time(), '1.20.0')
+
+    def test_falha_no_segundo_processo_nao_aproveita_sucesso_antigo(self):
+        with TemporaryDirectory() as tmp:
+            raiz = Path(tmp); (raiz/'VERSION').write_text('1.20.0\n')
+            pasta = raiz/'artifacts/homologacao-funcional'
+            (pasta/'prbs').mkdir(parents=True)
+            (pasta/'prbs/resultados.json').write_text('{"status":"aprovado"}')
+            chamadas = []
+            def executar(comando, **kwargs):
+                chamadas.append(comando)
+                if len(chamadas) == 1:
+                    (pasta/'resultados.json').write_text(json.dumps(self.relatorio('sqlite')))
+                    return SimpleNamespace(returncode=0)
+                return SimpleNamespace(returncode=9)
+            with patch.object(conjunto, 'ROOT', raiz), patch.object(conjunto.sys, 'argv', ['homologar_navegador.py']), \
+                    patch.object(conjunto.subprocess, 'run', side_effect=executar), self.assertRaises(RuntimeError):
+                conjunto.main()
+            resumo = json.loads((pasta/'resumo.json').read_text())
+            self.assertEqual(resumo['status'], 'falhou')
+            self.assertEqual(resumo['total_cenarios'], 21)
+            self.assertEqual([r['nome'] for r in resumo['roteiros']], ['atendimento'])
+            self.assertEqual(len(chamadas), 2)

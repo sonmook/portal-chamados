@@ -1,6 +1,6 @@
 # Planejamento de Problemas — PRBs
 
-**Atualizado em:** 02/12/2026. **Situação:** proposta de implementação para a **v1.20.0**. O código disponível continua na **v1.19.1**; este plano não cria telas, modelos, migrações ou uma nova Release.
+**Atualizado em:** 02/12/2026. **Situação:** plano aprovado no PR #80; implementação da v1.20.0 em revisão no [PR #81](https://github.com/sonmook/portal-chamados/pull/81). Consulte o [guia implementado](problemas-prb.md) e as evidências da entrega para o estado atual.
 
 [Documentação](README.md) · [Progresso](progresso.md) · [Inventário](inventario-ativos.md) · [Fechamento estruturado](fechamento-estruturado.md)
 
@@ -212,5 +212,6 @@ A contagem final de testes/cenários será registrada da execução real, sem de
 
 Na entrega funcional, o inicializador normal deverá aplicar a nova migração aditiva. Fazer backup compatível antes de atualizar e validar a revisão integrada. Reverter a migração removerá os registros de PRB; recuperação exige código, banco e arquivos compatíveis. O perfil operacional existente continua SQLite até uma evolução própria; o alvo atual de teste é PostgreSQL e a compatibilidade SQLite será preservada.
 
-Este planejamento não altera o ambiente nem substitui a aprovação de uma implementação futura. As telas, a nova migração e a versão v1.20.0 ainda não estão implementadas nesta revisão.
+Este documento preserva o plano e os critérios aprovados. A implementação acrescenta telas, migração 0032 e metadados da v1.20.0 no PR #81; sua publicação depende da integração e dos checks. O [guia de PRBs](problemas-prb.md) descreve a operação.
+
 Os checks obrigatórios `tests` e `dependencies` devem estar aprovados na revisão atual do PR por um evento elegível, como `pull_request` ou `push`. Uma execução manual com `workflow_dispatch` serve como evidência adicional, mas não substitui esses checks para liberar o merge, conforme a [orientação do GitHub](https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/troubleshooting-required-status-checks#checks-from-some-workflow-jobs-are-not-evaluated).

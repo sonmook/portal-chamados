@@ -2,9 +2,9 @@
 
 ![Marca Nexaltri](helpdesk/static/helpdesk/brand/logo.svg)
 
-**Versão do código: 1.19.1** · [Notas da versão](docs/releases/v1.18.0.md) · [Releases oficiais](https://github.com/sonmook/portal-chamados/releases) · [Documentação](docs/README.md) · [Progresso](docs/progresso.md)
+**Versão do código: 1.20.0** · [Notas da versão](docs/releases/v1.20.0.md) · [Releases oficiais](https://github.com/sonmook/portal-chamados/releases) · [Documentação](docs/README.md) · [Progresso](docs/progresso.md)
 
-Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, equipes, prazos de SLA, conversas, notas internas, indicadores e auditoria em uma aplicação web em português.
+Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, equipes, inventário, investigação de problemas, prazos de SLA, conversas, notas internas, indicadores e auditoria em uma aplicação web em português.
 
 ## Por onde começar
 
@@ -21,23 +21,27 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 
 | Área | Situação |
 | --- | --- |
-| Produto | [Inventário v1.19.0 publicado](https://github.com/sonmook/portal-chamados/releases/tag/v1.19.0); v1.19.1 em revisão com ajustes de acesso e celular |
+| Produto | Problemas/PRBs v1.20.0 em revisão no [PR #81](https://github.com/sonmook/portal-chamados/pull/81); última Release publicada: [v1.19.1](https://github.com/sonmook/portal-chamados/releases/tag/v1.19.1) |
 | Desenvolvimento local | SQLite, perfil `core.settings`, porta 8000 |
 | PostgreSQL | Ambiente isolado de testes na porta 8001; banco, migração fictícia e recuperação automatizada validados |
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
-| Próximas funcionalidades | Problemas/PRBs e mudanças, conforme [planejamento](docs/progresso.md) |
+| Próxima evolução | Gestão de mudanças, a planejar após a integração e validação dos PRBs |
 
-O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O fluxo Chromium com PostgreSQL foi aprovado na CI e no Windows/Docker Desktop do operador. O uso atual é individual e local, com dados fictícios. O [inventário](docs/inventario-ativos.md) foi integrado no PR #77; os ajustes da v1.19.1 estão em revisão; a abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
+O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O fluxo Chromium com PostgreSQL foi aprovado na CI e no Windows/Docker Desktop do operador. O uso atual é individual e local, com dados fictícios. O [inventário](docs/inventario-ativos.md) foi integrado no PR #77; a correção v1.19.1 foi integrada e publicada, com 650 testes e 21 cenários aprovados no Windows do operador; a abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
 
+### v1.20.0 — Problemas / PRBs
+
+Investigação interna por equipe, contorno, causa confirmada e solução validada, com notas, múltiplos chamados/ativos e resultados preservados por ciclo. Cancelamento e reabertura próprios, controle de pendências, CSV administrativo e recuperação. Resolver um PRB preserva o atendimento e o SLA dos chamados relacionados. [Guia do módulo](docs/problemas-prb.md) · [Notas e atualização](docs/releases/v1.20.0.md). Implementação em revisão no [PR #81](https://github.com/sonmook/portal-chamados/pull/81); publicação após integração e checks. Os 21 cenários anteriores são preservados e recebem oito cenários independentes de PRBs. **CI aprovada:** 693 testes PostgreSQL sem ignorados, 29 cenários Chromium por backend, 45 verificações visuais e os quatro downloads Excel sem erros Open XML. [Revisões, evidências e limites](docs/relatorios/v1.20.0-2026-12-02.md).
+
 ### v1.19.1 — Acesso e consulta do inventário
 
-O painel Django preserva o sigilo do ativo para solicitantes com permissão de consulta e evita revelar o cadastro atual de um equipamento movido para outra equipe. Tabela do inventário com rolagem no celular, paginação ajustada, capturas reais e evidências organizadas. [Notas da correção](docs/releases/v1.19.1.md).
+O painel Django preserva o sigilo do ativo para solicitantes com permissão de consulta e evita revelar o cadastro atual de um equipamento movido para outra equipe. Tabela do inventário com rolagem no celular, paginação ajustada, capturas reais e evidências organizadas. [Notas da correção](docs/releases/v1.19.1.md). Integrada no [PR #78](https://github.com/sonmook/portal-chamados/pull/78) e publicada. **Windows confirmado em 02/12/2026:** 650 testes em 126,278 s, nenhum ignorado; 21 cenários Chromium aprovados, código 0 e cópia das evidências confirmada. [Registro local e limites](docs/relatorios/v1.19.1-windows-2026-12-02.md).
 
 ### v1.19.0 — Inventário de ativos
 
-Cadastro de equipamentos, locais e responsáveis, histórico de movimentações, consulta por equipe e vínculo aos chamados com referência preservada por ciclo. Busca, filtros e CSV administrativo. [Guia](docs/inventario-ativos.md) · [Notas e atualização](docs/releases/v1.19.0.md). [Evidências de validação](docs/relatorios/v1.19.0-2026-12-02.md) e [capturas reais](docs/imagens/v1.19.0/README.md). Integrado no [PR #77](https://github.com/sonmook/portal-chamados/pull/77) e [publicado em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.19.0). Atualização no Windows do operador será confirmada separadamente.
+Cadastro de equipamentos, locais e responsáveis, histórico de movimentações, consulta por equipe e vínculo aos chamados com referência preservada por ciclo. Busca, filtros e CSV administrativo. [Guia](docs/inventario-ativos.md) · [Notas e atualização](docs/releases/v1.19.0.md). [Evidências de validação](docs/relatorios/v1.19.0-2026-12-02.md) e [capturas reais](docs/imagens/v1.19.0/README.md). Integrado no [PR #77](https://github.com/sonmook/portal-chamados/pull/77) e [publicado em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.19.0). A validação local da correção v1.19.1 está no [registro Windows](docs/relatorios/v1.19.1-windows-2026-12-02.md).
 
 ### v1.18.0 — Fechamento estruturado por ciclo
 
@@ -45,7 +49,7 @@ Novas conclusões registram sintoma, categoria de fechamento e diagnóstico, com
 
 ### 02/12/2026 — Continuidade local e próxima entrega funcional
 
-O operador confirmou testes somente no próprio computador por enquanto. O ambiente continua em `http://127.0.0.1:8001/`, com Docker/PostgreSQL e dados fictícios. O próximo escopo funcional planejado é o fechamento estruturado: sintoma, categoria de fechamento, diagnóstico e solução preservados por ciclo, com histórico, permissões, indicadores e recuperação. [Plano e critérios de aceite](docs/planejamento-fechamento-estruturado.md). Hospedagem e entrada de outros testadores ficam para uma etapa futura; a funcionalidade ainda não está implementada.
+O operador confirmou testes somente no próprio computador por enquanto. O ambiente continua em `http://127.0.0.1:8001/`, com Docker/PostgreSQL e dados fictícios. Esse registro histórico antecede o fechamento estruturado, implementado na v1.18.0. O [plano original](docs/planejamento-fechamento-estruturado.md) foi preservado; o comportamento atual está no [guia de fechamento](docs/fechamento-estruturado.md). Hospedagem e entrada de outros testadores permanecem para uma etapa futura.
 
 ### 02/12/2026 — Chromium com PostgreSQL aprovado no Windows
 
@@ -75,9 +79,9 @@ Os PRs #65, #67 e #68 integraram o ambiente de testes PostgreSQL, o ensaio SQLit
 
 O detalhe identifica o técnico responsável e orienta a resposta conforme o acesso do usuário. A versão corrige o aviso de bloqueio encontrado na homologação anterior, com validação de solicitante, técnico e administrador. [Notas da v1.17.3](docs/releases/v1.17.3.md).
 
-## Próxima entrega planejada
+## Próxima evolução
 
-O [plano de Problemas/PRBs](docs/planejamento-problemas-prb.md) define o MVP proposto para a v1.20.0: investigação interna ligada a chamados e ativos, contorno, causa, solução validada, ciclos, permissões e recuperação. É planejamento; o código disponível continua na v1.19.1.
+Concluir a revisão e a integração dos [Problemas/PRBs](docs/problemas-prb.md), confirmar a atualização individual no Windows e depois planejar o módulo de mudanças. O [plano aprovado](docs/planejamento-problemas-prb.md) permanece como referência dos critérios de aceite.
 
 ## Funcionalidades
 
@@ -85,6 +89,7 @@ O [plano de Problemas/PRBs](docs/planejamento-problemas-prb.md) define o MVP pro
 
 | Módulo | Recursos e documentação |
 | --- | --- |
+| Problemas / PRBs | [Investigação interna, causa, contorno, vínculos e resultados por ciclo](docs/problemas-prb.md) |
 | Chamados | Abertura com anexo, busca, filtros, prioridades, responsável, conversas e [fechamento estruturado por ciclo](docs/fechamento-estruturado.md) |
 | Fila de atendimento | [Minha fila](docs/minha-fila.md), [resumo operacional](docs/resumo-operacional.md), [colunas personalizáveis](docs/ordem-colunas.md) e [respostas prontas](docs/respostas-prontas.md) |
 | Equipes | Integrantes, coordenadores, triagem, encaminhamento por categoria e transferência auditada; [regras](docs/equipes-encaminhamento.md) |
@@ -94,6 +99,12 @@ O [plano de Problemas/PRBs](docs/planejamento-problemas-prb.md) define o MVP pro
 | Indicadores | Dashboard e [relatório administrativo](docs/indicadores-administracao.md), com CSV e [Excel formatado](docs/relatorio-excel.md) |
 | Pessoas | [Perfil com foto](docs/perfis.md), [conquistas](docs/conquistas.md) e [administração](docs/administracao.md) |
 | Controle e recuperação | [Acesso e auditoria](docs/acesso-auditoria.md), backup SQLite e [backup PostgreSQL de testes](docs/backup-postgresql.md) |
+
+## Prévia da v1.20.0
+
+Fila real de Problemas/PRBs, capturada no Chromium/PostgreSQL com dados fictícios. [Galeria, captura no celular e origem](docs/imagens/v1.20.0/README.md).
+
+![Fila de Problemas/PRBs — v1.20.0](docs/imagens/v1.20.0/fila-problemas-desktop.png)
 
 ## Prévia da v1.18.0
 
@@ -167,7 +178,7 @@ Esse inicializador usa a porta 8000 e verifica dependências/migrações. O [gui
 | Toda a suíte Django com PostgreSQL | Inicializador PostgreSQL com `-ValidarCompleto`; relatório de falhas/ignorados |
 | Ensaio SQLite → PostgreSQL | Inicializador PostgreSQL com `-EnsaiarMigracao` |
 | Backup/recuperação PostgreSQL | Inicializador PostgreSQL com `-ValidarBackup` |
-| 15 cenários Chromium com PostgreSQL e recuperação | Inicializador PostgreSQL com `-HomologarNavegador`; [guia](docs/homologacao-postgresql.md) |
+| 29 cenários Chromium com PostgreSQL e recuperação (21 de atendimento/inventário + 8 PRBs) | Inicializador PostgreSQL com `-HomologarNavegador`; [guia](docs/homologacao-postgresql.md) |
 | Interface e fluxo no navegador | [Auditoria visual](docs/auditoria-visual.md) e [homologação funcional](docs/homologacao-funcional.md) |
 | Docker/HTTPS, e-mail e operação | [Homologação](docs/homologacao.md) e [evidências permanentes](docs/relatorios/README.md) |
 
@@ -187,4 +198,4 @@ Anexos e fotos são privados e passam por autorização. Cadastros de usuários 
 - [Progresso](docs/progresso.md): entregas implementadas, validadas e pendentes.
 - [Guia de contribuição](CONTRIBUTING.md) e [versionamento](docs/versionamento.md): fluxo das próximas entregas.
 
-Inventário, gestão de problemas (PRBs) e mudanças permanecem planejados; não são anunciados como módulos disponíveis. A definição de uma licença de distribuição e de um canal privado para relatos de segurança permanece pendente de decisão do mantenedor.
+Inventário está disponível desde a v1.19.0. A implementação de Problemas/PRBs da v1.20.0 está em revisão no PR #81; gestão de mudanças será planejada depois dessa entrega. A definição de uma licença de distribuição e de um canal privado para relatos de segurança permanece pendente de decisão do mantenedor.

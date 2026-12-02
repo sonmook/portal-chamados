@@ -5,6 +5,8 @@ from django.contrib.auth.models import User
 from django.core.exceptions import PermissionDenied
 
 from .models import Ativo, LocalAtivo, HistoricoAtivo, HistoricoAtivoChamado
+from .models import (Problema, NotaProblema, EventoProblema, CicloProblema,
+    VinculoProblemaChamado, VinculoProblemaAtivo)
 from .models import CategoriaFechamento, Chamado, Comentario, RegistroAuditoria, Equipe, IntegranteEquipe, RegraEncaminhamento, RegraConquista, Conquista, ResolucaoConquista, PlanoConquista, Notificacao, HistoricoStatus, CicloAtendimento
 from .encaminhamento import criar_chamado_encaminhado
 from .user_security import bloquear_administradores, validar_administrador, validar_pendencias
@@ -247,3 +249,15 @@ class HistoricoAtivoAdmin(ConsultaEquipeAdmin):
 class HistoricoAtivoChamadoAdmin(ConsultaEquipeAdmin):
     list_display = ('chamado', 'versao', 'autor', 'criado_em')
     list_select_related = ('chamado', 'autor')
+
+
+@admin.register(Problema)
+class ProblemaAdmin(ConsultaEquipeAdmin):
+    list_display = ('id', 'titulo', 'estado', 'equipe', 'responsavel', 'ciclo_atual')
+    list_select_related = ('equipe', 'responsavel')
+    search_fields = ('titulo',)
+    list_filter = ('estado', 'equipe')
+
+
+for modelo in (NotaProblema, EventoProblema, CicloProblema, VinculoProblemaChamado, VinculoProblemaAtivo):
+    admin.site.register(modelo, ConsultaEquipeAdmin)

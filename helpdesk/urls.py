@@ -10,12 +10,27 @@ from . import indicadores
 from . import administracao
 from . import views
 from . import inventario
+from . import views_problemas
 from . import equipes
 from . import regras_encaminhamento
 
 # Define as rotas (URLs) do aplicativo Helpdesk.
 # Cada path vincula um endereço web a uma função específica no arquivo views.py.
 urlpatterns = [
+    path('problemas/', views_problemas.listar, name='listar_problemas'),
+    path('problemas/novo/', views_problemas.editar, name='criar_problema'),
+    path('problemas/exportar.csv', views_problemas.exportar, name='exportar_problemas'),
+    path('problemas/<int:problema_id>/', views_problemas.detalhe, name='detalhe_problema'),
+    path('problemas/<int:problema_id>/editar/', views_problemas.editar, name='editar_problema'),
+    path('problemas/<int:problema_id>/investigacao/', views_problemas.editar, {'investigacao': True}, name='investigar_problema'),
+    path('problemas/<int:problema_id>/distribuir/', views_problemas.distribuir, name='distribuir_problema'),
+    path('problemas/<int:problema_id>/nota/', views_problemas.agir, {'acao': 'nota'}, name='nota_problema'),
+    path('problemas/<int:problema_id>/assumir/', views_problemas.agir, {'acao': 'assumir'}, name='assumir_problema'),
+    path('problemas/<int:problema_id>/situacao/', views_problemas.agir, {'acao': 'situacao'}, name='situacao_problema'),
+    path('problemas/<int:problema_id>/chamados/', views_problemas.vincular, {'tipo': 'chamado'}, name='vincular_chamado_problema'),
+    path('problemas/<int:problema_id>/ativos/', views_problemas.vincular, {'tipo': 'ativo'}, name='vincular_ativo_problema'),
+    path('problemas/<int:problema_id>/chamados/<int:vinculo_id>/remover/', views_problemas.vincular, {'tipo': 'chamado'}, name='remover_chamado_problema'),
+    path('problemas/<int:problema_id>/ativos/<int:vinculo_id>/remover/', views_problemas.vincular, {'tipo': 'ativo'}, name='remover_ativo_problema'),
     path('inventario/', inventario.listar, name='listar_ativos'),
     path('inventario/novo/', inventario.editar, name='criar_ativo'),
     path('inventario/exportar.csv', inventario.exportar, name='exportar_ativos'),

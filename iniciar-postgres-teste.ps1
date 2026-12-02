@@ -67,7 +67,8 @@ if ($Parar) {
     & docker @nexaltriCompose --profile homologacao cp navegador:/app/artifacts/homologacao-postgresql/. $nexaltriRelatorio
     if ($LASTEXITCODE -ne 0) { throw 'A homologacao nao produziu evidencias copiaveis. Confira o build e os logs acima.' }
     Write-Host "Evidencias do navegador: $nexaltriRelatorio"
-    if ($nexaltriResultado -ne 0) { throw 'A homologacao no navegador falhou. Confira os logs e resultados.json.' }
+    Write-Host ('Resumo conjunto: ' + (Join-Path $nexaltriRelatorio 'resumo.json'))
+    if ($nexaltriResultado -ne 0) { throw 'A homologacao no navegador falhou. Confira os logs, resumo.json e os resultados de cada roteiro (raiz e prbs/).' }
 } elseif ($ValidarCompleto) {
     & docker @nexaltriCompose exec -T app python manage.py check --fail-level WARNING
     if ($LASTEXITCODE -ne 0) { throw 'A configuracao falhou; a suite completa nao foi iniciada.' }
