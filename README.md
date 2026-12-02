@@ -35,7 +35,9 @@ O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL 
 
 O inicializador oferece `-ValidarCompleto` para executar toda a suíte Django com PostgreSQL como banco padrão, incluindo migração fictícia e recuperação. Um relatório identifica revisão, contagens, falhas e casos ignorados; o runner recusa outros perfis/bancos e filtros de testes. O escopo é regressão Django; navegação Chromium e preparação operacional continuam etapas próprias. [Execução e limites](docs/postgresql-testes.md#regressão-django-completa).
 
-**CI aprovada:** 588 testes, nenhum ignorado, com migração e recuperação incluídas. [Relatório permanente](docs/relatorios/regressao-postgresql-2026-12-01.md) · [Entrega e integração no PR #70](https://github.com/sonmook/portal-chamados/pull/70). A execução de `-ValidarCompleto` no Windows do operador ainda precisa ser confirmada.
+**CI aprovada:** 588 testes, nenhum ignorado, com migração e recuperação incluídas. [Relatório permanente](docs/relatorios/regressao-postgresql-2026-12-01.md) · [Entrega integrada no PR #70](https://github.com/sonmook/portal-chamados/pull/70).
+
+**Windows do operador confirmado:** a saída compartilhada de `-ValidarCompleto` aprovou **588 testes em 113,357 s, nenhum ignorado**, com remoção de `test_nexaltri_test` e cópia do relatório para `artifacts/postgresql-completo/relatorio.json`. Essa evidência local complementa a CI; o JSON não foi anexado para inspeção separada.
 
 ### 01/12/2026 — Documentação organizada por finalidade
 
