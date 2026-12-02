@@ -23,6 +23,89 @@ def calcular_prazo_util(data_inicial, horas_prazo):
 HORAS_SLA = {'Crítica': 4, 'Alta': 24, 'Normal': 48, 'Baixa': 120}
 
 
+def normalizar_inventario(texto):
+    return normalize('NFC', texto.strip()).casefold()
+
+
+class LocalAtivo(models.Model):
+    nome = models.CharField(max_length=120)
+    chave_nome = models.CharField(max_length=360, unique=True, editable=False)
+    descricao = models.CharField(max_length=300, blank=True)
+    ativo = models.BooleanField(default=True)
+    versao = models.PositiveIntegerField(default=0, editable=False)
+
+    class Meta:
+        ordering = ['nome', 'pk']
+        verbose_name = 'Local de ativos'
+        verbose_name_plural = 'Locais de ativos'
+
+    def save(self, *args, **kwargs):
+        self.nome = self.nome.strip()
+        self.chave_nome = normalizar_inventario(self.nome)
+        if kwargs.get('update_fields') is not None and 'nome' in kwargs['update_fields']:
+            kwargs['update_fields'] = set(kwargs['update_fields']) | {'chave_nome'}
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.nome + ('' if self.ativo else ' (Inativo)')
+
+
+class Ativo(models.Model):
+    TIPOS = [('notebook', 'Notebook'), ('desktop', 'Desktop'), ('monitor', 'Monitor'),
+        ('impressora', 'Impressora'), ('rede', 'Equipamento de rede'), ('periferico', 'Periférico'), ('outro', 'Outro')]
+    STATUS = [('em_uso', 'Em uso'), ('disponivel', 'Disponível'), ('manutencao', 'Em manutenção'), ('baixado', 'Baixado')]
+    patrimonio = models.CharField(max_length=80, verbose_name='Patrimônio / identificador')
+    patrimonio_chave = models.CharField(max_length=240, unique=True, editable=False)
+    nome = models.CharField(max_length=150)
+    tipo = models.CharField(max_length=20, choices=TIPOS, default='outro')
+    fabricante = models.CharField(max_length=80, blank=True)
+    modelo = models.CharField(max_length=100, blank=True)
+    numero_serie = models.CharField(max_length=120, blank=True, verbose_name='Número de série')
+    status = models.CharField(max_length=20, choices=STATUS, default='em_uso')
+    local = models.ForeignKey(LocalAtivo, on_delete=models.PROTECT, related_name='ativos')
+    equipe = models.ForeignKey('Equipe', on_delete=models.PROTECT, related_name='ativos_inventario')
+    responsavel = models.ForeignKey(User, on_delete=models.PROTECT, null=True, blank=True, related_name='ativos_sob_responsabilidade')
+    observacoes = models.TextField(max_length=4000, blank=True)
+    busca_chave = models.TextField(editable=False)
+    versao = models.PositiveIntegerField(default=0, editable=False)
+    criado_em = models.DateTimeField(default=timezone.now, editable=False)
+    atualizado_em = models.DateTimeField(default=timezone.now, editable=False)
+
+    class Meta:
+        ordering = ['patrimonio', 'pk']
+        constraints = [models.CheckConstraint(condition=models.Q(status__in=['em_uso', 'disponivel', 'manutencao', 'baixado']), name='ativo_status_valido'),
+            models.CheckConstraint(condition=models.Q(tipo__in=['notebook', 'desktop', 'monitor', 'impressora', 'rede', 'periferico', 'outro']), name='ativo_tipo_valido')]
+        indexes = [models.Index(fields=['equipe', 'status'], name='ativo_equipe_status_idx')]
+
+    def preparar_chaves(self):
+        self.patrimonio = self.patrimonio.strip()
+        self.patrimonio_chave = normalizar_inventario(self.patrimonio)
+        self.busca_chave = normalizar_inventario(' '.join(getattr(self, f) for f in
+            ('patrimonio', 'nome', 'fabricante', 'modelo', 'numero_serie')))
+
+    def save(self, *args, **kwargs):
+        self.preparar_chaves()
+        if kwargs.get('update_fields') is not None:
+            kwargs['update_fields'] = set(kwargs['update_fields']) | {'patrimonio_chave', 'busca_chave'}
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f'{self.patrimonio} — {self.nome}'
+
+
+class HistoricoAtivo(models.Model):
+    ativo = models.ForeignKey(Ativo, on_delete=models.PROTECT, related_name='historico')
+    autor = models.ForeignKey(User, on_delete=models.PROTECT)
+    criado_em = models.DateTimeField(default=timezone.now, editable=False)
+    versao = models.PositiveIntegerField()
+    motivo = models.CharField(max_length=500)
+    alteracoes = models.JSONField(default=dict)
+
+    class Meta:
+        ordering = ['-versao', '-pk']
+        constraints = [models.UniqueConstraint(fields=['ativo', 'versao'], name='ativo_historico_versao_unica')]
+
+
 class Chamado(models.Model):
     """
     Modelo principal que representa um ticket/chamado de suporte.
@@ -71,6 +154,10 @@ class Chamado(models.Model):
     fechado_por = models.ForeignKey(User, on_delete=models.PROTECT, blank=True, null=True, related_name='chamados_fechados')
     equipe = models.ForeignKey('Equipe', on_delete=models.PROTECT, related_name='chamados', default=equipe_triagem_id)
     versao_atribuicao = models.PositiveIntegerField(default=0, editable=False)
+    ativo = models.ForeignKey(Ativo, on_delete=models.PROTECT, null=True, blank=True, related_name='chamados_atuais')
+    ativo_patrimonio = models.CharField(max_length=80, blank=True, editable=False)
+    ativo_nome = models.CharField(max_length=150, blank=True, editable=False)
+    versao_ativo = models.PositiveIntegerField(default=0, editable=False)
 
     class Meta:
         indexes = [models.Index(fields=['status', 'data_vencimento'], name='chamado_status_prazo_idx')]
@@ -128,6 +215,22 @@ class Chamado(models.Model):
 
     def __str__(self):
         return f"#{self.id} - {self.titulo}"
+
+
+class HistoricoAtivoChamado(models.Model):
+    chamado = models.ForeignKey(Chamado, on_delete=models.PROTECT, related_name='historico_ativos')
+    autor = models.ForeignKey(User, on_delete=models.PROTECT)
+    ativo_anterior = models.ForeignKey(Ativo, on_delete=models.PROTECT, null=True, blank=True, related_name='vinculos_anteriores')
+    ativo_novo = models.ForeignKey(Ativo, on_delete=models.PROTECT, null=True, blank=True, related_name='vinculos_novos')
+    anterior = models.CharField(max_length=240, blank=True)
+    novo = models.CharField(max_length=240, blank=True)
+    motivo = models.CharField(max_length=500)
+    criado_em = models.DateTimeField(default=timezone.now, editable=False)
+    versao = models.PositiveIntegerField()
+
+    class Meta:
+        ordering = ['-versao', '-pk']
+        constraints = [models.UniqueConstraint(fields=['chamado', 'versao'], name='chamado_ativo_versao_unica')]
 
 
 class HistoricoStatus(models.Model):
@@ -192,6 +295,9 @@ class CicloAtendimento(models.Model):
     diagnostico = models.TextField(max_length=4000, blank=True)
     causa_confirmada = models.BooleanField(default=False)
     solucao = models.TextField(max_length=10000, blank=True)
+    ativo = models.ForeignKey(Ativo, on_delete=models.PROTECT, null=True, blank=True, related_name='ciclos_concluidos')
+    ativo_patrimonio = models.CharField(max_length=80, blank=True)
+    ativo_nome = models.CharField(max_length=150, blank=True)
 
     class Meta:
         ordering = ['-numero', '-pk']

@@ -125,7 +125,7 @@ jobs:
           path: artifacts/backup-postgresql/relatorio.json
           if-no-files-found: warn
           retention-days: 14
-      - name: Homologar 15 cenários no Chromium e recuperar PostgreSQL
+      - name: Homologar 21 cenários no Chromium e recuperar PostgreSQL
         id: navegador
         env:
           NEXALTRI_VALIDACAO_COMMIT: ${{ github.sha }}
@@ -149,12 +149,13 @@ jobs:
               assert path.is_file(), 'Relatório do navegador ausente.'
               r = json.loads(path.read_text())
               assert r['status'] == 'aprovado'
-              assert len(r['resultados']) == 15
+              assert len(r['resultados']) == 21
+              assert {c['codigo'] for c in r['resultados']} == {f'HF-{n:02}' for n in range(1, 16)} | {f'IN-{n:02}' for n in range(1, 7)}
               assert all(c['resultado'] == 'aprovado' for c in r['resultados'])
               assert r['ambiente']['backend'] == 'postgresql'
               assert r['ambiente']['bancos_temporarios_criados'] == r['ambiente']['bancos_temporarios_removidos'] == 2
               with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as out:
-                  out.write('\n## Chromium + PostgreSQL\n\n15 cenários aprovados; banco e cópia recuperada removidos após a navegação.\n')
+                  out.write('\n## Chromium + PostgreSQL\n\n21 cenários aprovados; banco e cópia recuperada removidos após a navegação.\n')
           PY_BROWSER
       - uses: actions/upload-artifact@v4
         if: always()

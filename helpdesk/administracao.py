@@ -21,6 +21,10 @@ SECOES = {
 }
 
 FERRAMENTAS = [
+    {'nome': 'Inventário de ativos', 'icone': 'pc-display', 'url': 'listar_ativos',
+     'descricao': 'Cadastre equipamentos, responsáveis e locais, com histórico e vínculo aos chamados.'},
+    {'nome': 'Locais dos ativos', 'icone': 'geo-alt', 'url': 'gerenciar_locais_ativos',
+     'descricao': 'Organize os locais disponíveis para os equipamentos.'},
     {'nome': 'Categorias de fechamento', 'icone': 'clipboard-check', 'url': 'gerenciar_categorias_fechamento',
      'descricao': 'Classifique as conclusões dos atendimentos e preserve seus resultados históricos.'},
     {'nome': 'Indicadores', 'icone': 'bar-chart', 'url': 'indicadores_administracao',

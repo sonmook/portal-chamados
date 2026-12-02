@@ -67,3 +67,7 @@ Não há troca automática de SQLite para PostgreSQL. Os ensaios geram dados fic
 ## Fechamento estruturado — v1.18.0
 
 `CategoriaFechamento` mantém o catálogo administrável e uma chave Unicode para unicidade entre os bancos. `CicloAtendimento` referencia a categoria e guarda seu nome histórico, sintoma, diagnóstico, causa confirmada e solução. A view de conclusão bloqueia a categoria após validar o formulário e grava resultado/solução na transação existente. [Guia](fechamento-estruturado.md).
+
+## Inventário de ativos — v1.19.0
+
+[Guia do módulo](inventario-ativos.md). `LocalAtivo`, `Ativo`, `HistoricoAtivo` e `HistoricoAtivoChamado` registram cadastros, movimentações e vínculos. Edição e CSV são administrativos; consulta é por equipe ativa, e responsabilidade de uso não concede acesso. Chamados e ciclos preservam patrimônio/nome históricos. O painel Django permite somente consulta dos novos modelos.

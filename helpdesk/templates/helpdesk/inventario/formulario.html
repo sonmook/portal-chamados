@@ -1,0 +1,13 @@
+{% extends 'helpdesk/equipes/base.html' %}
+{% block titulo %}{% if ativo.pk %}Editar ativo{% else %}Cadastrar ativo{% endif %}{% endblock %}
+{% block conteudo %}
+<a href="{% if ativo.pk %}{% url 'detalhe_ativo' ativo.pk %}{% else %}{% url 'listar_ativos' %}{% endif %}" class="d-inline-block mb-3">← Voltar ao inventário</a>
+<h1 class="h3 fw-bold">{% if ativo.pk %}Editar ativo{% else %}Cadastrar ativo{% endif %}</h1>
+<p class="text-muted">O patrimônio identifica o equipamento. Cada alteração preserva o autor, o motivo e os valores anteriores.</p>
+<form method="post" class="card card-body mb-4">{% csrf_token %}{{ form.non_field_errors }}{% for hidden in form.hidden_fields %}{{ hidden }}{{ hidden.errors }}{% endfor %}
+ <div class="row g-3">{% for field in form.visible_fields %}<div class="{% if field.name == 'observacoes' or field.name == 'motivo' %}col-12{% else %}col-md-6{% endif %}"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="text-muted">(obrigatório)</span>{% endif %}</label>{{ field }}{% if field.help_text %}<p class="small text-muted mb-0">{{ field.help_text }}</p>{% endif %}<div class="small text-danger">{{ field.errors }}</div></div>{% endfor %}</div>
+ <p class="small text-muted mt-3">Os detalhes do inventário são internos à TI autorizada. Marcar um usuário como responsável pelo uso não concede acesso ao inventário. A baixa preserva o histórico e impede novos vínculos.</p>
+ {% if not form.fields.local.queryset.exists %}<div class="alert alert-info">Cadastre um <a href="{% url 'criar_local_ativo' %}">local</a> antes de salvar o equipamento.</div>{% endif %}
+ <div class="d-flex flex-wrap gap-2"><button class="btn btn-primary" type="submit">Salvar ativo</button><a class="btn btn-outline-secondary" href="{% url 'listar_ativos' %}">Cancelar</a></div>
+</form>
+{% endblock %}

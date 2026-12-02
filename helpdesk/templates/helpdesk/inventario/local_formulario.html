@@ -1,0 +1,8 @@
+{% extends 'helpdesk/equipes/base.html' %}
+{% block titulo %}{% if local.pk %}Editar local{% else %}Cadastrar local{% endif %}{% endblock %}
+{% block conteudo %}
+<a class="d-inline-block mb-3" href="{% url 'gerenciar_locais_ativos' %}">← Locais dos ativos</a><h1 class="h3 fw-bold">{% if local.pk %}Editar local{% else %}Cadastrar local{% endif %}</h1>
+<form method="post" class="card card-body mt-3">{% csrf_token %}{{ form.non_field_errors }}{% for hidden in form.hidden_fields %}{{ hidden }}{{ hidden.errors }}{% endfor %}
+{% for field in form.visible_fields %}<div class="mb-3">{% if field.name == 'ativo' %}<div class="form-check">{{ field }}<label for="{{ field.id_for_label }}" class="form-check-label">{{ field.label }}</label></div>{% else %}<label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% endif %}<div class="small text-danger">{{ field.errors }}</div></div>{% endfor %}
+<p class="small text-muted">Inativar impede novas atribuições. Os ativos já associados e seus históricos permanecem disponíveis.</p><div><button class="btn btn-primary" type="submit">Salvar local</button></div></form>
+{% endblock %}

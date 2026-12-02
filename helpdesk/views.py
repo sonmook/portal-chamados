@@ -231,10 +231,10 @@ def _exigir_responsavel(user, chamado):
 
 
 def _contexto_detalhes(usuario, chamado, *, form=None, resolucao_form=None, situacao_form=None,
-        pagina_historico=None, reabertura_form=None, pagina_ciclos=None, nota_form=None):
+        pagina_historico=None, reabertura_form=None, pagina_ciclos=None, nota_form=None, pagina_ativos=None):
     ativo = chamado.status not in FINALIZADOS and chamado.equipe.ativa
     tecnico_responsavel = ativo and chamado.tecnico_id == usuario.pk and integrante_ativo(usuario, chamado.equipe_id)
-    return {
+    contexto = {
         'chamado': chamado,
         'comentarios': comentarios_acessiveis(usuario).filter(chamado=chamado).select_related(
             'autor', 'autor__perfil').order_by('data_criacao', 'pk'),
@@ -266,6 +266,19 @@ def _contexto_detalhes(usuario, chamado, *, form=None, resolucao_form=None, situ
         'pode_distribuir': pode_distribuir(usuario, chamado),
     }
 
+    if pode_ver_notas(usuario, chamado):
+        from .ativos import ativos_acessiveis, pode_vincular_ativo
+        from .inventario import VinculoAtivoForm
+        contexto.update(
+            pode_ver_ativo=True,
+            pode_vincular_ativo=pode_vincular_ativo(usuario, chamado),
+            ativo_form=VinculoAtivoForm(chamado),
+            ativo_consultavel=bool(chamado.ativo_id and ativos_acessiveis(usuario).filter(pk=chamado.ativo_id).exists()),
+            historico_ativos=Paginator(chamado.historico_ativos.select_related('autor'), 10).get_page(pagina_ativos),
+            ativo_expandido=bool(pagina_ativos),
+        )
+    return contexto
+
 
 @login_required
 @never_cache
@@ -273,7 +286,7 @@ def _contexto_detalhes(usuario, chamado, *, form=None, resolucao_form=None, situ
 def detalhes_chamado(request, id):
     chamado = _chamado_visivel(request.user, id, bloquear=request.method == 'POST')
     contexto = _contexto_detalhes(request.user, chamado, pagina_historico=request.GET.get('historico_page'),
-        pagina_ciclos=request.GET.get('ciclos_page'))
+        pagina_ciclos=request.GET.get('ciclos_page'), pagina_ativos=request.GET.get('ativos_page'))
     if request.method == 'POST':
         if not contexto['pode_responder']:
             raise PermissionDenied

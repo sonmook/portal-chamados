@@ -441,10 +441,12 @@ class MigracaoCiclosTests(TransactionTestCase):
         antes = {t.pk: Ticket.objects.filter(pk=t.pk).values().get() for t in legados}
         executor = MigrationExecutor(connection)
         executor.migrate([alvo])
-        self.assertEqual(CicloAtendimento.objects.count(), 2)
+        apps_alvo = executor.loader.project_state([alvo]).apps
+        TicketAtual = apps_alvo.get_model('helpdesk', 'Chamado')
+        self.assertEqual(apps_alvo.get_model('helpdesk', 'CicloAtendimento').objects.count(), 2)
         for t in legados:
-            atual = Chamado.objects.get(pk=t.pk)
-            self.assertEqual(Chamado.objects.filter(pk=t.pk).values(*antes[t.pk]).get(), antes[t.pk])
+            atual = TicketAtual.objects.get(pk=t.pk)
+            self.assertEqual(TicketAtual.objects.filter(pk=t.pk).values(*antes[t.pk]).get(), antes[t.pk])
             self.assertEqual(atual.ciclo_atual, 1)
             self.assertIsNone(atual.ciclo_iniciado_em)
             if t.status in ('Resolvido', 'Fechado'):

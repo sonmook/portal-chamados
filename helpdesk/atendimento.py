@@ -23,7 +23,7 @@ def registrar_ciclo_concluido(chamado, fechamento=None):
     ciclo, criado = CicloAtendimento.objects.get_or_create(chamado=chamado, numero=chamado.ciclo_atual,
         defaults={campo: getattr(chamado, campo) for campo in (
             'equipe_id', 'fechado_por_id', 'prioridade', 'status', 'data_atualizacao',
-            'data_vencimento', 'data_fechamento')} | {'data_criacao': chamado.inicio_ciclo} | (fechamento or {}))
+            'data_vencimento', 'data_fechamento', 'ativo_id', 'ativo_patrimonio', 'ativo_nome')} | {'data_criacao': chamado.inicio_ciclo} | (fechamento or {}))
     if fechamento:
         if not criado:
             raise ConflitoStatus('Este ciclo já possui um resultado.')

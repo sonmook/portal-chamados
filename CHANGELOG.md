@@ -1,5 +1,13 @@
 # Histórico de atualizações
 
+## v1.19.0 — Inventário de ativos
+
+- Cadastro administrativo de equipamentos, locais, responsáveis pelo uso e situações; busca, filtros e CSV administrativo.
+- Histórico de movimentações com motivo, autor e valores anteriores/posteriores. Versões e transações protegem alterações simultâneas. Baixa e inativação preservam referências.
+- TI consulta somente ativos das próprias equipes ativas; movimentação revoga acesso da equipe anterior. Responsabilidade de uso não concede acesso interno.
+- Vínculo opcional ao chamado com histórico e snapshot por ciclo; troca e reabertura preservam resultados anteriores. Sem alteração do prazo ou da conversa.
+- Migração 0031 preserva chamados/ciclos antigos sem inferir equipamentos. Modelos incluídos nos dados fictícios de migração/recuperação; 6 cenários de inventário ampliam o roteiro Chromium para 21 cenários. Guia, notas e índices atualizados. Entrega em validação.
+
 ## v1.18.0 — Fechamento estruturado por ciclo
 
 - Em 02/12/2026, confirmado o merge do PR #75 e a publicação da Release v1.18.0. O operador compartilhou a regressão PostgreSQL no Windows: 617 testes em 105,126 s, nenhum ignorado, banco temporário removido e relatório copiado. O roteiro Chromium também aprovou os 15 cenários, com código 0 e cópia das evidências para pasta nova. README, progresso e relatório permanente registram essas saídas; os JSONs/arquivos locais não foram anexados nem inspecionados separadamente. Próxima entrega funcional planejada: inventário.

@@ -89,6 +89,22 @@ def preparar_origem():
     IntegranteEquipe.objects.create(equipe=equipe, usuario=tecnico, coordenador=True)
     outra = Equipe.objects.create(nome='[ENSAIO] Equipe inativa', ativa=False)
     IntegranteEquipe.objects.create(equipe=outra, usuario=tecnico)
+    from helpdesk.ativos import salvar_ativo, alterar_vinculo
+    from helpdesk.models import LocalAtivo
+    sala = LocalAtivo.objects.create(nome='[ENSAIO] Sala A')
+    sala_b = LocalAtivo.objects.create(nome='[ENSAIO] Sala B')
+    dados_ativo = dict(patrimonio='ENSAIO-01', nome='Notebook fictício', tipo='notebook',
+        fabricante='Ensaio', modelo='Modelo fictício', numero_serie='FICTICIO-01', status='em_uso',
+        local=sala, equipe=equipe, responsavel=solicitante, observacoes='Inventário interno fictício.', versao_atual=0)
+    equipamento, _ = salvar_ativo(admin, dados_ativo)
+    salvar_ativo(admin, dados_ativo | {'local': sala_b, 'motivo': 'Movimentação fictícia.'}, equipamento.pk)
+    reserva, _ = salvar_ativo(admin, dados_ativo | {'patrimonio': 'ENSAIO-02', 'nome': 'Notebook reserva'})
+    def vincular_equipamento(chamado, bem):
+        chamado.refresh_from_db()
+        alterar_vinculo(chamado, tecnico, dict(ativo=bem, motivo='Vínculo fictício.',
+            versao_status=chamado.versao_status, versao_atribuicao=chamado.versao_atribuicao,
+            versao_ativo=chamado.versao_ativo))
+        chamado.refresh_from_db()
     imagem = BytesIO()
     Image.new('RGB', (32, 32), '#17bebb').save(imagem, 'PNG')
     perfil = Perfil.objects.create(usuario=tecnico, cargo='Analista de testes',
@@ -99,6 +115,7 @@ def preparar_origem():
     ativo = Chamado.objects.create(titulo='[ENSAIO] Impressão — ação e conexão',
         descricao='Somente dados fictícios.', solicitante=solicitante, tecnico=tecnico,
         equipe=equipe, status='Em Andamento')
+    vincular_equipamento(ativo, equipamento)
     ativo.anexo.save('abertura.png', ContentFile(imagem.getvalue()))
     publico = Comentario.objects.create(chamado=ativo, autor=tecnico, texto='Mensagem pública fictícia.')
     publico.anexo.save('publico.png', ContentFile(imagem.getvalue()))
@@ -118,11 +135,13 @@ def preparar_origem():
             'sintoma': f'Sintoma fictício do ciclo {numero}.',
             'diagnostico': f'Diagnóstico fictício do ciclo {numero}.',
             'causa_confirmada': numero == 1, 'solucao': f'Solução fictícia do ciclo {numero}.'}
+    vincular_equipamento(concluido, equipamento)
     alterar_situacao(concluido, tecnico, 'Resolvido', 'Primeira resolução fictícia.', fechamento=resultado(1))
     Comentario.objects.create(chamado=concluido, autor=tecnico, texto='Solução fictícia do ciclo 1.')
     reabrir_atendimento(concluido, solicitante, 'Retorno fictício.',
         versao_esperada=concluido.versao_status, atribuicao_esperada=concluido.versao_atribuicao)
     concluido.refresh_from_db()
+    vincular_equipamento(concluido, reserva)
     alterar_situacao(concluido, tecnico, 'Resolvido', 'Segunda resolução fictícia.', fechamento=resultado(2))
     Comentario.objects.create(chamado=concluido, autor=tecnico, texto='Solução fictícia do ciclo 2.')
     Notificacao.objects.filter(destinatario=solicitante).update(lida_em=momento)
