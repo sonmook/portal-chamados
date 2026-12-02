@@ -1,5 +1,7 @@
 # Homologação funcional no navegador
 
+Desde a v1.20.0, execute `python scripts/homologar_navegador.py` para a homologação completa: 21 cenários deste roteiro e oito de [Problemas/PRBs](problemas-prb.md), com processos, massas e recuperação independentes. `resumo.json` só aprova se os dois roteiros e a limpeza forem aprovados. O comando antigo continua executando somente a parte de atendimento/inventário.
+
 [Resultado aprovado em 24/11/2026, com capturas e uma observação de interface](relatorios/homologacao-v1.17.2-2026-11-24.md).
 
 O comando `scripts/validar_fluxo_atendimento.py` complementa os testes Django, a validação visual e a homologação Docker/HTTPS. Executa os formulários reais no Chromium com CSRF e sessões independentes: um solicitante, outro solicitante sem acesso, um técnico coordenador da equipe inicial, um técnico da equipe de destino e uma administradora.

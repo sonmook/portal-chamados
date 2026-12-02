@@ -18,6 +18,7 @@
 | Tema | Guias |
 | --- | --- |
 | Fila | [Minha fila](minha-fila.md), [resumo operacional](resumo-operacional.md), [ordem das colunas](ordem-colunas.md) |
+| Problemas / PRBs | [Investigação, acesso, ciclos, vínculos e CSV](problemas-prb.md) |
 | Inventário | [Ativos, locais, responsáveis e vínculos](inventario-ativos.md) |
 | Fechamento | [Dados estruturados por ciclo](fechamento-estruturado.md) |
 | Atendimento | [Respostas prontas](respostas-prontas.md), [estados de espera](estados-espera.md), [reabertura e ciclos](reabertura-chamados.md) |
@@ -34,7 +35,7 @@
 | --- | --- |
 | [Arquitetura](arquitetura.md) | Componentes, módulos, dados e contratos de integração |
 | [Contribuição](../CONTRIBUTING.md) | Branches, PRs, validação e documentação |
-| [Problemas/PRBs — planejamento](planejamento-problemas-prb.md) | MVP proposto para v1.20.0: fluxo, acesso, vínculos, ciclos e critérios de aceite; ainda sem implementação |
+| [Problemas/PRBs — planejamento](planejamento-problemas-prb.md) | Plano aprovado no PR #80, referência da implementação v1.20.0 em revisão no PR #81 |
 | [Fechamento estruturado — planejamento](planejamento-fechamento-estruturado.md) | Plano histórico da entrega implementada na v1.18.0; comportamento atual no guia do módulo |
 | [Validação de atualizações](validacao-atualizacoes.md) | Comando único e checks no GitHub |
 | [Homologação funcional](homologacao-funcional.md) | Roteiro Chromium compartilhado, cobertura e evidências históricas SQLite |

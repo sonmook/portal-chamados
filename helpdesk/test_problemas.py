@@ -4,6 +4,7 @@ from unittest.mock import patch
 
 from django.contrib.auth.models import User
 from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import IntegrityError, transaction
 from django.test import Client, TestCase
 from django.urls import reverse
 
@@ -372,6 +373,43 @@ class ProblemasTests(TestCase):
         self.assertTrue(all(l['Título'].startswith('\t=PRB-FILTRO') for l in linhas))
         self.assertNotIn(self.chamados[0].titulo, r.content.decode())
         self.assertEqual(self.client.get(reverse('exportar_problemas'), {'estado': 'invalido'}).status_code, 400)
+
+    def test_csv_apos_reabertura_nao_reutiliza_dados_do_resultado_anterior(self):
+        self.resolver()
+        self.post('situacao_problema', destino='reabrir', motivo='Retorno da recorrência')
+        self.client.force_login(self.admin)
+        r = self.client.get(reverse('exportar_problemas'))
+        linha = list(csv.DictReader(StringIO(r.content.decode('utf-8-sig')), delimiter=';'))[0]
+        self.assertEqual((linha['Ciclo atual'], linha['Diagnóstico'], linha['Causa raiz'], linha['Solução definitiva']), ('2', '', '', ''))
+        self.assertEqual(linha['Causa confirmada'], 'Não')
+
+    def test_reabrir_equipe_historica_inativa_exige_admin_e_retorna_a_triagem(self):
+        p = criar_problema(self.admin, self.dados | {'equipe': self.destino, 'responsavel': self.outro})
+        self.problema = p
+        self.post('situacao_problema', self.admin, destino='cancelado', motivo='Resultado histórico')
+        anterior = CicloProblema.objects.values().get(problema=p)
+        self.destino.ativa = False; self.destino.save()
+        self.assertEqual(self.post('situacao_problema', self.outro, destino='reabrir', motivo='Sem equipe ativa').status_code, 404)
+        self.assertEqual(self.post('situacao_problema', self.admin, destino='reabrir', motivo='Retomar pela triagem ativa').status_code, 302)
+        p.refresh_from_db()
+        self.assertEqual((p.equipe_id, p.responsavel_id, p.ciclo_atual), (self.equipe.pk, None, 2))
+        self.assertEqual(CicloProblema.objects.values().get(problema=p), anterior)
+
+    def test_constraints_impedem_confirmacao_ou_resolucao_forjada_fora_do_formulario(self):
+        for valores in ({'causa_confirmada': True}, {'estado': 'resolvido'}, {'ciclo_atual': 0}, {'estado': 'forjado'}):
+            with self.subTest(valores=valores), self.assertRaises(IntegrityError), transaction.atomic():
+                Problema.objects.filter(pk=self.problema.pk).update(**valores)
+        self.problema.refresh_from_db()
+        self.assertEqual((self.problema.estado, self.problema.ciclo_atual, self.problema.causa_confirmada), ('aberto', 1, False))
+
+    def test_sem_mudanca_nao_cria_evento_e_permissao_admin_forjada_nao_expoe_prb(self):
+        self.assertEqual(self.post('editar_problema', **{c: self.dados[c] for c in ('titulo', 'descricao', 'sintoma', 'impacto', 'prioridade')}).status_code, 302)
+        self.problema.refresh_from_db()
+        self.assertEqual((self.problema.versao, self.problema.eventos.count()), (1, 1))
+        from django.contrib.auth.models import Permission
+        self.membro.user_permissions.add(Permission.objects.get(content_type__app_label='helpdesk', codename='view_problema'))
+        self.client.force_login(self.membro)
+        self.assertEqual(self.client.get(reverse('admin:helpdesk_problema_changelist')).status_code, 403)
 
     def test_admin_e_consulta_exclusiva_sem_escrita_ou_exclusao(self):
         modelos = (Problema, NotaProblema, EventoProblema, CicloProblema, VinculoProblemaAtivo, VinculoProblemaChamado)

@@ -2,7 +2,9 @@
 
 **Atualizado em:** 02/12/2026
 
-**Versão do código:** 1.19.1, correção em revisão na branch `fix/inventario-acesso-admin`. O inventário v1.19.0 foi integrado no [PR #77](https://github.com/sonmook/portal-chamados/pull/77) e [publicado em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.19.0). A v1.18.0 está integrada no [PR #75](https://github.com/sonmook/portal-chamados/pull/75), [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.18.0) e com validações automatizadas confirmadas no Windows do operador. [Evidências de CI e execução local](relatorios/v1.18.0-2026-12-02.md).
+**Versão do código:** 1.20.0, implementação de Problemas/PRBs em revisão no [PR #81](https://github.com/sonmook/portal-chamados/pull/81). [Guia](problemas-prb.md) · [Notas](releases/v1.20.0.md). A publicação ocorre após integração e validações.
+
+**Versão anterior:** 1.19.1, integrada no [PR #78](https://github.com/sonmook/portal-chamados/pull/78), [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.19.1) e com regressão PostgreSQL/Chromium aprovados no Windows do operador. [Registro local e limites](relatorios/v1.19.1-windows-2026-12-02.md). O inventário v1.19.0 foi integrado no [PR #77](https://github.com/sonmook/portal-chamados/pull/77) e [publicado em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.19.0). A v1.18.0 está integrada no [PR #75](https://github.com/sonmook/portal-chamados/pull/75), [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.18.0) e com validações automatizadas confirmadas no Windows do operador. [Evidências de CI e execução local](relatorios/v1.18.0-2026-12-02.md).
 
 **Entregas PostgreSQL integradas:** [PR #65](https://github.com/sonmook/portal-chamados/pull/65), [PR #67](https://github.com/sonmook/portal-chamados/pull/67), [PR #68](https://github.com/sonmook/portal-chamados/pull/68), [PR #70](https://github.com/sonmook/portal-chamados/pull/70), [PR #72](https://github.com/sonmook/portal-chamados/pull/72) e [PR #75](https://github.com/sonmook/portal-chamados/pull/75).
 
@@ -14,14 +16,14 @@
 - Em 02/12/2026, o operador definiu uso individual e local no próprio Windows, com Docker/PostgreSQL e dados fictícios. Outras pessoas testarão em uma etapa futura, quando o acesso for planejado. A evolução funcional segue no ambiente local; a preparação da instalação operacional permanece planejada para adoção futura.
 - O piloto é planejado para uma empresa por instalação. Lojas/locais, departamentos e equipes pertencem a essa empresa; o atendimento de várias empresas na mesma instalação exige uma evolução própria.
 - O operador informou que a instalação antiga contém apenas dados de teste. A etapa atual usa origem fictícia, sem solicitar ou importar um banco pessoal.
-- A evolução funcional planejada segue a ordem: fechamento estruturado, inventário, problemas e mudanças. Os números de versão abaixo continuam propostos.
+- A evolução funcional planejada segue a ordem: fechamento estruturado, inventário, problemas e mudanças. As versões já implementadas estão identificadas na tabela; gestão de mudanças continua proposta.
 
 ## Situação das entregas
 
 | Etapa | Situação em 02/12/2026 | Evidência ou critério de conclusão |
 | --- | --- | --- |
 | Organização profissional da documentação | Validada e integrada à main no PR #69 | README, índices, guias e modelo de PR; [relatório da revisão](relatorios/revisao-documentacao-2026-12-01.md) |
-| Regressão Django inteira com PostgreSQL | Integrada no PR #70 e ampliada na v1.18.0; validada na CI e no Windows do operador | Windows v1.18.0: 617 testes em 105,126 s, nenhum ignorado, limpeza e cópia do relatório confirmadas; [evidência atual](relatorios/v1.18.0-2026-12-02.md). A execução anterior de 588 testes permanece no histórico |
+| Regressão Django inteira com PostgreSQL | Integrada no PR #70 e ampliada até a v1.19.1; validada na CI e no Windows do operador | Windows: 650 testes em 126,278 s, nenhum ignorado, limpeza e cópia confirmadas; [evidência atual](relatorios/v1.19.1-windows-2026-12-02.md). Execuções anteriores de 588 e 617 testes preservadas no histórico |
 | Ambiente PostgreSQL local | Validado e integrado à main | Compose, perfil próprio, porta 8001, dados isolados e inicializador PowerShell; CI aprovada |
 | Execução do ambiente no Windows do operador | Inicialização corrigida e confirmada | Saída inicial: 35 testes, `OK`; após clone/atualização, PostgreSQL e aplicação Healthy no Docker Desktop |
 | Ensaio SQLite → PostgreSQL com origem fictícia | Validado e integrado à main | 223 registros e 4 arquivos comparados; 4 testes do ensaio aprovados na CI |
@@ -31,8 +33,8 @@
 | Operação PostgreSQL, acesso de outros testadores e recuperação externa | Planejados para etapa futura | Definir a instalação e o acesso, conferir cópia externa/recuperação e documentar a operação antes da adoção operacional |
 | v1.18.0 — fechamento estruturado | Integrado no [PR #75](https://github.com/sonmook/portal-chamados/pull/75), publicado e validado na CI e no Windows do operador | Windows: 617 testes sem ignorados e 15 cenários Chromium, código 0 e evidências copiadas. Excel/Open XML permanece validação da CI; [registro](relatorios/v1.18.0-2026-12-02.md) |
 | v1.19.0 — inventário | Integrado no [PR #77](https://github.com/sonmook/portal-chamados/pull/77) e publicado em Releases | [Guia](inventario-ativos.md) · [Evidências](relatorios/v1.19.0-2026-12-02.md): CI com 649 testes PG sem ignorados e 21 cenários por backend |
-| v1.19.1 — acesso e consulta do inventário | Correção em revisão | Painel Django, rolagem no celular, paginação, teste adicional (650 casos) e documentação das evidências |
-| v1.20.0 — problemas / PRBs | Planejado | Chamados relacionados, investigação, contorno, causa e validação |
+| v1.19.1 — acesso e consulta do inventário | Integrada no [PR #78](https://github.com/sonmook/portal-chamados/pull/78), publicada e validada na CI e no Windows | 650 testes locais sem ignorados e 21 cenários Chromium, código 0 e cópia confirmada; [registro](relatorios/v1.19.1-windows-2026-12-02.md) |
+| v1.20.0 — problemas / PRBs | Implementado em revisão no PR #81 | Cadastro, investigação, notas, vínculos, ciclos, acesso, CSV e recuperação; [guia](problemas-prb.md) |
 | v1.21.0 — mudanças | Planejado | Plano, risco, aprovação por revisão, execução, validação e reversão |
 
 A base PostgreSQL para os **testes locais individuais está validada**. A preparação da instalação operacional permanece planejada para uma etapa futura. O ambiente de testes e a suíte Django inteira, incluindo migração fictícia e recuperação automatizada, estão validados na CI e no Windows do operador. As saídas locais registram os 35 testes iniciais, os 7 de backup e, depois, os 588 testes completos sem ignorados. O PR #72 foi integrado; o roteiro Chromium com PostgreSQL passou na CI e teve os 15 cenários aprovados no Windows do operador em 02/12/2026, com código 0 e cópia das evidências confirmada. A instalação operacional e a recuperação externa continuam pendentes para a adoção futura; a próxima evolução funcional será desenvolvida e validada no ambiente local.
@@ -53,6 +55,8 @@ O PR #72 acrescentou o roteiro Chromium com PostgreSQL, bancos temporários pró
 
 ## Validação e registros
 
+Validação local mais recente: **650 testes PostgreSQL em 126,278 s, zero ignorados**, ensaio de 271 registros/quatro arquivos, backup de 39 tabelas/quatro arquivos e 21 cenários Chromium com código 0. [Evidências do operador em 02/12/2026](relatorios/v1.19.1-windows-2026-12-02.md).
+
 | Registro | Resultado | Referência |
 | --- | --- | --- |
 | CI PostgreSQL após correção CRLF | Aprovada: 35 testes iniciais + 4 do ensaio + 7 de backup/recuperação | [Execução 46744123436](https://github.com/sonmook/portal-chamados/actions/runs/46744123436) |
@@ -72,9 +76,9 @@ Os relatórios permanentes de [migração fictícia](relatorios/ensaio-postgresq
 
 ## Próxima etapa
 
-Concluir a validação/revisão da correção v1.19.1, integrar por PR e confirmar a atualização individual no Windows com `-ValidarCompleto` e `-HomologarNavegador`. A v1.18.0 já foi integrada/publicada e validada localmente. Depois, planejar problemas/PRBs v1.20.0, relacionando chamados e ativos à investigação, contorno e causa. [Guia do inventário](inventario-ativos.md).
+Concluir a validação integrada e a revisão dos Problemas/PRBs no PR #81. A base implementa cadastro, investigação, notas, vínculos, acesso por equipe, resultados por ciclo, CSV e recuperação; a migração é aditiva. O registro Windows da v1.19.1 do PR #79 foi incorporado à branch, sem atribuir seus testes à v1.20.0.
 
-Manter a regressão Django e o roteiro Chromium nos dois backends, com evidências de backup/recuperação e exportações. Quando outros testadores forem incluídos, definir rede ou hospedagem e preparar a instalação correspondente, com acesso HTTPS conforme o cenário, recuperação externa, agendamento e retenção. A aprovação dos testes locais não equivale à homologação operacional dessa futura instalação.
+Após o merge e a publicação, confirmar a atualização individual no Windows com os comandos existentes. Os 21 cenários atuais permanecem e o roteiro de oito PRBs usa outros bancos temporários. Depois, planejar gestão de mudanças. A preparação operacional e a entrada de outros testadores continuam etapas futuras.
 
 ## Padrão de acompanhamento
 
@@ -86,4 +90,12 @@ O operador autorizou iniciar o planejamento do próximo módulo. O [plano do MVP
 
 A proposta inclui matriz de acesso, regras de revogação após transferências, proteção de pendências, concorrência, CSV administrativo e recuperação. Vinte critérios de aceite e oito cenários de navegador são propostos; o novo roteiro usará outra massa temporária, preservando os 21 cenários atuais e as contagens do atendimento. Resolver PRB não encerra chamados nem modifica seus prazos/conversas.
 
-Sequência definida: domínio e migração aditiva; telas/vínculos; consulta/recuperação; validação integrada; PR funcional e Release após merge. O uso continua individual/local no PostgreSQL de testes. A versão do código permanece 1.19.1; v1.20.0 e seus modelos ainda não foram implementados nesta revisão documental. O registro das validações Windows permanece no [PR #79](https://github.com/sonmook/portal-chamados/pull/79), acompanhado separadamente deste plano.
+Sequência definida: domínio e migração aditiva; telas/vínculos; consulta/recuperação; validação integrada; PR funcional e Release após merge. O uso continua individual/local no PostgreSQL de testes. Naquela revisão documental, a versão permaneceu 1.19.1 e os modelos ainda não estavam implementados. A etapa funcional está registrada abaixo. O registro das validações Windows permanece no [PR #79](https://github.com/sonmook/portal-chamados/pull/79), acompanhado separadamente deste plano.
+
+## Implementação de Problemas/PRBs — 02/12/2026
+
+Implementação funcional em revisão no PR #81, a partir do plano aprovado no PR #80. Migração 0032 acrescenta seis modelos sem inferir investigações de chamados legados. Fila, formulários, notas, atribuição/transferência, vínculos, investigação, transições, ciclos e CSV têm autorização atual e proteção de versão.
+
+A regressão local SQLite executou 686 testes, com 13 exclusivos de PostgreSQL ignorados nesse backend. A CI está validando o PostgreSQL real e o Chromium; resultados finais e capturas serão registrados após a execução, sem aprovação antecipada. O ambiente local não disponibilizou o download do Chromium; por isso não se declara execução local desses cenários.
+
+A documentação do PR #79 foi integrada somente à branch de trabalho, mantendo a evidência Windows de 650 testes/21 cenários e seus limites. A integração na main e a publicação da nova versão permanecem pelo PR.

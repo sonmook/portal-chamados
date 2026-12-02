@@ -45,4 +45,4 @@ Os novos modelos participam do ensaio fictício SQLite → PostgreSQL, backup e 
 
 Esta entrega é um inventário manual. Descoberta automática, agentes, importação em massa, dependências de CMDB, depreciação financeira e manutenção preventiva ficam para evoluções próprias. Problemas/PRBs e mudanças continuam planejados.
 
-[Capturas reais](imagens/v1.19.0/README.md) · [Evidências de validação](relatorios/v1.19.0-2026-12-02.md) · [PR #77](https://github.com/sonmook/portal-chamados/pull/77). A v1.19.0 foi integrada/publicada; a correção v1.19.1 reforça o acesso no painel Django e a consulta pelo celular. A atualização da instalação do operador será confirmada separadamente.
+[Capturas reais](imagens/v1.19.0/README.md) · [Evidências de validação](relatorios/v1.19.0-2026-12-02.md) · [PR #77](https://github.com/sonmook/portal-chamados/pull/77). A v1.19.0 foi integrada/publicada; a correção v1.19.1 reforça o acesso no painel Django e a consulta pelo celular. O operador confirmou a regressão PostgreSQL e os 21 cenários de navegador no Windows; veja o [registro local e seus limites](relatorios/v1.19.1-windows-2026-12-02.md).

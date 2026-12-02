@@ -125,7 +125,7 @@ jobs:
           path: artifacts/backup-postgresql/relatorio.json
           if-no-files-found: warn
           retention-days: 14
-      - name: Homologar 21 cenários no Chromium e recuperar PostgreSQL
+      - name: Homologar 29 cenários no Chromium e recuperar PostgreSQL
         id: navegador
         env:
           NEXALTRI_VALIDACAO_COMMIT: ${{ github.sha }}
