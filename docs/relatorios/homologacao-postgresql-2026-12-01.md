@@ -2,7 +2,7 @@
 
 [Índice de relatórios](README.md) · [Progresso](../progresso.md) · [PR #72](https://github.com/sonmook/portal-chamados/pull/72)
 
-**Resultado:** aprovado na CI na revisão de origem [`b277137`](https://github.com/sonmook/portal-chamados/commit/b2771373ea476ec12ba2c29674447fd18df9dc9f). A execução no Docker Desktop do operador e a integração do PR permanecem pendentes neste registro. Versão funcional 1.17.3.
+**Resultado:** aprovado na CI na revisão de origem [`b277137`](https://github.com/sonmook/portal-chamados/commit/b2771373ea476ec12ba2c29674447fd18df9dc9f). O PR foi integrado à `main`; a [execução Windows foi confirmada em 02/12/2026](homologacao-postgresql-windows-2026-12-02.md), em registro próprio que preserva os resultados de CI abaixo. Versão funcional 1.17.3.
 
 ## Evidências observadas
 
@@ -38,4 +38,4 @@ O artefato `nexaltri-navegador-postgresql`, ID `15560421405`, foi publicado com 
 
 O download do Chromium recebeu HTTP 403 no executor local de desenvolvimento. A execução real no Docker foi confirmada pela CI, que instalou as ferramentas com TLS validado; não houve desativação da validação de certificados.
 
-Os resultados demonstram esse roteiro automatizado e os testes dessa revisão. Não homologam SMTP/OAuth reais, carga, HTTPS PostgreSQL, alertas contínuos, transferência externa de backup, agendamento, retenção ou a infraestrutura operacional. O parser do PowerShell não substitui a execução real no Docker Desktop do operador. A próxima etapa é integrar o PR e executar `-HomologarNavegador` nessa máquina, preservando a evidência local, antes de concluir a preparação operacional.
+Os resultados demonstram esse roteiro automatizado e os testes dessa revisão. Não homologam SMTP/OAuth reais, carga, HTTPS PostgreSQL, alertas contínuos, transferência externa de backup, agendamento, retenção ou a infraestrutura operacional. O parser do PowerShell não substitui a execução real no Docker Desktop do operador. O PR já foi integrado e a [execução Windows confirmada](homologacao-postgresql-windows-2026-12-02.md). A próxima etapa é definir a instalação do piloto e conferir sua preparação operacional e recuperação externa.

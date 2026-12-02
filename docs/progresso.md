@@ -1,10 +1,10 @@
 # Progresso da evolução do Nexaltri
 
-**Atualizado em:** 01/12/2026
+**Atualizado em:** 02/12/2026
 
 **Versão funcional:** 1.17.3
 
-**Entregas PostgreSQL integradas:** [PR #65](https://github.com/sonmook/portal-chamados/pull/65), [PR #67](https://github.com/sonmook/portal-chamados/pull/67), [PR #68](https://github.com/sonmook/portal-chamados/pull/68) e [PR #70](https://github.com/sonmook/portal-chamados/pull/70).
+**Entregas PostgreSQL integradas:** [PR #65](https://github.com/sonmook/portal-chamados/pull/65), [PR #67](https://github.com/sonmook/portal-chamados/pull/67), [PR #68](https://github.com/sonmook/portal-chamados/pull/68), [PR #70](https://github.com/sonmook/portal-chamados/pull/70) e [PR #72](https://github.com/sonmook/portal-chamados/pull/72).
 
 **Revisão local informada na correção do clone:** [`31a7318`](https://github.com/sonmook/portal-chamados/commit/31a7318565f8e24530fed97a7a9033293ccfda43).
 
@@ -17,7 +17,7 @@
 
 ## Situação das entregas
 
-| Etapa | Situação em 01/12/2026 | Evidência ou critério de conclusão |
+| Etapa | Situação em 02/12/2026 | Evidência ou critério de conclusão |
 | --- | --- | --- |
 | Organização profissional da documentação | Validada e integrada à main no PR #69 | README, índices, guias e modelo de PR; [relatório da revisão](relatorios/revisao-documentacao-2026-12-01.md) |
 | Regressão Django inteira com PostgreSQL | Integrada no [PR #70](https://github.com/sonmook/portal-chamados/pull/70), validada na CI e no Windows do operador | 588 testes, nenhum ignorado; execução local em 113,357 s com limpeza e cópia do relatório confirmadas; [evidência](relatorios/regressao-postgresql-2026-12-01.md) |
@@ -25,14 +25,14 @@
 | Execução do ambiente no Windows do operador | Inicialização corrigida e confirmada | Saída inicial: 35 testes, `OK`; após clone/atualização, PostgreSQL e aplicação Healthy no Docker Desktop |
 | Ensaio SQLite → PostgreSQL com origem fictícia | Validado e integrado à main | 223 registros e 4 arquivos comparados; 4 testes do ensaio aprovados na CI |
 | Backup/restauração PostgreSQL com arquivos privados | Integrado e validado na CI e no Windows | 7 testes locais em 7,122 s, `OK`, banco temporário removido e relatório copiado; CI confere 34 tabelas e 4 arquivos |
-| Chromium com PostgreSQL e cópia recuperada | Validado na CI no [PR #72](https://github.com/sonmook/portal-chamados/pull/72); integração e execução Windows pendentes | 15 cenários aprovados, dois bancos temporários criados/removidos e dois Excel com zero erros Open XML; [evidência](relatorios/homologacao-postgresql-2026-12-01.md) |
+| Chromium com PostgreSQL e cópia recuperada | Integrado no [PR #72](https://github.com/sonmook/portal-chamados/pull/72); validado na CI e no Windows do operador | Windows: 15 cenários aprovados, código 0 e cópia das evidências confirmada; [registro local](relatorios/homologacao-postgresql-windows-2026-12-02.md). CI: limpeza de dois bancos e dois Excel com zero erros Open XML |
 | Operação PostgreSQL e recuperação externa | Pendente | Conferir cópia externa/recuperação e documentar a instalação operacional |
 | v1.18.0 — fechamento estruturado | Planejado | Sintoma, categoria e diagnóstico preservados por ciclo; relatórios, permissões e recuperação |
 | v1.19.0 — inventário | Planejado | Ativos, locais, responsáveis e histórico de chamados |
 | v1.20.0 — problemas / PRBs | Planejado | Chamados relacionados, investigação, contorno, causa e validação |
 | v1.21.0 — mudanças | Planejado | Plano, risco, aprovação por revisão, execução, validação e reversão |
 
-A etapa 0 de PostgreSQL permanece **em andamento**. O ambiente de testes e a suíte Django inteira, incluindo migração fictícia e recuperação automatizada, estão validados na CI e no Windows do operador. As saídas locais registram os 35 testes iniciais, os 7 de backup e, depois, os 588 testes completos sem ignorados. O roteiro Chromium com PostgreSQL passou na CI no PR #72, incluindo recuperação e limpeza; sua integração e a execução Windows aguardam confirmação. A instalação operacional e a recuperação externa continuam pendentes.
+A etapa 0 de PostgreSQL permanece **em andamento**. O ambiente de testes e a suíte Django inteira, incluindo migração fictícia e recuperação automatizada, estão validados na CI e no Windows do operador. As saídas locais registram os 35 testes iniciais, os 7 de backup e, depois, os 588 testes completos sem ignorados. O PR #72 foi integrado; o roteiro Chromium com PostgreSQL passou na CI e teve os 15 cenários aprovados no Windows do operador em 02/12/2026, com código 0 e cópia das evidências confirmada. A instalação operacional e a recuperação externa continuam pendentes.
 
 ## Entregas integradas em 01/12/2026
 
@@ -46,6 +46,8 @@ O PR #67 acrescentou backup lógico PostgreSQL com arquivos privados e manifesto
 
 O PR #68 corrigiu CRLF no script Linux após clone Windows e acrescentou logs automáticos na falha de inicialização. A CI constrói deliberadamente com CRLF e confere a normalização dentro do contêiner. Após atualizar o clone, o operador confirmou a inicialização e aprovou a suíte de backup/restauração no Docker Desktop.
 
+O PR #72 acrescentou o roteiro Chromium com PostgreSQL, bancos temporários próprios e navegação na cópia restaurada. Em 02/12/2026, o operador confirmou a execução dos 15 cenários no Docker Desktop, encerramento com código 0 e cópia das evidências para uma pasta nova. Os detalhes estão no [registro Windows](relatorios/homologacao-postgresql-windows-2026-12-02.md).
+
 ## Validação e registros
 
 | Registro | Resultado | Referência |
@@ -58,13 +60,14 @@ O PR #68 corrigiu CRLF no script Linux após clone Windows e acrescentou logs au
 | Operador no Windows — backup/recuperação | Aprovada: 7 testes em 7,122 s; limpeza do banco e cópia do JSON confirmadas | Saída compartilhada pelo operador em 01/12/2026; JSON local não anexado nem inspecionado separadamente |
 | CI — regressão Django inteira no PostgreSQL | Aprovada: 588 testes, nenhum ignorado | [Execução 46754098597](https://github.com/sonmook/portal-chamados/actions/runs/46754098597) |
 | CI — Chromium com PostgreSQL e regressão ampliada | Aprovada: 15 cenários, dois bancos temporários removidos, dois Excel com zero erros; 593 testes Django sem ignorados | [Execução 46786186152](https://github.com/sonmook/portal-chamados/actions/runs/46786186152) · [Relatório](relatorios/homologacao-postgresql-2026-12-01.md) |
+| Operador no Windows — Chromium com PostgreSQL | Aprovado: 15 cenários, código 0 e cópia das evidências confirmada | [Saída compartilhada em 02/12/2026](relatorios/homologacao-postgresql-windows-2026-12-02.md); JSON/capturas/downloads locais não inspecionados separadamente |
 | Operador no Windows — regressão inteira | Aprovada: 588 testes em 113,357 s, nenhum ignorado | Saída fornecida pelo operador; banco temporário removido e relatório copiado; JSON local não anexado nem inspecionado separadamente |
 
 Os relatórios permanentes de [migração fictícia](relatorios/ensaio-postgresql-2026-12-01.md) e [recuperação PostgreSQL](relatorios/recuperacao-postgresql-2026-12-01.md) reúnem o escopo e as evidências. O guia [PostgreSQL de testes](postgresql-testes.md) descreve a execução e os limites. O workflow publica os JSONs como artefatos temporários, com retenção de 14 dias.
 
 ## Próxima etapa
 
-Integrar o [PR #72](https://github.com/sonmook/portal-chamados/pull/72) e executar o fluxo Chromium no Docker Desktop do operador com `-HomologarNavegador`, conforme o [guia](homologacao-postgresql.md). A suíte Django inteira já foi aprovada na CI e no Windows do operador. Conferir a configuração, a operação e a recuperação da instalação escolhida. A regressão Django aprovada não conclui a transferência externa de backup, agendamento, retenção ou preparação da infraestrutura operacional. Após concluir essa base, iniciar o fechamento estruturado preservado por ciclo, conforme o planejamento funcional.
+Definir a instalação do piloto e preparar sua configuração operacional, incluindo acesso HTTPS e recuperação a partir de uma cópia externa de backup. A suíte Django inteira e o fluxo Chromium já foram aprovados na CI e no Windows do operador. Conferir também agendamento, retenção e os serviços necessários ao piloto. A regressão Django aprovada não conclui a transferência externa de backup, agendamento, retenção ou preparação da infraestrutura operacional. Após concluir essa base, iniciar o fechamento estruturado preservado por ciclo, conforme o planejamento funcional.
 
 ## Padrão de acompanhamento
 
