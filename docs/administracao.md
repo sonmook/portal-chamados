@@ -52,3 +52,7 @@ Veja [Respostas prontas](respostas-prontas.md) para administrar os modelos e ent
 ## Fechamento estruturado — v1.18.0
 
 A administração da v1.18.0 inclui **Categorias de fechamento**, com criação, edição por versão e desativação. Os resultados anteriores preservam o nome usado na conclusão. [Regras e acesso](fechamento-estruturado.md).
+
+## Inventário de ativos — v1.19.0
+
+[Guia do módulo](inventario-ativos.md). `LocalAtivo`, `Ativo`, `HistoricoAtivo` e `HistoricoAtivoChamado` registram cadastros, movimentações e vínculos. Edição e CSV são administrativos; consulta é por equipe ativa, e responsabilidade de uso não concede acesso. Chamados e ciclos preservam patrimônio/nome históricos. O painel Django permite somente consulta dos novos modelos.

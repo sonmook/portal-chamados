@@ -9,12 +9,22 @@ from . import auditoria
 from . import indicadores
 from . import administracao
 from . import views
+from . import inventario
 from . import equipes
 from . import regras_encaminhamento
 
 # Define as rotas (URLs) do aplicativo Helpdesk.
 # Cada path vincula um endereço web a uma função específica no arquivo views.py.
 urlpatterns = [
+    path('inventario/', inventario.listar, name='listar_ativos'),
+    path('inventario/novo/', inventario.editar, name='criar_ativo'),
+    path('inventario/exportar.csv', inventario.exportar, name='exportar_ativos'),
+    path('inventario/locais/', inventario.locais, name='gerenciar_locais_ativos'),
+    path('inventario/locais/novo/', inventario.editar_local, name='criar_local_ativo'),
+    path('inventario/locais/<int:local_id>/editar/', inventario.editar_local, name='editar_local_ativo'),
+    path('inventario/<int:ativo_id>/', inventario.detalhe, name='detalhe_ativo'),
+    path('inventario/<int:ativo_id>/editar/', inventario.editar, name='editar_ativo'),
+    path('chamado/<int:chamado_id>/ativo/', inventario.vincular, name='vincular_ativo_chamado'),
     path('administracao/indicadores/', indicadores.painel, name='indicadores_administracao'),
     path('administracao/indicadores/exportar.csv', indicadores.exportar_csv, name='exportar_indicadores_csv'),
     path('administracao/indicadores/exportar.xlsx', indicadores.exportar_excel, name='exportar_indicadores_excel'),

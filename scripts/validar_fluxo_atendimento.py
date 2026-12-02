@@ -31,6 +31,7 @@ PUBLICO = 'Atendimento iniciado. Vamos conferir a configuração do aplicativo.'
 PRIVADO = 'Diagnóstico interno fictício: conferir o perfil de acesso da aplicação.'
 SOLUCOES = ('Perfil de acesso corrigido e conferido com o solicitante.',
             'Ajuste complementar aplicado e acesso validado após a reabertura.')
+CODIGOS_ESPERADOS = {f'HF-{n:02}' for n in range(1, 16)} | {f'IN-{n:02}' for n in range(1, 7)}
 S = '{http://schemas.openxmlformats.org/spreadsheetml/2006/main}'
 
 
@@ -201,6 +202,31 @@ def main():
                 page.get_by_role('button', name='Encerrar Chamado', exact=True).click()
                 expect(page.get_by_text('Este chamado foi resolvido e encerrado.', exact=True)).to_be_visible()
 
+            def vincular(page, id_ativo, motivo):
+                page.locator('#ativo-chamado summary').click()
+                page.locator('#id_vinculo_ativo').select_option(str(id_ativo))
+                page.locator('#id_vinculo_motivo').fill(motivo)
+                page.get_by_role('button', name='Salvar vínculo do ativo', exact=True).click()
+                expect(page.get_by_text('Vínculo do ativo atualizado.', exact=True)).to_be_visible()
+
+            def criar_ativo(page, patrimonio, nome, local_id, equipe_id, responsavel_id):
+                page.goto(base+reverse('criar_ativo'))
+                page.locator('#id_patrimonio').fill(patrimonio)
+                page.locator('#id_nome').fill(nome)
+                page.locator('#id_tipo').select_option('notebook')
+                page.locator('#id_fabricante').fill('Fabricante fictício')
+                page.locator('#id_modelo').fill('Modelo de homologação')
+                page.locator('#id_numero_serie').fill('SERIE-INTERNA-'+patrimonio)
+                page.locator('#id_local').select_option(str(local_id))
+                page.locator('#id_equipe').select_option(str(equipe_id))
+                page.locator('#id_responsavel').select_option(str(responsavel_id))
+                page.locator('#id_observacoes').fill('Informação interna do inventário de testes.')
+                if patrimonio == 'TI-0001':
+                    capturar(page, '12-cadastro-ativo')
+                page.get_by_role('button', name='Salvar ativo', exact=True).click()
+                expect(page.get_by_role('heading', name=patrimonio+' · '+nome, exact=True)).to_be_visible()
+                return int(page.url.rstrip('/').split('/')[-1])
+
             def exportar(page, nome):
                 with page.expect_download() as evento:
                     page.get_by_role('link', name='Exportar Excel formatado', exact=True).click()
@@ -226,6 +252,25 @@ def main():
             with servir(banco, midia) as base, sync_playwright() as p:
                 browser = p.chromium.launch(headless=True)
                 try:
+                    admin_ctx, admin = entrar(browser, base, 'admin')
+                    with etapa('IN-01', 'Administração cadastra locais e ativos com responsável e histórico'):
+                        locais_ids = []
+                        for nome in ('Escritório · Sala 1', 'Laboratório · Sala 2'):
+                            admin.goto(base+reverse('criar_local_ativo'))
+                            admin.locator('#id_nome').fill(nome)
+                            admin.locator('#id_descricao').fill('Local fictício da homologação')
+                            admin.get_by_role('button', name='Salvar local', exact=True).click()
+                            expect(admin.get_by_role('heading', name='Locais dos ativos', exact=True)).to_be_visible()
+                            locais_ids.append(ler(banco, 'SELECT id FROM helpdesk_localativo WHERE nome=?', (nome,))[0]['id'])
+                        ativo1 = criar_ativo(admin, 'TI-0001', 'Notebook de atendimento', locais_ids[0], origem_id, usuarios['cliente']['id'])
+                        ativo2 = criar_ativo(admin, 'TI-0002', 'Notebook reserva', locais_ids[1], destino_id, usuarios['destino']['id'])
+                        ativo_url = reverse('detalhe_ativo', args=[ativo1])
+                        assert len(ler(banco, 'SELECT id FROM helpdesk_historicoativo')) == 2
+                        admin.goto(base+reverse('listar_ativos')); capturar(admin, '13-inventario-desktop')
+                        admin.set_viewport_size({'width': 390, 'height': 844})
+                        assert admin.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                        capturar(admin, '14-inventario-celular')
+                        admin.set_viewport_size({'width': 1440, 'height': 1000})
                     cliente_ctx, cliente = entrar(browser, base, 'cliente')
                     with etapa('HF-01', 'Solicitante abre chamado com anexo; encaminhamento e prazo registrados'):
                         cliente.goto(base+caminhos['novo_chamado'])
@@ -249,6 +294,10 @@ def main():
                         intruso_ctx, intruso = entrar(browser, base, 'intruso')
                         for caminho, status in ((url, 404), (url+'anexo/', 404), (caminhos['exportar_indicadores_excel'], 403)):
                             assert intruso_ctx.request.get(base+caminho).status == status
+                        for contexto in (intruso_ctx, cliente_ctx):
+                            assert contexto.request.get(base+reverse('listar_ativos')).status == 403
+                            assert contexto.request.get(base+ativo_url).status == 404
+                            assert contexto.request.get(base+reverse('exportar_ativos')).status == 403
                         intruso_ctx.close()
                     origem_ctx, tecnico = entrar(browser, base, 'origem')
                     tecnico.goto(base+url)
@@ -257,6 +306,15 @@ def main():
                         expect(tecnico.get_by_text('Você é o responsável', exact=True)).to_be_visible()
                         atual = ler(banco, 'SELECT * FROM helpdesk_chamado WHERE id=?', (chamado_id,))[0]
                         assert atual['tecnico_id'] == usuarios['origem']['id'] and atual['data_vencimento'] == prazo
+                    with etapa('IN-02', 'Técnico vincula o equipamento; responsável pelo uso não recebe acesso interno'):
+                        vincular(tecnico, ativo1, 'Notebook que apresenta a falha de acesso.')
+                        atual = ler(banco, 'SELECT * FROM helpdesk_chamado WHERE id=?', (chamado_id,))[0]
+                        assert atual['ativo_id'] == ativo1 and atual['data_vencimento'] == prazo
+                        cliente.reload()
+                        assert 'TI-0001' not in cliente.content() and 'Ativo do chamado' not in cliente.content()
+                        assert origem_ctx.request.get(base+ativo_url).status == 200
+                        tecnico.locator('#ativo-chamado summary').click()
+                        capturar(tecnico, '15-vinculo-chamado')
                     with etapa('HF-04', 'Resposta pública aparece ao solicitante e gera notificação'):
                         enviar(tecnico, PUBLICO)
                         cliente.reload(); expect(cliente.get_by_text(PUBLICO, exact=True)).to_be_visible()
@@ -284,6 +342,21 @@ def main():
                         enviar(cliente, 'Confirmado: o aplicativo informa acesso negado ao abrir pedidos.')
                         atual = ler(banco, 'SELECT * FROM helpdesk_chamado WHERE id=?', (chamado_id,))[0]
                         assert atual['status'] == 'Em Andamento' and atual['data_vencimento'] == prazo
+                    with etapa('IN-03', 'Movimentação registra antes e depois e revoga acesso da equipe anterior'):
+                        admin.goto(base+reverse('editar_ativo', args=[ativo1]))
+                        admin.locator('#id_local').select_option(str(locais_ids[1]))
+                        admin.locator('#id_equipe').select_option(str(destino_id))
+                        admin.locator('#id_responsavel').select_option(str(usuarios['destino']['id']))
+                        admin.locator('#id_status').select_option('manutencao')
+                        admin.locator('#id_motivo').fill('Equipamento transferido para análise no laboratório.')
+                        admin.get_by_role('button', name='Salvar ativo', exact=True).click()
+                        expect(admin.get_by_text('Equipamento transferido para análise no laboratório.', exact=True)).to_be_visible()
+                        assert origem_ctx.request.get(base+ativo_url).status == 404
+                        tecnico.reload()
+                        assert 'TI-0001' in tecnico.content()
+                        assert tecnico.locator(f'a[href="{ativo_url}"]').count() == 0
+                        assert len(ler(banco, 'SELECT id FROM helpdesk_historicoativo WHERE ativo_id=?', (ativo1,))) == 2
+                        capturar(admin, '16-historico-movimentacao')
                     with etapa('HF-07', 'Transferência preserva SLA e revoga o acesso técnico da equipe anterior'):
                         tecnico.reload(); tecnico.get_by_role('link', name='Redistribuir chamado', exact=True).click()
                         tecnico.locator('#equipe-destino').select_option(str(destino_id))
@@ -308,6 +381,7 @@ def main():
                         assert ciclos[0]['categoria_fechamento_nome'] == 'Correção de configuração'
                         assert ciclos[0]['sintoma'] == 'Sintoma interno do ciclo 1.' and ciclos[0]['causa_confirmada']
                         assert ciclos[0]['solucao'] == SOLUCOES[0]
+                        assert ciclos[0]['ativo_id'] == ativo1 and ciclos[0]['ativo_patrimonio'] == 'TI-0001'
                         primeiro_ciclo = ciclos[0]
                         capturar(especialista, '03-primeira-resolucao')
                     with etapa('HF-09', 'Solicitante lê aviso e reabre com justificativa; histórico anterior permanece'):
@@ -328,10 +402,22 @@ def main():
                         assert ler(banco, 'SELECT id FROM helpdesk_notificacao WHERE lida_em IS NOT NULL AND destinatario_id=?', (usuarios['cliente']['id'],))
                         assert ler(banco, "SELECT id FROM helpdesk_notificacao WHERE tipo='reabertura' AND chamado_id=?", (chamado_id,))
                         capturar(cliente, '04-reabertura-solicitante')
+                    with etapa('IN-04', 'Troca de ativo após reabertura preserva o primeiro ciclo e a baixa impede novos vínculos'):
+                        especialista.reload()
+                        vincular(especialista, ativo2, 'Substituição pelo equipamento reserva.')
+                        assert ler(banco, 'SELECT * FROM helpdesk_cicloatendimento WHERE chamado_id=?', (chamado_id,))[0] == primeiro_ciclo
+                        admin.goto(base+reverse('editar_ativo', args=[ativo1]))
+                        admin.locator('#id_status').select_option('baixado')
+                        admin.locator('#id_motivo').fill('Baixa fictícia após substituição.')
+                        admin.get_by_role('button', name='Salvar ativo', exact=True).click()
+                        especialista.reload(); especialista.locator('#ativo-chamado summary').click()
+                        assert especialista.locator(f'#id_vinculo_ativo option[value="{ativo1}"]').count() == 0
+                        assert len(ler(banco, 'SELECT id FROM helpdesk_historicoativochamado WHERE chamado_id=?', (chamado_id,))) == 2
                     with etapa('HF-10', 'Segunda resolução preserva os dois ciclos e a conversa'):
                         especialista.reload(); resolver(especialista, SOLUCOES[1], ciclo=2)
                         ciclos = ler(banco, 'SELECT * FROM helpdesk_cicloatendimento WHERE chamado_id=? ORDER BY numero', (chamado_id,))
                         assert len(ciclos) == 2 and ciclos[0] == primeiro_ciclo
+                        assert ciclos[1]['ativo_id'] == ativo2 and ciclos[1]['ativo_patrimonio'] == 'TI-0002'
                         assert ciclos[1]['sintoma'] == 'Sintoma interno do ciclo 2.' and not ciclos[1]['causa_confirmada']
                         assert all(c['equipe_id'] == destino_id and c['fechado_por_id'] == usuarios['destino']['id'] for c in ciclos)
                         assert all(c['data_fechamento'] <= c['data_vencimento'] for c in ciclos)
@@ -339,7 +425,26 @@ def main():
                         especialista.get_by_text('Fechamento técnico · ciclo 2 · Correção de configuração', exact=True).click()
                         expect(especialista.get_by_text('Diagnóstico interno do ciclo 2.', exact=True)).to_be_visible()
                         capturar(especialista, '11-historico-fechamento')
-                    admin_ctx, admin = entrar(browser, base, 'admin')
+                    with etapa('IN-05', 'CSV respeita filtros; catálogo de locais é administrativo e inativação preserva o histórico'):
+                        admin.goto(base+reverse('listar_ativos'))
+                        admin.locator('#id_status').select_option('baixado')
+                        admin.get_by_role('button', name='Aplicar filtros', exact=True).click()
+                        with admin.expect_download() as evento:
+                            admin.get_by_role('link', name='Exportar CSV', exact=True).click()
+                        import csv
+                        arquivo_csv = SAIDA/'inventario.csv'; evento.value.save_as(arquivo_csv)
+                        inventario = list(csv.DictReader(io.StringIO(arquivo_csv.read_text(encoding='utf-8-sig')), delimiter=';'))
+                        assert len(inventario) == 1 and inventario[0]['Patrimônio'] == 'TI-0001'
+                        assert inventario[0]['Situação'] == 'Baixado' and inventario[0]['Equipe de TI'] == destino_nome
+                        for contexto in (cliente_ctx, origem_ctx, destino_ctx):
+                            assert contexto.request.get(base+reverse('exportar_ativos')).status == 403
+                            assert contexto.request.get(base+reverse('gerenciar_locais_ativos')).status == 403
+                        admin.goto(base+reverse('editar_local_ativo', args=[locais_ids[0]]))
+                        admin.locator('#id_ativo').uncheck()
+                        admin.get_by_role('button', name='Salvar local', exact=True).click()
+                        assert not ler(banco, 'SELECT ativo FROM helpdesk_localativo WHERE id=?', (locais_ids[0],))[0]['ativo']
+                        admin.goto(base+ativo_url)
+                        expect(admin.get_by_text('Baixa fictícia após substituição.', exact=True)).to_be_visible()
                     with etapa('HF-11', 'Administrador concilia indicadores: um chamado, duas resoluções e nenhum ativo'):
                         admin.goto(base+caminhos['indicadores_administracao'])
                         admin.locator('#id_periodo').select_option('sempre')
@@ -422,9 +527,25 @@ def main():
                         capturar(admin, '06-indicadores-apos-restauracao')
                         assert not erros_js, erros_js
                         assert retrato(banco) == esperado, 'A navegação restaurada não deve escrever na origem'
+                    with etapa('IN-06', 'Cópia restaurada mantém inventário, movimentações, dois vínculos e ativos por ciclo'):
+                        assert cliente_ctx.request.get(base+ativo_url).status == 404
+                        assert tecnico_ctx.request.get(base+ativo_url).status == 200
+                        admin.goto(base+ativo_url)
+                        expect(admin.get_by_role('heading', name='Histórico do ativo', exact=True)).to_be_visible()
+                        expect(admin.get_by_text('Equipamento transferido para análise no laboratório.', exact=True)).to_be_visible()
+                        assert len(ler(restaurado, 'SELECT id FROM helpdesk_historicoativochamado')) == 2
+                        ciclos = ler(restaurado, 'SELECT ativo_id FROM helpdesk_cicloatendimento ORDER BY numero')
+                        assert [c['ativo_id'] for c in ciclos] == [ativo1, ativo2]
+                        admin.goto(base+reverse('editar_ativo', args=[ativo2]))
+                        admin.locator('#id_observacoes').fill('Alteração exclusiva da cópia recuperada.')
+                        admin.locator('#id_motivo').fill('Conferir independência da recuperação.')
+                        admin.get_by_role('button', name='Salvar ativo', exact=True).click()
+                        expect(admin.get_by_text('Conferir independência da recuperação.', exact=True)).to_be_visible()
+                        assert retrato(banco) == esperado, 'Alteração restaurada não pode escrever na origem'
+                        assert not erros_js, erros_js
                 finally:
                     browser.close()
-        assert len(resultados) == 15 and all(r['resultado'] == 'aprovado' for r in resultados)
+        assert len(resultados) == 21 and {r['codigo'] for r in resultados} == CODIGOS_ESPERADOS and all(r['resultado'] == 'aprovado' for r in resultados)
         concluido = True
     finally:
         relatorio = {'status': 'aprovado' if concluido else 'falhou',
@@ -436,7 +557,7 @@ def main():
             'limites': ['Sem envio SMTP externo ou OAuth Google real.', 'Sem teste de carga ou publicação em domínio público.',
                 'Excel conferido por valores/estrutura; o aplicativo Microsoft Excel não é automatizado.']}
         (SAIDA/'resultados.json').write_text(json.dumps(relatorio, ensure_ascii=False, indent=2))
-    assert len(resultados) == 15 and all(r['resultado'] == 'aprovado' for r in resultados)
+    assert len(resultados) == 21 and {r['codigo'] for r in resultados} == CODIGOS_ESPERADOS and all(r['resultado'] == 'aprovado' for r in resultados)
     print(f'PASS: {len(resultados)} cenários de homologação funcional no Chromium, incluindo restauração isolada.', flush=True)
 
 

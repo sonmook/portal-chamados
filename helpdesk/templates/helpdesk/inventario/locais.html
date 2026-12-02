@@ -1,0 +1,9 @@
+{% extends 'helpdesk/equipes/base.html' %}
+{% block titulo %}Locais dos ativos{% endblock %}
+{% block conteudo %}
+<a class="d-inline-block mb-3" href="{% url 'listar_ativos' %}">← Inventário de ativos</a>
+<div class="d-flex flex-wrap justify-content-between gap-3 mb-3"><h1 class="h3 fw-bold">Locais dos ativos</h1><a class="btn btn-primary" href="{% url 'criar_local_ativo' %}">Cadastrar local</a></div>
+<p class="text-muted">Inative os locais que não devem receber novas atribuições. Os equipamentos e registros anteriores são preservados.</p>
+<div class="card card-body"><div class="table-responsive"><table class="table"><thead><tr><th scope="col">Local</th><th scope="col">Descrição</th><th scope="col">Situação</th><th scope="col">Ação</th></tr></thead><tbody>{% for local in page_obj %}<tr><th class="text-break" scope="row">{{ local.nome }}</th><td class="text-break">{{ local.descricao|default:'Não informada' }}</td><td>{% if local.ativo %}Ativo{% else %}Inativo{% endif %}</td><td><a href="{% url 'editar_local_ativo' local.pk %}">Editar<span class="visually-hidden"> {{ local.nome }}</span></a></td></tr>{% empty %}<tr><td colspan="4" class="text-muted py-4">Cadastre seu primeiro local, por exemplo: Escritório · Sala 1.</td></tr>{% endfor %}</tbody></table></div>
+{% if page_obj.has_other_pages %}<nav aria-label="Paginação dos locais">{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Anterior</a>{% endif %} Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }} {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Próxima</a>{% endif %}</nav>{% endif %}</div>
+{% endblock %}

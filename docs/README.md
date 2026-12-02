@@ -18,6 +18,7 @@
 | Tema | Guias |
 | --- | --- |
 | Fila | [Minha fila](minha-fila.md), [resumo operacional](resumo-operacional.md), [ordem das colunas](ordem-colunas.md) |
+| Inventário | [Ativos, locais, responsáveis e vínculos](inventario-ativos.md) |
 | Fechamento | [Dados estruturados por ciclo](fechamento-estruturado.md) |
 | Atendimento | [Respostas prontas](respostas-prontas.md), [estados de espera](estados-espera.md), [reabertura e ciclos](reabertura-chamados.md) |
 | Equipes | [Equipes, triagem e encaminhamento](equipes-encaminhamento.md) |

@@ -1,6 +1,8 @@
 # Homologação no Chromium com PostgreSQL
 
-O roteiro compartilhado de [15 cenários funcionais](homologacao-funcional.md#cobertura-do-roteiro) também pode executar com PostgreSQL: abertura, anexos, acesso, atendimento, notas internas, espera, transferência, dois ciclos, indicadores, CSV, Excel, auditoria, backup e navegação na cópia recuperada.
+Desde a v1.19.0, o roteiro inclui IN-01 a IN-06 para o inventário. A execução dessa versão no Windows será confirmada separadamente.
+
+O roteiro compartilhado de [21 cenários funcionais](homologacao-funcional.md#cobertura-do-roteiro) também pode executar com PostgreSQL: abertura, anexos, acesso, atendimento, notas internas, espera, transferência, dois ciclos, indicadores, CSV, Excel, auditoria, backup e navegação na cópia recuperada.
 
 A [CI foi aprovada no PR #72](relatorios/homologacao-postgresql-2026-12-01.md): 15 cenários, dois bancos temporários criados/removidos e ambos os Excel sem erros Open XML. O PR está integrado à `main`; o [operador confirmou os 15 cenários no Windows em 02/12/2026](relatorios/homologacao-postgresql-windows-2026-12-02.md), com código 0 e cópia das evidências. Open XML é uma validação da CI, separada desse comando local.
 
@@ -20,7 +22,7 @@ O comando usa o serviço `navegador`, perfil Compose `homologacao`. Aguarde conc
 
 ## Mensagens esperadas
 
-O roteiro testa tentativas deliberadas de acesso sem permissão. Por isso, `Not Found` (404), `Forbidden` (403) e o traceback de `PermissionDenied` podem aparecer antes de `PASS`, especialmente em HF-02, HF-05, HF-07 e HF-15. Nesses cenários, o bloqueio é o resultado esperado. Confira os `PASS`, o resultado consolidado dos 15 cenários e o código de saída; mensagens semelhantes fora desses testes precisam de diagnóstico próprio.
+O roteiro testa tentativas deliberadas de acesso sem permissão. Por isso, `Not Found` (404), `Forbidden` (403) e o traceback de `PermissionDenied` podem aparecer antes de `PASS`, especialmente em HF-02, HF-05, HF-07 e HF-15. Nesses cenários, o bloqueio é o resultado esperado. Confira os `PASS`, o resultado consolidado dos 21 cenários e o código de saída; mensagens semelhantes fora desses testes precisam de diagnóstico próprio.
 
 `Aborting on container exit...` é a mensagem normal do Compose usado com `--abort-on-container-exit` depois que o serviço termina. Uma execução aprovada encerra `navegador-1` com código 0 e informa a pasta copiada para o Windows.
 
@@ -38,12 +40,12 @@ Encerramento forçado do contêiner ou indisponibilidade do servidor pode impedi
 
 O inicializador copia as evidências para uma pasta nova em `artifacts/homologacao-postgresql/AAAAmmdd-HHMMSS-mmm/`, sem reutilizar o resultado de uma execução anterior:
 
-- `resultados.json`: status, backend, versão/revisão quando disponível, 15 resultados, hashes das capturas e contagens de bancos criados/removidos.
+- `resultados.json`: status, backend, versão/revisão quando disponível, 21 resultados, hashes das capturas e contagens de bancos criados/removidos.
 - Capturas PNG e downloads de CSV e dois Excel, incluindo a exportação da cópia recuperada.
 
 Falhas podem produzir evidência parcial; confira o status geral e o código de saída. O diretório é ignorado pelo Git. Dumps, mídia privada e credenciais não são copiados como evidência.
 
-Na CI, o workflow [PostgreSQL](../.github/workflows/postgres-test.yml) executa a suíte Django completa e o serviço opcional. Confere 15 cenários aprovados e dois bancos criados/removidos, valida os dois Excel com Open XML SDK e publica `nexaltri-navegador-postgresql` por 14 dias. O parser PowerShell também confere a sintaxe do inicializador; a execução real no Docker Desktop depende da máquina do operador.
+Na CI, o workflow [PostgreSQL](../.github/workflows/postgres-test.yml) executa a suíte Django completa e o serviço opcional. Confere 21 cenários aprovados e dois bancos criados/removidos, valida os dois Excel com Open XML SDK e publica `nexaltri-navegador-postgresql` por 14 dias. O parser PowerShell também confere a sintaxe do inicializador; a execução real no Docker Desktop depende da máquina do operador.
 
 ## Limites
 

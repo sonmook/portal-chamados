@@ -1,0 +1,18 @@
+{% extends 'helpdesk/equipes/base.html' %}
+{% block titulo %}Inventário de ativos{% endblock %}
+{% block conteudo %}
+<div class="d-flex flex-wrap justify-content-between align-items-start gap-3 mb-4">
+ <div><h1 class="h3 fw-bold">Inventário de ativos</h1><p class="text-muted mb-0">Equipamentos, locais e responsáveis das equipes às quais você tem acesso.</p></div>
+ {% if request.user.is_superuser %}<div class="d-flex flex-wrap gap-2"><a class="btn btn-outline-secondary" href="{% url 'gerenciar_locais_ativos' %}">Locais</a><a class="btn btn-primary" href="{% url 'criar_ativo' %}"><i class="bi bi-plus-lg" aria-hidden="true"></i> Cadastrar ativo</a></div>{% endif %}
+</div>
+<form method="get" class="card card-body mb-4" aria-label="Filtrar inventário">
+ {{ form.non_field_errors }}<div class="row g-3">{% for field in form %}<div class="{% if field.name == 'q' %}col-12{% else %}col-md-6 col-xl-4{% endif %}"><label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>{{ field }}<div class="text-danger small">{{ field.errors }}</div></div>{% endfor %}</div>
+ <div class="d-flex flex-wrap gap-2 mt-3"><button class="btn btn-primary" type="submit">Aplicar filtros</button><a class="btn btn-outline-secondary" href="{% url 'listar_ativos' %}">Limpar</a>{% if request.user.is_superuser and form.is_valid %}<a class="btn btn-outline-primary" href="{% url 'exportar_ativos' %}?{{ filtros }}">Exportar CSV</a>{% endif %}</div>
+</form>
+<div class="card card-body"><h2 class="h5">Ativos encontrados <span class="text-muted">({{ total }})</span></h2>
+ <div class="table-responsive"><table class="table align-middle"><thead><tr><th scope="col">Patrimônio e equipamento</th><th scope="col">Situação</th><th scope="col">Local</th><th scope="col">Equipe de TI</th><th scope="col">Responsável pelo uso</th></tr></thead><tbody>
+ {% for item in page_obj %}<tr><th scope="row"><a class="text-break" href="{% url 'detalhe_ativo' item.pk %}">{{ item.patrimonio }}</a><div class="fw-normal text-break">{{ item.nome }}</div><small class="fw-normal text-muted">{{ item.get_tipo_display }}</small></th><td>{{ item.get_status_display }}</td><td class="text-break">{{ item.local.nome }}{% if not item.local.ativo %} <small>(Inativo)</small>{% endif %}</td><td class="text-break">{{ item.equipe.nome }}{% if not item.equipe.ativa %} <small>(Inativa)</small>{% endif %}</td><td class="text-break">{% if item.responsavel %}{{ item.responsavel.get_full_name|default:item.responsavel.username }}{% if not item.responsavel.is_active %} (Inativo){% endif %}{% else %}Sem responsável{% endif %}</td></tr>
+ {% empty %}<tr><td colspan="5" class="py-4 text-muted">Nenhum ativo encontrado. {% if request.user.is_superuser %}Cadastre um local e seu primeiro equipamento, ou ajuste os filtros.{% else %}Os ativos das suas equipes aparecerão aqui.{% endif %}</td></tr>{% endfor %}</tbody></table></div>
+ {% if page_obj.has_other_pages %}<nav aria-label="Paginação do inventário" class="d-flex gap-3 flex-wrap">{% if page_obj.has_previous %}<a href="?{{ filtros }}&amp;page={{ page_obj.previous_page_number }}">Anterior</a>{% endif %}<span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?{{ filtros }}&amp;page={{ page_obj.next_page_number }}">Próxima</a>{% endif %}</nav>{% endif %}
+</div>
+{% endblock %}

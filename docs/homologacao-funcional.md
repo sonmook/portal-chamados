@@ -25,6 +25,12 @@ Todas as contas, chamados e arquivos são fictícios. O modo padrão usa SQLite 
 | HF-13 | Auditoria acessível à administradora e nenhuma exceção JavaScript nas páginas do fluxo. |
 | HF-14 | Backup/restauração com todas as tabelas logicamente idênticas, arquivos privados idênticos e banco de origem preservado. |
 | HF-15 | Nova instância sobre a cópia restaurada: login, histórico, anexos autorizados, nota oculta ao cliente e indicadores/Excel novamente conferidos. |
+| IN-01 | Cadastro administrativo de locais, equipamentos e responsáveis, com histórico; captura desktop/celular. |
+| IN-02 | Vínculo pelo técnico; responsável pelo uso continua sem acesso interno. |
+| IN-03 | Movimentação entre equipes registra antes/depois e revoga consulta da equipe anterior. |
+| IN-04 | Substituição após reabertura preserva ativo do ciclo anterior; baixa impede novos vínculos. |
+| IN-05 | CSV filtrado, catálogo de locais administrativo e inativação sem perda histórica. |
+| IN-06 | Inventário e vínculos recuperados; edição na cópia restaurada não escreve na origem. |
 
 O job também valida os **dois arquivos Excel baixados no navegador** com o Open XML SDK da Microsoft, além da checagem do modelo e de outra exportação no job `excel`.
 

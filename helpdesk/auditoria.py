@@ -11,6 +11,7 @@ from django.views.decorators.http import require_GET
 from .models import RegistroAuditoria
 
 OBJETOS = {
+    'helpdesk.ativo': 'Ativo do inventário', 'helpdesk.localativo': 'Local de ativo',
     'helpdesk.categoriafechamento': 'Categoria de fechamento',
     'helpdesk.cicloatendimento': 'Ciclo de atendimento',
     'helpdesk.respostapronta': 'Resposta pronta',
@@ -20,6 +21,7 @@ OBJETOS = {
     'helpdesk.conquista': 'Conquista', 'helpdesk.perfil': 'Perfil',
 }
 ACOES = {
+    'ativo_vinculado': 'Vínculo de ativo alterado',
     'criado': 'Criação', 'alterado': 'Alteração', 'excluido': 'Exclusão',
     'permissoes': 'Permissões alteradas', 'redistribuido': 'Redistribuição', 'reaberto': 'Reabertura',
     'encaminhado': 'Encaminhamento', 'concedido': 'Conquista concedida', 'rascunho': 'Rascunho',
