@@ -8,6 +8,7 @@
 <div class="rel-marca">Nexaltri · Administração</div>
 <h1>Relatório de performance</h1>
 <p>{% if equipe_selecionada %}{{ equipe_selecionada.nome }}{% if not equipe_selecionada.ativa %} · Inativa{% endif %}{% else %}Todas as equipes{% endif %}</p>
+<p class="rel-note">Categoria de fechamento e causa filtram somente os ciclos resolvidos. Aberturas e fila ativa mantêm o recorte de equipe/período.</p>
 {% if resumo %}<p>{{ periodo_nome }}{% if inicio %} · {{ inicio|date:'d/m/Y' }} a {{ fim|date:'d/m/Y' }}{% endif %}</p>{% endif %}
 <p class="small">Gerado em {{ gerado_em|date:'d/m/Y H:i' }} · {% now 'T' %}</p>
 </header>
@@ -67,15 +68,18 @@
 <div class="rel-surface rel-links">{% for chamado in pagina_violados %}<a href="{% url 'detalhes_chamado' chamado.chamado_id %}" title="{{ chamado.chamado.titulo }}">#{{ chamado.chamado_id }} — {{ chamado.chamado.titulo }} · ciclo {{ chamado.numero }}</a>{% empty %}<span class="rel-note">Nenhuma resolução fora do prazo.</span>{% endfor %}</div>
 {% if pagina_violados.has_other_pages %}<nav aria-label="Paginação do SLA violado">{% if pagina_violados.has_previous %}<a href="?{{ filtros_sla_url }}&amp;page_sla={{ pagina_violados.previous_page_number }}#violados-titulo">Anterior</a>{% endif %} <span>Página {{ pagina_violados.number }} de {{ pagina_violados.paginator.num_pages }}</span> {% if pagina_violados.has_next %}<a href="?{{ filtros_sla_url }}&amp;page_sla={{ pagina_violados.next_page_number }}#violados-titulo">Próxima</a>{% endif %}</nav>{% endif %}
 </section>
+<section aria-labelledby="fechamentos-titulo"><h2 id="fechamentos-titulo">Resoluções por categoria de fechamento</h2>
+<div class="table-responsive"><table class="table"><thead><tr><th scope="col">Categoria histórica</th><th scope="col">Resoluções</th></tr></thead><tbody>
+{% for linha in fechamentos %}<tr><th scope="row">{{ linha.categoria_fechamento_nome|default:'Sem fechamento estruturado' }}</th><td>{{ linha.total }}</td></tr>{% empty %}<tr><td colspan="2">Nenhuma resolução encontrada.</td></tr>{% endfor %}</tbody></table></div></section>
 <section aria-labelledby="resolvidos-titulo">
 <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
 <h2 id="resolvidos-titulo" class="h4 mb-0">Ciclos concluídos</h2>
 <a class="btn btn-outline-primary" href="{% url 'exportar_indicadores_csv' %}?{{ filtros_exportacao_url }}" aria-describedby="exportacao-descricao">Exportar CSV</a>
 </div>
 <p id="exportacao-descricao" class="rel-note">Baixe todas as resoluções dos filtros aplicados, incluindo as outras páginas, para abrir no Excel.</p>
-<div class="table-responsive"><table class="table"><thead><tr><th scope="col">Chamado</th><th scope="col">Equipe</th><th scope="col">Resolvido por</th><th scope="col">Fechamento</th><th scope="col">SLA</th></tr></thead><tbody>
-{% for chamado in pagina %}<tr><td><a href="{% url 'detalhes_chamado' chamado.chamado_id %}">#{{ chamado.chamado_id }} — {{ chamado.chamado.titulo }} · ciclo {{ chamado.numero }}</a></td><td>{{ chamado.equipe.nome }}</td><td>{% if chamado.fechado_por %}{{ chamado.fechado_por.get_full_name|default:chamado.fechado_por.username }}{% else %}Não registrado{% endif %}</td><td>{{ chamado.data_fechamento|date:'d/m/Y H:i'|default:'Não registrada' }}</td><td>{% if not chamado.data_fechamento or not chamado.data_vencimento %}Sem dados{% elif chamado.data_fechamento <= chamado.data_vencimento %}Dentro do prazo{% else %}Fora do prazo{% endif %}</td></tr>
-{% empty %}<tr><td colspan="5">Nenhuma resolução encontrada para os filtros selecionados.</td></tr>{% endfor %}
+<div class="table-responsive"><table class="table"><thead><tr><th scope="col">Chamado</th><th scope="col">Equipe</th><th scope="col">Resolvido por</th><th scope="col">Categoria de fechamento</th><th scope="col">Causa</th><th scope="col">Fechamento</th><th scope="col">SLA</th></tr></thead><tbody>
+{% for chamado in pagina %}<tr><td><a href="{% url 'detalhes_chamado' chamado.chamado_id %}">#{{ chamado.chamado_id }} — {{ chamado.chamado.titulo }} · ciclo {{ chamado.numero }}</a></td><td>{{ chamado.equipe.nome }}</td><td>{% if chamado.fechado_por %}{{ chamado.fechado_por.get_full_name|default:chamado.fechado_por.username }}{% else %}Não registrado{% endif %}</td><td>{{ chamado.categoria_fechamento_nome|default:'Não registrada' }}</td><td>{{ chamado.causa_legivel }}</td><td>{{ chamado.data_fechamento|date:'d/m/Y H:i'|default:'Não registrada' }}</td><td>{% if not chamado.data_fechamento or not chamado.data_vencimento %}Sem dados{% elif chamado.data_fechamento <= chamado.data_vencimento %}Dentro do prazo{% else %}Fora do prazo{% endif %}</td></tr>
+{% empty %}<tr><td colspan="7">Nenhuma resolução encontrada para os filtros selecionados.</td></tr>{% endfor %}
 </tbody></table></div>
 {% if pagina.has_other_pages %}<nav aria-label="Paginação das resoluções">{% if pagina.has_previous %}<a href="?{{ filtros_url }}&amp;page={{ pagina.previous_page_number }}">Anterior</a>{% endif %} <span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span> {% if pagina.has_next %}<a href="?{{ filtros_url }}&amp;page={{ pagina.next_page_number }}">Próxima</a>{% endif %}</nav>{% endif %}
 </section>

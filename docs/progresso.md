@@ -2,7 +2,7 @@
 
 **Atualizado em:** 02/12/2026
 
-**Versão funcional:** 1.17.3
+**Versão do código:** 1.18.0, validada na CI do [PR #75](https://github.com/sonmook/portal-chamados/pull/75). Integração, publicação e atualização da instalação do operador são estados acompanhados separadamente.
 
 **Entregas PostgreSQL integradas:** [PR #65](https://github.com/sonmook/portal-chamados/pull/65), [PR #67](https://github.com/sonmook/portal-chamados/pull/67), [PR #68](https://github.com/sonmook/portal-chamados/pull/68), [PR #70](https://github.com/sonmook/portal-chamados/pull/70) e [PR #72](https://github.com/sonmook/portal-chamados/pull/72).
 
@@ -29,7 +29,7 @@
 | Chromium com PostgreSQL e cópia recuperada | Integrado no [PR #72](https://github.com/sonmook/portal-chamados/pull/72); validado na CI e no Windows do operador | Windows: 15 cenários aprovados, código 0 e cópia das evidências confirmada; [registro local](relatorios/homologacao-postgresql-windows-2026-12-02.md). CI: limpeza de dois bancos e dois Excel com zero erros Open XML |
 | Uso individual no próprio computador | Confirmado pelo operador em 02/12/2026 | Docker Desktop/PostgreSQL em `http://127.0.0.1:8001/`; dados fictícios e testes locais |
 | Operação PostgreSQL, acesso de outros testadores e recuperação externa | Planejados para etapa futura | Definir a instalação e o acesso, conferir cópia externa/recuperação e documentar a operação antes da adoção operacional |
-| v1.18.0 — fechamento estruturado | Próxima implementação funcional planejada para o ambiente local | [Escopo e critérios de aceite](planejamento-fechamento-estruturado.md): sintoma, categoria e diagnóstico por ciclo; histórico, relatórios, permissões e recuperação |
+| v1.18.0 — fechamento estruturado | Implementado e validado na CI do [PR #75](https://github.com/sonmook/portal-chamados/pull/75); integração/instalação local pendentes | 617 testes PostgreSQL sem ignorados, 15 cenários Chromium por backend, recuperação e Excel aprovados; [evidências](relatorios/v1.18.0-2026-12-02.md) |
 | v1.19.0 — inventário | Planejado | Ativos, locais, responsáveis e histórico de chamados |
 | v1.20.0 — problemas / PRBs | Planejado | Chamados relacionados, investigação, contorno, causa e validação |
 | v1.21.0 — mudanças | Planejado | Plano, risco, aprovação por revisão, execução, validação e reversão |
@@ -63,13 +63,14 @@ O PR #72 acrescentou o roteiro Chromium com PostgreSQL, bancos temporários pró
 | CI — regressão Django inteira no PostgreSQL | Aprovada: 588 testes, nenhum ignorado | [Execução 46754098597](https://github.com/sonmook/portal-chamados/actions/runs/46754098597) |
 | CI — Chromium com PostgreSQL e regressão ampliada | Aprovada: 15 cenários, dois bancos temporários removidos, dois Excel com zero erros; 593 testes Django sem ignorados | [Execução 46786186152](https://github.com/sonmook/portal-chamados/actions/runs/46786186152) · [Relatório](relatorios/homologacao-postgresql-2026-12-01.md) |
 | Operador no Windows — Chromium com PostgreSQL | Aprovado: 15 cenários, código 0 e cópia das evidências confirmada | [Saída compartilhada em 02/12/2026](relatorios/homologacao-postgresql-windows-2026-12-02.md); JSON/capturas/downloads locais não inspecionados separadamente |
+| CI — v1.18.0, fechamento estruturado | Aprovada: 617 testes PostgreSQL, 15 cenários por backend, recuperação e Excel | [Relatório e capturas](relatorios/v1.18.0-2026-12-02.md); atualização desta versão no Windows do operador ainda pendente |
 | Operador no Windows — regressão inteira | Aprovada: 588 testes em 113,357 s, nenhum ignorado | Saída fornecida pelo operador; banco temporário removido e relatório copiado; JSON local não anexado nem inspecionado separadamente |
 
 Os relatórios permanentes de [migração fictícia](relatorios/ensaio-postgresql-2026-12-01.md) e [recuperação PostgreSQL](relatorios/recuperacao-postgresql-2026-12-01.md) reúnem o escopo e as evidências. O guia [PostgreSQL de testes](postgresql-testes.md) descreve a execução e os limites. O workflow publica os JSONs como artefatos temporários, com retenção de 14 dias.
 
 ## Próxima etapa
 
-Implementar o [fechamento estruturado por ciclo](planejamento-fechamento-estruturado.md) no ambiente de testes local: sintoma, categoria de fechamento, diagnóstico e solução, mantendo histórico, permissões, indicadores e recuperação. O plano define regras e critérios de aceite; os novos campos ainda não existem no produto.
+Integrar o [PR #75](https://github.com/sonmook/portal-chamados/pull/75), acompanhar a publicação da v1.18.0 e atualizar o ambiente local com a migração 0030. Confirmar `-ValidarCompleto` e `-HomologarNavegador` na instalação do operador antes de marcar essa atualização local como implantada. O [guia](fechamento-estruturado.md) descreve os campos e regras, e as [evidências](relatorios/v1.18.0-2026-12-02.md) registram a CI. Depois, seguir para o planejamento do inventário.
 
 Manter a regressão Django e o roteiro Chromium nos dois backends, com evidências de backup/recuperação e exportações. Quando outros testadores forem incluídos, definir rede ou hospedagem e preparar a instalação correspondente, com acesso HTTPS conforme o cenário, recuperação externa, agendamento e retenção. A aprovação dos testes locais não equivale à homologação operacional dessa futura instalação.
 

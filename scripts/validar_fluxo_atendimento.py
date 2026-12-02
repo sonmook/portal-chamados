@@ -84,8 +84,8 @@ def main():
             resultados.append({'codigo': codigo, 'cenario': nome, 'resultado': 'aprovado'})
             print(f'PASS {codigo}: {nome}', flush=True)
 
-    def capturar(page, nome):
-        dados = page.screenshot(path=str(SAIDA/f'{nome}.png'), full_page=True, animations='disabled')
+    def capturar(page, nome, *, completa=True):
+        dados = page.screenshot(path=str(SAIDA/f'{nome}.png'), full_page=completa, animations='disabled')
         capturas.append({'arquivo': nome+'.png', 'sha256': hashlib.sha256(dados).hexdigest()})
 
     try:
@@ -179,9 +179,25 @@ def main():
                 page.get_by_role('button', name=re.compile(r'Enviar Resposta\s*$')).click()
                 expect(page.get_by_text(texto, exact=True)).to_be_visible()
 
-            def resolver(page, texto):
+            def resolver(page, texto, ciclo=1):
                 page.get_by_role('button', name=re.compile(r'Marcar como Resolvido\s*$')).click()
-                page.locator('#modalResolucao textarea').fill(texto)
+                page.locator('#id_categoria_fechamento').select_option(label='Correção de configuração')
+                page.locator('#id_sintoma').fill(f'Sintoma interno do ciclo {ciclo}.')
+                page.locator('#id_diagnostico').fill(f'Diagnóstico interno do ciclo {ciclo}.')
+                page.locator('#id_causa_confirmada').set_checked(ciclo == 1)
+                page.locator('#id_resolucao').fill(texto)
+                if ciclo == 1:
+                    page.set_viewport_size({'width': 390, 'height': 844})
+                    expect(page.get_by_role('button', name='Encerrar Chamado', exact=True)).to_be_in_viewport(ratio=1)
+                    page.locator('#id_resolucao').scroll_into_view_if_needed()
+                    expect(page.get_by_role('button', name='Encerrar Chamado', exact=True)).to_be_in_viewport(ratio=1)
+                    page.locator('#modalResolucao .modal-body').evaluate('(el) => { el.scrollTop = 0; }')
+                    page.locator('#id_categoria_fechamento').focus()
+                    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                    capturar(page, '10-fechamento-celular', completa=False)
+                    page.set_viewport_size({'width': 1440, 'height': 1200})
+                    capturar(page, '08-fechamento-estruturado', completa=False)
+                    page.set_viewport_size({'width': 1440, 'height': 1000})
                 page.get_by_role('button', name='Encerrar Chamado', exact=True).click()
                 expect(page.get_by_text('Este chamado foi resolvido e encerrado.', exact=True)).to_be_visible()
 
@@ -197,6 +213,9 @@ def main():
                 detalhes = celulas(arquivo, 3)
                 assert sorted([detalhes['C9'], detalhes['C10']]) == [1, 2]
                 assert detalhes['D9'] == detalhes['D10'] == TITULO
+                assert detalhes['M9'] == detalhes['M10'] == 'Correção de configuração'
+                assert sorted([detalhes['N9'], detalhes['N10']]) == ['Sintoma interno do ciclo 1.', 'Sintoma interno do ciclo 2.']
+                assert sorted([detalhes['P9'], detalhes['P10']]) == ['Confirmada', 'Não confirmada']
                 assert detalhes['E9'] == detalhes['E10'] == destino_nome
                 assert detalhes['F9'] == detalhes['F10'] == usuarios['destino']['nome']
                 with ZipFile(arquivo) as z:
@@ -286,15 +305,22 @@ def main():
                         ciclos = ler(banco, 'SELECT * FROM helpdesk_cicloatendimento WHERE chamado_id=?', (chamado_id,))
                         assert len(ciclos) == 1 and ciclos[0]['numero'] == 1
                         assert ciclos[0]['data_vencimento'] == prazo and ciclos[0]['fechado_por_id'] == usuarios['destino']['id']
+                        assert ciclos[0]['categoria_fechamento_nome'] == 'Correção de configuração'
+                        assert ciclos[0]['sintoma'] == 'Sintoma interno do ciclo 1.' and ciclos[0]['causa_confirmada']
+                        assert ciclos[0]['solucao'] == SOLUCOES[0]
                         primeiro_ciclo = ciclos[0]
                         capturar(especialista, '03-primeira-resolucao')
                     with etapa('HF-09', 'Solicitante lê aviso e reabre com justificativa; histórico anterior permanece'):
                         cliente.goto(base+caminhos['listar_notificacoes'])
                         cliente.get_by_role('button', name=f'Abrir chamado {chamado_id}: {TITULO}', exact=True).first.click()
                         expect(cliente.get_by_text(SOLUCOES[0], exact=True)).to_be_visible()
+                        assert 'Sintoma interno do ciclo 1.' not in cliente.content()
+                        assert 'Diagnóstico interno do ciclo 1.' not in cliente.content()
                         cliente.locator('#id_motivo_reabertura').fill('O acesso voltou a falhar ao consultar um pedido diferente.')
                         cliente.get_by_role('button', name='Reabrir chamado', exact=True).click()
                         expect(cliente.get_by_text(SOLUCOES[0], exact=True)).to_be_visible()
+                        assert 'Sintoma interno do ciclo 1.' not in cliente.content()
+                        assert 'Diagnóstico interno do ciclo 1.' not in cliente.content()
                         atual = ler(banco, 'SELECT * FROM helpdesk_chamado WHERE id=?', (chamado_id,))[0]
                         assert atual['ciclo_atual'] == 2 and atual['status'] == 'Em Andamento'
                         assert atual['data_fechamento'] is None and atual['data_vencimento']
@@ -303,11 +329,16 @@ def main():
                         assert ler(banco, "SELECT id FROM helpdesk_notificacao WHERE tipo='reabertura' AND chamado_id=?", (chamado_id,))
                         capturar(cliente, '04-reabertura-solicitante')
                     with etapa('HF-10', 'Segunda resolução preserva os dois ciclos e a conversa'):
-                        especialista.reload(); resolver(especialista, SOLUCOES[1])
+                        especialista.reload(); resolver(especialista, SOLUCOES[1], ciclo=2)
                         ciclos = ler(banco, 'SELECT * FROM helpdesk_cicloatendimento WHERE chamado_id=? ORDER BY numero', (chamado_id,))
                         assert len(ciclos) == 2 and ciclos[0] == primeiro_ciclo
+                        assert ciclos[1]['sintoma'] == 'Sintoma interno do ciclo 2.' and not ciclos[1]['causa_confirmada']
                         assert all(c['equipe_id'] == destino_id and c['fechado_por_id'] == usuarios['destino']['id'] for c in ciclos)
                         assert all(c['data_fechamento'] <= c['data_vencimento'] for c in ciclos)
+                        especialista.locator('details').filter(has=especialista.locator('summary', has_text='Ciclos concluídos e resultados de SLA')).first.locator('summary').first.click()
+                        especialista.get_by_text('Fechamento técnico · ciclo 2 · Correção de configuração', exact=True).click()
+                        expect(especialista.get_by_text('Diagnóstico interno do ciclo 2.', exact=True)).to_be_visible()
+                        capturar(especialista, '11-historico-fechamento')
                     admin_ctx, admin = entrar(browser, base, 'admin')
                     with etapa('HF-11', 'Administrador concilia indicadores: um chamado, duas resoluções e nenhum ativo'):
                         admin.goto(base+caminhos['indicadores_administracao'])
@@ -327,6 +358,16 @@ def main():
                         assert len(linhas) == 2 and all(l['Equipe'] == destino_nome for l in linhas)
                         assert {l['Ciclo'] for l in linhas} == {'1', '2'}
                     with etapa('HF-13', 'Auditoria administrativa e ausência de erros JavaScript'):
+                        admin.goto(base+reverse('gerenciar_categorias_fechamento'))
+                        expect(admin.get_by_role('heading', name='Categorias de fechamento', exact=True)).to_be_visible()
+                        capturar(admin, '09-categorias-fechamento')
+                        admin.get_by_role('link', name='Nova categoria', exact=True).click()
+                        admin.locator('#id_nome').fill('Categoria fictícia do ensaio')
+                        admin.get_by_role('button', name='Salvar categoria', exact=True).click()
+                        admin.get_by_role('link', name='Editar Categoria fictícia do ensaio', exact=True).click()
+                        admin.locator('#id_ativa').uncheck()
+                        admin.get_by_role('button', name='Salvar categoria', exact=True).click()
+                        expect(admin.get_by_text('Categoria fictícia do ensaio', exact=True)).to_be_visible()
                         admin.goto(base+url)
                         expect(admin.get_by_text('Responsável pelo atendimento', exact=True)).to_be_visible()
                         expect(admin.get_by_text('Acesso Bloqueado', exact=True)).to_have_count(0)
@@ -365,6 +406,8 @@ def main():
                         expect(cliente.get_by_text('Responsável pelo atendimento', exact=True)).to_be_visible()
                         expect(cliente.get_by_text('Acesso Bloqueado', exact=True)).to_have_count(0)
                         expect(cliente.get_by_text('Você pode responder pelo formulário abaixo.', exact=True)).to_have_count(0)
+                        assert 'Sintoma interno do ciclo' not in cliente.content()
+                        assert 'Diagnóstico interno do ciclo' not in cliente.content()
                         for texto in SOLUCOES:
                             expect(cliente.get_by_text(texto, exact=True)).to_be_visible()
                         expect(cliente.get_by_text(PRIVADO, exact=True)).to_have_count(0)

@@ -17,13 +17,18 @@ class ConflitoStatus(Exception):
     pass
 
 
-def registrar_ciclo_concluido(chamado):
+def registrar_ciclo_concluido(chamado, fechamento=None):
     if chamado.status not in FINALIZADOS:
         raise ValueError('Somente ciclos concluídos podem ser registrados.')
-    ciclo, _ = CicloAtendimento.objects.get_or_create(chamado=chamado, numero=chamado.ciclo_atual,
+    ciclo, criado = CicloAtendimento.objects.get_or_create(chamado=chamado, numero=chamado.ciclo_atual,
         defaults={campo: getattr(chamado, campo) for campo in (
             'equipe_id', 'fechado_por_id', 'prioridade', 'status', 'data_atualizacao',
-            'data_vencimento', 'data_fechamento')} | {'data_criacao': chamado.inicio_ciclo})
+            'data_vencimento', 'data_fechamento')} | {'data_criacao': chamado.inicio_ciclo} | (fechamento or {}))
+    if fechamento:
+        if not criado:
+            raise ConflitoStatus('Este ciclo já possui um resultado.')
+        registrar('helpdesk.cicloatendimento', ciclo.pk, 'criado', {
+            campo: {'alterado': True} for campo in fechamento})
     return ciclo
 
 
@@ -86,7 +91,7 @@ def reabrir_atendimento(chamado, autor, motivo, *, versao_esperada, atribuicao_e
 
 @transaction.atomic
 def alterar_situacao(chamado, autor, destino, motivo='', *, versao_esperada=None,
-        atribuicao_esperada=None, notificar=True):
+        atribuicao_esperada=None, notificar=True, fechamento=None):
     """Permissões são verificadas pelo fluxo chamador; o compare-and-set evita tela antiga."""
     if chamado.status not in ATIVOS or destino not in (*ATIVOS, RESOLVIDO):
         raise ValueError('Transição de situação inválida.')
@@ -126,7 +131,7 @@ def alterar_situacao(chamado, autor, destino, motivo='', *, versao_esperada=None
         setattr(chamado, campo, valor)
     chamado.versao_status = versao + 1
     if destino == RESOLVIDO:
-        registrar_ciclo_concluido(chamado)
+        registrar_ciclo_concluido(chamado, fechamento)
     if notificar:
         from .notificacoes import notificar_status
         notificar_status(chamado, autor.pk)

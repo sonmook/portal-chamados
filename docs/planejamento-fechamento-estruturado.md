@@ -1,6 +1,6 @@
 # Planejamento do fechamento estruturado
 
-**Atualizado em:** 02/12/2026. **Situação:** planejado, ainda sem implementação. **Versão proposta:** v1.18.0; a versão funcional atual continua 1.17.3.
+**Atualizado em:** 02/12/2026. **Situação atual:** implementado e validado na CI da v1.18.0 no [PR #75](https://github.com/sonmook/portal-chamados/pull/75); integração/publicação e implantação local acompanhadas no progresso. O plano abaixo registra o escopo original. Consulte o [guia da implementação](fechamento-estruturado.md) e o [progresso](progresso.md).
 
 ## Ambiente e objetivo
 
@@ -8,9 +8,9 @@ O operador confirmou que, por enquanto, somente ele utiliza o Nexaltri para test
 
 A base local tem regressão Django, backup/recuperação e roteiro Chromium aprovados. A próxima entrega funcional organiza a conclusão de um atendimento para permitir análise posterior, mantendo o histórico quando o chamado é reaberto. Preparação operacional, HTTPS e cópia externa de backup permanecem etapas da futura abertura de acesso e adoção operacional.
 
-## Ponto de partida no código
+## Ponto de partida na v1.17.3
 
-Hoje, `ResolucaoForm` exige a descrição da solução e aceita um anexo opcional. `fechar_chamado` verifica o responsável e as versões do atendimento, grava a solução na conversa e conclui o ciclo. `CicloAtendimento` preserva autor, equipe, prioridade e datas, com um resultado por chamado/número de ciclo. Ainda não existem os campos estruturados descritos abaixo.
+Na v1.17.3, `ResolucaoForm` exige a descrição da solução e aceita um anexo opcional. `fechar_chamado` verifica o responsável e as versões do atendimento, grava a solução na conversa e conclui o ciclo. `CicloAtendimento` preserva autor, equipe, prioridade e datas, com um resultado por chamado/número de ciclo. Essa revisão anterior ainda não possuía os campos estruturados descritos abaixo.
 
 Referências: [formulário](../helpdesk/forms.py), [conclusão](../helpdesk/views.py), [modelo](../helpdesk/models.py) e [reabertura e ciclos](reabertura-chamados.md).
 
@@ -44,4 +44,4 @@ Categoria de fechamento e sintoma serão exigidos em novas conclusões. O diagn�
 | Testes e recuperação | Regressão SQLite/PostgreSQL, testes de acesso e concorrência, Chromium com dois ciclos e conferência da cópia recuperada aprovados; Excel validado na CI |
 | Documentação e publicação | PR funcional com evidências, guias e README atualizados; Release somente após aprovação e integração da versão |
 
-O plano orienta a próxima implementação. Não altera modelos, formulários, acesso de rede, dados, versão ou disponibilidade de funcionalidades nesta revisão documental. [Progresso do projeto](progresso.md).
+Este arquivo preserva o plano da revisão documental original. A implementação posterior acrescenta os campos e a migração descritos no [guia](fechamento-estruturado.md), com disponibilidade acompanhada no progresso. [Progresso do projeto](progresso.md).

@@ -63,3 +63,7 @@ Código e estáticos versionados são separados do banco, uploads e configuraç�
 O portal local SQLite pode ser supervisionado junto do comando de alertas por `scripts/iniciar_local.py`. No Compose HTTPS, `app`, `alertas_sla` e `proxy` são serviços separados. O Compose PostgreSQL inicia `app` e `banco`; o servidor é `runserver`, destinado a testes. O serviço opcional `navegador`, perfil `homologacao`, usa a imagem Chromium para o roteiro funcional em bancos próprios, sem publicar portas ou montar os uploads do portal.
 
 Não há troca automática de SQLite para PostgreSQL. Os ensaios geram dados fictícios próprios e não importam a base existente do operador. [Estado da evolução](progresso.md).
+
+## Fechamento estruturado — v1.18.0
+
+`CategoriaFechamento` mantém o catálogo administrável e uma chave Unicode para unicidade entre os bancos. `CicloAtendimento` referencia a categoria e guarda seu nome histórico, sintoma, diagnóstico, causa confirmada e solução. A view de conclusão bloqueia a categoria após validar o formulário e grava resultado/solução na transação existente. [Guia](fechamento-estruturado.md).

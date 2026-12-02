@@ -8,6 +8,7 @@ from .calendario_sla import obter_calendario
 from .models import Equipe
 
 SECOES = {
+    **dict.fromkeys(('gerenciar_categorias_fechamento', 'criar_categoria_fechamento', 'editar_categoria_fechamento'), 'Categorias de fechamento'),
     'central_administracao': 'Administração',
     'indicadores_administracao': 'Indicadores',
     'listar_auditoria': 'Auditoria',
@@ -20,6 +21,8 @@ SECOES = {
 }
 
 FERRAMENTAS = [
+    {'nome': 'Categorias de fechamento', 'icone': 'clipboard-check', 'url': 'gerenciar_categorias_fechamento',
+     'descricao': 'Classifique as conclusões dos atendimentos e preserve seus resultados históricos.'},
     {'nome': 'Indicadores', 'icone': 'bar-chart', 'url': 'indicadores_administracao',
      'descricao': 'Consulte o resumo geral, desempenho por equipe e resoluções por período.'},
     {'nome': 'Usuários', 'icone': 'people', 'url': 'gerenciar_usuarios',

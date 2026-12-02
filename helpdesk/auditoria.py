@@ -11,6 +11,8 @@ from django.views.decorators.http import require_GET
 from .models import RegistroAuditoria
 
 OBJETOS = {
+    'helpdesk.categoriafechamento': 'Categoria de fechamento',
+    'helpdesk.cicloatendimento': 'Ciclo de atendimento',
     'helpdesk.respostapronta': 'Resposta pronta',
     'auth.user': 'Usuário', 'helpdesk.chamado': 'Chamado', 'helpdesk.comentario': 'Comentário',
     'helpdesk.equipe': 'Equipe', 'helpdesk.regraencaminhamento': 'Regra de encaminhamento',
@@ -94,6 +96,9 @@ CAMPOS = {
     'password': 'Senha', 'titulo': 'Título', 'descricao': 'Descrição', 'texto': 'Texto',
     'status': 'Status', 'categoria': 'Categoria', 'prioridade': 'Prioridade', 'anexo': 'Anexo',
     'ciclo_atual': 'Ciclo de atendimento',
+    'sintoma': 'Sintoma', 'diagnostico': 'Diagnóstico', 'solucao': 'Solução',
+    'causa_confirmada': 'Causa confirmada', 'categoria_fechamento_id': 'Categoria de fechamento',
+    'categoria_fechamento_nome': 'Nome histórico da categoria',
     'interna': 'Nota interna',
     'tecnico_id': 'ID do responsável', 'solicitante_id': 'ID do solicitante', 'equipe_id': 'ID da equipe',
     'data_vencimento': 'Prazo SLA', 'data_fechamento': 'Data de resolução', 'motivo': 'Motivo',

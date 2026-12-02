@@ -118,7 +118,7 @@ class RespostasProntasTests(TestCase):
     def test_desativacao_encerramento_e_perda_de_vinculo_impedem_leitura(self):
         self.client.force_login(self.tec)
         RespostaPronta.objects.filter(pk=self.modelo.pk).update(ativa=False)
-        self.assertNotContains(self.client.get(self.url),f'<option value="{self.modelo.pk}"')
+        self.assertNotContains(self.client.get(self.url),f'<option value="{self.modelo.pk}">{self.modelo.nome}</option>')
         self.assertEqual(self.client.get(self.obter).status_code,404)
         RespostaPronta.objects.filter(pk=self.modelo.pk).update(ativa=True)
         Chamado.objects.filter(pk=self.chamado.pk).update(status='Resolvido')

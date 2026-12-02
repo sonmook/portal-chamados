@@ -48,3 +48,7 @@ Capturas com histórico fictício de demonstração:
 ![Alteração de foto apresentada sem colunas vazias; dados fictícios](imagens/auditoria-foto.png)
 
 Veja [Respostas prontas](respostas-prontas.md) para administrar os modelos e entender quem pode usá-los nos chamados.
+
+## Fechamento estruturado — v1.18.0
+
+A administração da v1.18.0 inclui **Categorias de fechamento**, com criação, edição por versão e desativação. Os resultados anteriores preservam o nome usado na conclusão. [Regras e acesso](fechamento-estruturado.md).

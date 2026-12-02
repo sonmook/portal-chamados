@@ -12,7 +12,16 @@
                 <td>{{ ciclo.data_fechamento|date:'d/m/Y H:i'|default:'Não registrada' }}</td>
                 <td>{{ ciclo.equipe.nome }}<br>{% if ciclo.fechado_por %}{{ ciclo.fechado_por.get_full_name|default:ciclo.fechado_por.username }}{% else %}Autor não registrado{% endif %}</td>
                 <td>{{ ciclo.resultado_sla }}</td>
-            </tr>{% endfor %}</tbody>
+            </tr>
+            {% if pode_ver_fechamento %}<tr><td colspan="6" class="pb-3">
+                {% if ciclo.categoria_fechamento_id %}<details><summary>Fechamento técnico · ciclo {{ ciclo.numero }} · {{ ciclo.categoria_fechamento_nome }}</summary>
+                <dl class="mt-2 mb-0"><dt>Sintoma observado</dt><dd class="text-break">{{ ciclo.sintoma|linebreaksbr }}</dd>
+                <dt>Diagnóstico técnico</dt><dd class="text-break">{{ ciclo.diagnostico|default:'Não informado'|linebreaksbr }}</dd>
+                <dt>Causa</dt><dd>{% if ciclo.causa_confirmada %}Confirmada{% else %}Não confirmada{% endif %}</dd>
+                <dt>Solução compartilhada</dt><dd class="text-break">{{ ciclo.solucao|linebreaksbr }}</dd></dl></details>
+                {% else %}<span class="text-muted">Sem fechamento estruturado registrado neste ciclo.</span>{% endif %}
+            </td></tr>{% endif %}
+            {% endfor %}</tbody>
         </table>
     </div>
     {% if ciclos_concluidos.has_other_pages %}<nav aria-label="Paginação dos ciclos">

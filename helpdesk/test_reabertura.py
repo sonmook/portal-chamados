@@ -17,7 +17,7 @@ from .models import (Chamado, CicloAtendimento, Comentario, Conquista, Equipe,
     HistoricoStatus, IntegranteEquipe, Notificacao, RegistroAuditoria, ResolucaoConquista)
 from .notificacoes import notificar_reabertura, notificar_resolucao
 from .sla import processar_alertas_sla
-from .test_helpers import dados_situacao, dados_atribuicao, restaurar_migracoes_atuais
+from .test_helpers import dados_fechamento, dados_situacao, dados_atribuicao, restaurar_migracoes_atuais
 
 
 class ReaberturaTests(TestCase):
@@ -43,7 +43,7 @@ class ReaberturaTests(TestCase):
 
     def fechar(self, **extra):
         return self.client.post(self.fechar_url, {'resolucao': 'Serviço corrigido e validado.',
-            **dados_situacao(self.ticket), **extra})
+            **dados_fechamento(self.ticket), **extra})
 
     def reabrir(self, **extra):
         return self.client.post(self.reabrir_url, {'motivo_reabertura': 'O problema voltou após a validação.',
@@ -448,7 +448,7 @@ class MigracaoCiclosTests(TransactionTestCase):
             self.assertEqual(atual.ciclo_atual, 1)
             self.assertIsNone(atual.ciclo_iniciado_em)
             if t.status in ('Resolvido', 'Fechado'):
-                ciclo = atual.ciclos_concluidos.get()
+                ciclo = executor.loader.project_state([alvo]).apps.get_model('helpdesk', 'CicloAtendimento').objects.get(chamado_id=atual.pk)
                 self.assertEqual((ciclo.status, ciclo.data_fechamento, ciclo.data_vencimento),
                     (t.status, t.data_fechamento, t.data_vencimento))
                 self.assertEqual((ciclo.data_criacao, ciclo.equipe_id, ciclo.fechado_por_id),

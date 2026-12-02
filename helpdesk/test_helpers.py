@@ -51,3 +51,9 @@ def registrar_resultados_fixture():
     from .models import Chamado
     for chamado in Chamado.objects.filter(status__in=['Resolvido', 'Fechado']):
         registrar_ciclo_concluido(chamado)
+
+
+def dados_fechamento(chamado):
+    from .models import CategoriaFechamento
+    categoria, _ = CategoriaFechamento.objects.get_or_create(nome='Correção de configuração', defaults={'ativa': True})
+    return {**dados_situacao(chamado), 'categoria_fechamento': categoria.pk, 'sintoma': 'Falha observada no teste.'}

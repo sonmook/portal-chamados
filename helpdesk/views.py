@@ -23,7 +23,7 @@ from django.contrib.auth.models import User
 from django.utils import timezone
 from django.contrib import messages
 
-from .models import Chamado, Comentario, Equipe, IntegranteEquipe, RespostaPronta, CicloAtendimento
+from .models import CategoriaFechamento, Chamado, Comentario, Equipe, IntegranteEquipe, RespostaPronta, CicloAtendimento
 from .forms import ChamadoForm, ComentarioForm, NovoUsuarioForm, EditarUsuarioForm, ResolucaoForm, RedistribuirChamadoForm, SituacaoForm, ReaberturaForm, NotaInternaForm
 
 
@@ -248,6 +248,7 @@ def _contexto_detalhes(usuario, chamado, *, form=None, resolucao_form=None, situ
         'reabertura_form': reabertura_form if reabertura_form is not None else ReaberturaForm(initial={
             'versao_status': chamado.versao_status, 'versao_atribuicao': chamado.versao_atribuicao}),
         'pode_reabrir': pode_reabrir(usuario, chamado),
+        'pode_ver_fechamento': pode_ver_notas(usuario, chamado),
         'ciclos_concluidos': Paginator(chamado.ciclos_concluidos.select_related('equipe', 'fechado_por'), 10).get_page(pagina_ciclos),
         'ciclos_expandidos': bool(pagina_ciclos),
         'abrir_resolucao': resolucao_form is not None and bool(resolucao_form.errors),
@@ -367,10 +368,18 @@ def fechar_chamado(request, id):
     if not form.is_valid():
         contexto = _contexto_detalhes(request.user, chamado, resolucao_form=form)
         return render(request, 'helpdesk/detalhes_chamado.html', contexto, status=400)
+    categoria = CategoriaFechamento.objects.select_for_update().get(pk=form.cleaned_data['categoria_fechamento'].pk)
+    if not categoria.ativa:
+        form.add_error('categoria_fechamento', 'Esta categoria foi desativada. Escolha uma categoria disponível.')
+        return render(request, 'helpdesk/detalhes_chamado.html',
+            _contexto_detalhes(request.user, chamado, resolucao_form=form), status=400)
+    fechamento = {campo: form.cleaned_data[campo] for campo in ('sintoma', 'diagnostico', 'causa_confirmada')}
+    fechamento.update(categoria_fechamento_id=categoria.pk, categoria_fechamento_nome=categoria.nome,
+        solucao=form.cleaned_data['resolucao'])
     try:
         alterar_situacao(chamado, request.user, RESOLVIDO, 'Solução registrada pelo responsável.', notificar=False,
             versao_esperada=form.cleaned_data['versao_status'],
-            atribuicao_esperada=form.cleaned_data['versao_atribuicao'])
+            atribuicao_esperada=form.cleaned_data['versao_atribuicao'], fechamento=fechamento)
     except ConflitoStatus:
         form.add_error(None, 'O chamado foi alterado. Reabra o atendimento antes de registrar a solução.')
         contexto = _contexto_detalhes(request.user, chamado, resolucao_form=form)

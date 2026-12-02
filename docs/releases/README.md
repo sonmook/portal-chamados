@@ -2,10 +2,11 @@
 
 [Voltar à documentação](../README.md) · [Releases no GitHub](https://github.com/sonmook/portal-chamados/releases) · [Versionamento e publicação](../versionamento.md)
 
-A versão funcional atual é **1.17.3**, definida em [VERSION](../../VERSION). As preparações PostgreSQL posteriores são registradas no [progresso](../progresso.md) e no [CHANGELOG](../../CHANGELOG.md), sem novo número de versão. As notas abaixo descrevem o comportamento e a atualização de cada versão; não são instruções para instalar uma versão antiga sobre dados atuais.
+A versão do código é **1.18.0**, definida em [VERSION](../../VERSION). As preparações PostgreSQL posteriores são registradas no [progresso](../progresso.md) e no [CHANGELOG](../../CHANGELOG.md), sem novo número de versão. As notas abaixo descrevem o comportamento e a atualização de cada versão; não são instruções para instalar uma versão antiga sobre dados atuais.
 
 | Versão | Principais atualizações |
 | --- | --- |
+| [v1.18.0](v1.18.0.md) | Fechamento estruturado por ciclo, catálogo com nomes históricos e exportações técnicas; consulte a publicação em Releases. |
 | [v1.17.3](v1.17.3.md) | Identifica o responsável e orienta a resposta conforme o perfil, corrigindo o aviso de bloqueio na tela do chamado. |
 | [v1.17.2](v1.17.2.md) | Libera recursos SQLite nos backups, trata privilégio de symlink nos testes e executa a suíte completa no Windows. |
 | [v1.17.1](v1.17.1.md) | Corrige margens duplicadas no Excel e adiciona validação do formato com Open XML SDK. |

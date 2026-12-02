@@ -337,7 +337,7 @@
 
     {% if pode_fechar %}
     <div class="modal fade" id="modalResolucao" tabindex="-1" aria-hidden="true" aria-labelledby="tituloResolucao"{% if abrir_resolucao %} data-resolucao-invalida{% endif %}>
-        <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content border-0 shadow">
                 
                 <div class="modal-header bg-success text-white border-0">
@@ -345,11 +345,15 @@
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
                 </div>
                 
-                <form action="{% url 'fechar_chamado' chamado.id %}" method="POST" enctype="multipart/form-data">
+                <form action="{% url 'fechar_chamado' chamado.id %}" method="POST" enctype="multipart/form-data" class="d-flex flex-column overflow-hidden" style="min-height:0">
                         {% csrf_token %}
                         {{ resolucao_form.versao_status }}{{ resolucao_form.versao_atribuicao }}
                     <div class="modal-body p-4">
                         {{ resolucao_form.non_field_errors }}
+                        <p class="small text-muted">Categoria, sintoma e diagnóstico ficam restritos à TI autorizada. A solução abaixo será compartilhada com o solicitante.</p>
+                        {% for campo in resolucao_form %}{% if campo.name == 'categoria_fechamento' or campo.name == 'sintoma' or campo.name == 'diagnostico' %}
+                        <div class="mb-3">{{ campo.label_tag }}{{ campo }}{{ campo.errors }}{% if campo.help_text %}<p class="form-text" id="{{ campo.auto_id }}_helptext">{{ campo.help_text }}</p>{% endif %}</div>
+                        {% elif campo.name == 'causa_confirmada' %}<div class="form-check mb-3">{{ campo }}{{ campo.label_tag }}{{ campo.errors }}</div>{% endif %}{% endfor %}
                         <div class="mb-3">
                             <label for="{{ resolucao_form.resolucao.id_for_label }}" class="form-label fw-bold small text-muted text-uppercase">{{ resolucao_form.resolucao.label }}</label>
                             {{ resolucao_form.resolucao }}

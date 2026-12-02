@@ -111,12 +111,19 @@ def preparar_origem():
     Chamado.objects.filter(pk=ativo.pk).update(data_criacao=momento)
     concluido = Chamado.objects.create(titulo='[ENSAIO] Dois ciclos', descricao='Reabertura fictícia.',
         solicitante=solicitante, tecnico=tecnico, equipe=equipe, status='Em Andamento')
-    alterar_situacao(concluido, tecnico, 'Resolvido', 'Primeira resolução fictícia.')
+    from helpdesk.models import CategoriaFechamento
+    categoria = CategoriaFechamento.objects.get(nome='Correção de configuração')
+    def resultado(numero):
+        return {'categoria_fechamento_id': categoria.pk, 'categoria_fechamento_nome': categoria.nome,
+            'sintoma': f'Sintoma fictício do ciclo {numero}.',
+            'diagnostico': f'Diagnóstico fictício do ciclo {numero}.',
+            'causa_confirmada': numero == 1, 'solucao': f'Solução fictícia do ciclo {numero}.'}
+    alterar_situacao(concluido, tecnico, 'Resolvido', 'Primeira resolução fictícia.', fechamento=resultado(1))
     Comentario.objects.create(chamado=concluido, autor=tecnico, texto='Solução fictícia do ciclo 1.')
     reabrir_atendimento(concluido, solicitante, 'Retorno fictício.',
         versao_esperada=concluido.versao_status, atribuicao_esperada=concluido.versao_atribuicao)
     concluido.refresh_from_db()
-    alterar_situacao(concluido, tecnico, 'Resolvido', 'Segunda resolução fictícia.')
+    alterar_situacao(concluido, tecnico, 'Resolvido', 'Segunda resolução fictícia.', fechamento=resultado(2))
     Comentario.objects.create(chamado=concluido, autor=tecnico, texto='Solução fictícia do ciclo 2.')
     Notificacao.objects.filter(destinatario=solicitante).update(lida_em=momento)
     destino = banco.parent

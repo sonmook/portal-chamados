@@ -1,0 +1,10 @@
+{% extends 'helpdesk/equipes/base.html' %}
+{% block titulo %}{% if categoria.pk %}Editar categoria de fechamento{% else %}Nova categoria de fechamento{% endif %}{% endblock %}
+{% block conteudo %}
+<header class="mb-4"><h1 class="h2">{% if categoria.pk %}Editar categoria de fechamento{% else %}Nova categoria de fechamento{% endif %}</h1><p class="text-muted">Classifique o resultado do atendimento. Cada ciclo guarda o nome utilizado na conclusão.</p></header>
+<form method="post" class="card card-body" style="max-width:800px">{% csrf_token %}{{ form.versao_atual }}{{ form.versao_atual.errors }}{{ form.non_field_errors }}
+<div class="mb-3">{{ form.nome.label_tag }}{{ form.nome.errors }}{{ form.nome }}</div>
+
+<div class="form-check mb-2">{{ form.ativa }}{{ form.ativa.label_tag }}</div><p class="form-text mb-4">Desative para retirar das novas conclusões. Renomear ou desativar preserva os resultados históricos.</p>
+<button class="btn btn-primary align-self-start" type="submit">Salvar categoria</button></form>
+{% endblock %}

@@ -15,7 +15,7 @@ from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_GET
 
 from .acesso import FINALIZADOS
-from .models import Chamado, Equipe, CicloAtendimento
+from .models import Chamado, Equipe, CicloAtendimento, CategoriaFechamento
 from .periodos import datas_periodo, limites_datas
 
 
@@ -26,6 +26,11 @@ class FiltrosIndicadores(forms.Form):
     inicio = forms.DateField(required=False, label='Data inicial', widget=forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'))
     fim = forms.DateField(required=False, label='Data final', widget=forms.DateInput(attrs={'type': 'date'}, format='%Y-%m-%d'))
     equipe = forms.ModelChoiceField(queryset=Equipe.objects.all(), required=False, empty_label='Todas as equipes')
+
+    categoria_fechamento = forms.ModelChoiceField(queryset=CategoriaFechamento.objects.all(), required=False,
+        label='Categoria de fechamento', empty_label='Todas as categorias de fechamento')
+    causa = forms.ChoiceField(required=False, label='Diagnóstico da causa', choices=[('', 'Todas as causas'),
+        ('confirmada', 'Confirmada'), ('nao_confirmada', 'Não confirmada'), ('sem_registro', 'Sem fechamento estruturado')])
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -91,6 +96,14 @@ def recorte_resolucoes(dados):
     if inicio:
         limite_inicial, limite_final = limites_datas(inicio, fim)
         resolvidos = resolvidos.filter(data_fechamento__gte=limite_inicial, data_fechamento__lt=limite_final)
+    if dados.get('categoria_fechamento'):
+        resolvidos = resolvidos.filter(categoria_fechamento=dados['categoria_fechamento'])
+    if dados.get('causa') == 'confirmada':
+        resolvidos = resolvidos.filter(causa_confirmada=True)
+    elif dados.get('causa') == 'nao_confirmada':
+        resolvidos = resolvidos.filter(categoria_fechamento__isnull=False, causa_confirmada=False)
+    elif dados.get('causa') == 'sem_registro':
+        resolvidos = resolvidos.filter(categoria_fechamento__isnull=True)
     return inicio, fim, resolvidos
 
 
@@ -125,7 +138,8 @@ def exportar_csv(request):
     resposta.write('\ufeff')
     escritor = csv.writer(resposta, delimiter=';', quoting=csv.QUOTE_ALL)
     escritor.writerow(['Chamado', 'Ciclo', 'Título', 'Equipe', 'Resolvido por',
-        'Status do ciclo', 'Início do ciclo', 'Vencimento', 'Fechamento', 'SLA'])
+        'Status do ciclo', 'Início do ciclo', 'Vencimento', 'Fechamento', 'SLA',
+        'Categoria de fechamento', 'Sintoma', 'Diagnóstico', 'Causa', 'Solução'])
     for ciclo in resolvidos.select_related('chamado', 'equipe', 'fechado_por').order_by('-data_fechamento', '-pk').iterator(chunk_size=1000):
         autor = ciclo.fechado_por
         nome = (autor.get_full_name() or autor.username) if autor else 'Não registrado'
@@ -133,7 +147,8 @@ def exportar_csv(request):
             for instante in (ciclo.data_criacao, ciclo.data_vencimento, ciclo.data_fechamento)]
         escritor.writerow([celula_csv(valor) for valor in (
             ciclo.chamado_id, ciclo.numero, ciclo.chamado.titulo, ciclo.equipe.nome,
-            nome, ciclo.status, *datas, ciclo.resultado_sla)])
+            nome, ciclo.status, *datas, ciclo.resultado_sla, ciclo.categoria_fechamento_nome,
+            ciclo.sintoma, ciclo.diagnostico, ciclo.causa_legivel, ciclo.solucao)])
     return resposta
 
 
@@ -173,7 +188,10 @@ def dados_relatorio(dados, agora=None):
     if dados['equipe']:
         equipes = equipes.filter(pk=dados['equipe'].pk)
     linhas = [{'equipe': equipe, **por_equipe.get(equipe.pk, {'total': 0, 'sla_percentual': None, 'tmr_horas': None})} for equipe in equipes]
-    return dict(inicio=inicio, fim=fim, resolvidos=resolvidos, resumo=resumo,
+    fechamentos = list(resolvidos.values('categoria_fechamento_nome').annotate(total=Count('pk')).order_by('-total', 'categoria_fechamento_nome'))
+    return dict(inicio=inicio, fim=fim, resolvidos=resolvidos, resumo=resumo, fechamentos=fechamentos,
+        categoria_fechamento_selecionada=dados.get('categoria_fechamento'),
+        causa_selecionada=dict(FiltrosIndicadores.base_fields['causa'].choices).get(dados.get('causa'), ''),
         equipes=linhas, categorias=categorias, analistas=analistas, solicitantes=solicitantes,
         equipe_selecionada=dados['equipe'],
         periodo_nome=dict(FiltrosIndicadores.base_fields['periodo'].choices)[dados['periodo']])

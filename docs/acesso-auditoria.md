@@ -50,3 +50,7 @@ A trilha não é imutável contra administradores do banco. SQL direto, `QuerySe
 ## Limites e decisões operacionais
 
 A política de retenção/anonimização, armazenamento externo protegido, controles de tráfego, capacidade, MFA e canal privado de relatos de segurança dependem de decisões próprias. Os controles documentados descrevem o código atual e os testes indicados; não constituem uma auditoria completa de segurança da infraestrutura.
+
+## Fechamento estruturado — v1.18.0
+
+Categoria de fechamento, sintoma e diagnóstico do ciclo são internos e seguem a mesma elegibilidade de acesso às notas. A solução continua pública aos perfis autorizados a consultar o chamado. O catálogo e suas exportações são administrativos. A auditoria dos novos resultados registra os campos alterados sem duplicar o conteúdo técnico. [Regras e limites](fechamento-estruturado.md).

@@ -58,3 +58,7 @@ O arquivo `nexaltri-resolucoes-AAAA-MM-DD.csv` usa UTF-8 com BOM para preservar 
 A rota `/administracao/indicadores/exportar.csv` exige administrador ativo mesmo no acesso direto e aceita somente GET. Os mesmos filtros do formulário são validados; um filtro inválido mostra o formulário com erros e HTTP 400, sem `Content-Disposition` de download. A resposta do CSV usa `Cache-Control: private, no-store` e não modifica chamados ou ciclos. Não há migração nem dependência adicional de execução.
 
 Referências técnicas: [CSV com Django](https://docs.djangoproject.com/en/6.0/howto/outputting-csv/) e [proteção contra fórmulas em CSV — OWASP](https://community.owasp.org/attacks/CSV_Injection).
+
+## Fechamento estruturado — v1.18.0
+
+Categoria de fechamento e causa são filtros dos ciclos resolvidos. O resumo por categoria usa o nome histórico; aberturas e fila ativa conservam seus critérios de equipe/período. CSV e Excel incluem os mesmos campos técnicos e continuam exclusivos de administradores ativos. [Regras detalhadas](fechamento-estruturado.md).
