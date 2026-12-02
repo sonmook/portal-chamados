@@ -337,7 +337,7 @@
 
     {% if pode_fechar %}
     <div class="modal fade" id="modalResolucao" tabindex="-1" aria-hidden="true" aria-labelledby="tituloResolucao"{% if abrir_resolucao %} data-resolucao-invalida{% endif %}>
-        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
             <div class="modal-content border-0 shadow">
                 
                 <div class="modal-header bg-success text-white border-0">
@@ -345,7 +345,7 @@
                     <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
                 </div>
                 
-                <form action="{% url 'fechar_chamado' chamado.id %}" method="POST" enctype="multipart/form-data">
+                <form action="{% url 'fechar_chamado' chamado.id %}" method="POST" enctype="multipart/form-data" class="d-flex flex-column overflow-hidden" style="min-height:0">
                         {% csrf_token %}
                         {{ resolucao_form.versao_status }}{{ resolucao_form.versao_atribuicao }}
                     <div class="modal-body p-4">

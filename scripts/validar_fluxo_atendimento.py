@@ -84,8 +84,8 @@ def main():
             resultados.append({'codigo': codigo, 'cenario': nome, 'resultado': 'aprovado'})
             print(f'PASS {codigo}: {nome}', flush=True)
 
-    def capturar(page, nome):
-        dados = page.screenshot(path=str(SAIDA/f'{nome}.png'), full_page=True, animations='disabled')
+    def capturar(page, nome, *, completa=True):
+        dados = page.screenshot(path=str(SAIDA/f'{nome}.png'), full_page=completa, animations='disabled')
         capturas.append({'arquivo': nome+'.png', 'sha256': hashlib.sha256(dados).hexdigest()})
 
     try:
@@ -188,11 +188,15 @@ def main():
                 page.locator('#id_resolucao').fill(texto)
                 if ciclo == 1:
                     page.set_viewport_size({'width': 390, 'height': 844})
+                    expect(page.get_by_role('button', name='Encerrar Chamado', exact=True)).to_be_in_viewport(ratio=1)
+                    page.locator('#id_resolucao').scroll_into_view_if_needed()
+                    expect(page.get_by_role('button', name='Encerrar Chamado', exact=True)).to_be_in_viewport(ratio=1)
                     page.locator('#modalResolucao .modal-body').evaluate('(el) => { el.scrollTop = 0; }')
+                    page.locator('#id_categoria_fechamento').focus()
                     assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
-                    capturar(page, '10-fechamento-celular')
+                    capturar(page, '10-fechamento-celular', completa=False)
                     page.set_viewport_size({'width': 1440, 'height': 1200})
-                    capturar(page, '08-fechamento-estruturado')
+                    capturar(page, '08-fechamento-estruturado', completa=False)
                     page.set_viewport_size({'width': 1440, 'height': 1000})
                 page.get_by_role('button', name='Encerrar Chamado', exact=True).click()
                 expect(page.get_by_text('Este chamado foi resolvido e encerrado.', exact=True)).to_be_visible()

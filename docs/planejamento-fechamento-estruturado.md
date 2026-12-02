@@ -8,9 +8,9 @@ O operador confirmou que, por enquanto, somente ele utiliza o Nexaltri para test
 
 A base local tem regressão Django, backup/recuperação e roteiro Chromium aprovados. A próxima entrega funcional organiza a conclusão de um atendimento para permitir análise posterior, mantendo o histórico quando o chamado é reaberto. Preparação operacional, HTTPS e cópia externa de backup permanecem etapas da futura abertura de acesso e adoção operacional.
 
-## Ponto de partida no código
+## Ponto de partida na v1.17.3
 
-Hoje, `ResolucaoForm` exige a descrição da solução e aceita um anexo opcional. `fechar_chamado` verifica o responsável e as versões do atendimento, grava a solução na conversa e conclui o ciclo. `CicloAtendimento` preserva autor, equipe, prioridade e datas, com um resultado por chamado/número de ciclo. Ainda não existem os campos estruturados descritos abaixo.
+Na v1.17.3, `ResolucaoForm` exige a descrição da solução e aceita um anexo opcional. `fechar_chamado` verifica o responsável e as versões do atendimento, grava a solução na conversa e conclui o ciclo. `CicloAtendimento` preserva autor, equipe, prioridade e datas, com um resultado por chamado/número de ciclo. Essa revisão anterior ainda não possuía os campos estruturados descritos abaixo.
 
 Referências: [formulário](../helpdesk/forms.py), [conclusão](../helpdesk/views.py), [modelo](../helpdesk/models.py) e [reabertura e ciclos](reabertura-chamados.md).
 
