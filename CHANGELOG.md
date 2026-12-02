@@ -2,6 +2,8 @@
 
 ## v1.18.0 — Fechamento estruturado por ciclo
 
+- Em 02/12/2026, confirmado o merge do PR #75 e a publicação da Release v1.18.0. O operador compartilhou a regressão PostgreSQL no Windows: 617 testes em 105,126 s, nenhum ignorado, banco temporário removido e relatório copiado. O roteiro Chromium também aprovou os 15 cenários, com código 0 e cópia das evidências para pasta nova. README, progresso e relatório permanente registram essas saídas; os JSONs/arquivos locais não foram anexados nem inspecionados separadamente. Próxima entrega funcional planejada: inventário.
+
 - Campos obrigatórios de sintoma e categoria de fechamento; diagnóstico opcional, confirmação de causa e solução preservados no resultado do ciclo. Solução pública permanece na conversa; dados técnicos seguem o acesso interno atual.
 - Catálogo administrativo com nomes normalizados, edição com versão e desativação. Nome histórico preservado; novas conclusões revalidam a disponibilidade da categoria sob lock.
 - Indicadores, CSV e Excel acrescentam filtros/campos técnicos; resoluções mantêm critério por ciclo, e as demais bases continuam próprias. Catálogo e novos resultados entram nos ensaios de migração e recuperação.
