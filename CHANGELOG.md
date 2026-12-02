@@ -1,5 +1,12 @@
 # Histórico de atualizações
 
+## Planejamento — Problemas/PRBs (02/12/2026)
+
+- Plano do MVP proposto para v1.20.0: cadastro, investigação, contorno, causa confirmada, solução/validação, estados, cancelamento e reabertura com resultados preservados por ciclo.
+- Matriz de acesso por equipe, vínculos com múltiplos chamados/ativos, revogação após transferências, proteção de pendências e CSV administrativo. Resolver PRB não muda os chamados relacionados.
+- Vinte critérios de aceite e oito cenários Chromium propostos, com massa isolada dos 21 cenários atuais, regressão SQLite/PostgreSQL, ensaio de migração e recuperação. README, índice e progresso apontam para o plano.
+- Revisão documental: VERSION permanece 1.19.1; nova funcionalidade, schema e Release ainda não são implementados nesta etapa.
+
 ## v1.19.1 — Acesso e consulta do inventário
 
 - Painel Django oculta os campos internos do ativo ao solicitante com `is_staff` e permissão de consulta. A TI autorizada conserva a referência histórica; o FK para o cadastro atual fica restrito ao administrador, evitando revelar dados de outra equipe após movimentação.
