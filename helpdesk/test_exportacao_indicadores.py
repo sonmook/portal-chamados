@@ -170,7 +170,8 @@ class ExportacaoIndicadoresTests(TestCase):
         self.assertNotIn('Nota interna confidencial', resposta.content.decode())
         self.assertNotIn('Descrição que não deve ser exportada', resposta.content.decode())
         self.assertEqual(list(linha), ['Chamado', 'Ciclo', 'Título', 'Equipe', 'Resolvido por',
-            'Status do ciclo', 'Início do ciclo', 'Vencimento', 'Fechamento', 'SLA'])
+            'Status do ciclo', 'Início do ciclo', 'Vencimento', 'Fechamento', 'SLA',
+            'Categoria de fechamento', 'Sintoma', 'Diagnóstico', 'Causa', 'Solução'])
 
     def test_formulas_em_titulo_equipe_e_nome_sao_exportadas_como_texto(self):
         entradas = ['=1+1', '+1+1', '-1+1', '@SUM(1)', '  =1+1', '\t=1+1', '\r=1+1', '\n=1+1',

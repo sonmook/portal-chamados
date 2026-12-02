@@ -2,7 +2,7 @@ from django import forms
 from django.contrib.auth.models import User
 from django.contrib.auth.password_validation import validate_password
 from .user_security import validar_administrador, validar_pendencias
-from .models import Chamado, Comentario, Equipe
+from .models import CategoriaFechamento, Chamado, Comentario, Equipe
 from .validators import validar_anexo
 from .estados import ATIVOS, EM_ESPERA
 
@@ -35,7 +35,25 @@ class ReaberturaForm(VersoesAtendimentoForm):
 
 
 class ResolucaoForm(VersoesAtendimentoForm):
-    resolucao = forms.CharField(label='Como o problema foi resolvido?', strip=True,
+    categoria_fechamento = forms.ModelChoiceField(queryset=CategoriaFechamento.objects.filter(ativa=True),
+        label='Categoria de fechamento', empty_label='Selecione o resultado do atendimento',
+        widget=forms.Select(attrs={'class': 'form-select'}))
+    sintoma = forms.CharField(label='Sintoma observado', max_length=1000, strip=True,
+        widget=forms.Textarea(attrs={'class': 'form-control', 'rows': 2}),
+        help_text='Descreva o comportamento observado. Informação interna da TI.')
+    diagnostico = forms.CharField(label='Diagnóstico técnico', max_length=4000, strip=True, required=False,
+        widget=forms.Textarea(attrs={'class': 'form-control', 'rows': 3}),
+        help_text='Registre a investigação. Se a causa ainda for desconhecida, deixe a confirmação desmarcada.')
+    causa_confirmada = forms.BooleanField(label='Causa confirmada pelo diagnóstico', required=False,
+        widget=forms.CheckboxInput(attrs={'class': 'form-check-input'}))
+
+    def clean(self):
+        dados = super().clean()
+        if dados.get('causa_confirmada') and not dados.get('diagnostico'):
+            self.add_error('diagnostico', 'Descreva o diagnóstico para confirmar a causa.')
+        return dados
+
+    resolucao = forms.CharField(label='Como o problema foi resolvido?', strip=True, max_length=10000,
         widget=forms.Textarea(attrs={'class': 'form-control bg-light', 'rows': 4,
             'placeholder': 'Descreva o procedimento efetuado...'}))
     anexo_resolucao = forms.FileField(label='Anexar evidência/print (opcional)', required=False,

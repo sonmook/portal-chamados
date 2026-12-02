@@ -4,7 +4,7 @@ from django.contrib.auth.forms import UserChangeForm
 from django.contrib.auth.models import User
 from django.core.exceptions import PermissionDenied
 
-from .models import Chamado, Comentario, RegistroAuditoria, Equipe, IntegranteEquipe, RegraEncaminhamento, RegraConquista, Conquista, ResolucaoConquista, PlanoConquista, Notificacao, HistoricoStatus, CicloAtendimento
+from .models import CategoriaFechamento, Chamado, Comentario, RegistroAuditoria, Equipe, IntegranteEquipe, RegraEncaminhamento, RegraConquista, Conquista, ResolucaoConquista, PlanoConquista, Notificacao, HistoricoStatus, CicloAtendimento
 from .encaminhamento import criar_chamado_encaminhado
 from .user_security import bloquear_administradores, validar_administrador, validar_pendencias
 from .acesso import chamados_acessiveis, comentarios_acessiveis
@@ -201,6 +201,11 @@ class NotificacaoAdmin(ConsultaEquipeAdmin):
 class HistoricoStatusAdmin(ConsultaEquipeAdmin):
     list_display = ('chamado', 'autor', 'status_anterior', 'status_novo', 'criado_em')
     list_select_related = ('chamado', 'autor')
+
+
+@admin.register(CategoriaFechamento)
+class CategoriaFechamentoAdmin(ConsultaEquipeAdmin):
+    list_display = ('nome', 'ativa')
 
 
 @admin.register(CicloAtendimento)

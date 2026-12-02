@@ -14,7 +14,7 @@ from django.utils import timezone
 from .estados import AGUARDANDO_SOLICITANTE, AGUARDANDO_FORNECEDOR, EM_ANDAMENTO, EM_ESPERA
 from .models import Chamado, Comentario, Equipe, HistoricoStatus, IntegranteEquipe, Notificacao, RegistroAuditoria, ResolucaoConquista
 from .sla import processar_alertas_sla
-from .test_helpers import dados_situacao, dados_atribuicao, restaurar_migracoes_atuais
+from .test_helpers import dados_fechamento, dados_situacao, dados_atribuicao, restaurar_migracoes_atuais
 from .user_security import validar_pendencias
 
 
@@ -219,7 +219,7 @@ class EstadosEsperaTests(TestCase):
         self.alterar(AGUARDANDO_FORNECEDOR)
         prazo = self.ticket.data_vencimento
         self.assertEqual(self.client.post(reverse('fechar_chamado', args=[self.ticket.pk]),
-            {**dados_situacao(self.ticket), 'resolucao': 'Funcionamento validado após troca da peça.'}).status_code, 302)
+            {**dados_fechamento(self.ticket), 'resolucao': 'Funcionamento validado após troca da peça.'}).status_code, 302)
         self.ticket.refresh_from_db()
         self.assertEqual(self.ticket.status, 'Resolvido')
         self.assertEqual(self.ticket.data_vencimento, prazo)

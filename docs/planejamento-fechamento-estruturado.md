@@ -1,6 +1,6 @@
 # Planejamento do fechamento estruturado
 
-**Atualizado em:** 02/12/2026. **Situação:** planejado, ainda sem implementação. **Versão proposta:** v1.18.0; a versão funcional atual continua 1.17.3.
+**Atualizado em:** 02/12/2026. **Situação atual:** implementado em branch v1.18.0, validação em andamento; integração/publicação pendentes. O plano abaixo registra o escopo original. Consulte o [guia da implementação](fechamento-estruturado.md) e o [progresso](progresso.md).
 
 ## Ambiente e objetivo
 
@@ -44,4 +44,4 @@ Categoria de fechamento e sintoma serão exigidos em novas conclusões. O diagn�
 | Testes e recuperação | Regressão SQLite/PostgreSQL, testes de acesso e concorrência, Chromium com dois ciclos e conferência da cópia recuperada aprovados; Excel validado na CI |
 | Documentação e publicação | PR funcional com evidências, guias e README atualizados; Release somente após aprovação e integração da versão |
 
-O plano orienta a próxima implementação. Não altera modelos, formulários, acesso de rede, dados, versão ou disponibilidade de funcionalidades nesta revisão documental. [Progresso do projeto](progresso.md).
+Este arquivo preserva o plano da revisão documental original. A implementação posterior acrescenta os campos e a migração descritos no [guia](fechamento-estruturado.md), com disponibilidade acompanhada no progresso. [Progresso do projeto](progresso.md).

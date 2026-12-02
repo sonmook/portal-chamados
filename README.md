@@ -2,7 +2,7 @@
 
 ![Marca Nexaltri](helpdesk/static/helpdesk/brand/logo.svg)
 
-**Versão do código: 1.17.3** · [Notas da versão](docs/releases/v1.17.3.md) · [Releases oficiais](https://github.com/sonmook/portal-chamados/releases) · [Documentação](docs/README.md) · [Progresso](docs/progresso.md)
+**Versão do código: 1.18.0** · [Notas da versão](docs/releases/v1.18.0.md) · [Releases oficiais](https://github.com/sonmook/portal-chamados/releases) · [Documentação](docs/README.md) · [Progresso](docs/progresso.md)
 
 Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, equipes, prazos de SLA, conversas, notas internas, indicadores e auditoria em uma aplicação web em português.
 
@@ -21,15 +21,19 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 
 | Área | Situação |
 | --- | --- |
-| Produto | v1.17.3, com notas e histórico de Releases |
+| Produto | Código v1.18.0 em branch; integração/publicação pendentes. Releases anteriores preservadas |
 | Desenvolvimento local | SQLite, perfil `core.settings`, porta 8000 |
 | PostgreSQL | Ambiente isolado de testes na porta 8001; banco, migração fictícia e recuperação automatizada validados |
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
 | Próximas funcionalidades | Fechamento estruturado, inventário, problemas e mudanças, conforme [planejamento](docs/progresso.md) |
 
-O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O fluxo Chromium com PostgreSQL foi aprovado na CI e no Windows/Docker Desktop do operador. O uso atual é individual e local, com dados fictícios. A próxima evolução funcional é o [fechamento estruturado](docs/planejamento-fechamento-estruturado.md); a abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
+O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O fluxo Chromium com PostgreSQL foi aprovado na CI e no Windows/Docker Desktop do operador. O uso atual é individual e local, com dados fictícios. O [fechamento estruturado](docs/fechamento-estruturado.md) está implementado em branch para validação; a abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
+
+### v1.18.0 — Fechamento estruturado por ciclo
+
+Novas conclusões registram sintoma, categoria de fechamento e diagnóstico, com indicação de causa confirmada e solução pública. O histórico preserva os dados de cada ciclo; o catálogo permite renomear/desativar categorias sem mudar resultados anteriores. Indicadores, CSV e Excel incorporam os dados técnicos com acesso administrativo. [Guia](docs/fechamento-estruturado.md) · [Notas e atualização](docs/releases/v1.18.0.md). Implementado em branch, aguardando validação/integração; ainda sem Release publicada.
 
 ### 02/12/2026 — Continuidade local e próxima entrega funcional
 
@@ -67,7 +71,7 @@ O detalhe identifica o técnico responsável e orienta a resposta conforme o ace
 
 | Módulo | Recursos e documentação |
 | --- | --- |
-| Chamados | Abertura com anexo, busca, filtros, prioridades, responsável, conversas e solução obrigatória |
+| Chamados | Abertura com anexo, busca, filtros, prioridades, responsável, conversas e [fechamento estruturado por ciclo](docs/fechamento-estruturado.md) |
 | Fila de atendimento | [Minha fila](docs/minha-fila.md), [resumo operacional](docs/resumo-operacional.md), [colunas personalizáveis](docs/ordem-colunas.md) e [respostas prontas](docs/respostas-prontas.md) |
 | Equipes | Integrantes, coordenadores, triagem, encaminhamento por categoria e transferência auditada; [regras](docs/equipes-encaminhamento.md) |
 | Ciclos | [Espera por solicitante/fornecedor](docs/estados-espera.md) e [reabertura com histórico](docs/reabertura-chamados.md) |
@@ -158,9 +162,9 @@ Anexos e fotos são privados e passam por autorização. Cadastros de usuários 
 ## Histórico e evolução
 
 - [CHANGELOG completo](CHANGELOG.md): mudanças técnicas e funcionais.
-- [21 versões documentadas, v1.1.0 a v1.17.3](docs/releases/README.md): resumos e notas de atualização.
+- [22 versões com notas, v1.1.0 a v1.18.0](docs/releases/README.md): resumos e notas de atualização.
 - [Destaques históricos](docs/historico-atualizacoes.md): conteúdo anterior de atualizações do README.
 - [Progresso](docs/progresso.md): entregas implementadas, validadas e pendentes.
 - [Guia de contribuição](CONTRIBUTING.md) e [versionamento](docs/versionamento.md): fluxo das próximas entregas.
 
-Inventário, gestão de problemas (PRBs), mudanças e fechamento estruturado permanecem planejados; não são anunciados como módulos disponíveis. A definição de uma licença de distribuição e de um canal privado para relatos de segurança permanece pendente de decisão do mantenedor.
+Inventário, gestão de problemas (PRBs) e mudanças permanecem planejados; não são anunciados como módulos disponíveis. A definição de uma licença de distribuição e de um canal privado para relatos de segurança permanece pendente de decisão do mantenedor.

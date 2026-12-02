@@ -1,3 +1,5 @@
+from unicodedata import normalize
+
 from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 from django.db import transaction
@@ -142,6 +144,33 @@ class HistoricoStatus(models.Model):
         constraints = [models.UniqueConstraint(fields=['chamado', 'versao'], name='status_chamado_versao_unica')]
 
 
+class CategoriaFechamento(models.Model):
+    nome = models.CharField(max_length=100)
+    chave_nome = models.CharField(max_length=300, unique=True, editable=False)
+    ativa = models.BooleanField(default=True)
+    versao = models.PositiveIntegerField(default=0, editable=False)
+
+    class Meta:
+        ordering = ['nome', 'pk']
+        constraints = [models.UniqueConstraint(Lower('nome'), name='categoria_fechamento_nome_unico')]
+        verbose_name = 'Categoria de fechamento'
+        verbose_name_plural = 'Categorias de fechamento'
+
+    @staticmethod
+    def normalizar_nome(nome):
+        return normalize('NFC', nome.strip()).casefold()
+
+    def save(self, *args, **kwargs):
+        self.nome = self.nome.strip()
+        self.chave_nome = self.normalizar_nome(self.nome)
+        if kwargs.get('update_fields') is not None and 'nome' in kwargs['update_fields']:
+            kwargs['update_fields'] = set(kwargs['update_fields']) | {'chave_nome'}
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.nome
+
+
 class CicloAtendimento(models.Model):
     """Resultado imutável de um ciclo concluído; não muda quando o chamado reabre."""
     chamado = models.ForeignKey(Chamado, on_delete=models.PROTECT, related_name='ciclos_concluidos')
@@ -156,14 +185,33 @@ class CicloAtendimento(models.Model):
     data_vencimento = models.DateTimeField(null=True, blank=True)
     data_fechamento = models.DateTimeField(null=True, blank=True)
 
+    categoria_fechamento = models.ForeignKey(CategoriaFechamento, on_delete=models.PROTECT,
+        null=True, blank=True, related_name='ciclos')
+    categoria_fechamento_nome = models.CharField(max_length=100, blank=True)
+    sintoma = models.TextField(max_length=1000, blank=True)
+    diagnostico = models.TextField(max_length=4000, blank=True)
+    causa_confirmada = models.BooleanField(default=False)
+    solucao = models.TextField(max_length=10000, blank=True)
+
     class Meta:
         ordering = ['-numero', '-pk']
         constraints = [
             models.UniqueConstraint(fields=['chamado', 'numero'], name='ciclo_chamado_numero_unico'),
             models.CheckConstraint(condition=models.Q(numero__gte=1), name='ciclo_numero_positivo'),
+            models.CheckConstraint(condition=models.Q(categoria_fechamento__isnull=True) | (
+                ~models.Q(categoria_fechamento_nome='') & ~models.Q(sintoma='') & ~models.Q(solucao='')),
+                name='ciclo_fechamento_preenchido'),
+            models.CheckConstraint(condition=models.Q(causa_confirmada=False) | ~models.Q(diagnostico=''),
+                name='ciclo_causa_com_diagnostico'),
             models.CheckConstraint(condition=models.Q(status__in=FINALIZADOS), name='ciclo_status_final'),
         ]
         indexes = [models.Index(fields=['equipe', 'data_fechamento'], name='ciclo_equipe_fechamento_idx')]
+
+    @property
+    def causa_legivel(self):
+        if not self.categoria_fechamento_id:
+            return 'Sem fechamento estruturado'
+        return 'Confirmada' if self.causa_confirmada else 'Não confirmada'
 
     @property
     def resultado_sla(self):

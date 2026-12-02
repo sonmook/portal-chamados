@@ -11,7 +11,7 @@ from django.urls import reverse
 from .forms import ChamadoForm, ComentarioForm, ResolucaoForm
 from .models import Chamado, Comentario
 from .validators import MAX_ATTACHMENT_SIZE, validar_anexo
-from .test_helpers import integrar_triagem
+from .test_helpers import integrar_triagem, dados_fechamento
 
 
 class SegurancaTests(TestCase):
@@ -102,7 +102,7 @@ class SegurancaTests(TestCase):
         for classe, dados, campo in [
             (ChamadoForm, {'titulo':'Teste','descricao':'Dados','prioridade':'Normal','categoria':'Software'}, 'anexo'),
             (ComentarioForm, {'texto':'Resposta'}, 'anexo'),
-            (ResolucaoForm, {'resolucao':'Resolvido', 'versao_status':0, 'versao_atribuicao':0}, 'anexo_resolucao'),
+            (ResolucaoForm, {**dados_fechamento(self.chamado), 'resolucao':'Resolvido'}, 'anexo_resolucao'),
         ]:
             with self.subTest(classe=classe):
                 form = classe(dados, {campo: SimpleUploadedFile('invalido.pdf', b'<html>')})

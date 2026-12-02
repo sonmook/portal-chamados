@@ -120,7 +120,11 @@ aviso=Notificacao.objects.get(destinatario=cliente,tipo='resposta')
 client.force_login(cliente)
 assert client.post(f'/notificacoes/{aviso.pk}/ler/',{},secure=True,HTTP_HOST='localhost').status_code==302
 client.force_login(user)
-response=client.post(f'/chamado/{t.pk}/fechar/',{'resolucao':'Configuração corrigida e validada.', 'versao_status':t.versao_status, 'versao_atribuicao':t.versao_atribuicao},secure=True,HTTP_HOST='localhost')
+def fechamento_demo():
+    from helpdesk.models import CategoriaFechamento
+    return {'categoria_fechamento': CategoriaFechamento.objects.get(nome='Correção de configuração').pk, 'sintoma': 'Falha fictícia do ensaio.'}
+
+response=client.post(f'/chamado/{t.pk}/fechar/',{**fechamento_demo(), 'resolucao':'Configuração corrigida e validada.', 'versao_status':t.versao_status, 'versao_atribuicao':t.versao_atribuicao},secure=True,HTTP_HOST='localhost')
 assert response.status_code==302
 assert Conquista.objects.filter(usuario=user,regra__codigo='primeira-solucao').exists()
 assert Notificacao.objects.filter(destinatario=cliente,tipo='resolucao',lida_em__isnull=True).exists()
@@ -184,7 +188,7 @@ def tokens(ticket):
     return {'versao_status':ticket.versao_status,'versao_atribuicao':ticket.versao_atribuicao}
 for numero in (1,2):
     client.force_login(user)
-    response=client.post(f'/chamado/{recorrente.pk}/fechar/',{'resolucao':'Solução da homologação',**tokens(recorrente)},secure=True,HTTP_HOST='localhost')
+    response=client.post(f'/chamado/{recorrente.pk}/fechar/',{**fechamento_demo(), 'resolucao':'Solução da homologação',**tokens(recorrente)},secure=True,HTTP_HOST='localhost')
     assert response.status_code==302, ('Resolver ciclo',numero,response.status_code)
     client.force_login(cliente)
     response=client.post(f'/chamado/{recorrente.pk}/reabrir/',{'motivo_reabertura':'Reincidência na homologação',**tokens(recorrente)},secure=True,HTTP_HOST='localhost')

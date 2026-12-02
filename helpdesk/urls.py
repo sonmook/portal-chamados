@@ -3,7 +3,7 @@ from . import construtor_conquistas as construtor
 from . import conquistas
 from . import perfis
 from . import notificacoes
-from . import respostas_prontas
+from . import respostas_prontas, categorias_fechamento
 from . import colunas
 from . import auditoria
 from . import indicadores
@@ -18,6 +18,9 @@ urlpatterns = [
     path('administracao/indicadores/', indicadores.painel, name='indicadores_administracao'),
     path('administracao/indicadores/exportar.csv', indicadores.exportar_csv, name='exportar_indicadores_csv'),
     path('administracao/indicadores/exportar.xlsx', indicadores.exportar_excel, name='exportar_indicadores_excel'),
+    path('administracao/categorias-fechamento/', categorias_fechamento.gerenciar, name='gerenciar_categorias_fechamento'),
+    path('administracao/categorias-fechamento/nova/', categorias_fechamento.editar, name='criar_categoria_fechamento'),
+    path('administracao/categorias-fechamento/<int:categoria_id>/editar/', categorias_fechamento.editar, name='editar_categoria_fechamento'),
     path('administracao/respostas-prontas/', respostas_prontas.gerenciar, name='gerenciar_respostas_prontas'),
     path('administracao/respostas-prontas/nova/', respostas_prontas.editar, name='criar_resposta_pronta'),
     path('administracao/respostas-prontas/<int:resposta_id>/editar/', respostas_prontas.editar, name='editar_resposta_pronta'),

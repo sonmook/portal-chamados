@@ -2,7 +2,7 @@
 
 **Atualizado em:** 02/12/2026
 
-**Versão funcional:** 1.17.3
+**Versão do código em branch:** 1.18.0; integração e publicação pendentes. A versão anterior publicada permanece 1.17.3.
 
 **Entregas PostgreSQL integradas:** [PR #65](https://github.com/sonmook/portal-chamados/pull/65), [PR #67](https://github.com/sonmook/portal-chamados/pull/67), [PR #68](https://github.com/sonmook/portal-chamados/pull/68), [PR #70](https://github.com/sonmook/portal-chamados/pull/70) e [PR #72](https://github.com/sonmook/portal-chamados/pull/72).
 
@@ -29,7 +29,7 @@
 | Chromium com PostgreSQL e cópia recuperada | Integrado no [PR #72](https://github.com/sonmook/portal-chamados/pull/72); validado na CI e no Windows do operador | Windows: 15 cenários aprovados, código 0 e cópia das evidências confirmada; [registro local](relatorios/homologacao-postgresql-windows-2026-12-02.md). CI: limpeza de dois bancos e dois Excel com zero erros Open XML |
 | Uso individual no próprio computador | Confirmado pelo operador em 02/12/2026 | Docker Desktop/PostgreSQL em `http://127.0.0.1:8001/`; dados fictícios e testes locais |
 | Operação PostgreSQL, acesso de outros testadores e recuperação externa | Planejados para etapa futura | Definir a instalação e o acesso, conferir cópia externa/recuperação e documentar a operação antes da adoção operacional |
-| v1.18.0 — fechamento estruturado | Próxima implementação funcional planejada para o ambiente local | [Escopo e critérios de aceite](planejamento-fechamento-estruturado.md): sintoma, categoria e diagnóstico por ciclo; histórico, relatórios, permissões e recuperação |
+| v1.18.0 — fechamento estruturado | Implementado em branch; validação em andamento | [Escopo e critérios de aceite](planejamento-fechamento-estruturado.md): sintoma, categoria e diagnóstico por ciclo; histórico, relatórios, permissões e recuperação |
 | v1.19.0 — inventário | Planejado | Ativos, locais, responsáveis e histórico de chamados |
 | v1.20.0 — problemas / PRBs | Planejado | Chamados relacionados, investigação, contorno, causa e validação |
 | v1.21.0 — mudanças | Planejado | Plano, risco, aprovação por revisão, execução, validação e reversão |
@@ -69,7 +69,7 @@ Os relatórios permanentes de [migração fictícia](relatorios/ensaio-postgresq
 
 ## Próxima etapa
 
-Implementar o [fechamento estruturado por ciclo](planejamento-fechamento-estruturado.md) no ambiente de testes local: sintoma, categoria de fechamento, diagnóstico e solução, mantendo histórico, permissões, indicadores e recuperação. O plano define regras e critérios de aceite; os novos campos ainda não existem no produto.
+Implementar o [fechamento estruturado por ciclo](planejamento-fechamento-estruturado.md) no ambiente de testes local: sintoma, categoria de fechamento, diagnóstico e solução, mantendo histórico, permissões, indicadores e recuperação. O [guia implementado](fechamento-estruturado.md) descreve os novos campos em branch. Concluir CI/navegador, revisar capturas, integrar o PR funcional e validar a instalação local antes de marcar a implantação.
 
 Manter a regressão Django e o roteiro Chromium nos dois backends, com evidências de backup/recuperação e exportações. Quando outros testadores forem incluídos, definir rede ou hospedagem e preparar a instalação correspondente, com acesso HTTPS conforme o cenário, recuperação externa, agendamento e retenção. A aprovação dos testes locais não equivale à homologação operacional dessa futura instalação.
 

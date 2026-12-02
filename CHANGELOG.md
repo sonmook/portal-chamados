@@ -1,5 +1,12 @@
 # Histórico de atualizações
 
+## v1.18.0 — Fechamento estruturado por ciclo
+
+- Campos obrigatórios de sintoma e categoria de fechamento; diagnóstico opcional, confirmação de causa e solução preservados no resultado do ciclo. Solução pública permanece na conversa; dados técnicos seguem o acesso interno atual.
+- Catálogo administrativo com nomes normalizados, edição com versão e desativação. Nome histórico preservado; novas conclusões revalidam a disponibilidade da categoria sob lock.
+- Indicadores, CSV e Excel acrescentam filtros/campos técnicos; resoluções mantêm critério por ciclo, e as demais bases continuam próprias. Catálogo e novos resultados entram nos ensaios de migração e recuperação.
+- Migração 0030 mantém legados sem inferir dados de comentários; cinco categorias iniciais. Novos testes cobrem validação, acesso, reabertura, atomicidade, concorrência PostgreSQL, catálogo e exportações. Guias e notas atualizados; resultados de CI e imagens serão registrados após execução.
+
 ## Planejamento — testes individuais locais (02/12/2026)
 
 - Operador confirmou testes somente no próprio Windows por enquanto; entrada de outras pessoas será planejada posteriormente. Mantido o ambiente Docker/PostgreSQL existente, acesso loopback e dados fictícios.

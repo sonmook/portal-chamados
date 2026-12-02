@@ -133,8 +133,8 @@ class RelatorioExcelTests(TestCase):
         for _ in range(29):
             self.ciclo()
         livro = self.livro({'periodo': 'sempre', 'page': 2, 'page_sla': 9})
-        self.assertEqual(livro.tabela('Resolucoes').get('ref'), 'B8:L37')
-        self.assertEqual(livro.tabela('Resolucoes').find(S+'autoFilter').get('ref'), 'B8:L37')
+        self.assertEqual(livro.tabela('Resolucoes').get('ref'), 'B8:Q37')
+        self.assertEqual(livro.tabela('Resolucoes').find(S+'autoFilter').get('ref'), 'B8:Q37')
         valores = livro.celulas(3)
         self.assertEqual(sum(f'B{n}' in valores for n in range(9, 38)), 29)
         pane = livro.xml('xl/worksheets/sheet3.xml').find(f'{S}sheetViews/{S}sheetView/{S}pane')
@@ -231,7 +231,7 @@ class RelatorioExcelTests(TestCase):
         self.assertEqual(livro.celulas(1)['F9'], 0)
         self.assertEqual(livro.celulas(1)['J9'], 'Sem dados')
         self.assertIn('Nenhuma resolução', livro.celulas(3)['D9'])
-        self.assertEqual(livro.tabela('Resolucoes').get('ref'), 'B8:L9')
+        self.assertEqual(livro.tabela('Resolucoes').get('ref'), 'B8:Q9')
 
     def test_botao_do_relatorio_preserva_filtros_aplicados(self):
         r = self.client.get(self.painel, {'periodo': 'sempre', 'equipe': self.equipe.pk, 'page': 2})

@@ -138,6 +138,10 @@ def gerar_excel(relatorio, gerado_em):
     textos = [''.join(n.itertext()) for n in compartilhados]
     equipe = relatorio['equipe_selecionada']
     escopo = f"{equipe.nome if equipe else 'Todas as equipes'}. {relatorio['periodo_nome']}"
+    if relatorio.get('categoria_fechamento_selecionada'):
+        escopo += f". Fechamento: {relatorio['categoria_fechamento_selecionada'].nome}"
+    if relatorio.get('causa_selecionada'):
+        escopo += f". Causa: {relatorio['causa_selecionada']}"
     if relatorio['inicio']:
         escopo += f". {relatorio['inicio']:%d/%m/%Y} a {relatorio['fim']:%d/%m/%Y}"
     gerado = f"Gerado em {timezone.localtime(gerado_em):%d/%m/%Y %H:%M}. Fuso: {timezone.get_current_timezone_name()}. Nexaltri {VERSION}"
@@ -220,8 +224,27 @@ def gerar_excel(relatorio, gerado_em):
         if m.get('ref') == 'B21:E21':
             m.set('ref', f'B{cursor}:E{cursor}')
 
+    campos_tecnicos = ['Categoria de fechamento', 'Sintoma', 'Diagnóstico', 'Causa', 'Solução']
     dados_resolucoes = folhas[2].find(_tag('sheetData'))
+    cabecalho = next(r for r in dados_resolucoes if r.get('r') == '8')
+    modelo_cabecalho = next(c for c in cabecalho if c.get('r') == 'D8')
+    modelo_texto = next(c for c in dados_resolucoes if c.get('r') == '9').findall(_tag('c'))[2]
+    colunas = folhas[2].find(_tag('cols'))
+    for n, (coluna, nome) in enumerate(zip('MNOPQ', campos_tecnicos), 13):
+        c = deepcopy(modelo_cabecalho); c.set('r', f'{coluna}8'); _valor(c, nome); cabecalho.append(c)
+        ET.SubElement(colunas, _tag('col'), min=str(n), max=str(n), width='42' if coluna != 'P' else '26', customWidth='1')
+    for nome, xml in list(arquivo.items()):
+        if nome.startswith('xl/tables/'):
+            tabela = ET.fromstring(xml)
+            if tabela.get('name') == 'Resolucoes':
+                cols = tabela.find(_tag('tableColumns'))
+                for i, campo in enumerate(campos_tecnicos, 12):
+                    ET.SubElement(cols, _tag('tableColumn'), id=str(i), name=campo)
+                cols.set('count', str(len(cols)))
+                arquivo[nome] = ET.tostring(tabela, encoding='utf-8', xml_declaration=True)
     prototipo = next(r for r in dados_resolucoes if r.get('r') == '9')
+    for coluna in 'MNOPQ':
+        c = deepcopy(modelo_texto); c.set('r', f'{coluna}9'); prototipo.append(c)
     dados_resolucoes[:] = [r for r in dados_resolucoes if int(r.get('r')) < 9]
     quantidade = 0
     for numero, ciclo in enumerate(relatorio['resolvidos'].select_related('chamado', 'equipe', 'fechado_por').order_by('-data_fechamento', '-pk').iterator(chunk_size=1000), 9):
@@ -230,9 +253,10 @@ def gerar_excel(relatorio, gerado_em):
         autor = ciclo.fechado_por
         duracao = ((ciclo.data_fechamento-ciclo.data_criacao).total_seconds()/3600
             if ciclo.data_fechamento and ciclo.data_fechamento >= ciclo.data_criacao else None)
-        valores = dict(zip('BCDEFGHIJKL', [ciclo.chamado_id, ciclo.numero, ciclo.chamado.titulo,
+        valores = dict(zip('BCDEFGHIJKLMNOPQ', [ciclo.chamado_id, ciclo.numero, ciclo.chamado.titulo,
             ciclo.equipe.nome, (autor.get_full_name() or autor.username) if autor else 'Não registrado',
-            ciclo.status, ciclo.data_criacao, ciclo.data_vencimento, ciclo.data_fechamento, ciclo.resultado_sla, duracao]))
+            ciclo.status, ciclo.data_criacao, ciclo.data_vencimento, ciclo.data_fechamento, ciclo.resultado_sla, duracao,
+            ciclo.categoria_fechamento_nome, ciclo.sintoma, ciclo.diagnostico, ciclo.causa_legivel, ciclo.solucao]))
         linha = _linha(prototipo, numero, valores)
         linha.set('ht', str(min(120, max(30, 15 * (1+len(ciclo.chamado.titulo)//40)))))
         dados_resolucoes.append(linha)
@@ -240,7 +264,10 @@ def gerar_excel(relatorio, gerado_em):
     if not quantidade:
         dados_resolucoes.append(_linha(prototipo, 9, {'D': 'Nenhuma resolução para os filtros selecionados'}))
     ultima_resolucao = 8 + max(1, quantidade)
-    _tabela(arquivo, 'Resolucoes', 8, ultima_resolucao, 'L')
+    for mescla in folhas[2].findall(f'{_tag("mergeCells")}/{_tag("mergeCell")}'):
+        if mescla.get('ref') in ('B4:L4', 'B5:L5'):
+            mescla.set('ref', mescla.get('ref').replace(':L', ':Q'))
+    _tabela(arquivo, 'Resolucoes', 8, ultima_resolucao, 'Q')
     for cf in folhas[2].findall(_tag('conditionalFormatting')):
         cf.set('sqref', f'K9:K{ultima_resolucao}')
     for i, folha in enumerate(folhas, 1):

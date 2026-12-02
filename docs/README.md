@@ -18,6 +18,7 @@
 | Tema | Guias |
 | --- | --- |
 | Fila | [Minha fila](minha-fila.md), [resumo operacional](resumo-operacional.md), [ordem das colunas](ordem-colunas.md) |
+| Fechamento | [Dados estruturados por ciclo](fechamento-estruturado.md) |
 | Atendimento | [Respostas prontas](respostas-prontas.md), [estados de espera](estados-espera.md), [reabertura e ciclos](reabertura-chamados.md) |
 | Equipes | [Equipes, triagem e encaminhamento](equipes-encaminhamento.md) |
 | Comunicação | [Notas internas](notas-internas.md), [notificações](notificacoes.md), [alertas de SLA](alertas-sla.md) |

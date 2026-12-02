@@ -1,4 +1,4 @@
-from .test_helpers import dados_situacao
+from .test_helpers import dados_fechamento, dados_situacao
 from datetime import timedelta
 from unittest.mock import patch
 
@@ -31,7 +31,7 @@ class ConquistasFixtureMixin:
             tecnico=self.tecnico,equipe=self.equipe,**extra)
 
     def fechar(self,t,**kwargs):
-        return self.client.post(reverse('fechar_chamado',args=[t.pk]),{**dados_situacao(t), 'resolucao':'Configuração corrigida e validada com solicitante.'},**kwargs)
+        return self.client.post(reverse('fechar_chamado',args=[t.pk]),{**dados_fechamento(t), 'resolucao':'Configuração corrigida e validada com solicitante.'},**kwargs)
 
     def regra_dados(self,regra,**extra):
         return {'nome':regra.nome,'descricao':regra.descricao,'meta':regra.meta,
@@ -86,7 +86,7 @@ class ConquistasTests(ConquistasFixtureMixin, TestCase):
 
     def test_sem_solucao_ou_sem_responsabilidade_nao_conta(self):
         t=self.chamado()
-        self.assertEqual(self.client.post(reverse('fechar_chamado',args=[t.pk]),{**dados_situacao(t), 'resolucao':' '}).status_code,400)
+        self.assertEqual(self.client.post(reverse('fechar_chamado',args=[t.pk]),{**dados_fechamento(t), 'resolucao':' '}).status_code,400)
         self.client.force_login(self.outro);self.assertEqual(self.fechar(t).status_code,403)
         self.assertFalse(ResolucaoConquista.objects.exists())
         self.assertEqual(registrar_resolucao(t),[])
