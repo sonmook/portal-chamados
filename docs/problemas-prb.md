@@ -6,6 +6,8 @@ O módulo registra uma investigação interna da TI sobre falhas recorrentes ou 
 
 **Disponibilização:** v1.20.0 integrada no [PR #81](https://github.com/sonmook/portal-chamados/pull/81) e [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.20.0). O operador aprovou 693 testes PostgreSQL e 29 cenários Chromium no Windows. [Registro local e limites](relatorios/v1.20.0-windows-2026-12-02.md). Os registros anteriores de Windows continuam identificados por versão.
 
+Em 03/12/2026, o assistente conferiu diretamente 14 pontos do fluxo pela interface administrativa local, incluindo dois ciclos, nota/vínculos preservados e chamado com prazo/situação originais. [Exploração e limites](relatorios/v1.20.0-exploracao-prbs-2026-12-03.md). A continuidade proposta é a [Gestão de Mudanças v1.21.0](planejamento-gestao-mudancas.md), ainda em planejamento; o vínculo futuro não resolverá PRBs nem chamados automaticamente.
+
 ## Usar o módulo
 
 1. Abra **Problemas → Novo problema**. Escolha a equipe e use **Carregar técnicos** antes de preencher o cadastro. Informe título, descrição, sintoma, impacto opcional e prioridade. Deixe sem responsável para manter na fila, ou escolha um técnico ativo da equipe.

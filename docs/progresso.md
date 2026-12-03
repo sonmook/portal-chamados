@@ -4,6 +4,8 @@
 
 **Versão do código:** 1.20.0, Problemas/PRBs integrados no [PR #81](https://github.com/sonmook/portal-chamados/pull/81), [publicados em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.20.0) e com regressão/navegador aprovados no Windows. [Guia](problemas-prb.md) · [Notas](releases/v1.20.0.md) · [Registro local e limites](relatorios/v1.20.0-windows-2026-12-02.md).
 
+**Continuidade em 03/12/2026:** [exploração direta dos PRBs registrada](relatorios/v1.20.0-exploracao-prbs-2026-12-03.md); [planejamento da Gestão de Mudanças v1.21.0](planejamento-gestao-mudancas.md) proposto para revisão. O PR #82 foi integrado. A v1.21.0 ainda não está implementada ou publicada.
+
 **Versão anterior:** 1.19.1, integrada no [PR #78](https://github.com/sonmook/portal-chamados/pull/78), [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.19.1) e com regressão PostgreSQL/Chromium aprovados no Windows do operador. [Registro local e limites](relatorios/v1.19.1-windows-2026-12-02.md). O inventário v1.19.0 foi integrado no [PR #77](https://github.com/sonmook/portal-chamados/pull/77) e [publicado em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.19.0). A v1.18.0 está integrada no [PR #75](https://github.com/sonmook/portal-chamados/pull/75), [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.18.0) e com validações automatizadas confirmadas no Windows do operador. [Evidências de CI e execução local](relatorios/v1.18.0-2026-12-02.md).
 
 **Entregas PostgreSQL integradas:** [PR #65](https://github.com/sonmook/portal-chamados/pull/65), [PR #67](https://github.com/sonmook/portal-chamados/pull/67), [PR #68](https://github.com/sonmook/portal-chamados/pull/68), [PR #70](https://github.com/sonmook/portal-chamados/pull/70), [PR #72](https://github.com/sonmook/portal-chamados/pull/72) e [PR #75](https://github.com/sonmook/portal-chamados/pull/75).
@@ -16,14 +18,14 @@
 - Em 02/12/2026, o operador definiu uso individual e local no próprio Windows, com Docker/PostgreSQL e dados fictícios. Outras pessoas testarão em uma etapa futura, quando o acesso for planejado. A evolução funcional segue no ambiente local; a preparação da instalação operacional permanece planejada para adoção futura.
 - O piloto é planejado para uma empresa por instalação. Lojas/locais, departamentos e equipes pertencem a essa empresa; o atendimento de várias empresas na mesma instalação exige uma evolução própria.
 - O operador informou que a instalação antiga contém apenas dados de teste. A etapa atual usa origem fictícia, sem solicitar ou importar um banco pessoal.
-- A evolução funcional planejada segue a ordem: fechamento estruturado, inventário, problemas e mudanças. As versões já implementadas estão identificadas na tabela; gestão de mudanças continua proposta.
+- A evolução funcional planejada segue a ordem: fechamento estruturado, inventário, problemas e mudanças. As versões já implementadas estão identificadas na tabela; gestão de mudanças tem [proposta documentada para a v1.21.0](planejamento-gestao-mudancas.md), com revisão antes da implementação.
 
 ## Situação das entregas
 
 | Etapa | Situação em 03/12/2026 | Evidência ou critério de conclusão |
 | --- | --- | --- |
 | Organização profissional da documentação | Validada e integrada à main no PR #69 | README, índices, guias e modelo de PR; [relatório da revisão](relatorios/revisao-documentacao-2026-12-01.md) |
-| Regressão Django inteira com PostgreSQL | Integrada no PR #70 e ampliada até a v1.19.1; validada na CI e no Windows do operador | Windows: 650 testes em 126,278 s, nenhum ignorado, limpeza e cópia confirmadas; [evidência atual](relatorios/v1.19.1-windows-2026-12-02.md). Execuções anteriores de 588 e 617 testes preservadas no histórico |
+| Regressão Django inteira com PostgreSQL | Integrada no PR #70 e ampliada até a v1.20.0; validada na CI e no Windows do operador | Windows: 693 testes em 151,939 s, nenhum ignorado, limpeza e cópia confirmadas; [evidência atual](relatorios/v1.20.0-windows-2026-12-02.md). Execuções anteriores preservadas no histórico |
 | Ambiente PostgreSQL local | Validado e integrado à main | Compose, perfil próprio, porta 8001, dados isolados e inicializador PowerShell; CI aprovada |
 | Execução do ambiente no Windows do operador | Inicialização corrigida e confirmada | Saída inicial: 35 testes, `OK`; após clone/atualização, PostgreSQL e aplicação Healthy no Docker Desktop |
 | Ensaio SQLite → PostgreSQL com origem fictícia | Validado e integrado à main | 223 registros e 4 arquivos comparados; 4 testes do ensaio aprovados na CI |
@@ -35,7 +37,8 @@
 | v1.19.0 — inventário | Integrado no [PR #77](https://github.com/sonmook/portal-chamados/pull/77) e publicado em Releases | [Guia](inventario-ativos.md) · [Evidências](relatorios/v1.19.0-2026-12-02.md): CI com 649 testes PG sem ignorados e 21 cenários por backend |
 | v1.19.1 — acesso e consulta do inventário | Integrada no [PR #78](https://github.com/sonmook/portal-chamados/pull/78), publicada e validada na CI e no Windows | 650 testes locais sem ignorados e 21 cenários Chromium, código 0 e cópia confirmada; [registro](relatorios/v1.19.1-windows-2026-12-02.md) |
 | v1.20.0 — problemas / PRBs | Integrado, publicado e validado no Windows | Cadastro, investigação, notas, vínculos, ciclos, acesso, CSV e recuperação; [guia](problemas-prb.md) |
-| v1.21.0 — mudanças | Planejado | Plano, risco, aprovação por revisão, execução, validação e reversão |
+| Exploração direta dos PRBs em 03/12/2026 | Executada pelo assistente na interface local | 14 pontos conferidos com conta administrativa, dois ciclos e chamado preservados; [origem e limites](relatorios/v1.20.0-exploracao-prbs-2026-12-03.md) |
+| v1.21.0 — mudanças | Planejamento proposto para revisão; sem implementação | [Plano](planejamento-gestao-mudancas.md): risco/janela, aprovação independente por revisão, execução, validação/reversão, 24 critérios e dez cenários propostos |
 
 A base PostgreSQL para os **testes locais individuais está validada**. A preparação da instalação operacional permanece planejada para uma etapa futura. O ambiente de testes e a suíte Django inteira, incluindo migração fictícia e recuperação automatizada, estão validados na CI e no Windows do operador. As saídas locais registram os 35 testes iniciais, os 7 de backup e, depois, os 588 testes completos sem ignorados. O PR #72 foi integrado; o roteiro Chromium com PostgreSQL passou na CI e teve os 15 cenários aprovados no Windows do operador em 02/12/2026, com código 0 e cópia das evidências confirmada. A instalação operacional e a recuperação externa continuam pendentes para a adoção futura; a próxima evolução funcional será desenvolvida e validada no ambiente local.
 
@@ -55,10 +58,13 @@ O PR #72 acrescentou o roteiro Chromium com PostgreSQL, bancos temporários pró
 
 ## Validação e registros
 
-Validação local mais recente: **693 testes PostgreSQL em 151,939 s, zero ignorados**, ensaio de 333 registros/quatro arquivos, backup de 45 tabelas/quatro arquivos e 29 cenários Chromium com código 0. [Evidências do operador em 02/12/2026](relatorios/v1.20.0-windows-2026-12-02.md). Os JSONs e arquivos locais não foram inspecionados separadamente; o hash Git do clone não consta da transcrição.
+Exploração direta mais recente: **14 pontos do fluxo de PRBs conferidos em 03/12/2026** pelo assistente na interface local, após autenticação administrativa pelo operador. Dois ciclos encerrados com soluções distintas; vínculos/nota preservados e chamado com situação, ciclo e prazo originais. [Registro e limites](relatorios/v1.20.0-exploracao-prbs-2026-12-03.md). Versão 1.20.0 observada; backend e commit local não identificados independentemente.
+
+Última regressão completa compartilhada: **693 testes PostgreSQL em 151,939 s, zero ignorados**, ensaio de 333 registros/quatro arquivos, backup de 45 tabelas/quatro arquivos e 29 cenários Chromium com código 0. [Evidências do operador em 02/12/2026](relatorios/v1.20.0-windows-2026-12-02.md). Os JSONs e arquivos locais não foram inspecionados separadamente; o hash Git do clone não consta da transcrição. A exploração de 03/12 não repetiu essa suíte nem valida antecipadamente o módulo de mudanças.
 
 | Registro | Resultado | Referência |
 | --- | --- | --- |
+| Assistente na interface local — PRBs em 03/12/2026 | 14 pontos conferidos, sem defeito funcional no recorte; dois ciclos, vínculos e chamado preservados | [Exploração direta e limites](relatorios/v1.20.0-exploracao-prbs-2026-12-03.md) |
 | Operador no Windows — v1.20.0 | 693 testes, zero ignorados; 29 cenários Chromium, código 0 e cópias confirmadas | [Registro local e limites](relatorios/v1.20.0-windows-2026-12-02.md) |
 | CI PostgreSQL após correção CRLF | Aprovada: 35 testes iniciais + 4 do ensaio + 7 de backup/recuperação | [Execução 46744123436](https://github.com/sonmook/portal-chamados/actions/runs/46744123436) |
 | CI principal da mesma revisão | Aprovada: Linux, Windows, dependências, homologação, interface e Excel | [Execução 46744123492](https://github.com/sonmook/portal-chamados/actions/runs/46744123492) |
@@ -77,9 +83,9 @@ Os relatórios permanentes de [migração fictícia](relatorios/ensaio-postgresq
 
 ## Próxima etapa
 
-Explorar manualmente os Problemas/PRBs com dados fictícios: cadastro, vínculos, investigação, resolução/aceite e reabertura. A entrega foi integrada e publicada; a validação automatizada no Windows está registrada. Os registros anteriores permanecem preservados por versão.
+Revisar o [planejamento da Gestão de Mudanças v1.21.0](planejamento-gestao-mudancas.md), principalmente a aprovação independente, a invalidação por revisão, as janelas e os desfechos de execução/reversão. Após a revisão, implementar em branch própria: domínio/migração, planejamento/aprovação, interface/execução e validação integrada.
 
-Registrar observações de uso antes de planejar gestão de mudanças. Os 21 cenários anteriores e os oito de PRBs foram aprovados em roteiros independentes. A preparação operacional e a entrada de outros testadores continuam etapas futuras.
+A exploração de PRBs de 03/12 foi concluída e registrada, com seus limites. Os 29 cenários automatizados anteriores permanecem como base; o plano propõe dez próprios de mudanças em massa/processo separados. A versão funcional continua 1.20.0. Preparação operacional e entrada de outros testadores continuam etapas futuras.
 
 ## Padrão de acompanhamento
 
@@ -102,3 +108,9 @@ A validação local da atualização aprovou metadados, dependências, configura
 A documentação do PR #79 foi incorporada na integração do PR #81, mantendo a evidência Windows anterior de 650 testes/21 cenários e seus limites. A nova saída do operador confirma 693 testes/29 cenários para a atualização orientada da v1.20.0; o hash do clone não foi inferido do merge remoto.
 
 As capturas da v1.20.0 usam a fonte PostgreSQL `d35d3bd`/integração `a03bb8d`, com PNGs originais e manifesto de hashes. A revisão posterior amplia a conferência de sequências e os testes negativos do resumo; a origem das imagens permanece identificada. Os ajustes finais de documentação e mensagens do inicializador não equivalem, por si, a uma nova execução. O operador forneceu depois a [saída de sua execução Windows](relatorios/v1.20.0-windows-2026-12-02.md).
+
+## Planejamento de Gestão de Mudanças — 03/12/2026
+
+O operador autorizou preparar o plano e abrir um PR com o registro das validações. A [proposta da v1.21.0](planejamento-gestao-mudancas.md) define mudanças normais por equipe, impacto/risco, janela, planos, aprovação independente vinculada à revisão, execução, validação, reversão/falha e histórico. Relaciona PRBs/ativos com acesso atual e preserva atendimento, inventário e resultados anteriores.
+
+São 24 critérios de aceite e dez cenários de navegador propostos, além dos 29 existentes, sem aprovação antecipada de implementação ou de testes. A [exploração administrativa dos PRBs](relatorios/v1.20.0-exploracao-prbs-2026-12-03.md) fica registrada separadamente da regressão Windows anterior. Este planejamento preserva VERSION 1.20.0, código, migrações, dependências, workflows, notas publicadas e imagens.
