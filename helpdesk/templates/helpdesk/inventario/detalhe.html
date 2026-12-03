@@ -20,4 +20,5 @@
  {% if chamados_ativo.has_other_pages %}<nav aria-label="Paginação dos chamados relacionados">{% if chamados_ativo.has_previous %}<a href="?chamados_page={{ chamados_ativo.previous_page_number }}&amp;historico_page={{ historico.number }}">Anterior</a>{% endif %} Página {{ chamados_ativo.number }} de {{ chamados_ativo.paginator.num_pages }} {% if chamados_ativo.has_next %}<a href="?chamados_page={{ chamados_ativo.next_page_number }}&amp;historico_page={{ historico.number }}">Próxima</a>{% endif %}</nav>{% endif %}
 </section>
 {% include 'helpdesk/problemas/relacionados.html' %}
+{% include 'helpdesk/mudancas/relacionadas.html' %}
 {% endblock %}

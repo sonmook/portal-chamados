@@ -2,10 +2,11 @@
 
 [Voltar à documentação](../README.md) · [Releases no GitHub](https://github.com/sonmook/portal-chamados/releases) · [Versionamento e publicação](../versionamento.md)
 
-A versão do código é **1.20.0**, definida em [VERSION](../../VERSION). As preparações PostgreSQL posteriores são registradas no [progresso](../progresso.md) e no [CHANGELOG](../../CHANGELOG.md), sem novo número de versão. As notas abaixo descrevem o comportamento e a atualização de cada versão; não são instruções para instalar uma versão antiga sobre dados atuais.
+A versão do código é **1.21.0**, definida em [VERSION](../../VERSION). As preparações PostgreSQL posteriores são registradas no [progresso](../progresso.md) e no [CHANGELOG](../../CHANGELOG.md), sem novo número de versão. As notas abaixo descrevem o comportamento e a atualização de cada versão; não são instruções para instalar uma versão antiga sobre dados atuais.
 
 | Versão | Principais atualizações |
 | --- | --- |
+| [v1.21.0](v1.21.0.md) | Gestão de Mudanças com revisões, aprovação independente, execução e recuperação; em revisão, ainda sem publicação. |
 | [v1.20.0](v1.20.0.md) | Investigação de Problemas/PRBs, vínculos, causa e resultados por ciclo; integrada no PR #81, publicada e com 693 testes/29 cenários aprovados no Windows. |
 | [v1.19.1](v1.19.1.md) | Sigilo do inventário no painel Django, tabela legível no celular e paginação; integrada no PR #78, publicada e com 650 testes/21 cenários aprovados no Windows. |
 | [v1.19.0](v1.19.0.md) | Inventário de ativos, movimentações e vínculos preservados por ciclo; integrado no PR #77 e publicado em Releases. |

@@ -1,5 +1,13 @@
 # Histórico de atualizações
 
+## v1.21.0 — Gestão de Mudanças
+
+- Planejamento gradual, impacto/risco, janela e planos de execução, validação e reversão; referências da equipe a PRBs/ativos.
+- Revisão imutável por submissão, decisão independente e única, invalidação explícita, execução na janela e aceite por quem não executou. Passagem de executor preserva participantes; finais são somente consulta.
+- Notas/eventos privados, filtros, contadores, CSV administrativo, sigilo após transferências e proteção de pendências em usuários/equipes. Registros de mudanças preservam atendimento, SLA, PRBs e inventário.
+- Migração aditiva 0033, ensaio/recuperação dos nove modelos, disputas PostgreSQL e dez casos Chromium em processo próprio. O conjunto passa a exigir 39 cenários em três massas independentes.
+- Guia, notas e registro de validação próprios. Implementação em revisão; resultados reais e limites em `docs/relatorios/v1.21.0-2026-12-03.md`. Publicação após merge e checks.
+
 ## Planejamento — Gestão de Mudanças v1.21.0 e exploração dos PRBs (03/12/2026)
 
 - Proposta do MVP de mudanças normais: planos, impacto/risco, janela, aprovação independente por revisão, execução, validação, reversão/falha, histórico e vínculos com PRBs/ativos. Matriz de acesso, invalidação de aprovações, pendências, concorrência, recuperação, 24 critérios de aceite e dez cenários de navegador propostos.

@@ -163,6 +163,9 @@ class MigracaoPostgresTests(TransactionTestCase):
         self.assertEqual(resposta.status_code, 200)
         self.assertNotContains(resposta, 'ENSAIO-SINTOMA-PRB-PRIVADO')
         self.assertEqual(cliente.get(reverse('detalhe_problema', args=[refs['problema']])).status_code, 404)
+        mud_url = reverse('detalhe_mudanca', args=[refs['mudanca']])
+        self.assertEqual(cliente.get(mud_url).status_code, 404)
+        self.assertNotContains(resposta, 'ENSAIO-PLANO-MUD-PRIVADO')
         self.assertNotContains(resposta, 'ENSAIO-NOTA-INTERNA-PRIVADA')
         anexo_interno = reverse('baixar_anexo_comentario', args=[refs['ativo'], refs['interno']])
         self.assertEqual(cliente.get(anexo_interno).status_code, 404)
@@ -196,12 +199,25 @@ class MigracaoPostgresTests(TransactionTestCase):
         prb = Problema.objects.get(pk=refs['problema'])
         self.assertEqual(list(prb.ciclos.order_by('numero').values_list('solucao', flat=True)), ['Solução PRB ciclo 1', 'Solução PRB ciclo 2'])
         self.assertEqual((prb.vinculos_chamados.count(), prb.vinculos_ativos.count()), (2, 2))
+        from .models import Mudanca
+        mud = Mudanca.objects.get(pk=refs['mudanca'])
+        self.assertContains(cliente.get(mud_url), 'ENSAIO-NOTA-MUD-PRIVADA')
+        self.assertEqual(mud.estado, 'concluida')
+        self.assertEqual(list(mud.revisoes.order_by('numero').values_list('situacao', flat=True)), ['invalidada', 'aprovada'])
+        self.assertEqual(mud.revisoes.filter(decisao__resultado='aprovada').count(), 2)
+        self.assertEqual(mud.execucao.participantes.count(), 2)
+        self.assertEqual((mud.vinculos_problemas.count(), mud.vinculos_ativos.count()), (1, 1))
+        for estado in ('revertida', 'falhou'):
+            final = Mudanca.objects.get(pk=refs['mudanca_'+estado])
+            self.assertEqual(final.execucao.resultado, estado)
+            self.assertTrue(final.execucao.relato_reversao)
         self.assertEqual(list(CicloAtendimento.objects.filter(chamado_id=refs['concluido'])
                               .order_by('numero').values_list('numero', flat=True)), [1, 2])
         cliente.logout()
         self.assertTrue(cliente.login(username='ensaio.alheio', password=senha))
         self.assertEqual(cliente.get(detalhe).status_code, 404)
         self.assertEqual(cliente.get(prb_url).status_code, 404)
+        self.assertEqual(cliente.get(mud_url).status_code, 404)
         self.assertEqual(cliente.get(anexo_interno).status_code, 404)
         cliente.logout()
         self.assertTrue(cliente.login(username='ensaio.admin', password=senha))
@@ -254,3 +270,11 @@ class MigracaoPostgresTests(TransactionTestCase):
         max_ciclo_prb = CicloProblema.objects.order_by('-pk').first().pk
         transicionar_problema(novo_prb.pk, tecnico, dados_prb(destino='cancelado', motivo='Somente ensaio de sequência.'))
         self.assertGreater(CicloProblema.objects.get(problema=novo_prb).pk, max_ciclo_prb)
+        from scripts.dados_mudancas import preparar_mudancas
+        novos_modelos = [m for m in modelos() if m.__name__.endswith('Mudanca') or m.__name__ == 'Mudanca'
+            or m.__name__.startswith('VinculoMudanca')]
+        self.assertEqual(len(novos_modelos), 9)
+        maximos = {m: m.objects.order_by('-pk').first().pk for m in novos_modelos}
+        preparar_mudancas(User.objects.get(username='ensaio.admin'), tecnico, antigo.equipe, novo_prb, bem, 'restaurada')
+        for modelo, maximo in maximos.items():
+            self.assertGreater(modelo.objects.order_by('-pk').first().pk, maximo, modelo._meta.label)

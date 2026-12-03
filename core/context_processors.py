@@ -9,6 +9,7 @@ def portal(request):
     return {'portal_version': VERSION, 'notificacoes_nao_lidas': total,
             'secao_administrativa': SECOES.get(pagina, ''),
             'central_administrativa': pagina == 'central_administracao',
+            'secao_mudancas': bool(pagina and (pagina.endswith('_mudanca') or pagina in ('listar_mudancas', 'exportar_mudancas'))),
             'secao_problemas': pagina in ('listar_problemas', 'criar_problema', 'editar_problema', 'detalhe_problema',
                 'investigar_problema', 'distribuir_problema', 'nota_problema', 'assumir_problema', 'situacao_problema',
                 'vincular_chamado_problema', 'vincular_ativo_problema', 'remover_chamado_problema', 'remover_ativo_problema'),

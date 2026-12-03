@@ -1,0 +1,2 @@
+{% if referencias.problemas %}<ul>{% for ref in referencias.problemas %}<li>{% if ref.url %}<a href="{{ ref.url }}">{{ ref.titulo }}</a>{% else %}{{ ref.titulo }}{% endif %}</li>{% endfor %}</ul>{% endif %}
+{% if referencias.ativos %}<ul>{% for ref in referencias.ativos %}<li>{% if ref.url %}<a href="{{ ref.url }}">{{ ref.titulo }}</a>{% else %}{{ ref.titulo }}{% endif %}</li>{% endfor %}</ul>{% endif %}

@@ -1,0 +1,114 @@
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
+from unittest import skipUnless
+from unittest.mock import patch
+
+from django.db import connection, connections
+from django.db.migrations.executor import MigrationExecutor
+from django.test import TransactionTestCase
+
+from .models import DecisaoMudanca, ExecucaoMudanca
+from .mudancas import editar_mudanca, transicionar_mudanca, vincular_mudanca, distribuir_mudanca, ConflitoMudanca
+from .test_helpers import restaurar_migracoes_atuais
+from . import test_mudancas as casos
+
+
+class MigracaoMudancasTests(TransactionTestCase):
+    def tearDown(self):
+        restaurar_migracoes_atuais()
+        super().tearDown()
+
+    def test_aditiva_preserva_legados_sem_inferir_mudancas(self):
+        anterior, atual = ('helpdesk', '0032_problemas_prb'), ('helpdesk', '0033_gestao_mudancas')
+        executor = MigrationExecutor(connection)
+        executor.migrate([anterior])
+        apps = executor.loader.project_state([anterior]).apps
+        usuario = apps.get_model('auth', 'User').objects.create(username='legado-mud')
+        equipe = apps.get_model('helpdesk', 'Equipe').objects.create(nome='Equipe legada MUD')
+        apps.get_model('helpdesk', 'Problema').objects.create(titulo='Mudança no texto legado',
+            descricao='Não inferir intervenção.', sintoma='Legado', equipe_id=equipe.pk, criado_por_id=usuario.pk)
+        apps.get_model('helpdesk', 'Chamado').objects.create(titulo='Atendimento legado',
+            descricao='Preservado', solicitante_id=usuario.pk, equipe_id=equipe.pk)
+        nomes = ('Problema', 'Chamado', 'Ativo', 'CicloAtendimento', 'CicloProblema', 'Notificacao')
+        antes = {n: list(apps.get_model('helpdesk', n).objects.order_by('pk').values()) for n in nomes}
+        executor = MigrationExecutor(connection)
+        executor.migrate([atual])
+        apps = executor.loader.project_state([atual]).apps
+        for nome, esperado in antes.items():
+            self.assertEqual(list(apps.get_model('helpdesk', nome).objects.order_by('pk').values()), esperado)
+        for nome in ('Mudanca', 'RevisaoMudanca', 'DecisaoMudanca', 'ExecucaoMudanca',
+                'ParticipanteExecucaoMudanca', 'NotaMudanca', 'EventoMudanca',
+                'VinculoMudancaProblema', 'VinculoMudancaAtivo'):
+            self.assertEqual(apps.get_model('helpdesk', nome).objects.count(), 0)
+
+
+@skipUnless(connection.vendor == 'postgresql', 'Requer PostgreSQL com conexões e locks reais.')
+class ConcorrenciaMudancasTests(TransactionTestCase):
+    cadastro = casos.MudancasTests.cadastro
+    dados = casos.MudancasTests.dados
+    agir = casos.MudancasTests.agir
+    aprovar = casos.MudancasTests.aprovar
+    iniciar = casos.MudancasTests.iniciar
+
+    def setUp(self):
+        casos.MudancasTests.setUp(self)
+
+    def disputar(self, operacoes):
+        barreira = Barrier(2, timeout=10)
+        def executar(operacao):
+            connections.close_all()
+            try:
+                with connection.cursor() as cursor:
+                    cursor.execute("SET lock_timeout = '8s'")
+                barreira.wait()
+                try:
+                    operacao()
+                    return 'aceito'
+                except ConflitoMudanca:
+                    return 'conflito'
+            finally:
+                connections.close_all()
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            futuros = [pool.submit(executar, o) for o in operacoes]
+            self.assertCountEqual([f.result(timeout=15) for f in futuros], ['aceito', 'conflito'])
+
+    def test_edicoes_nao_perdem_plano(self):
+        dados = self.dados(titulo='Primeiro plano')
+        self.disputar([lambda: editar_mudanca(self.m.pk, self.criador, dados),
+            lambda: editar_mudanca(self.m.pk, self.criador, dados | {'titulo': 'Segundo plano'})])
+        self.m.refresh_from_db()
+        self.assertIn(self.m.titulo, ('Primeiro plano', 'Segundo plano'))
+        self.assertEqual((self.m.versao, self.m.eventos.count()), (2, 2))
+
+    def test_aprovacao_disputa_reprovacao(self):
+        self.agir('submeter')
+        dados = self.dados(acao='aprovar', motivo='Decisão concorrente')
+        self.disputar([lambda: transicionar_mudanca(self.m.pk, self.coord, dados),
+            lambda: transicionar_mudanca(self.m.pk, self.admin, dados | {'acao': 'reprovar'})])
+        self.m.refresh_from_db()
+        self.assertEqual(DecisaoMudanca.objects.filter(revisao=self.m.revisao_atual).count(), 1)
+        self.assertEqual(self.m.estado, self.m.revisao_atual.decisao.resultado)
+
+    def test_dois_inicios_preservam_execucao_unica(self):
+        self.aprovar()
+        dados = self.dados(acao='iniciar', motivo='Execução concorrente')
+        with patch('helpdesk.mudancas.timezone.now', return_value=self.m.janela_inicio):
+            self.disputar([lambda: transicionar_mudanca(self.m.pk, self.executor, dados),
+                lambda: transicionar_mudanca(self.m.pk, self.executor, dados)])
+        self.assertEqual(ExecucaoMudanca.objects.filter(mudanca=self.m).count(), 1)
+        self.assertEqual(self.m.eventos.filter(acao='iniciar').count(), 1)
+
+    def test_vinculo_disputado_nao_duplica(self):
+        dados = self.dados(motivo='Referência concorrente')
+        self.disputar([lambda: vincular_mudanca(self.m.pk, self.criador, dados, 'problema', self.prb.pk),
+            lambda: vincular_mudanca(self.m.pk, self.criador, dados, 'problema', self.prb.pk)])
+        self.assertEqual(self.m.vinculos_problemas.count(), 1)
+        self.assertEqual(self.m.eventos.filter(acao='vinc_problema').count(), 1)
+
+    def test_transferencia_disputa_edicao(self):
+        dados = self.dados(equipe=self.destino, responsavel=self.outro, motivo='Transferência concorrente')
+        self.disputar([lambda: distribuir_mudanca(self.m.pk, self.admin, dados),
+            lambda: editar_mudanca(self.m.pk, self.criador, {'versao_atual': dados['versao_atual'], 'titulo': 'Plano concorrente'})])
+        self.m.refresh_from_db()
+        self.assertEqual(self.m.versao, 2)
+        self.assertEqual(self.m.eventos.count(), 2)

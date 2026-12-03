@@ -607,9 +607,13 @@ def editar_usuario(request, user_id):
     from .models import Problema
     from .estados_problemas import PENDENTES
     problemas_pendentes = Problema.objects.filter(responsavel_id=user_id, estado__in=PENDENTES).order_by('pk')
+    from .models import Mudanca
+    from .estados_mudancas import PENDENTES as MUDANCAS_PENDENTES
+    mudancas_pendentes = Mudanca.objects.filter(responsavel_id=user_id, estado__in=MUDANCAS_PENDENTES).order_by('pk')
     return render(request, 'helpdesk/editar_usuario.html', {
         'form': form, 'usuario': usuario, 'pendentes': pendentes[:20], 'total_pendentes': pendentes.count(),
         'problemas_pendentes': problemas_pendentes[:20], 'total_problemas_pendentes': problemas_pendentes.count(),
+        'mudancas_pendentes': mudancas_pendentes[:20], 'total_mudancas_pendentes': mudancas_pendentes.count(),
     })
 
 

@@ -1,0 +1,390 @@
+"""Dez cenários Chromium de mudanças em processo, massa e recuperação próprios."""
+from contextlib import contextmanager
+from datetime import datetime, timedelta
+import argparse
+import csv
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import re
+import secrets
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+from threading import Thread
+from unittest.mock import patch
+from urllib.request import urlopen
+from wsgiref.simple_server import make_server
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--postgresql', action='store_true')
+    args = parser.parse_args()
+    saida = ROOT/'artifacts'/('homologacao-postgresql' if args.postgresql else 'homologacao-funcional')/'mudancas'
+    saida.mkdir(parents=True, exist_ok=True)
+    from scripts.banco_homologacao import ambiente_temporario
+    from scripts.validar_fluxo_atendimento import Silencioso
+    from playwright.sync_api import sync_playwright, expect
+    resultados, capturas, erros_js = [], [], []
+    concluido, dados = False, None
+    commit = os.environ.get('NEXALTRI_VALIDACAO_COMMIT')
+    if not commit:
+        try:
+            commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True, stderr=subprocess.DEVNULL).strip()
+        except (OSError, subprocess.CalledProcessError):
+            commit = None
+    if commit and not re.fullmatch('[0-9a-f]{40}', commit):
+        commit = None
+
+    @contextmanager
+    def etapa(codigo, nome):
+        print(f'RUN {codigo}: {nome}', flush=True)
+        try:
+            yield
+        except Exception:
+            resultados.append({'codigo': codigo, 'cenario': nome, 'resultado': 'falhou'})
+            raise
+        else:
+            resultados.append({'codigo': codigo, 'cenario': nome, 'resultado': 'aprovado'})
+            print(f'PASS {codigo}: {nome}', flush=True)
+
+    def capturar(page, nome):
+        conteudo = page.screenshot(path=str(saida/(nome+'.png')), full_page=True, animations='disabled')
+        capturas.append({'arquivo': nome+'.png', 'sha256': hashlib.sha256(conteudo).hexdigest()})
+
+    try:
+        with TemporaryDirectory(prefix='nexaltri-mudancas-') as temp, ambiente_temporario(Path(temp), args.postgresql) as dados:
+            from django.conf import settings
+            settings.MEDIA_ROOT = dados.midia
+            settings.SECRET_KEY = secrets.token_urlsafe(64)
+            settings.ALLOWED_HOSTS = ['127.0.0.1', 'localhost', 'testserver']
+            settings.EMAIL_BACKEND = 'django.core.mail.backends.locmem.EmailBackend'
+            settings.DEBUG = True
+            import django
+            django.setup()
+            from django.contrib.auth.models import User
+            from django.contrib.staticfiles.handlers import StaticFilesHandler
+            from django.core.files.base import ContentFile
+            from django.core.management import call_command
+            from django.core.wsgi import get_wsgi_application
+            from django.db import connections
+            from django.test import override_settings
+            from django.urls import reverse
+            from django.utils import timezone
+            from helpdesk.backups import digest
+            from helpdesk.models import (Equipe, IntegranteEquipe, LocalAtivo, Ativo, Chamado, Problema,
+                Mudanca, DecisaoMudanca, ExecucaoMudanca)
+            from helpdesk.mudancas import criar_mudanca, transicionar_mudanca
+            from PIL import Image
+            call_command('migrate', interactive=False, verbosity=0)
+            senha = secrets.token_urlsafe(24)
+            usuarios = {}
+            for nome in ('admin', 'autor', 'executor', 'coord', 'membro', 'destino', 'cliente', 'inativo'):
+                usuarios[nome] = User.objects.create_user('mud.homol.'+nome, password=senha,
+                    first_name='Homologação', last_name=nome, is_staff=nome != 'cliente',
+                    is_superuser=nome == 'admin', is_active=nome != 'inativo')
+            origem = Equipe.objects.create(nome='MUD — Atendimento')
+            destino = Equipe.objects.create(nome='MUD — Infraestrutura')
+            for nome in ('autor', 'executor', 'coord', 'membro'):
+                IntegranteEquipe.objects.create(equipe=origem, usuario=usuarios[nome], coordenador=nome == 'coord')
+            IntegranteEquipe.objects.create(equipe=destino, usuario=usuarios['destino'], coordenador=True)
+            local = LocalAtivo.objects.create(nome='Laboratório MUD')
+            ativo = Ativo.objects.create(patrimonio='MUD-HF-01', nome='Roteador fictício', local=local, equipe=origem)
+            alheio = Ativo.objects.create(patrimonio='MUD-ALHEIO', nome='Restrito ao destino', local=local, equipe=destino)
+            baixado = Ativo.objects.create(patrimonio='MUD-BAIXADO', nome='Ativo baixado', local=local, equipe=origem, status='baixado')
+            prb = Problema.objects.create(titulo='PRB-MUD-PRIVADO', descricao='Não copiar para planos',
+                sintoma='Recorrência fictícia', equipe=origem, criado_por=usuarios['autor'])
+            ticket = Chamado.objects.create(titulo='Atendimento preservado MUD', descricao='Fictício',
+                solicitante=usuarios['cliente'], tecnico=usuarios['executor'], equipe=origem)
+            imagem = io.BytesIO(); Image.new('RGB', (32, 32), '#14b8a6').save(imagem, 'PNG')
+            ticket.anexo.save('evidencia-mud.png', ContentFile(imagem.getvalue()))
+            banco, midia = dados.origem, dados.midia
+            ler, retrato = dados.ler, dados.retrato
+            preservados = {t: ler(banco, f'SELECT * FROM {t} ORDER BY id') for t in
+                ('helpdesk_chamado', 'helpdesk_problema', 'helpdesk_ativo', 'helpdesk_notificacao', 'helpdesk_cicloatendimento')}
+            inicio = timezone.now()+timedelta(minutes=10)
+            cdn = {}
+
+            @contextmanager
+            def servir(db_path, media_path):
+                connections.close_all()
+                settings.DATABASES['default']['NAME'] = db_path
+                connections['default'].settings_dict['NAME'] = db_path
+                with override_settings(MEDIA_ROOT=media_path):
+                    servidor = make_server('127.0.0.1', 0, StaticFilesHandler(get_wsgi_application()), handler_class=Silencioso)
+                    thread = Thread(target=servidor.serve_forever, daemon=True); thread.start()
+                    try:
+                        yield f'http://127.0.0.1:{servidor.server_port}'
+                    finally:
+                        servidor.shutdown(); servidor.server_close(); thread.join(timeout=5)
+                        connections.close_all()
+
+            def recurso(route):
+                url = route.request.url
+                if url not in cdn:
+                    with urlopen(url, timeout=30) as resposta:
+                        cdn[url] = resposta.read(), resposta.headers.get_content_type()
+                conteudo, tipo = cdn[url]
+                route.fulfill(status=200, body=conteudo, content_type=tipo, headers={'Access-Control-Allow-Origin': '*'})
+
+            def entrar(browser, base, nome):
+                ctx = browser.new_context(viewport={'width': 1440, 'height': 1000}, reduced_motion='reduce')
+                ctx.route('https://cdn.jsdelivr.net/**', recurso)
+                page = ctx.new_page()
+                page.on('pageerror', lambda erro: erros_js.append(str(erro)))
+                page.goto(base+reverse('login'))
+                page.locator('#floatingInput').fill(usuarios[nome].username)
+                page.locator('#floatingPassword').fill(senha)
+                page.get_by_role('button', name=re.compile('ENTRAR')).click()
+                if nome != 'inativo':
+                    page.wait_for_url(lambda url: '/contas/login/' not in url)
+                return ctx, page
+
+            def ver(page, base, m):
+                return page.goto(base+reverse('detalhe_mudanca', args=[m.pk]))
+
+            def acao(page, base, m, nome, *, status=200, **campos):
+                ver(page, base, m)
+                page.locator('#id_mud_transicao_acao').select_option(nome)
+                page.locator('#id_mud_transicao_motivo').fill('Evidência fictícia de homologação '+nome)
+                for c, v in campos.items():
+                    campo = page.locator('#id_mud_transicao_'+c)
+                    campo.check() if v is True else campo.fill(v)
+                with page.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith('/acao/')) as resposta:
+                    page.get_by_role('button', name='Registrar ação', exact=True).click()
+                assert resposta.value.status == status, (nome, resposta.value.status, page.content()[-3000:])
+                if status == 302:
+                    expect(page.get_by_role('heading', name='Plano de trabalho', exact=True)).to_be_visible()
+                m.refresh_from_db()
+
+            def nova(titulo, autor='autor'):
+                return criar_mudanca(usuarios[autor], dict(titulo=titulo, objetivo='PLANO-MUD-PRIVADO',
+                    escopo='Laboratório', impacto='Interrupção fictícia', risco='medio', justificativa_risco='Ensaio isolado',
+                    janela_inicio=inicio, janela_fim=inicio+timedelta(hours=1), plano_execucao='Aplicar configuração',
+                    plano_validacao='Conferir conectividade', plano_reversao='Restaurar configuração',
+                    equipe=origem, responsavel=usuarios['executor'], versao_atual=0))
+
+            def preparada(titulo):
+                m = nova(titulo)
+                for nome, ator in (('submeter', 'autor'), ('aprovar', 'coord')):
+                    m = transicionar_mudanca(m.pk, usuarios[ator], dict(versao_atual=m.versao, acao=nome, motivo='Preparação fictícia'))
+                with patch('helpdesk.mudancas.timezone.now', return_value=inicio):
+                    m = transicionar_mudanca(m.pk, usuarios['executor'], dict(versao_atual=m.versao, acao='iniciar', motivo='Preparação fictícia'))
+                return m
+
+            with servir(banco, midia) as base, sync_playwright() as playwright:
+                browser = playwright.chromium.launch(headless=True)
+                try:
+                    autor_ctx, autor = entrar(browser, base, 'autor')
+                    executor_ctx, executor = entrar(browser, base, 'executor')
+                    coord_ctx, coord = entrar(browser, base, 'coord')
+                    admin_ctx, admin = entrar(browser, base, 'admin')
+                    cliente_ctx, cliente = entrar(browser, base, 'cliente')
+                    destino_ctx, destino_page = entrar(browser, base, 'destino')
+                    with etapa('MUD-01', 'Rascunho gradual, acesso por equipe e layouts desktop/celular'):
+                        autor.goto(base+reverse('criar_mudanca')+f'?equipe={origem.pk}')
+                        autor.locator('#id_titulo').fill('Homologação MUD: configuração planejada')
+                        autor.locator('#id_responsavel').select_option(str(usuarios['executor'].pk))
+                        autor.get_by_role('button', name='Salvar planejamento', exact=True).click()
+                        expect(autor.get_by_role('heading', name='Plano de trabalho')).to_be_visible()
+                        m = Mudanca.objects.get(pk=int(re.search(r'/mudancas/(\d+)/', autor.url).group(1)))
+                        assert destino_ctx.request.get(autor.url).status == cliente_ctx.request.get(autor.url).status == 404
+                        inativo_ctx, inativo = entrar(browser, base, 'inativo')
+                        assert '/contas/login/' in inativo.url
+                        assert inativo_ctx.request.get(autor.url, max_redirects=0).status == 302
+                        capturar(autor, '01-planejamento-desktop')
+                        autor.set_viewport_size({'width': 390, 'height': 844})
+                        assert autor.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                        capturar(autor, '02-planejamento-celular')
+                        autor.set_viewport_size({'width': 1440, 'height': 1000})
+                    with etapa('MUD-02', 'Plano completo, recusa incompleta e vínculos restritos sem duplicação'):
+                        acao(autor, base, m, 'submeter', status=400)
+                        autor.get_by_role('link', name='Editar planejamento', exact=True).click()
+                        for c, v in {'objetivo': 'PLANO-MUD-PRIVADO', 'escopo': 'Rede fictícia', 'impacto': 'Laboratório',
+                                'justificativa_risco': 'Ensaio isolado', 'plano_execucao': 'Configurar equipamento',
+                                'plano_validacao': 'Conferir três conexões', 'plano_reversao': 'Restaurar configuração',
+                                'janela_inicio': timezone.localtime(inicio).strftime('%Y-%m-%dT%H:%M'),
+                                'janela_fim': timezone.localtime(inicio+timedelta(hours=1)).strftime('%Y-%m-%dT%H:%M')}.items():
+                            autor.locator('#id_'+c).fill(v)
+                        autor.locator('#id_risco').select_option('medio')
+                        autor.get_by_role('button', name='Salvar planejamento', exact=True).click()
+                        for tipo, alvo in (('problema', prb), ('ativo', ativo), ('ativo', ativo)):
+                            ver(autor, base, m)
+                            label = 'Relacionar PRB' if tipo == 'problema' else 'Relacionar ativo'
+                            autor.locator('summary').filter(has_text=re.compile('^'+label+'$')).click()
+                            seletor = autor.locator('#id_mud_vinculo_'+tipo+'_alvo')
+                            assert not seletor.locator(f'option[value="{alheio.pk}"]').count() if tipo == 'ativo' else True
+                            if tipo == 'ativo':
+                                assert not seletor.locator(f'option[value="{baixado.pk}"]').count()
+                            seletor.select_option(str(alvo.pk))
+                            autor.locator('#id_mud_vinculo_'+tipo+'_motivo').fill('Referência fictícia')
+                            autor.get_by_role('button', name=label, exact=True).click()
+                        assert m.vinculos_ativos.count() == m.vinculos_problemas.count() == 1
+                    with etapa('MUD-03', 'Submissão congelada, autoaprovação recusada e decisão independente'):
+                        acao(autor, base, m, 'submeter', status=302)
+                        for page in (autor, executor):
+                            ver(page, base, m)
+                            assert page.locator('#id_mud_transicao_acao option[value="aprovar"]').count() == 0
+                        propria = nova('Plano criado pelo administrador', 'admin')
+                        acao(admin, base, propria, 'submeter', status=302)
+                        assert admin.locator('#id_mud_transicao_acao option[value="aprovar"]').count() == 0
+                        acao(coord, base, m, 'aprovar', status=302)
+                        primeira = m.revisao_atual.plano.copy()
+                        assert DecisaoMudanca.objects.filter(revisao=m.revisao_atual).count() == 1
+                        capturar(coord, '03-aprovacao-independente')
+                    with etapa('MUD-04', 'Replanejamento invalida decisão; reprovação e retirada preservam revisões'):
+                        acao(autor, base, m, 'replanejar', status=302)
+                        assert m.revisoes.get(numero=1).situacao == 'invalidada'
+                        acao(autor, base, m, 'submeter', status=302)
+                        acao(coord, base, m, 'reprovar', status=302)
+                        acao(autor, base, m, 'replanejar', status=302)
+                        acao(autor, base, m, 'submeter', status=302)
+                        acao(autor, base, m, 'replanejar', status=302)
+                        assert m.revisoes.get(numero=3).situacao == 'retirada'
+                        acao(autor, base, m, 'submeter', status=302)
+                        acao(coord, base, m, 'aprovar', status=302)
+                        assert m.revisoes.get(numero=1).plano == primeira and m.revisoes.count() == 4
+                    with etapa('MUD-05', 'Fronteiras da janela, aprovador revogado e conflito conservam autorização'):
+                        acao(executor, base, m, 'iniciar', status=400)
+                        with patch('helpdesk.mudancas.timezone.now', return_value=m.janela_fim):
+                            acao(executor, base, m, 'iniciar', status=400)
+                        vinculo_coord = IntegranteEquipe.objects.get(equipe=origem, usuario=usuarios['coord'])
+                        vinculo_coord.coordenador = False; vinculo_coord.save()
+                        with patch('helpdesk.mudancas.timezone.now', return_value=m.janela_inicio):
+                            acao(executor, base, m, 'iniciar', status=400)
+                        vinculo_coord.coordenador = True; vinculo_coord.save()
+                        ver(autor, base, m)
+                        antigo = autor.locator('#id_mud_nota_versao_atual').input_value()
+                        ver(coord, base, m)
+                        coord.locator('#id_mud_nota_texto').fill('Nota concorrente preservada')
+                        coord.get_by_role('button', name='Registrar nota interna', exact=True).click()
+                        autor.locator('#id_mud_nota_texto').fill('Preenchimento antigo preservado')
+                        with autor.expect_response(lambda r: r.request.method == 'POST' and r.url.endswith('/nota/')) as resposta:
+                            autor.get_by_role('button', name='Registrar nota interna', exact=True).click()
+                        assert resposta.value.status == 409
+                        expect(autor.locator('#id_mud_nota_texto')).to_have_value('Preenchimento antigo preservado')
+                        assert autor.locator('#id_mud_nota_versao_atual').input_value() == antigo
+                        with patch('helpdesk.mudancas.timezone.now', return_value=m.janela_inicio):
+                            acao(executor, base, m, 'iniciar', status=302)
+                    with etapa('MUD-06', 'Validação real e aceite independente preservam os registros relacionados'):
+                        acao(executor, base, m, 'validar', status=400)
+                        acao(executor, base, m, 'validar', status=302, relato_execucao='Configuração fictícia aplicada e registrada')
+                        assert executor.locator('#id_mud_transicao_acao option[value="concluir"]').count() == 0
+                        acao(coord, base, m, 'concluir', status=400)
+                        acao(coord, base, m, 'concluir', status=302, validacao='Três conexões fictícias conferidas', resultado_confirmado=True)
+                        assert m.estado == 'concluida' and not coord.locator('form[aria-label="Ação da mudança"]').count()
+                        for tabela, esperado in preservados.items():
+                            assert ler(banco, f'SELECT * FROM {tabela} ORDER BY id') == esperado, tabela
+                        capturar(coord, '04-conclusao-validada')
+                    with etapa('MUD-07', 'Reversão aceita e falha separada com impacto residual e encaminhamento'):
+                        for resultado in ('revertida', 'falhou'):
+                            outra = preparada('Homologação MUD: '+resultado)
+                            ver(executor, base, outra)
+                            assert not executor.locator('#id_mud_transicao_acao option[value="cancelar"]').count()
+                            acao(executor, base, outra, 'reverter', status=302, relato_execucao='Intervenção fictícia com erro')
+                            acao(coord, base, outra, resultado, status=400)
+                            acao(coord, base, outra, resultado, status=302, relato_reversao='Configuração anterior reaplicada ou tentada',
+                                validacao='Resultado fictício conferido', resultado_confirmado=True,
+                                impacto_residual='Indisponibilidade fictícia', encaminhamento='Investigar em atendimento separado')
+                            assert ExecucaoMudanca.objects.get(mudanca=outra).resultado == resultado
+                        capturar(coord, '05-falha-com-encaminhamento')
+                    with etapa('MUD-08', 'Passagem de executor preserva participantes; transferência revoga acesso e redige PRBs'):
+                        corrente = preparada('Homologação MUD: passagem de executor')
+                        coord.goto(base+reverse('distribuir_mudanca', args=[corrente.pk]))
+                        coord.locator('#id_mud_distribuir_responsavel').select_option(str(usuarios['membro'].pk))
+                        coord.locator('#id_mud_distribuir_motivo').fill('Passagem fictícia documentada')
+                        coord.get_by_role('button', name='Salvar responsabilidade', exact=True).click()
+                        assert ExecucaoMudanca.objects.get(mudanca=corrente).participantes.count() == 2
+                        admin.goto(base+reverse('editar_usuario', args=[usuarios['membro'].pk]))
+                        expect(admin.get_by_text('Homologação MUD: passagem de executor', exact=True)).to_be_visible()
+                        rascunho = nova('Homologação MUD: transferência de equipe')
+                        from helpdesk.mudancas import vincular_mudanca
+                        vincular_mudanca(rascunho.pk, usuarios['autor'], {'versao_atual': 1, 'motivo': 'Referência fictícia'}, 'problema', prb.pk)
+                        admin.goto(base+reverse('distribuir_mudanca', args=[rascunho.pk])+f'?equipe={destino.pk}')
+                        admin.locator('#id_mud_distribuir_responsavel').select_option(str(usuarios['destino'].pk))
+                        admin.locator('#id_mud_distribuir_motivo').fill('Transferência fictícia antes da submissão')
+                        admin.get_by_role('button', name='Salvar responsabilidade', exact=True).click()
+                        assert autor_ctx.request.get(admin.url).status == 404
+                        ver(destino_page, base, rascunho)
+                        expect(destino_page.get_by_text('Referência indisponível').first).to_be_visible()
+                        assert prb.titulo not in destino_page.content()
+                        recuperavel = nova('Homologação MUD: planejamento recuperável')
+                    with etapa('MUD-09', 'Filtros e CSV real conciliados, fórmulas protegidas e Admin somente consulta'):
+                        formula = nova('=Homologação MUD: fórmula literal')
+                        assert executor_ctx.request.get(base+reverse('exportar_mudancas')).status == 403
+                        admin.goto(base+reverse('listar_mudancas')+'?q=Homologação+MUD&estado=concluida')
+                        with admin.expect_download() as evento:
+                            admin.get_by_role('link', name='Exportar CSV', exact=True).click()
+                        arquivo = saida/'mudancas.csv'; evento.value.save_as(arquivo)
+                        linhas = list(csv.DictReader(io.StringIO(arquivo.read_text(encoding='utf-8-sig')), delimiter=';'))
+                        assert len(linhas) == 1 and linhas[0]['Mudança'] == str(m.pk) and linhas[0]['Revisão'] == '4'
+                        assert 'PLANO-MUD-PRIVADO' not in arquivo.read_text(encoding='utf-8-sig') and prb.titulo not in arquivo.read_text(encoding='utf-8-sig')
+                        exportado = admin_ctx.request.get(base+reverse('exportar_mudancas')+'?q=fórmula').body().decode('utf-8-sig')
+                        assert '\t=Homologação' in exportado
+                        admin.goto(base+reverse('admin:helpdesk_mudanca_change', args=[m.pk]))
+                        assert not admin.locator('input[name="_save"]').count() and not admin.get_by_role('link', name='Remover', exact=True).count()
+                        admin.goto(base+reverse('listar_mudancas')+'?q=Homologação+MUD')
+                        capturar(admin, '06-fila-e-filtros')
+                        assert not erros_js, erros_js
+                except Exception:
+                    for i, ctx in enumerate(browser.contexts):
+                        for j, page in enumerate(ctx.pages):
+                            if not page.is_closed():
+                                capturar(page, f'falha-{i}-{j}')
+                    raise
+                finally:
+                    browser.close()
+            with etapa('MUD-10', 'Recuperação de todas as tabelas, revisões e anexos com edição isolada e hashes'):
+                esperado, assinatura = retrato(banco), dados.assinatura(banco)
+                restaurado, media_restaurada = dados.recuperar(Path(temp))
+                assert retrato(restaurado) == esperado
+                arquivos = lambda raiz: {p.relative_to(raiz).as_posix(): digest(p) for p in raiz.rglob('*') if p.is_file()}
+                assert arquivos(midia) == arquivos(media_restaurada) and arquivos(midia)
+                with servir(restaurado, media_restaurada) as base, sync_playwright() as playwright:
+                    browser = playwright.chromium.launch(headless=True)
+                    try:
+                        ctx, page = entrar(browser, base, 'autor')
+                        ver(page, base, m)
+                        expect(page.get_by_role('heading', name='Revisões e decisões preservadas')).to_be_visible()
+                        assert page.locator('summary').filter(has_text=re.compile('^Revisão [1-4] ·')).count() == 4
+                        assert ctx.request.get(base+reverse('baixar_anexo', args=[ticket.pk])).body() == imagem.getvalue()
+                        ver(page, base, recuperavel)
+                        page.get_by_role('link', name='Editar planejamento', exact=True).click()
+                        page.locator('#id_titulo').fill('Mudança exclusiva da cópia recuperada')
+                        page.get_by_role('button', name='Salvar planejamento', exact=True).click()
+                        expect(page.get_by_role('heading', name=re.compile('Mudança exclusiva da cópia recuperada'))).to_be_visible()
+                        assert ler(restaurado, f'SELECT titulo FROM helpdesk_mudanca WHERE id={recuperavel.pk}')[0]['titulo'] == 'Mudança exclusiva da cópia recuperada'
+                        assert retrato(banco) == esperado and dados.assinatura(banco) == assinatura
+                        cliente_restaurado, _ = entrar(browser, base, 'cliente')
+                        assert cliente_restaurado.request.get(page.url).status == 404
+                        capturar(page, '07-mudanca-recuperada')
+                        assert not erros_js, erros_js
+                    finally:
+                        browser.close()
+        assert not Path(temp).exists()
+        if args.postgresql:
+            assert dados.informacoes['bancos_temporarios_criados'] == dados.informacoes['bancos_temporarios_removidos'] == 2
+        assert len(resultados) == 10 and {r['codigo'] for r in resultados} == {f'MUD-{n:02}' for n in range(1, 11)}
+        assert all(r['resultado'] == 'aprovado' for r in resultados)
+        concluido = True
+    finally:
+        relatorio = {'status': 'aprovado' if concluido else 'falhou', 'versao': (ROOT/'VERSION').read_text().strip(),
+            'commit': commit, 'executado_em': datetime.now(ZoneInfo('America/Sao_Paulo')).isoformat(),
+            'ambiente': dados.informacoes if dados else {'backend': 'postgresql' if args.postgresql else 'sqlite'},
+            'dados': 'Fictícios e independentes dos dois outros roteiros e da instalação do operador.',
+            'resultados': resultados, 'capturas': capturas,
+            'limites': ['Relatos textuais e relógio controlado; nenhuma intervenção física em infraestrutura.',
+                'Sem SMTP/OAuth externos, carga ou políticas de aprovação múltipla.']}
+        (saida/'resultados.json').write_text(json.dumps(relatorio, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    print('PASS: 10 cenários de Gestão de Mudanças no Chromium, incluindo restauração isolada.', flush=True)
+
+
+if __name__ == '__main__':
+    main()

@@ -32,6 +32,7 @@
 ## Desenvolver e validar
 
 | Guia | Conteúdo |
+| [Gestão de Mudanças](gestao-mudancas.md) | Planos, aprovação independente, janela, execução e resultados; v1.21.0 em revisão |
 | --- | --- |
 | [Arquitetura](arquitetura.md) | Componentes, módulos, dados e contratos de integração |
 | [Contribuição](../CONTRIBUTING.md) | Branches, PRs, validação e documentação |

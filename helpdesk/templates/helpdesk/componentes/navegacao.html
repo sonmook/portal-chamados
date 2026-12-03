@@ -16,6 +16,7 @@
                 {% endif %}
                 {% if request.user.is_staff or request.user.is_superuser %}<li class="nav-item"><a class="nav-link{% if secao_inventario %} active" aria-current="page{% endif %}" href="{% url 'listar_ativos' %}"><i class="bi bi-pc-display" aria-hidden="true"></i> Inventário</a></li>{% endif %}
                 {% if request.user.is_staff or request.user.is_superuser %}<li class="nav-item"><a class="nav-link{% if secao_problemas %} active" aria-current="page{% endif %}" href="{% url 'listar_problemas' %}"><i class="bi bi-search" aria-hidden="true"></i> Problemas</a></li>{% endif %}
+                {% if request.user.is_staff %}<li class="nav-item"><a class="nav-link{% if secao_mudancas %} active" aria-current="page{% endif %}" href="{% url 'listar_mudancas' %}"><i class="bi bi-arrow-repeat" aria-hidden="true"></i> Mudanças</a></li>{% endif %}
                 <li class="nav-item"><a class="nav-link{% if pagina == 'minhas_conquistas' %} active" aria-current="page{% endif %}" href="{% url 'minhas_conquistas' %}"><i class="bi bi-trophy" aria-hidden="true"></i> Conquistas</a></li>
                 {% if request.user.is_superuser %}
                 <li class="nav-item"><a class="nav-link{% if secao_administrativa %} active" aria-current="page{% endif %}" href="{% url 'central_administracao' %}"><i class="bi bi-gear" aria-hidden="true"></i> Administração</a></li>

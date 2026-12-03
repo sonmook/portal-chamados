@@ -150,8 +150,10 @@ def detalhe(request, ativo_id):
     chamados = chamados_acessiveis(request.user).filter(Q(ativo=ativo) | Q(pk__in=referencias)).order_by('-pk')
     from .problemas import problemas_acessiveis
     problemas = problemas_acessiveis(request.user).filter(vinculos_ativos__ativo=ativo).distinct().order_by('-pk')
+    from .mudancas import mudancas_acessiveis
     return render(request, 'helpdesk/inventario/detalhe.html', {'ativo': ativo, 'historico': pagina,
         'problemas_relacionados': problemas,
+        'mudancas_relacionadas': mudancas_acessiveis(request.user).filter(vinculos_ativos__ativo=ativo).distinct().order_by('-pk')[:20],
         'chamados_ativo': Paginator(chamados, 15).get_page(request.GET.get('chamados_page'))})
 
 

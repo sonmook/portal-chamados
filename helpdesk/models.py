@@ -589,3 +589,7 @@ class RespostaPronta(models.Model):
 # Mantém o módulo de investigação separado, com registro no mesmo app Django.
 from .models_problemas import (Problema, EventoProblema, NotaProblema,
     VinculoProblemaChamado, VinculoProblemaAtivo, CicloProblema)  # noqa: E402,F401
+
+from .models_mudancas import (Mudanca, RevisaoMudanca, DecisaoMudanca, ExecucaoMudanca,
+    ParticipanteExecucaoMudanca, NotaMudanca, EventoMudanca,
+    VinculoMudancaProblema, VinculoMudancaAtivo)  # noqa: E402,F401

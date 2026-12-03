@@ -88,6 +88,7 @@ def _pagina(request, registros, parametro):
 
 
 def contexto_detalhe(request, problema):
+    from .mudancas import mudancas_acessiveis
     usuario = request.user
     p = permissoes(usuario, problema)
     chamados = _pagina(request, problema.vinculos_chamados.all(), 'chamados_page')
@@ -110,6 +111,7 @@ def contexto_detalhe(request, problema):
     for ciclo in ciclos:
         ciclo.referencias_visiveis = referencias_visiveis(usuario, ciclo.referencias)
     return {'problema': problema, 'permissoes_prb': p, 'chamados_prb': chamados, 'ativos_prb': ativos,
+        'mudancas_relacionadas': mudancas_acessiveis(usuario).filter(vinculos_problemas__problema=problema).distinct().order_by('-pk')[:20],
         'notas_prb': _pagina(request, problema.notas.select_related('autor'), 'notas_page'),
         'eventos_prb': eventos, 'ciclos_prb': ciclos,
         'nota_form': NotaProblemaForm(problema, nome='nota'),

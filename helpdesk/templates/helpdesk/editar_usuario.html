@@ -57,6 +57,7 @@
                             {% endif %}
                             {% if total_problemas_pendentes %}<div class="alert alert-warning"><p>Este colaborador possui {{ total_problemas_pendentes }} problema(s)/PRB(s) pendente(s). Redistribua-os antes de desativar ou retirar o acesso de técnico.</p><ul>{% for problema in problemas_pendentes %}<li><a href="{% url 'distribuir_problema' problema.pk %}">PRB #{{ problema.pk }} — {{ problema.titulo }}</a></li>{% endfor %}</ul>{% if total_problemas_pendentes > 20 %}<p>Exibindo os primeiros 20. Os demais aparecerão após a redistribuição.</p>{% endif %}</div>{% endif %}
                             {% csrf_token %}
+                            {% if total_mudancas_pendentes %}<div class="alert alert-warning"><p>Este colaborador possui {{ total_mudancas_pendentes }} mudança(s) pendente(s). Redistribua a responsabilidade antes de retirar seu acesso.</p><ul>{% for m in mudancas_pendentes %}<li><a href="{% url 'detalhe_mudanca' m.pk %}">MUD #{{ m.pk }} — {{ m.titulo }}</a></li>{% endfor %}</ul>{% if total_mudancas_pendentes > 20 %}<p>Exibindo as primeiras 20 mudanças.</p>{% endif %}</div>{% endif %}
                             {{ form.non_field_errors }}
                             
                             <div class="row g-3">

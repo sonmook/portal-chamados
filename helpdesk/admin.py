@@ -261,3 +261,20 @@ class ProblemaAdmin(ConsultaEquipeAdmin):
 
 for modelo in (NotaProblema, EventoProblema, CicloProblema, VinculoProblemaChamado, VinculoProblemaAtivo):
     admin.site.register(modelo, ConsultaEquipeAdmin)
+
+
+from .models import (Mudanca, RevisaoMudanca, DecisaoMudanca, ExecucaoMudanca,
+    ParticipanteExecucaoMudanca, NotaMudanca, EventoMudanca, VinculoMudancaProblema, VinculoMudancaAtivo)
+
+
+@admin.register(Mudanca)
+class MudancaAdmin(ConsultaEquipeAdmin):
+    list_display = ('id', 'titulo', 'estado', 'equipe', 'responsavel', 'revisao_numero')
+    list_select_related = ('equipe', 'responsavel')
+    search_fields = ('titulo',)
+    list_filter = ('estado', 'equipe', 'risco')
+
+
+for modelo in (RevisaoMudanca, DecisaoMudanca, ExecucaoMudanca, ParticipanteExecucaoMudanca,
+        NotaMudanca, EventoMudanca, VinculoMudancaProblema, VinculoMudancaAtivo):
+    admin.site.register(modelo, ConsultaEquipeAdmin)
