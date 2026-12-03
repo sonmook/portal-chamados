@@ -1,8 +1,8 @@
 # Progresso da evolução do Nexaltri
 
-**Atualizado em:** 02/12/2026
+**Atualizado em:** 03/12/2026
 
-**Versão do código:** 1.20.0, implementação de Problemas/PRBs em revisão no [PR #81](https://github.com/sonmook/portal-chamados/pull/81). [Guia](problemas-prb.md) · [Notas](releases/v1.20.0.md). A publicação ocorre após integração e validações.
+**Versão do código:** 1.20.0, Problemas/PRBs integrados no [PR #81](https://github.com/sonmook/portal-chamados/pull/81), [publicados em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.20.0) e com regressão/navegador aprovados no Windows. [Guia](problemas-prb.md) · [Notas](releases/v1.20.0.md) · [Registro local e limites](relatorios/v1.20.0-windows-2026-12-02.md).
 
 **Versão anterior:** 1.19.1, integrada no [PR #78](https://github.com/sonmook/portal-chamados/pull/78), [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.19.1) e com regressão PostgreSQL/Chromium aprovados no Windows do operador. [Registro local e limites](relatorios/v1.19.1-windows-2026-12-02.md). O inventário v1.19.0 foi integrado no [PR #77](https://github.com/sonmook/portal-chamados/pull/77) e [publicado em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.19.0). A v1.18.0 está integrada no [PR #75](https://github.com/sonmook/portal-chamados/pull/75), [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.18.0) e com validações automatizadas confirmadas no Windows do operador. [Evidências de CI e execução local](relatorios/v1.18.0-2026-12-02.md).
 
@@ -20,7 +20,7 @@
 
 ## Situação das entregas
 
-| Etapa | Situação em 02/12/2026 | Evidência ou critério de conclusão |
+| Etapa | Situação em 03/12/2026 | Evidência ou critério de conclusão |
 | --- | --- | --- |
 | Organização profissional da documentação | Validada e integrada à main no PR #69 | README, índices, guias e modelo de PR; [relatório da revisão](relatorios/revisao-documentacao-2026-12-01.md) |
 | Regressão Django inteira com PostgreSQL | Integrada no PR #70 e ampliada até a v1.19.1; validada na CI e no Windows do operador | Windows: 650 testes em 126,278 s, nenhum ignorado, limpeza e cópia confirmadas; [evidência atual](relatorios/v1.19.1-windows-2026-12-02.md). Execuções anteriores de 588 e 617 testes preservadas no histórico |
@@ -34,7 +34,7 @@
 | v1.18.0 — fechamento estruturado | Integrado no [PR #75](https://github.com/sonmook/portal-chamados/pull/75), publicado e validado na CI e no Windows do operador | Windows: 617 testes sem ignorados e 15 cenários Chromium, código 0 e evidências copiadas. Excel/Open XML permanece validação da CI; [registro](relatorios/v1.18.0-2026-12-02.md) |
 | v1.19.0 — inventário | Integrado no [PR #77](https://github.com/sonmook/portal-chamados/pull/77) e publicado em Releases | [Guia](inventario-ativos.md) · [Evidências](relatorios/v1.19.0-2026-12-02.md): CI com 649 testes PG sem ignorados e 21 cenários por backend |
 | v1.19.1 — acesso e consulta do inventário | Integrada no [PR #78](https://github.com/sonmook/portal-chamados/pull/78), publicada e validada na CI e no Windows | 650 testes locais sem ignorados e 21 cenários Chromium, código 0 e cópia confirmada; [registro](relatorios/v1.19.1-windows-2026-12-02.md) |
-| v1.20.0 — problemas / PRBs | Implementado em revisão no PR #81 | Cadastro, investigação, notas, vínculos, ciclos, acesso, CSV e recuperação; [guia](problemas-prb.md) |
+| v1.20.0 — problemas / PRBs | Integrado, publicado e validado no Windows | Cadastro, investigação, notas, vínculos, ciclos, acesso, CSV e recuperação; [guia](problemas-prb.md) |
 | v1.21.0 — mudanças | Planejado | Plano, risco, aprovação por revisão, execução, validação e reversão |
 
 A base PostgreSQL para os **testes locais individuais está validada**. A preparação da instalação operacional permanece planejada para uma etapa futura. O ambiente de testes e a suíte Django inteira, incluindo migração fictícia e recuperação automatizada, estão validados na CI e no Windows do operador. As saídas locais registram os 35 testes iniciais, os 7 de backup e, depois, os 588 testes completos sem ignorados. O PR #72 foi integrado; o roteiro Chromium com PostgreSQL passou na CI e teve os 15 cenários aprovados no Windows do operador em 02/12/2026, com código 0 e cópia das evidências confirmada. A instalação operacional e a recuperação externa continuam pendentes para a adoção futura; a próxima evolução funcional será desenvolvida e validada no ambiente local.
@@ -55,10 +55,11 @@ O PR #72 acrescentou o roteiro Chromium com PostgreSQL, bancos temporários pró
 
 ## Validação e registros
 
-Validação local mais recente: **650 testes PostgreSQL em 126,278 s, zero ignorados**, ensaio de 271 registros/quatro arquivos, backup de 39 tabelas/quatro arquivos e 21 cenários Chromium com código 0. [Evidências do operador em 02/12/2026](relatorios/v1.19.1-windows-2026-12-02.md).
+Validação local mais recente: **693 testes PostgreSQL em 151,939 s, zero ignorados**, ensaio de 333 registros/quatro arquivos, backup de 45 tabelas/quatro arquivos e 29 cenários Chromium com código 0. [Evidências do operador em 02/12/2026](relatorios/v1.20.0-windows-2026-12-02.md). Os JSONs e arquivos locais não foram inspecionados separadamente; o hash Git do clone não consta da transcrição.
 
 | Registro | Resultado | Referência |
 | --- | --- | --- |
+| Operador no Windows — v1.20.0 | 693 testes, zero ignorados; 29 cenários Chromium, código 0 e cópias confirmadas | [Registro local e limites](relatorios/v1.20.0-windows-2026-12-02.md) |
 | CI PostgreSQL após correção CRLF | Aprovada: 35 testes iniciais + 4 do ensaio + 7 de backup/recuperação | [Execução 46744123436](https://github.com/sonmook/portal-chamados/actions/runs/46744123436) |
 | CI principal da mesma revisão | Aprovada: Linux, Windows, dependências, homologação, interface e Excel | [Execução 46744123492](https://github.com/sonmook/portal-chamados/actions/runs/46744123492) |
 | Validação local SQLite da entrega de backup | Aprovada: 582 testes, 4 cenários PostgreSQL ignorados nesse backend | [Relatório de recuperação](relatorios/recuperacao-postgresql-2026-12-01.md) |
@@ -76,9 +77,9 @@ Os relatórios permanentes de [migração fictícia](relatorios/ensaio-postgresq
 
 ## Próxima etapa
 
-Concluir a validação integrada e a revisão dos Problemas/PRBs no PR #81. A base implementa cadastro, investigação, notas, vínculos, acesso por equipe, resultados por ciclo, CSV e recuperação; a migração é aditiva. O registro Windows da v1.19.1 do PR #79 foi incorporado à branch, sem atribuir seus testes à v1.20.0.
+Explorar manualmente os Problemas/PRBs com dados fictícios: cadastro, vínculos, investigação, resolução/aceite e reabertura. A entrega foi integrada e publicada; a validação automatizada no Windows está registrada. Os registros anteriores permanecem preservados por versão.
 
-Após o merge e a publicação, confirmar a atualização individual no Windows com os comandos existentes. Os 21 cenários atuais permanecem e o roteiro de oito PRBs usa outros bancos temporários. Depois, planejar gestão de mudanças. A preparação operacional e a entrada de outros testadores continuam etapas futuras.
+Registrar observações de uso antes de planejar gestão de mudanças. Os 21 cenários anteriores e os oito de PRBs foram aprovados em roteiros independentes. A preparação operacional e a entrada de outros testadores continuam etapas futuras.
 
 ## Padrão de acompanhamento
 
@@ -94,10 +95,10 @@ Sequência definida: domínio e migração aditiva; telas/vínculos; consulta/re
 
 ## Implementação de Problemas/PRBs — 02/12/2026
 
-Implementação funcional em revisão no PR #81, a partir do plano aprovado no PR #80. Migração 0032 acrescenta seis modelos sem inferir investigações de chamados legados. Fila, formulários, notas, atribuição/transferência, vínculos, investigação, transições, ciclos e CSV têm autorização atual e proteção de versão.
+Implementação funcional integrada no PR #81 e publicada em 02/12/2026, a partir do plano aprovado no PR #80. Migração 0032 acrescenta seis modelos sem inferir investigações de chamados legados. Fila, formulários, notas, atribuição/transferência, vínculos, investigação, transições, ciclos e CSV têm autorização atual e proteção de versão.
 
 A validação local da atualização aprovou metadados, dependências, configuração, migrações e 693 testes SQLite em 99,711 s, com 13 exclusivos de PostgreSQL ignorados nesse backend. A revisão `ceaeb05` foi aprovada na CI: 693 testes PostgreSQL sem ignorados, 29 cenários Chromium por backend, 45 verificações visuais e quatro downloads Excel sem erros Open XML. Migração: 333 registros/quatro arquivos; backup: 45 tabelas/quatro arquivos. [Relatório e limites](relatorios/v1.20.0-2026-12-02.md). O ambiente local não disponibilizou o download do Chromium; por isso não se declara execução local desses cenários.
 
-A documentação do PR #79 foi integrada somente à branch de trabalho, mantendo a evidência Windows de 650 testes/21 cenários e seus limites. A integração na main e a publicação da nova versão permanecem pelo PR.
+A documentação do PR #79 foi incorporada na integração do PR #81, mantendo a evidência Windows anterior de 650 testes/21 cenários e seus limites. A nova saída do operador confirma 693 testes/29 cenários para a atualização orientada da v1.20.0; o hash do clone não foi inferido do merge remoto.
 
-As capturas da v1.20.0 usam a fonte PostgreSQL `d35d3bd`/integração `a03bb8d`, com PNGs originais e manifesto de hashes. A revisão posterior amplia a conferência de sequências e os testes negativos do resumo; a origem das imagens permanece identificada. Os ajustes finais de documentação e mensagens do inicializador não equivalem a uma nova execução no Windows do operador.
+As capturas da v1.20.0 usam a fonte PostgreSQL `d35d3bd`/integração `a03bb8d`, com PNGs originais e manifesto de hashes. A revisão posterior amplia a conferência de sequências e os testes negativos do resumo; a origem das imagens permanece identificada. Os ajustes finais de documentação e mensagens do inicializador não equivalem, por si, a uma nova execução. O operador forneceu depois a [saída de sua execução Windows](relatorios/v1.20.0-windows-2026-12-02.md).
