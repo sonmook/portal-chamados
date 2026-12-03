@@ -21,19 +21,19 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 
 | Área | Situação |
 | --- | --- |
-| Produto | Problemas/PRBs v1.20.0 em revisão no [PR #81](https://github.com/sonmook/portal-chamados/pull/81); última Release publicada: [v1.19.1](https://github.com/sonmook/portal-chamados/releases/tag/v1.19.1) |
+| Produto | Problemas/PRBs integrados no [PR #81](https://github.com/sonmook/portal-chamados/pull/81); Release publicada: [v1.20.0](https://github.com/sonmook/portal-chamados/releases/tag/v1.20.0); 693 testes/29 cenários aprovados no Windows |
 | Desenvolvimento local | SQLite, perfil `core.settings`, porta 8000 |
 | PostgreSQL | Ambiente isolado de testes na porta 8001; banco, migração fictícia e recuperação automatizada validados |
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
-| Próxima evolução | Gestão de mudanças, a planejar após a integração e validação dos PRBs |
+| Próxima evolução | Exploração manual dos PRBs; gestão de mudanças a planejar após as observações de uso |
 
-O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O fluxo Chromium com PostgreSQL foi aprovado na CI e no Windows/Docker Desktop do operador. O uso atual é individual e local, com dados fictícios. O [inventário](docs/inventario-ativos.md) foi integrado no PR #77; a correção v1.19.1 foi integrada e publicada, com 650 testes e 21 cenários aprovados no Windows do operador; a abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
+O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O fluxo Chromium com PostgreSQL foi aprovado na CI e no Windows/Docker Desktop do operador. O uso atual é individual e local, com dados fictícios. O [inventário](docs/inventario-ativos.md) foi integrado no PR #77; a correção v1.19.1 foi integrada e publicada, com 650 testes e 21 cenários aprovados no Windows do operador; a v1.20.0 acrescentou PRBs, com 693 testes e 29 cenários aprovados no Windows. [Registro local e limites](docs/relatorios/v1.20.0-windows-2026-12-02.md). A abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
 
 ### v1.20.0 — Problemas / PRBs
 
-Investigação interna por equipe, contorno, causa confirmada e solução validada, com notas, múltiplos chamados/ativos e resultados preservados por ciclo. Cancelamento e reabertura próprios, controle de pendências, CSV administrativo e recuperação. Resolver um PRB preserva o atendimento e o SLA dos chamados relacionados. [Guia do módulo](docs/problemas-prb.md) · [Notas e atualização](docs/releases/v1.20.0.md). Implementação em revisão no [PR #81](https://github.com/sonmook/portal-chamados/pull/81); publicação após integração e checks. Os 21 cenários anteriores são preservados e recebem oito cenários independentes de PRBs. **CI aprovada:** 693 testes PostgreSQL sem ignorados, 29 cenários Chromium por backend, 45 verificações visuais e os quatro downloads Excel sem erros Open XML. [Revisões, evidências e limites](docs/relatorios/v1.20.0-2026-12-02.md).
+Investigação interna por equipe, contorno, causa confirmada e solução validada, com notas, múltiplos chamados/ativos e resultados preservados por ciclo. Cancelamento e reabertura próprios, controle de pendências, CSV administrativo e recuperação. Resolver um PRB preserva o atendimento e o SLA dos chamados relacionados. [Guia do módulo](docs/problemas-prb.md) · [Notas e atualização](docs/releases/v1.20.0.md). Integrada no [PR #81](https://github.com/sonmook/portal-chamados/pull/81) e [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.20.0). **Windows confirmado em 02/12/2026:** 693 testes em 151,939 s, zero ignorados; 29 cenários Chromium, código 0 e cópia das evidências confirmada. [Registro local e limites](docs/relatorios/v1.20.0-windows-2026-12-02.md). Os 21 cenários anteriores são preservados e recebem oito cenários independentes de PRBs. **CI aprovada:** 693 testes PostgreSQL sem ignorados, 29 cenários Chromium por backend, 45 verificações visuais e os quatro downloads Excel sem erros Open XML. [Revisões, evidências e limites](docs/relatorios/v1.20.0-2026-12-02.md).
 
 ### v1.19.1 — Acesso e consulta do inventário
 
@@ -81,7 +81,7 @@ O detalhe identifica o técnico responsável e orienta a resposta conforme o ace
 
 ## Próxima evolução
 
-Concluir a revisão e a integração dos [Problemas/PRBs](docs/problemas-prb.md), confirmar a atualização individual no Windows e depois planejar o módulo de mudanças. O [plano aprovado](docs/planejamento-problemas-prb.md) permanece como referência dos critérios de aceite.
+Explorar os [Problemas/PRBs](docs/problemas-prb.md) no ambiente individual/local, registrar observações de uso e depois planejar o módulo de mudanças. A regressão e o navegador no Windows já foram aprovados para essa entrega. O [plano aprovado](docs/planejamento-problemas-prb.md) permanece como referência dos critérios de aceite.
 
 ## Funcionalidades
 
@@ -193,9 +193,9 @@ Anexos e fotos são privados e passam por autorização. Cadastros de usuários 
 ## Histórico e evolução
 
 - [CHANGELOG completo](CHANGELOG.md): mudanças técnicas e funcionais.
-- [22 versões com notas, v1.1.0 a v1.18.0](docs/releases/README.md): resumos e notas de atualização.
+- [25 versões com notas, v1.1.0 a v1.20.0](docs/releases/README.md): resumos e notas de atualização.
 - [Destaques históricos](docs/historico-atualizacoes.md): conteúdo anterior de atualizações do README.
 - [Progresso](docs/progresso.md): entregas implementadas, validadas e pendentes.
 - [Guia de contribuição](CONTRIBUTING.md) e [versionamento](docs/versionamento.md): fluxo das próximas entregas.
 
-Inventário está disponível desde a v1.19.0. A implementação de Problemas/PRBs da v1.20.0 está em revisão no PR #81; gestão de mudanças será planejada depois dessa entrega. A definição de uma licença de distribuição e de um canal privado para relatos de segurança permanece pendente de decisão do mantenedor.
+Inventário está disponível desde a v1.19.0. Problemas/PRBs da v1.20.0 estão integrados, publicados e com validação automatizada no Windows registrada; gestão de mudanças será planejada após a exploração do módulo. A definição de uma licença de distribuição e de um canal privado para relatos de segurança permanece pendente de decisão do mantenedor.

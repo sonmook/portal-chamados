@@ -4,7 +4,7 @@
 
 O módulo registra uma investigação interna da TI sobre falhas recorrentes ou uma causa comum a vários atendimentos. Cada PRB tem número próprio, equipe, responsável opcional, investigação, notas, vínculos e resultados preservados por ciclo.
 
-**Disponibilização:** implementação da v1.20.0 em revisão no [PR #81](https://github.com/sonmook/portal-chamados/pull/81). A publicação em Releases ocorre após integração e validação. Os registros anteriores de Windows pertencem à v1.19.1.
+**Disponibilização:** v1.20.0 integrada no [PR #81](https://github.com/sonmook/portal-chamados/pull/81) e [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.20.0). O operador aprovou 693 testes PostgreSQL e 29 cenários Chromium no Windows. [Registro local e limites](relatorios/v1.20.0-windows-2026-12-02.md). Os registros anteriores de Windows continuam identificados por versão.
 
 ## Usar o módulo
 
@@ -84,7 +84,7 @@ A migração **0032_problemas_prb** acrescenta seis modelos e constraints; não 
 
 Faça backup compatível antes de atualizar. Recuperação exige a mesma revisão de código, banco e arquivos privados. Reverter a migração apaga registros de PRBs; não é um procedimento de recuperação. O perfil operacional continua SQLite; PostgreSQL permanece o ambiente isolado de testes.
 
-Após integração do PR, no clone Windows, execute um comando por vez:
+No clone Windows, execute um comando por vez para atualizar:
 
 ```powershell
 git pull --ff-only

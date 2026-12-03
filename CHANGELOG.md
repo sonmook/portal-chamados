@@ -1,5 +1,10 @@
 # Histórico de atualizações
 
+## Documentação — validação Windows da v1.20.0 (03/12/2026)
+
+- Confirmados o merge do PR #81 e a publicação da Release v1.20.0. Registrada a saída Windows/Docker Desktop: 693 testes PostgreSQL em 151,939 s, zero ignorados; ensaio de 333 registros/quatro arquivos; backup de 45 tabelas/quatro arquivos; 29 cenários Chromium aprovados, código 0 e evidências copiadas para `artifacts/homologacao-postgresql/20261202-181516-758/`.
+- README, progresso, guia, plano e índices atualizados. Novo registro permanente em `docs/relatorios/v1.20.0-windows-2026-12-02.md`, com origem, hash da transcrição e limites; hash do clone não inferido e arquivos locais não inspecionados separadamente. Próxima etapa: exploração manual dos PRBs antes de planejar mudanças. Sem alteração de código, versão, migração, notas publicadas ou imagens anteriores.
+
 ## v1.20.0 — Problemas / PRBs
 
 - Cadastro e investigação interna por equipe, responsável técnico opcional, diagnóstico, contorno, causa raiz confirmada, solução definitiva e validação. Notas privadas, fila, filtros, contadores e CSV administrativo do ciclo atual.

@@ -4,6 +4,7 @@
 
 | Registro | Escopo e origem da evidência |
 | --- | --- |
+| [v1.20.0 no Windows — 02/12/2026](v1.20.0-windows-2026-12-02.md) | 693 testes PostgreSQL em 151,939 s, zero ignorados, 29 cenários Chromium, código 0, cópias confirmadas e limites da transcrição |
 | [Problemas/PRBs v1.20.0 — 02/12/2026](v1.20.0-2026-12-02.md) | 693 testes PostgreSQL sem ignorados, 29 cenários por backend, concorrência, migração/recuperação e capturas com origem própria |
 | [Homologação v1.17.2 — 24/11/2026](homologacao-v1.17.2-2026-11-24.md) | Fluxo Chromium, responsividade, Excel e recuperação SQLite naquela revisão |
 | [v1.19.1 no Windows — 02/12/2026](v1.19.1-windows-2026-12-02.md) | 650 testes PostgreSQL em 126,278 s, zero ignorados, 21 cenários Chromium, código 0, cópias confirmadas e publicação da correção |
