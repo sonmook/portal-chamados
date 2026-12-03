@@ -10,9 +10,11 @@ from django.views.decorators.http import require_http_methods
 
 from .audit import registrar
 from .forms_equipes import EquipeForm
+from .user_security import bloquear_administradores
 from .models import Equipe, IntegranteEquipe
 from .acesso import FINALIZADOS, cobertura_equipes
 from .estados_problemas import PENDENTES
+from .estados_mudancas import PENDENTES as MUDANCAS_PENDENTES
 
 
 class EquipeAlterada(Exception):
@@ -32,7 +34,8 @@ def gerenciar_equipes(request):
         raise PermissionDenied
     equipes = cobertura_equipes(Equipe.objects.all()).annotate(total_integrantes=Count('vinculos', distinct=True),
         total_pendentes=Count('chamados', filter=~Q(chamados__status__in=FINALIZADOS), distinct=True),
-        total_problemas_pendentes=Count('problemas', filter=Q(problemas__estado__in=PENDENTES), distinct=True)).prefetch_related(
+        total_problemas_pendentes=Count('problemas', filter=Q(problemas__estado__in=PENDENTES), distinct=True),
+        total_mudancas_pendentes=Count('mudancas', filter=Q(mudancas__estado__in=MUDANCAS_PENDENTES), distinct=True)).prefetch_related(
         Prefetch('vinculos', queryset=IntegranteEquipe.objects.filter(coordenador=True).select_related('usuario'),
                  to_attr='coordenacao')
     ).order_by('nome', 'pk')
@@ -60,6 +63,7 @@ def editar_equipe(request, equipe_id=None):
             status = 409
         else:
             ids = sorted(u.pk for u in form.cleaned_data['integrantes'])
+            bloquear_administradores()
             usuarios = list(User.objects.select_for_update().filter(pk__in=ids).order_by('pk'))
             if len(usuarios) != len(ids) or any(not u.is_active or not u.is_staff for u in usuarios):
                 form.add_error('integrantes', 'A situação de um integrante mudou. Atualize a seleção.')

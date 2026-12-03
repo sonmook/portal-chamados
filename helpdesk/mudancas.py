@@ -1,0 +1,406 @@
+"""Serviços transacionais de mudanças. Não executam infraestrutura nem atendimento."""
+from django.contrib.auth.models import User
+from django.core.exceptions import PermissionDenied, ValidationError
+from django.db import transaction
+from django.db.models import F, Q
+from django.utils import timezone
+
+from .acesso import equipes_acessiveis, integrante_ativo
+from .audit import registrar
+from .estados_mudancas import (PLANEJAMENTO, APROVACAO, APROVADA, REPROVADA,
+    EXECUCAO, VALIDACAO, REVERSAO, CONCLUIDA, REVERTIDA, FALHOU, CANCELADA,
+    FINAIS, PENDENTES, EM_EXECUCAO, ANTES_EXECUCAO)
+from .models import (Equipe, IntegranteEquipe, Problema, Ativo, Mudanca, RevisaoMudanca,
+    DecisaoMudanca, ExecucaoMudanca, ParticipanteExecucaoMudanca, EventoMudanca,
+    NotaMudanca, VinculoMudancaProblema, VinculoMudancaAtivo)
+from .user_security import bloquear_administradores
+
+PLANO = ('titulo', 'objetivo', 'escopo', 'impacto', 'risco', 'justificativa_risco',
+    'janela_inicio', 'janela_fim', 'plano_execucao', 'plano_validacao', 'plano_reversao', 'irreversibilidade')
+RELATOS = ('relato_execucao', 'validacao', 'relato_reversao', 'impacto_residual', 'encaminhamento')
+ACOES = {'criado': 'Cadastro', 'planejamento': 'Plano atualizado', 'responsabilidade': 'Responsabilidade alterada',
+    'assumir': 'Responsabilidade assumida', 'submeter': 'Revisão submetida', 'aprovar': 'Revisão aprovada',
+    'reprovar': 'Revisão reprovada', 'replanejar': 'Retorno ao planejamento', 'iniciar': 'Execução iniciada',
+    'validar': 'Execução registrada', 'concluir': 'Conclusão aceita', 'reverter': 'Reversão iniciada',
+    'revertida': 'Reversão aceita', 'falhou': 'Falha registrada', 'cancelar': 'Cancelamento',
+    'nota': 'Nota interna', 'vinc_problema': 'PRB relacionado', 'desv_problema': 'PRB desvinculado',
+    'vinc_ativo': 'Ativo relacionado', 'desv_ativo': 'Ativo desvinculado', 'relato': 'Relato atualizado'}
+
+
+class ConflitoMudanca(Exception):
+    pass
+
+
+def administrador(u):
+    return u.is_active and u.is_staff and u.is_superuser
+
+
+def mudancas_acessiveis(u):
+    if administrador(u):
+        return Mudanca.objects.all()
+    if u.is_active and u.is_staff:
+        return Mudanca.objects.filter(equipe_id__in=equipes_acessiveis(u).values('pk'))
+    return Mudanca.objects.none()
+
+
+def coordenador(u, m):
+    return integrante_ativo(u, m.equipe_id) and IntegranteEquipe.objects.filter(
+        equipe_id=m.equipe_id, usuario_id=u.pk, coordenador=True).exists()
+
+
+def executor_elegivel(u, equipe):
+    return bool(u and equipe.ativa and (administrador(u) or integrante_ativo(u, equipe.pk)))
+
+
+def independente(u, m, revisao=None):
+    r = revisao or m.revisao_atual
+    return bool(r and u.pk not in {m.criado_por_id, r.plano.get('responsavel_id'), *r.autores})
+
+
+def participou(u, m):
+    return ParticipanteExecucaoMudanca.objects.filter(execucao__mudanca=m, usuario=u).exists()
+
+
+def permissoes(u, m):
+    acesso = bool(u.is_active and (administrador(u) or integrante_ativo(u, m.equipe_id)))
+    coord = acesso and (administrador(u) or coordenador(u, m))
+    editor = acesso and (coord or u.pk in (m.criado_por_id, m.responsavel_id))
+    executor = acesso and m.responsavel_id == u.pk and executor_elegivel(u, m.equipe)
+    finalizador = coord and not participou(u, m)
+    return {'consultar': acesso, 'editar': editor and m.estado == PLANEJAMENTO,
+        'submeter': editor and m.estado == PLANEJAMENTO,
+        'replanejar': editor and m.estado in (APROVACAO, APROVADA, REPROVADA),
+        'decidir': coord and m.estado == APROVACAO and independente(u, m),
+        'distribuir': coord and m.estado in (PLANEJAMENTO, *EM_EXECUCAO),
+        'assumir': acesso and m.estado == PLANEJAMENTO and not m.responsavel_id and executor_elegivel(u, m.equipe),
+        'iniciar': executor and m.estado == APROVADA,
+        'validar': executor and m.estado == EXECUCAO,
+        'relato': executor and m.estado in EM_EXECUCAO,
+        'reverter': (executor or coord) and m.estado in (EXECUCAO, VALIDACAO),
+        'concluir': finalizador and m.estado == VALIDACAO,
+        'revertida': finalizador and m.estado == REVERSAO,
+        'falhou': finalizador and m.estado in EM_EXECUCAO,
+        'cancelar': editor and m.estado in ANTES_EXECUCAO,
+        'nota': acesso and m.estado in PENDENTES,
+        'vincular': editor and m.estado == PLANEJAMENTO}
+
+
+def _exigir(u, m, operacao):
+    if not permissoes(u, m)[operacao]:
+        raise PermissionDenied
+
+
+def _texto(valor, limite, campo='motivo', obrigatorio=True):
+    valor = valor.strip() if isinstance(valor, str) else ''
+    if (obrigatorio and not valor) or len(valor) > limite:
+        raise ValidationError({campo: f'Preencha um texto de até {limite} caracteres.'})
+    return valor
+
+
+def _autores(m, u):
+    return sorted({m.criado_por_id, *m.autores_plano, u.pk})
+
+
+def _usuarios(ids):
+    bloquear_administradores()
+    return {u.pk: u for u in User.objects.select_for_update().filter(pk__in=set(ids)-{None}).order_by('pk')}
+
+
+def _bloquear(pk, ator, versao, *, destino_id=None, responsavel_id=None, problema_id=None, ativo_id=None):
+    observado = Mudanca.objects.filter(pk=pk).values('equipe_id').first()
+    if not observado:
+        raise PermissionDenied
+    prb_ids = set(VinculoMudancaProblema.objects.filter(mudanca_id=pk, vigente=True).values_list('problema_id', flat=True))
+    ativo_ids = set(VinculoMudancaAtivo.objects.filter(mudanca_id=pk, vigente=True).values_list('ativo_id', flat=True))
+    prb_ids |= {problema_id} - {None}
+    ativo_ids |= {ativo_id} - {None}
+    prb_equipes = dict(Problema.objects.filter(pk__in=prb_ids).values_list('pk', 'equipe_id'))
+    ativo_equipes = dict(Ativo.objects.filter(pk__in=ativo_ids).values_list('pk', 'equipe_id'))
+    equipe_ids = {observado['equipe_id'], destino_id, *prb_equipes.values(), *ativo_equipes.values()} - {None}
+    equipes = {e.pk: e for e in Equipe.objects.select_for_update().filter(pk__in=equipe_ids).order_by('pk')}
+    m = Mudanca.objects.select_for_update().filter(pk=pk, equipe_id=observado['equipe_id']).first()
+    if not m or m.versao != versao:
+        raise ConflitoMudanca
+    m.equipe = equipes[m.equipe_id]
+    list(m.revisoes.select_for_update().order_by('pk'))
+    list(ExecucaoMudanca.objects.select_for_update().filter(mudanca=m).order_by('pk'))
+    prbs = {p.pk: p for p in Problema.objects.select_for_update().filter(pk__in=prb_ids).order_by('pk')}
+    ativos = {a.pk: a for a in Ativo.objects.select_for_update().filter(pk__in=ativo_ids).order_by('pk')}
+    if any(p.equipe_id != prb_equipes[p.pk] for p in prbs.values()) or any(
+            a.equipe_id != ativo_equipes[a.pk] for a in ativos.values()):
+        raise ConflitoMudanca
+    candidatos = set(IntegranteEquipe.objects.filter(equipe_id__in=equipe_ids, coordenador=True).values_list('usuario_id', flat=True))
+    candidatos.update(User.objects.filter(is_active=True, is_staff=True, is_superuser=True).values_list('pk', flat=True))
+    aprovador_id = DecisaoMudanca.objects.filter(revisao_id=m.revisao_atual_id).values_list('autor_id', flat=True).first()
+    usuarios = _usuarios({ator.pk, m.responsavel_id, responsavel_id, aprovador_id, *candidatos})
+    u = usuarios.get(ator.pk)
+    if not u or not permissoes(u, m)['consultar']:
+        raise PermissionDenied
+    return m, u, equipes, usuarios, prbs, ativos
+
+
+def _registrar(m, u, acao, valores=None, motivo='', **referencia):
+    valores = valores or {}
+    alteracoes = {c: {'alterado': True} for c in valores}
+    if 'estado' in valores:
+        alteracoes['estado'] = {'antes': m.get_estado_display(),
+            'depois': dict(m._meta.get_field('estado').choices)[valores['estado']]}
+    for c, v in valores.items():
+        setattr(m, c, v)
+    m.full_clean()
+    agora = timezone.now()
+    if not Mudanca.objects.filter(pk=m.pk, versao=m.versao).update(
+            **valores, versao=F('versao')+1, atualizado_em=agora):
+        raise ConflitoMudanca
+    m.versao += 1
+    m.atualizado_em = agora
+    EventoMudanca.objects.create(mudanca=m, autor=u, acao=acao, versao=m.versao,
+        motivo=motivo, alteracoes=alteracoes, **referencia)
+    registrar('helpdesk.mudanca', m.pk, acao, {c: {'alterado': True} for c in valores})
+    return m
+
+
+@transaction.atomic
+def criar_mudanca(ator, dados):
+    if dados.get('versao_atual') != 0:
+        raise ConflitoMudanca
+    equipe = Equipe.objects.select_for_update().get(pk=dados['equipe'].pk)
+    responsavel_id = dados['responsavel'].pk if dados.get('responsavel') else None
+    usuarios = _usuarios({ator.pk, responsavel_id})
+    u = usuarios.get(ator.pk)
+    if not u or not equipe.ativa or not (administrador(u) or integrante_ativo(u, equipe.pk)):
+        raise PermissionDenied
+    if responsavel_id and not executor_elegivel(usuarios.get(responsavel_id), equipe):
+        raise ValidationError({'responsavel': 'Escolha executor ativo da equipe ou administrador ativo.'})
+    m = Mudanca(equipe=equipe, responsavel_id=responsavel_id, criado_por=u,
+        autores_plano=[u.pk], **{c: dados[c] for c in PLANO if c in dados})
+    m.full_clean()
+    m.save()
+    EventoMudanca.objects.create(mudanca=m, autor=u, acao='criado', versao=m.versao,
+        alteracoes={c: {'alterado': True} for c in (*PLANO, 'equipe', 'responsavel')})
+    registrar('helpdesk.mudanca', m.pk, 'criado', {'cadastro': {'alterado': True}})
+    return m
+
+
+@transaction.atomic
+def editar_mudanca(pk, ator, dados):
+    m, u, *_ = _bloquear(pk, ator, dados.get('versao_atual'))
+    _exigir(u, m, 'editar')
+    valores = {}
+    for c in PLANO:
+        if c in dados:
+            v = dados[c].strip() if isinstance(dados[c], str) else dados[c]
+            if v != getattr(m, c):
+                valores[c] = v
+    if not valores:
+        return m, False
+    valores['autores_plano'] = _autores(m, u)
+    return _registrar(m, u, 'planejamento', valores), True
+
+
+def referencias(m):
+    return {'problemas': list(m.vinculos_problemas.filter(vigente=True).order_by('pk').values_list('problema_id', flat=True)),
+        'ativos': [{'ativo_id': v.ativo_id, 'patrimonio': v.patrimonio, 'nome': v.nome}
+            for v in m.vinculos_ativos.filter(vigente=True).order_by('pk')]}
+
+
+def _validar_referencias(m, prbs, ativos):
+    refs = referencias(m)
+    if any(pk not in prbs or prbs[pk].equipe_id != m.equipe_id for pk in refs['problemas']) or any(
+            a['ativo_id'] not in ativos or ativos[a['ativo_id']].equipe_id != m.equipe_id or
+            ativos[a['ativo_id']].status == 'baixado' for a in refs['ativos']):
+        raise ValidationError('Referências mudaram de equipe ou disponibilidade. Replaneje e revise os vínculos.')
+
+
+def aprovadores_disponiveis(m):
+    return User.objects.filter(is_active=True, is_staff=True).filter(
+        Q(is_superuser=True) | Q(vinculos_equipes__equipe_id=m.equipe_id,
+            vinculos_equipes__equipe__ativa=True, vinculos_equipes__coordenador=True)
+    ).exclude(pk__in={m.criado_por_id, m.responsavel_id, *m.autores_plano}-{None}).distinct()
+
+
+def autorizacao_vigente(m, agora=None):
+    agora = agora or timezone.now()
+    r = m.revisao_atual
+    if m.estado != APROVADA or not r or r.situacao != 'aprovada':
+        return False
+    plano_atual = {c: getattr(m, c).isoformat() if c in ('janela_inicio', 'janela_fim') and getattr(m, c) else getattr(m, c) for c in PLANO}
+    if any(r.plano.get(c) != v for c, v in plano_atual.items()) or r.plano.get('equipe_id') != m.equipe_id or r.plano.get('responsavel_id') != m.responsavel_id or r.referencias != referencias(m):
+        return False
+    d = DecisaoMudanca.objects.filter(revisao=r, resultado='aprovada').select_related('autor').first()
+    return bool(d and independente(d.autor, m, r) and (administrador(d.autor) or coordenador(d.autor, m))
+        and m.janela_fim and agora < m.janela_fim and m.equipe.ativa)
+
+
+def _invalidar(m):
+    if m.revisao_atual_id and m.revisao_atual.situacao in ('pendente', 'aprovada'):
+        r = m.revisao_atual
+        r.situacao = 'retirada' if r.situacao == 'pendente' else 'invalidada'
+        r.save(update_fields=['situacao'])
+
+
+def _participar(execucao, u):
+    ParticipanteExecucaoMudanca.objects.get_or_create(execucao=execucao, usuario=u)
+
+
+@transaction.atomic
+def transicionar_mudanca(pk, ator, dados):
+    m, u, equipes, usuarios, prbs, ativos = _bloquear(pk, ator, dados.get('versao_atual'))
+    acao = dados.get('acao')
+    permissoes_acao = {'aprovar': 'decidir', 'reprovar': 'decidir'}
+    operacao = permissoes_acao.get(acao, acao)
+    if operacao not in permissoes(u, m):
+        raise ValidationError({'acao': 'Escolha uma ação disponível.'})
+    _exigir(u, m, operacao)
+    motivo = _texto(dados.get('motivo'), 2000)
+    agora = timezone.now()
+    if acao == 'submeter':
+        for c in ('objetivo', 'escopo', 'impacto', 'risco', 'justificativa_risco',
+                'plano_execucao', 'plano_validacao', 'plano_reversao'):
+            if not getattr(m, c).strip():
+                raise ValidationError(f'Complete o planejamento: {Mudanca._meta.get_field(c).verbose_name}.')
+        if not m.janela_inicio or not m.janela_fim or m.janela_inicio <= agora or m.janela_fim <= m.janela_inicio:
+            raise ValidationError('A submissão exige janela futura completa, com fim depois do início.')
+        if not executor_elegivel(usuarios.get(m.responsavel_id), m.equipe):
+            raise ValidationError('Defina um executor ativo e elegível antes de submeter.')
+        if not aprovadores_disponiveis(m).exists():
+            raise ValidationError('Não existe aprovador independente elegível. Outra conta de coordenação ou administração deve revisar o plano.')
+        _validar_referencias(m, prbs, ativos)
+        plano = {c: getattr(m, c).isoformat() if c in ('janela_inicio', 'janela_fim') else getattr(m, c) for c in PLANO}
+        plano.update(equipe_id=m.equipe_id, equipe_nome=m.equipe.nome, responsavel_id=m.responsavel_id,
+            responsavel_nome=usuarios[m.responsavel_id].get_full_name() or usuarios[m.responsavel_id].username)
+        r = RevisaoMudanca.objects.create(mudanca=m, numero=m.revisao_numero+1,
+            plano=plano, autores=m.autores_plano, referencias=referencias(m), submetido_por=u)
+        return _registrar(m, u, acao, {'estado': APROVACAO, 'revisao_atual_id': r.pk, 'revisao_numero': r.numero}, motivo)
+    if acao in ('aprovar', 'reprovar'):
+        r = m.revisao_atual
+        if not r or r.mudanca_id != m.pk or r.situacao != 'pendente' or DecisaoMudanca.objects.filter(revisao=r).exists():
+            raise ConflitoMudanca
+        if acao == 'aprovar':
+            if not executor_elegivel(usuarios.get(m.responsavel_id), m.equipe):
+                raise ValidationError('O executor perdeu a elegibilidade. Retorne ao planejamento.')
+            if not m.janela_inicio or m.janela_inicio <= agora:
+                raise ValidationError('A janela de aprovação passou. Retorne ao planejamento.')
+            _validar_referencias(m, prbs, ativos)
+            if m.irreversibilidade and not dados.get('ciencia_irreversibilidade'):
+                raise ValidationError({'ciencia_irreversibilidade': 'Confirme a ciência da irreversibilidade e da contingência.'})
+        resultado = APROVADA if acao == 'aprovar' else REPROVADA
+        DecisaoMudanca.objects.create(revisao=r, autor=u, resultado=resultado, parecer=motivo,
+            ciencia_irreversibilidade=bool(dados.get('ciencia_irreversibilidade')))
+        r.situacao = resultado
+        r.save(update_fields=['situacao'])
+        return _registrar(m, u, acao, {'estado': resultado}, motivo)
+    if acao == 'replanejar':
+        _invalidar(m)
+        return _registrar(m, u, acao, {'estado': PLANEJAMENTO}, motivo)
+    if acao == 'cancelar':
+        _invalidar(m)
+        return _registrar(m, u, acao, {'estado': CANCELADA}, motivo)
+    if acao == 'assumir':
+        return _registrar(m, u, acao, {'responsavel_id': u.pk, 'autores_plano': _autores(m, u)}, motivo)
+    if acao == 'iniciar':
+        if not autorizacao_vigente(m, agora):
+            raise ValidationError('A autorização não está vigente. Revalide o aprovador e retorne ao planejamento.')
+        if not (m.janela_inicio <= agora < m.janela_fim):
+            raise ValidationError('Inicie somente dentro da janela aprovada.')
+        _validar_referencias(m, prbs, ativos)
+        e = ExecucaoMudanca.objects.create(mudanca=m, revisao=m.revisao_atual, iniciado_por=u, iniciado_em=agora)
+        _participar(e, u)
+        return _registrar(m, u, acao, {'estado': EXECUCAO}, motivo)
+    e = ExecucaoMudanca.objects.get(mudanca=m)
+    mudou_relato = False
+    for c in RELATOS:
+        if c in dados and dados[c] not in (None, ''):
+            valor = _texto(dados[c], 4000 if c in ('impacto_residual', 'encaminhamento') else 10000, c)
+            mudou_relato |= getattr(e, c) != valor
+            setattr(e, c, valor)
+    if acao == 'relato' and not mudou_relato:
+        return m
+    if acao in ('validar', 'concluir', 'falhou') and not e.relato_execucao.strip():
+        raise ValidationError({'relato_execucao': 'Registre o que foi executado.'})
+    if acao in ('concluir', 'revertida', 'falhou') and not e.validacao.strip():
+        raise ValidationError({'validacao': 'Registre a validação efetivamente realizada e seu resultado.'})
+    if acao in ('concluir', 'revertida') and not dados.get('resultado_confirmado'):
+        raise ValidationError({'resultado_confirmado': 'Confirme o resultado verificado, sem copiar apenas o plano.'})
+    if acao == 'revertida' and not e.relato_reversao.strip():
+        raise ValidationError({'relato_reversao': 'Descreva a reversão realizada.'})
+    if acao == 'falhou' and (not e.impacto_residual.strip() or not e.encaminhamento.strip() or
+            (m.estado == REVERSAO and not e.relato_reversao.strip())):
+        raise ValidationError('Registre impacto residual, encaminhamento e, quando aplicável, a reversão tentada.')
+    destinos = {'validar': VALIDACAO, 'concluir': CONCLUIDA, 'reverter': REVERSAO,
+        'revertida': REVERTIDA, 'falhou': FALHOU}
+    if acao == 'validar':
+        e.fim_execucao = agora
+    if acao == 'reverter':
+        e.reversao_iniciada_em = agora
+        _participar(e, u)
+    if acao in ('concluir', 'revertida', 'falhou'):
+        e.concluido_em, e.resultado, e.finalizado_por = agora, destinos[acao], u
+    e.full_clean()
+    e.save()
+    return _registrar(m, u, acao, {'estado': destinos[acao]} if acao != 'relato' else {}, motivo)
+
+
+@transaction.atomic
+def distribuir_mudanca(pk, ator, dados):
+    m, u, equipes, usuarios, *_ = _bloquear(pk, ator, dados.get('versao_atual'),
+        destino_id=dados['equipe'].pk, responsavel_id=dados['responsavel'].pk if dados.get('responsavel') else None)
+    _exigir(u, m, 'distribuir')
+    motivo = _texto(dados.get('motivo'), 2000)
+    equipe = equipes[dados['equipe'].pk]
+    resp = usuarios.get(dados['responsavel'].pk) if dados.get('responsavel') else None
+    if not equipe.ativa or (resp and not executor_elegivel(resp, equipe)):
+        raise ValidationError('Escolha equipe ativa e executor elegível.')
+    if m.estado in EM_EXECUCAO and (equipe.pk != m.equipe_id or not resp):
+        raise ValidationError('Durante a execução, mantenha a equipe e informe um executor para a passagem de responsabilidade.')
+    resp_id = resp.pk if resp else None
+    if (m.equipe_id, m.responsavel_id) == (equipe.pk, resp_id):
+        return m, False
+    valores = {'equipe_id': equipe.pk, 'responsavel_id': resp_id}
+    if m.estado == PLANEJAMENTO:
+        valores['autores_plano'] = _autores(m, u)
+    else:
+        _participar(ExecucaoMudanca.objects.get(mudanca=m), resp)
+    return _registrar(m, u, 'responsabilidade', valores, motivo), True
+
+
+@transaction.atomic
+def registrar_nota_mudanca(pk, ator, dados):
+    m, u, *_ = _bloquear(pk, ator, dados.get('versao_atual'))
+    _exigir(u, m, 'nota')
+    texto = _texto(dados.get('texto'), 10000, 'texto')
+    m = _registrar(m, u, 'nota')
+    NotaMudanca.objects.create(mudanca=m, autor=u, texto=texto, versao=m.versao)
+    return m
+
+
+@transaction.atomic
+def vincular_mudanca(pk, ator, dados, tipo, alvo_id, *, remover=False):
+    if tipo not in ('problema', 'ativo'):
+        raise ValidationError('Tipo de referência inválido.')
+    m, u, _, _, prbs, ativos = _bloquear(pk, ator, dados.get('versao_atual'),
+        problema_id=alvo_id if tipo == 'problema' else None, ativo_id=alvo_id if tipo == 'ativo' else None)
+    _exigir(u, m, 'vincular')
+    motivo = _texto(dados.get('motivo'), 2000)
+    modelo = VinculoMudancaProblema if tipo == 'problema' else VinculoMudancaAtivo
+    chave = {tipo+'_id': alvo_id}
+    v = modelo.objects.filter(mudanca=m, **chave).first()
+    alvo = (prbs if tipo == 'problema' else ativos).get(alvo_id)
+    if not remover and (not alvo or alvo.equipe_id != m.equipe_id or (tipo == 'ativo' and alvo.status == 'baixado')):
+        raise ValidationError({'alvo': 'Selecione uma referência disponível da mesma equipe.'})
+    if remover and not v:
+        raise ValidationError('Vínculo não encontrado nesta mudança.')
+    if v and v.vigente == (not remover):
+        return m, False
+    if not v:
+        v = modelo(mudanca=m, **chave)
+    v.vigente = not remover
+    referencia = {tipo: alvo}
+    if tipo == 'ativo':
+        if not remover:
+            v.patrimonio, v.nome = alvo.patrimonio, alvo.nome
+        referencia.update(ativo_patrimonio=v.patrimonio, ativo_nome=v.nome)
+    v.full_clean()
+    v.save()
+    return _registrar(m, u, ('desv_' if remover else 'vinc_')+tipo,
+        {'autores_plano': _autores(m, u)}, motivo, **referencia), True

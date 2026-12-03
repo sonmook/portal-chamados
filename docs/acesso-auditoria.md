@@ -4,6 +4,8 @@
 
 ## Papéis e escopo
 
+A [Gestão de Mudanças](gestao-mudancas.md) usa equipe atual, revisão autorizada e independência: criador, executor e autores não aprovam; participantes da execução não aceitam o próprio resultado. Transferências redigem referências sem acesso atual. Planos/notas ficam no histórico privado e a auditoria geral registra somente objeto, ação e marcadores. Os modelos de mudanças no Admin são somente consulta administrativa.
+
 | Papel | Acesso no portal |
 | --- | --- |
 | Solicitante | Abre e acompanha seus próprios chamados e a conversa pública |

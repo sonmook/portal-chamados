@@ -5,6 +5,7 @@ from django.db.models import Q
 from .models import Equipe
 from .acesso import FINALIZADOS
 from .estados_problemas import PENDENTES
+from .estados_mudancas import PENDENTES as MUDANCAS_PENDENTES
 
 
 class UsuarioEquipeChoice(forms.ModelMultipleChoiceField):
@@ -55,6 +56,9 @@ class EquipeForm(forms.ModelForm):
                 self.add_error('integrantes', 'Redistribua os chamados ativos antes de remover seus responsáveis da equipe.')
             if self.instance.pk and self.instance.problemas.filter(estado__in=PENDENTES).exclude(responsavel_id=None).exclude(responsavel_id__in=ids).exists():
                 self.add_error('integrantes', 'Redistribua os problemas/PRBs pendentes antes de remover seus responsáveis da equipe.')
+            if self.instance.pk and self.instance.mudancas.filter(estado__in=MUDANCAS_PENDENTES).exclude(responsavel_id=None).exclude(
+                    responsavel__is_superuser=True, responsavel__is_active=True, responsavel__is_staff=True).exclude(responsavel_id__in=ids).exists():
+                self.add_error('integrantes', 'Redistribua as mudanças pendentes antes de remover seus executores da equipe.')
         if self.instance.pk and not dados.get('ativa', False):
             if self.instance.triagem_padrao:
                 self.add_error('ativa', 'A equipe de triagem deve permanecer ativa para receber novos chamados.')
@@ -62,4 +66,6 @@ class EquipeForm(forms.ModelForm):
                 self.add_error('ativa', 'Transfira os chamados pendentes antes de desativar a equipe.')
             if self.instance.problemas.filter(estado__in=PENDENTES).exists():
                 self.add_error('ativa', 'Transfira os problemas/PRBs pendentes antes de desativar a equipe.')
+            if self.instance.mudancas.filter(estado__in=MUDANCAS_PENDENTES).exists():
+                self.add_error('ativa', 'Conclua ou transfira as mudanças pendentes antes de desativar a equipe.')
         return dados

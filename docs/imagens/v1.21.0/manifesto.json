@@ -1,0 +1,24 @@
+{
+  "versao": "1.21.0",
+  "backend": "sqlite",
+  "commit": "3fc3253cbe9e4871de5c41bb469a1ccc425d6714",
+  "head_pr": "2fe340295c11bf90b3804536bf6dea7eb653c764",
+  "executado_em": "2026-12-03T13:37:48.612750-03:00",
+  "workflow": "https://github.com/sonmook/portal-chamados/actions/runs/47152267817",
+  "artefato": 15750595619,
+  "roteiro": "scripts/validar_fluxo_mudancas.py",
+  "capturas": [
+    {
+      "arquivo": "01-planejamento-desktop.png",
+      "sha256": "6381318a62ded7b600198def827305664decb22d091ff507d23dc03c7cf1a4e7"
+    },
+    {
+      "arquivo": "02-planejamento-celular.png",
+      "sha256": "b15e66ea52d3bcabbee386c47e23830d2388b3ab85f44488ea94c2024907343b"
+    },
+    {
+      "arquivo": "06-fila-e-filtros.png",
+      "sha256": "9a16a8be2f5e6d096a8a2b359b1a4cd5a0df1b4eb64fa6bd396b1b0b998aa351"
+    }
+  ]
+}

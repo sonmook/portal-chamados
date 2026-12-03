@@ -11,6 +11,7 @@ from django.views.decorators.http import require_GET
 from .models import RegistroAuditoria
 
 OBJETOS = {
+    'helpdesk.mudanca': 'Mudança',
     'helpdesk.problema': 'Problema / PRB',
     'helpdesk.ativo': 'Ativo do inventário', 'helpdesk.localativo': 'Local de ativo',
     'helpdesk.categoriafechamento': 'Categoria de fechamento',

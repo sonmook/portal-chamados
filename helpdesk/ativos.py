@@ -84,6 +84,9 @@ def salvar_ativo(autor, dados, ativo_id=None):
         raise ValidationError({'local': 'Escolha um local ativo.'})
     responsavel_id = novo['responsavel'].pk if novo['responsavel'] else None
     ids = {autor.pk, responsavel_id, atual.responsavel_id if atual else None} - {None}
+    # Compartilha a ordem usada nas alterações de usuários, PRBs e mudanças.
+    from .user_security import bloquear_administradores
+    bloquear_administradores()
     usuarios = {u.pk: u for u in User.objects.select_for_update().filter(pk__in=ids).order_by('pk')}
     exigir_admin(usuarios[autor.pk])
     if responsavel_id and (responsavel_id not in usuarios or (not usuarios[responsavel_id].is_active

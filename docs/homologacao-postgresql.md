@@ -1,5 +1,7 @@
 # Homologação no Chromium com PostgreSQL
 
+**v1.21.0 em revisão:** o comando completo passa a três roteiros independentes, com 21 casos de atendimento/inventário, oito de PRBs e dez de [mudanças](gestao-mudancas.md). São 39 casos, seis bancos temporários (três origens e três cópias) e relatório adicional em `mudancas/resultados.json`. `resumo.json` exige todos os casos, relatórios novos com revisão/versão/backend coerentes e limpeza confirmada. [Resultados atuais e limites](relatorios/v1.21.0-2026-12-03.md). Os registros abaixo identificam as entregas anteriores.
+
 Na v1.20.0, `-HomologarNavegador` executa [dois roteiros independentes](problemas-prb.md#atualização-e-recuperação): os 21 cenários existentes de atendimento/inventário e oito de PRBs. O resumo dos 29 fica em `resumo.json`; os relatórios anteriores ficam na raiz e os de PRBs em `prbs/`. Cada roteiro cria e remove sua própria origem e cópia recuperada, totalizando quatro bancos temporários. A execução Windows da nova versão será confirmada separadamente.
 
 Desde a v1.19.0, o roteiro inclui IN-01 a IN-06 para o inventário. Na validação da v1.19.1, o operador confirmou os **21 cenários aprovados no Windows/Docker Desktop**, código 0 e cópia das evidências para pasta nova. A regressão também aprovou 650 testes sem ignorados. [Registro local e limites](relatorios/v1.19.1-windows-2026-12-02.md).
@@ -51,4 +53,4 @@ Na CI, o workflow [PostgreSQL](../.github/workflows/postgres-test.yml) executa a
 
 ## Limites
 
-A navegação automatizada usa cinco perfis fictícios e o servidor WSGI de testes. Não mede carga nem homologa HTTPS, OAuth real, SMTP externo, alertas contínuos, agendamento/retenção, transferência externa de backup ou infraestrutura de produção. A validação desses itens continua no [plano de evolução](progresso.md). A versão funcional permanece 1.17.3.
+A navegação automatizada usa contas fictícias e o servidor WSGI de testes. Não mede carga nem homologa HTTPS, OAuth real, SMTP externo, alertas contínuos, agendamento/retenção, transferência externa de backup ou infraestrutura de produção. A validação desses itens continua no [plano de evolução](progresso.md). A versão do código é definida em `VERSION`; publicação e implantação têm registros próprios.

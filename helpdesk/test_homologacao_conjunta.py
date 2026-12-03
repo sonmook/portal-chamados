@@ -66,3 +66,32 @@ class HomologacaoConjuntaTests(SimpleTestCase):
             self.assertEqual(resumo['total_cenarios'], 21)
             self.assertEqual([r['nome'] for r in resumo['roteiros']], ['atendimento'])
             self.assertEqual(len(chamadas), 2)
+
+    def test_terceiro_processo_falha_sem_aprovar_os_29_anteriores(self):
+        with TemporaryDirectory() as tmp:
+            raiz = Path(tmp); (raiz/'VERSION').write_text('1.21.0\n')
+            pasta = raiz/'artifacts/homologacao-funcional'
+            chamadas = []
+            def executar(comando, **kwargs):
+                indice = len(chamadas); chamadas.append(comando)
+                if indice == 2:
+                    return SimpleNamespace(returncode=9)
+                _, _, arquivo, codigos = conjunto.ROTEIROS[indice]
+                r = self.relatorio('sqlite'); r['versao'] = '1.21.0'
+                r['resultados'] = [{'codigo': c, 'resultado': 'aprovado'} for c in codigos]
+                alvo = pasta/arquivo; alvo.parent.mkdir(parents=True, exist_ok=True)
+                alvo.write_text(json.dumps(r))
+                return SimpleNamespace(returncode=0)
+            with patch.object(conjunto, 'ROOT', raiz), patch.object(conjunto.sys, 'argv', ['homologar_navegador.py']), \
+                    patch.object(conjunto.subprocess, 'run', side_effect=executar), self.assertRaises(RuntimeError):
+                conjunto.main()
+            resumo = json.loads((pasta/'resumo.json').read_text())
+            self.assertEqual((resumo['status'], resumo['total_cenarios'], len(chamadas)), ('falhou', 29, 3))
+
+    def test_revisao_ausente_nao_aprova(self):
+        with TemporaryDirectory() as tmp:
+            caminho = Path(tmp)/'resultados.json'
+            r = self.relatorio(); r['commit'] = None
+            caminho.write_text(json.dumps(r))
+            with self.assertRaisesRegex(ValueError, 'Revisão Git'):
+                conjunto.conferir_relatorio(caminho, self.codigos, 'postgresql', time.time(), '1.20.0')

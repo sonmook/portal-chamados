@@ -1,7 +1,8 @@
-"""Executa atendimento/inventário e PRBs em processos e bancos independentes."""
+"""Executa atendimento/inventário, PRBs e mudanças em três processos independentes."""
 import argparse
 from datetime import datetime
 import json
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -11,13 +12,16 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parent.parent
 ROTEIROS = [('atendimento', 'validar_fluxo_atendimento.py', 'resultados.json',
     {f'HF-{n:02}' for n in range(1, 16)} | {f'IN-{n:02}' for n in range(1, 7)}),
-    ('problemas', 'validar_fluxo_problemas.py', 'prbs/resultados.json', {f'PRB-{n:02}' for n in range(1, 9)})]
+    ('problemas', 'validar_fluxo_problemas.py', 'prbs/resultados.json', {f'PRB-{n:02}' for n in range(1, 9)}),
+    ('mudancas', 'validar_fluxo_mudancas.py', 'mudancas/resultados.json', {f'MUD-{n:02}' for n in range(1, 11)})]
 
 
 def conferir_relatorio(caminho, codigos, backend, inicio, versao):
     if not caminho.is_file() or caminho.stat().st_mtime < inicio-1:
         raise ValueError('Relatório novo da execução ausente.')
     r = json.loads(caminho.read_text(encoding='utf-8'))
+    if not isinstance(r.get('commit'), str) or not re.fullmatch('[0-9a-f]{40}', r['commit']):
+        raise ValueError('Revisão Git válida ausente no relatório.')
     resultados = r.get('resultados', [])
     if (r.get('status') != 'aprovado' or r.get('versao') != versao or
             len(resultados) != len(codigos) or {x.get('codigo') for x in resultados} != codigos or
@@ -59,7 +63,7 @@ def main():
         resumo['status'] = 'aprovado'
     finally:
         (saida/'resumo.json').write_text(json.dumps(resumo, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    print('PASS: 29 cenários no Chromium: 21 de atendimento/inventário e 8 de PRBs; origens e cópias temporárias independentes.', flush=True)
+    print('PASS: 39 cenários no Chromium: 21 de atendimento/inventário, 8 de PRBs e 10 de mudanças; origens e cópias temporárias independentes.', flush=True)
 
 
 if __name__ == '__main__':

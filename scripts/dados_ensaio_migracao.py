@@ -165,11 +165,13 @@ def preparar_origem():
             contorno='Contorno fictício', causa_raiz=f'Causa PRB ciclo {numero}', causa_confirmada=True,
             solucao=f'Solução PRB ciclo {numero}', validacao=f'Evidência PRB ciclo {numero}'), investigacao=True)
         transicionar_problema(prb.pk, tecnico, prb_dados(destino='resolvido', motivo='Validação fictícia concluída.'))
+    from scripts.dados_mudancas import preparar_mudancas
+    refs_mudancas = preparar_mudancas(admin, tecnico, equipe, prb, equipamento)
     Notificacao.objects.filter(destinatario=solicitante).update(lida_em=momento)
     destino = banco.parent
     (destino / 'dados.json').write_text(exportar(), encoding='utf-8')
     referencias = {'ativo': ativo.pk, 'concluido': concluido.pk,
-                   'publico': publico.pk, 'interno': interno.pk, 'problema': prb.pk}
+                   'publico': publico.pk, 'interno': interno.pk, 'problema': prb.pk, **refs_mudancas}
     (destino / 'referencias.json').write_text(json.dumps(referencias), encoding='utf-8')
     connections.close_all()
     verificar_sqlite(banco)

@@ -2,7 +2,7 @@
 
 ![Marca Nexaltri](helpdesk/static/helpdesk/brand/logo.svg)
 
-**Versão do código: 1.20.0** · [Notas da versão](docs/releases/v1.20.0.md) · [Releases oficiais](https://github.com/sonmook/portal-chamados/releases) · [Documentação](docs/README.md) · [Progresso](docs/progresso.md)
+**Versão do código: 1.21.0** · [Notas da versão](docs/releases/v1.21.0.md) · [Releases oficiais](https://github.com/sonmook/portal-chamados/releases) · [Documentação](docs/README.md) · [Progresso](docs/progresso.md)
 
 Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, equipes, inventário, investigação de problemas, prazos de SLA, conversas, notas internas, indicadores e auditoria em uma aplicação web em português.
 
@@ -25,11 +25,15 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 | Desenvolvimento local | SQLite, perfil `core.settings`, porta 8000 |
 | PostgreSQL | Ambiente isolado de testes na porta 8001; banco, migração fictícia e recuperação automatizada validados |
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
-| Próxima evolução | [Gestão de Mudanças v1.21.0 — planejamento em revisão](docs/planejamento-gestao-mudancas.md), após a exploração local dos PRBs |
+| Entrega em revisão | [Gestão de Mudanças v1.21.0](docs/gestao-mudancas.md): implementação em branch própria; publicação após revisão e checks |
 
 O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O fluxo Chromium com PostgreSQL foi aprovado na CI e no Windows/Docker Desktop do operador. O uso atual é individual e local, com dados fictícios. O [inventário](docs/inventario-ativos.md) foi integrado no PR #77; a correção v1.19.1 foi integrada e publicada, com 650 testes e 21 cenários aprovados no Windows do operador; a v1.20.0 acrescentou PRBs, com 693 testes e 29 cenários aprovados no Windows. [Registro local e limites](docs/relatorios/v1.20.0-windows-2026-12-02.md). A abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
+
+### v1.21.0 — Gestão de Mudanças (em revisão)
+
+Planejamento gradual, aprovação independente por revisão, janela autorizada, execução, validação/reversão e histórico privado. Vínculos com PRBs e ativos preservam o atendimento e o inventário. Migração aditiva 0033 e dez cenários Chromium em um terceiro processo isolado. [Guia](docs/gestao-mudancas.md) · [Validações e limites](docs/relatorios/v1.21.0-2026-12-03.md). A versão publicada mais recente continua v1.20.0 até a integração e a publicação desta entrega.
 
 ### 03/12/2026 — Planejamento de mudanças e exploração dos PRBs
 
@@ -87,7 +91,7 @@ O detalhe identifica o técnico responsável e orienta a resposta conforme o ace
 
 ## Próxima evolução
 
-Revisar o [planejamento da Gestão de Mudanças v1.21.0](docs/planejamento-gestao-mudancas.md) e seus critérios de aceite; depois implementar o módulo em branch própria. A [exploração dos PRBs](docs/relatorios/v1.20.0-exploracao-prbs-2026-12-03.md) foi registrada. A versão funcional continua 1.20.0; mudanças ainda não estão disponíveis no portal.
+Revisar a implementação da [Gestão de Mudanças no PR #84](https://github.com/sonmook/portal-chamados/pull/84), com [guia e critérios](docs/gestao-mudancas.md), [capturas](docs/imagens/v1.21.0/README.md) e [validações](docs/relatorios/v1.21.0-2026-12-03.md). Depois do merge, acompanhar a publicação e validar a atualização no Windows do operador. O código está em 1.21.0; a publicação e a instalação local ainda não foram atualizadas por este PR.
 
 ## Funcionalidades
 
@@ -199,9 +203,9 @@ Anexos e fotos são privados e passam por autorização. Cadastros de usuários 
 ## Histórico e evolução
 
 - [CHANGELOG completo](CHANGELOG.md): mudanças técnicas e funcionais.
-- [25 versões com notas, v1.1.0 a v1.20.0](docs/releases/README.md): resumos e notas de atualização.
+- [26 versões com notas, v1.1.0 a v1.21.0](docs/releases/README.md): resumos e notas de atualização.
 - [Destaques históricos](docs/historico-atualizacoes.md): conteúdo anterior de atualizações do README.
 - [Progresso](docs/progresso.md): entregas implementadas, validadas e pendentes.
 - [Guia de contribuição](CONTRIBUTING.md) e [versionamento](docs/versionamento.md): fluxo das próximas entregas.
 
-Inventário está disponível desde a v1.19.0. Problemas/PRBs da v1.20.0 estão integrados, publicados e com validação automatizada no Windows e exploração local registradas. Gestão de Mudanças v1.21.0 tem planejamento proposto para revisão. A definição de uma licença de distribuição e de um canal privado para relatos de segurança permanece pendente de decisão do mantenedor.
+Inventário está disponível desde a v1.19.0. Problemas/PRBs da v1.20.0 estão integrados, publicados e com validação automatizada no Windows e exploração local registradas. Gestão de Mudanças v1.21.0 está implementada no [PR #84](https://github.com/sonmook/portal-chamados/pull/84), com [guia](docs/gestao-mudancas.md), [capturas](docs/imagens/v1.21.0/README.md) e [validações próprias](docs/relatorios/v1.21.0-2026-12-03.md); ainda sem publicação. A definição de uma licença de distribuição e de um canal privado para relatos de segurança permanece pendente de decisão do mantenedor.

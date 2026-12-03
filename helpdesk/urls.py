@@ -11,12 +11,25 @@ from . import administracao
 from . import views
 from . import inventario
 from . import views_problemas
+from . import views_mudancas
 from . import equipes
 from . import regras_encaminhamento
 
 # Define as rotas (URLs) do aplicativo Helpdesk.
 # Cada path vincula um endereço web a uma função específica no arquivo views.py.
 urlpatterns = [
+    path('mudancas/', views_mudancas.listar, name='listar_mudancas'),
+    path('mudancas/nova/', views_mudancas.editar, name='criar_mudanca'),
+    path('mudancas/exportar.csv', views_mudancas.exportar, name='exportar_mudancas'),
+    path('mudancas/<int:mudanca_id>/', views_mudancas.detalhe, name='detalhe_mudanca'),
+    path('mudancas/<int:mudanca_id>/editar/', views_mudancas.editar, name='editar_mudanca'),
+    path('mudancas/<int:mudanca_id>/distribuir/', views_mudancas.distribuir, name='distribuir_mudanca'),
+    path('mudancas/<int:mudanca_id>/acao/', views_mudancas.agir, {'acao': 'transicao'}, name='acao_mudanca'),
+    path('mudancas/<int:mudanca_id>/nota/', views_mudancas.agir, {'acao': 'nota'}, name='nota_mudanca'),
+    path('mudancas/<int:mudanca_id>/problemas/', views_mudancas.vincular, {'tipo': 'problema'}, name='vincular_problema_mudanca'),
+    path('mudancas/<int:mudanca_id>/ativos/', views_mudancas.vincular, {'tipo': 'ativo'}, name='vincular_ativo_mudanca'),
+    path('mudancas/<int:mudanca_id>/problemas/<int:vinculo_id>/remover/', views_mudancas.vincular, {'tipo': 'problema'}, name='remover_problema_mudanca'),
+    path('mudancas/<int:mudanca_id>/ativos/<int:vinculo_id>/remover/', views_mudancas.vincular, {'tipo': 'ativo'}, name='remover_ativo_mudanca'),
     path('problemas/', views_problemas.listar, name='listar_problemas'),
     path('problemas/novo/', views_problemas.editar, name='criar_problema'),
     path('problemas/exportar.csv', views_problemas.exportar, name='exportar_problemas'),
