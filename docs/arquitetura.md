@@ -74,6 +74,8 @@ Não há troca automática de SQLite para PostgreSQL. Os ensaios geram dados fic
 
 ## Investigação de Problemas/PRBs
 
+O conjunto descrito abaixo foi ampliado na v1.21.0 com o terceiro roteiro de mudanças.
+
 A v1.20.0 acrescenta [models_problemas.py](../helpdesk/models_problemas.py), registrado pelo módulo de modelos do app, e [problemas.py](../helpdesk/problemas.py) para serviços transacionais. [Formulários](../helpdesk/forms_problemas.py) e [views](../helpdesk/views_problemas.py) aplicam escopo por equipe e apresentação autorizada de referências.
 
 Seis modelos separam cadastro, notas, eventos, resultado de ciclo e pares de vínculo com chamados/ativos. Não há tabela de notificações ou SLA de PRB. Resolver o problema não chama os serviços de transição do atendimento. Resultados congelam campos técnicos, autoria/equipe e referências; a apresentação dos chamados é reavaliada conforme o acesso atual.

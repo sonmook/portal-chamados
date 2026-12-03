@@ -24,6 +24,10 @@ sys.path.insert(0, str(ROOT))
 
 
 def main():
+    # A API síncrona do Playwright mantém um loop interno nesta thread. O runner
+    # não agenda corrotinas Django: suas verificações ORM são sequenciais e usam
+    # somente o banco efêmero criado abaixo. Não se aplica ao processo do portal.
+    os.environ['DJANGO_ALLOW_ASYNC_UNSAFE'] = 'true'
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--postgresql', action='store_true')
     args = parser.parse_args()
@@ -303,7 +307,7 @@ def main():
                         coord.get_by_role('button', name='Salvar responsabilidade', exact=True).click()
                         assert ExecucaoMudanca.objects.get(mudanca=corrente).participantes.count() == 2
                         admin.goto(base+reverse('editar_usuario', args=[usuarios['membro'].pk]))
-                        expect(admin.get_by_text('Homologação MUD: passagem de executor', exact=True)).to_be_visible()
+                        expect(admin.get_by_role('link', name=re.compile('Homologação MUD: passagem de executor'))).to_be_visible()
                         rascunho = nova('Homologação MUD: transferência de equipe')
                         from helpdesk.mudancas import vincular_mudanca
                         vincular_mudanca(rascunho.pk, usuarios['autor'], {'versao_atual': 1, 'motivo': 'Referência fictícia'}, 'problema', prb.pk)

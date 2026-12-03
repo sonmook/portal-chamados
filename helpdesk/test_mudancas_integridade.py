@@ -4,6 +4,9 @@ from unittest import skipUnless
 from unittest.mock import patch
 
 from django.db import connection, connections
+from django.db import transaction
+from django.contrib.auth.models import User
+from django.core.exceptions import ValidationError
 from django.db.migrations.executor import MigrationExecutor
 from django.test import TransactionTestCase
 
@@ -53,7 +56,7 @@ class ConcorrenciaMudancasTests(TransactionTestCase):
     def setUp(self):
         casos.MudancasTests.setUp(self)
 
-    def disputar(self, operacoes):
+    def disputar(self, operacoes, esperado=('aceito', 'conflito')):
         barreira = Barrier(2, timeout=10)
         def executar(operacao):
             connections.close_all()
@@ -66,11 +69,13 @@ class ConcorrenciaMudancasTests(TransactionTestCase):
                     return 'aceito'
                 except ConflitoMudanca:
                     return 'conflito'
+                except ValidationError:
+                    return 'bloqueado'
             finally:
                 connections.close_all()
         with ThreadPoolExecutor(max_workers=2) as pool:
             futuros = [pool.submit(executar, o) for o in operacoes]
-            self.assertCountEqual([f.result(timeout=15) for f in futuros], ['aceito', 'conflito'])
+            self.assertCountEqual([f.result(timeout=15) for f in futuros], esperado)
 
     def test_edicoes_nao_perdem_plano(self):
         dados = self.dados(titulo='Primeiro plano')
@@ -104,6 +109,21 @@ class ConcorrenciaMudancasTests(TransactionTestCase):
             lambda: vincular_mudanca(self.m.pk, self.criador, dados, 'problema', self.prb.pk)])
         self.assertEqual(self.m.vinculos_problemas.count(), 1)
         self.assertEqual(self.m.eventos.filter(acao='vinc_problema').count(), 1)
+
+    def test_atribuicao_disputa_desativacao_sem_executor_inativo(self):
+        from .user_security import bloquear_administradores, validar_pendencias
+        dados = self.dados(equipe=self.equipe, responsavel=self.membro, motivo='Passagem concorrente')
+        @transaction.atomic
+        def desativar():
+            bloquear_administradores()
+            usuario = User.objects.select_for_update().get(pk=self.membro.pk)
+            validar_pendencias(usuario.pk, False, usuario.is_staff)
+            usuario.is_active = False
+            usuario.save(update_fields=['is_active'])
+        self.disputar([lambda: distribuir_mudanca(self.m.pk, self.coord, dados), desativar], ('aceito', 'bloqueado'))
+        self.m.refresh_from_db()
+        self.assertTrue(self.m.responsavel.is_active)
+        self.assertLessEqual(self.m.eventos.filter(acao='responsabilidade').count(), 1)
 
     def test_transferencia_disputa_edicao(self):
         dados = self.dados(equipe=self.destino, responsavel=self.outro, motivo='Transferência concorrente')

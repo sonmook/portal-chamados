@@ -76,6 +76,13 @@ class MudancasTests(TestCase):
             self.agir('submeter')
         self.assertFalse(self.m.revisoes.exists())
 
+    def test_aprovacao_revalida_executor_atual(self):
+        self.agir('submeter')
+        User.objects.filter(pk=self.executor.pk).update(is_active=False)
+        with self.assertRaises(ValidationError):
+            self.agir('aprovar', self.coord)
+        self.assertFalse(DecisaoMudanca.objects.exists())
+
     def test_limites_texto_e_janela_com_fuso(self):
         for extras in ({'titulo': ' '}, {'titulo': 'x'*201}, {'objetivo': 'x'*10001},
                 {'janela_inicio': timezone.now(), 'janela_fim': None},
