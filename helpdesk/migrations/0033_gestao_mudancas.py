@@ -208,7 +208,7 @@ class Migration(migrations.Migration):
         ),
         migrations.AddConstraint(
             model_name='mudanca',
-            constraint=models.CheckConstraint(condition=models.Q(models.Q(('janela_fim__isnull', True), ('janela_inicio__isnull', True)), models.Q(('janela_fim__gt', models.F('janela_inicio')), ('janela_inicio__isnull', False)), _connector='OR'), name='mud_janela_valida'),
+            constraint=models.CheckConstraint(condition=models.Q(models.Q(('janela_fim__isnull', True), ('janela_inicio__isnull', True)), models.Q(('janela_fim__gt', models.F('janela_inicio')), ('janela_fim__isnull', False), ('janela_inicio__isnull', False)), _connector='OR'), name='mud_janela_valida'),
         ),
         migrations.AddConstraint(
             model_name='mudanca',

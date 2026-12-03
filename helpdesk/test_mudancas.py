@@ -6,6 +6,7 @@ from unittest.mock import patch
 from django.contrib.auth.models import User, Permission
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.test import TestCase, Client
+from django.db import IntegrityError, transaction
 from django.urls import reverse
 from django.utils import timezone
 
@@ -91,6 +92,13 @@ class MudancasTests(TestCase):
             d.update(extras)
             with self.subTest(extras=list(extras)), self.assertRaises(ValidationError):
                 criar_mudanca(self.criador, d)
+
+    def test_banco_recusa_janela_parcial_invertida_e_estado_invalido(self):
+        for alteracao in ({'janela_fim': None}, {'janela_inicio': None},
+                {'janela_fim': self.m.janela_inicio}, {'versao': 0}, {'estado': 'desconhecida'},
+                {'estado': 'aprovada', 'revisao_atual': None}):
+            with self.subTest(alteracao=alteracao), self.assertRaises(IntegrityError), transaction.atomic():
+                Mudanca.objects.filter(pk=self.m.pk).update(**alteracao)
 
     def test_criacao_exige_equipe_ativa_e_executor_elegivel(self):
         d = self.cadastro()

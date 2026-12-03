@@ -44,7 +44,8 @@ class Mudanca(models.Model):
             models.CheckConstraint(condition=models.Q(risco__in=['']+[e for e, _ in RISCOS]), name='mud_risco_valido'),
             models.CheckConstraint(condition=models.Q(versao__gte=1), name='mud_versao_positiva'),
             models.CheckConstraint(condition=(models.Q(janela_inicio__isnull=True, janela_fim__isnull=True) |
-                models.Q(janela_inicio__isnull=False, janela_fim__gt=models.F('janela_inicio'))), name='mud_janela_valida'),
+                models.Q(janela_inicio__isnull=False, janela_fim__isnull=False,
+                    janela_fim__gt=models.F('janela_inicio'))), name='mud_janela_valida'),
             models.CheckConstraint(condition=~models.Q(estado=APROVADA) | models.Q(revisao_atual__isnull=False), name='mud_aprovacao_com_revisao'),
         ]
 
