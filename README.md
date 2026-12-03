@@ -25,11 +25,17 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 | Desenvolvimento local | SQLite, perfil `core.settings`, porta 8000 |
 | PostgreSQL | Ambiente isolado de testes na porta 8001; banco, migração fictícia e recuperação automatizada validados |
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
-| Próxima evolução | Exploração manual dos PRBs; gestão de mudanças a planejar após as observações de uso |
+| Próxima evolução | [Gestão de Mudanças v1.21.0 — planejamento em revisão](docs/planejamento-gestao-mudancas.md), após a exploração local dos PRBs |
 
 O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O fluxo Chromium com PostgreSQL foi aprovado na CI e no Windows/Docker Desktop do operador. O uso atual é individual e local, com dados fictícios. O [inventário](docs/inventario-ativos.md) foi integrado no PR #77; a correção v1.19.1 foi integrada e publicada, com 650 testes e 21 cenários aprovados no Windows do operador; a v1.20.0 acrescentou PRBs, com 693 testes e 29 cenários aprovados no Windows. [Registro local e limites](docs/relatorios/v1.20.0-windows-2026-12-02.md). A abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
+
+### 03/12/2026 — Planejamento de mudanças e exploração dos PRBs
+
+Proposta da **v1.21.0 — Gestão de Mudanças**, com planos, impacto/risco, janela, aprovação independente por revisão, execução, validação e reversão. O [planejamento](docs/planejamento-gestao-mudancas.md) define permissões, vínculos com PRBs/ativos, 24 critérios de aceite e dez cenários de navegador propostos. A funcionalidade ainda será implementada; a versão do código permanece **1.20.0**.
+
+A exploração direta do portal local conferiu **14 pontos do fluxo de PRBs**: cadastro, vínculos, investigação, recusa de resolução incompleta, aceite, reabertura e dois resultados preservados. O chamado relacionado manteve situação, ciclo e prazo. [Registro, origem e limites](docs/relatorios/v1.20.0-exploracao-prbs-2026-12-03.md). Essa exploração administrativa é distinta dos 693 testes/29 cenários anteriores; o backend e o commit do processo local não foram identificados independentemente.
 
 ### v1.20.0 — Problemas / PRBs
 
@@ -81,7 +87,7 @@ O detalhe identifica o técnico responsável e orienta a resposta conforme o ace
 
 ## Próxima evolução
 
-Explorar os [Problemas/PRBs](docs/problemas-prb.md) no ambiente individual/local, registrar observações de uso e depois planejar o módulo de mudanças. A regressão e o navegador no Windows já foram aprovados para essa entrega. O [plano aprovado](docs/planejamento-problemas-prb.md) permanece como referência dos critérios de aceite.
+Revisar o [planejamento da Gestão de Mudanças v1.21.0](docs/planejamento-gestao-mudancas.md) e seus critérios de aceite; depois implementar o módulo em branch própria. A [exploração dos PRBs](docs/relatorios/v1.20.0-exploracao-prbs-2026-12-03.md) foi registrada. A versão funcional continua 1.20.0; mudanças ainda não estão disponíveis no portal.
 
 ## Funcionalidades
 
@@ -198,4 +204,4 @@ Anexos e fotos são privados e passam por autorização. Cadastros de usuários 
 - [Progresso](docs/progresso.md): entregas implementadas, validadas e pendentes.
 - [Guia de contribuição](CONTRIBUTING.md) e [versionamento](docs/versionamento.md): fluxo das próximas entregas.
 
-Inventário está disponível desde a v1.19.0. Problemas/PRBs da v1.20.0 estão integrados, publicados e com validação automatizada no Windows registrada; gestão de mudanças será planejada após a exploração do módulo. A definição de uma licença de distribuição e de um canal privado para relatos de segurança permanece pendente de decisão do mantenedor.
+Inventário está disponível desde a v1.19.0. Problemas/PRBs da v1.20.0 estão integrados, publicados e com validação automatizada no Windows e exploração local registradas. Gestão de Mudanças v1.21.0 tem planejamento proposto para revisão. A definição de uma licença de distribuição e de um canal privado para relatos de segurança permanece pendente de decisão do mantenedor.

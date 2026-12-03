@@ -1,5 +1,11 @@
 # Histórico de atualizações
 
+## Planejamento — Gestão de Mudanças v1.21.0 e exploração dos PRBs (03/12/2026)
+
+- Proposta do MVP de mudanças normais: planos, impacto/risco, janela, aprovação independente por revisão, execução, validação, reversão/falha, histórico e vínculos com PRBs/ativos. Matriz de acesso, invalidação de aprovações, pendências, concorrência, recuperação, 24 critérios de aceite e dez cenários de navegador propostos.
+- Registrada exploração direta da interface local da v1.20.0: 14 pontos conferidos, dois ciclos de PRB encerrados, recusa de resolução incompleta, nota/vínculos/resultados preservados e chamado com situação/ciclo/prazo originais. Novo relatório `docs/relatorios/v1.20.0-exploracao-prbs-2026-12-03.md`, com origem e limites; backend e commit do processo local não identificados independentemente. Não houve repetição da suíte PostgreSQL nessa exploração.
+- README, progresso, guia de PRBs e índices atualizados. Revisão apenas documental; código, VERSION 1.20.0, migrações, dependências, workflows, notas publicadas e imagens anteriores preservados. Implementação da v1.21.0 seguirá em entrega funcional própria após revisão do plano.
+
 ## Documentação — validação Windows da v1.20.0 (03/12/2026)
 
 - Confirmados o merge do PR #81 e a publicação da Release v1.20.0. Registrada a saída Windows/Docker Desktop: 693 testes PostgreSQL em 151,939 s, zero ignorados; ensaio de 333 registros/quatro arquivos; backup de 45 tabelas/quatro arquivos; 29 cenários Chromium aprovados, código 0 e evidências copiadas para `artifacts/homologacao-postgresql/20261202-181516-758/`.

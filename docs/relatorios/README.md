@@ -4,6 +4,7 @@
 
 | Registro | Escopo e origem da evidência |
 | --- | --- |
+| [Exploração local dos PRBs — 03/12/2026](v1.20.0-exploracao-prbs-2026-12-03.md) | Assistente na interface autenticada: 14 pontos conferidos, dois ciclos, vínculos/nota preservados e chamado inalterado; versão 1.20.0 observada, backend/commit local não identificados |
 | [v1.20.0 no Windows — 02/12/2026](v1.20.0-windows-2026-12-02.md) | 693 testes PostgreSQL em 151,939 s, zero ignorados, 29 cenários Chromium, código 0, cópias confirmadas e limites da transcrição |
 | [Problemas/PRBs v1.20.0 — 02/12/2026](v1.20.0-2026-12-02.md) | 693 testes PostgreSQL sem ignorados, 29 cenários por backend, concorrência, migração/recuperação e capturas com origem própria |
 | [Homologação v1.17.2 — 24/11/2026](homologacao-v1.17.2-2026-11-24.md) | Fluxo Chromium, responsividade, Excel e recuperação SQLite naquela revisão |

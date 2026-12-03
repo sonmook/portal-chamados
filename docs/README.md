@@ -35,6 +35,7 @@
 | --- | --- |
 | [Arquitetura](arquitetura.md) | Componentes, módulos, dados e contratos de integração |
 | [Contribuição](../CONTRIBUTING.md) | Branches, PRs, validação e documentação |
+| [Gestão de Mudanças — planejamento](planejamento-gestao-mudancas.md) | Proposta da v1.21.0: planos, risco, janela, aprovação por revisão, execução, validação/reversão e critérios de aceite; ainda não implementada |
 | [Problemas/PRBs — planejamento](planejamento-problemas-prb.md) | Plano aprovado no PR #80, referência da v1.20.0 integrada no PR #81, publicada e com validação Windows registrada |
 | [Fechamento estruturado — planejamento](planejamento-fechamento-estruturado.md) | Plano histórico da entrega implementada na v1.18.0; comportamento atual no guia do módulo |
 | [Validação de atualizações](validacao-atualizacoes.md) | Comando único e checks no GitHub |
