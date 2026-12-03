@@ -9,6 +9,8 @@ from django.contrib.auth.models import User
 from django.core.exceptions import ValidationError
 from django.db.migrations.executor import MigrationExecutor
 from django.test import TransactionTestCase
+from django.test import Client
+from django.urls import reverse
 
 from .models import DecisaoMudanca, ExecucaoMudanca
 from .mudancas import editar_mudanca, transicionar_mudanca, vincular_mudanca, distribuir_mudanca, ConflitoMudanca
@@ -132,3 +134,38 @@ class ConcorrenciaMudancasTests(TransactionTestCase):
         self.m.refresh_from_db()
         self.assertEqual(self.m.versao, 2)
         self.assertEqual(self.m.eventos.count(), 2)
+
+    def _usuarios_compartilhados(self):
+        # O administrador é criado depois do técnico, para que ordenar todos
+        # por PK seja diferente de bloquear primeiro os administradores.
+        admin_tardio = User.objects.create_superuser('mud.admin.tardio', password=None)
+        distribuir_mudanca(self.m.pk, self.admin, self.dados(equipe=self.equipe,
+            responsavel=self.membro, motivo='Preparar executor compartilhado'))
+        return admin_tardio
+
+    def test_edicao_de_equipe_distinta_compartilha_usuarios_sem_deadlock(self):
+        from .models import IntegranteEquipe
+        admin_tardio = self._usuarios_compartilhados()
+        IntegranteEquipe.objects.create(equipe=self.destino, usuario=self.membro)
+        IntegranteEquipe.objects.create(equipe=self.destino, usuario=admin_tardio, coordenador=True)
+        cliente = Client(); cliente.force_login(admin_tardio)
+        dados = self.dados(titulo='Plano concorrente entre módulos')
+        def equipe():
+            r = cliente.post(reverse('editar_equipe', args=[self.destino.pk]), {
+                'nome': 'Destino atualizado', 'descricao': '', 'ativa': 'on',
+                'versao_atual': self.destino.versao,
+                'integrantes': [self.membro.pk, admin_tardio.pk], 'coordenadores': [admin_tardio.pk]})
+            self.assertEqual(r.status_code, 302)
+        self.disputar([lambda: editar_mudanca(self.m.pk, self.membro, dados), equipe], ('aceito', 'aceito'))
+
+    def test_edicao_de_ativo_em_outra_equipe_compartilha_usuarios_sem_deadlock(self):
+        from .models import Ativo
+        from .ativos import CAMPOS, salvar_ativo
+        admin_tardio = self._usuarios_compartilhados()
+        bem = Ativo.objects.create(patrimonio='MUD-CONCORRENTE', nome='Reserva',
+            local=self.local, equipe=self.destino, responsavel=self.membro)
+        ativo_dados = {c: getattr(bem, c) for c in CAMPOS}
+        ativo_dados.update(nome='Reserva atualizada', versao_atual=bem.versao, motivo='Atualização concorrente')
+        dados = self.dados(titulo='Plano concorrente com inventário')
+        self.disputar([lambda: editar_mudanca(self.m.pk, self.membro, dados),
+            lambda: salvar_ativo(admin_tardio, ativo_dados, bem.pk)], ('aceito', 'aceito'))

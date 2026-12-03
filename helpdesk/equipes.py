@@ -10,6 +10,7 @@ from django.views.decorators.http import require_http_methods
 
 from .audit import registrar
 from .forms_equipes import EquipeForm
+from .user_security import bloquear_administradores
 from .models import Equipe, IntegranteEquipe
 from .acesso import FINALIZADOS, cobertura_equipes
 from .estados_problemas import PENDENTES
@@ -62,6 +63,7 @@ def editar_equipe(request, equipe_id=None):
             status = 409
         else:
             ids = sorted(u.pk for u in form.cleaned_data['integrantes'])
+            bloquear_administradores()
             usuarios = list(User.objects.select_for_update().filter(pk__in=ids).order_by('pk'))
             if len(usuarios) != len(ids) or any(not u.is_active or not u.is_staff for u in usuarios):
                 form.add_error('integrantes', 'A situação de um integrante mudou. Atualize a seleção.')
