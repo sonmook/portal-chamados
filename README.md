@@ -91,7 +91,7 @@ O detalhe identifica o técnico responsável e orienta a resposta conforme o ace
 
 ## Próxima evolução
 
-Revisar o [planejamento da Gestão de Mudanças v1.21.0](docs/planejamento-gestao-mudancas.md) e seus critérios de aceite; depois implementar o módulo em branch própria. A [exploração dos PRBs](docs/relatorios/v1.20.0-exploracao-prbs-2026-12-03.md) foi registrada. A versão funcional continua 1.20.0; mudanças ainda não estão disponíveis no portal.
+Revisar a implementação da [Gestão de Mudanças no PR #84](https://github.com/sonmook/portal-chamados/pull/84), com [guia e critérios](docs/gestao-mudancas.md), [capturas](docs/imagens/v1.21.0/README.md) e [validações](docs/relatorios/v1.21.0-2026-12-03.md). Depois do merge, acompanhar a publicação e validar a atualização no Windows do operador. O código está em 1.21.0; a publicação e a instalação local ainda não foram atualizadas por este PR.
 
 ## Funcionalidades
 
@@ -203,9 +203,9 @@ Anexos e fotos são privados e passam por autorização. Cadastros de usuários 
 ## Histórico e evolução
 
 - [CHANGELOG completo](CHANGELOG.md): mudanças técnicas e funcionais.
-- [25 versões com notas, v1.1.0 a v1.20.0](docs/releases/README.md): resumos e notas de atualização.
+- [26 versões com notas, v1.1.0 a v1.21.0](docs/releases/README.md): resumos e notas de atualização.
 - [Destaques históricos](docs/historico-atualizacoes.md): conteúdo anterior de atualizações do README.
 - [Progresso](docs/progresso.md): entregas implementadas, validadas e pendentes.
 - [Guia de contribuição](CONTRIBUTING.md) e [versionamento](docs/versionamento.md): fluxo das próximas entregas.
 
-Inventário está disponível desde a v1.19.0. Problemas/PRBs da v1.20.0 estão integrados, publicados e com validação automatizada no Windows e exploração local registradas. Gestão de Mudanças v1.21.0 tem planejamento proposto para revisão. A definição de uma licença de distribuição e de um canal privado para relatos de segurança permanece pendente de decisão do mantenedor.
+Inventário está disponível desde a v1.19.0. Problemas/PRBs da v1.20.0 estão integrados, publicados e com validação automatizada no Windows e exploração local registradas. Gestão de Mudanças v1.21.0 está implementada no [PR #84](https://github.com/sonmook/portal-chamados/pull/84), com [guia](docs/gestao-mudancas.md), [capturas](docs/imagens/v1.21.0/README.md) e [validações próprias](docs/relatorios/v1.21.0-2026-12-03.md); ainda sem publicação. A definição de uma licença de distribuição e de um canal privado para relatos de segurança permanece pendente de decisão do mantenedor.

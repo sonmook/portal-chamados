@@ -4,7 +4,7 @@
 
 **Versão do código:** 1.21.0 em revisão ([guia](gestao-mudancas.md), [validações](relatorios/v1.21.0-2026-12-03.md)); versão publicada: 1.20.0, Problemas/PRBs integrados no [PR #81](https://github.com/sonmook/portal-chamados/pull/81), [publicados em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.20.0) e com regressão/navegador aprovados no Windows. [Guia](problemas-prb.md) · [Notas](releases/v1.20.0.md) · [Registro local e limites](relatorios/v1.20.0-windows-2026-12-02.md).
 
-**Continuidade em 03/12/2026:** [exploração direta dos PRBs registrada](relatorios/v1.20.0-exploracao-prbs-2026-12-03.md); [planejamento da Gestão de Mudanças v1.21.0](planejamento-gestao-mudancas.md) proposto para revisão. Os PRs #82 e #83 foram integrados. A implementação v1.21.0 segue em branch própria para revisão e validação; ainda não está publicada.
+**Continuidade em 03/12/2026:** [exploração dos PRBs registrada](relatorios/v1.20.0-exploracao-prbs-2026-12-03.md) e [planejamento de mudanças](planejamento-gestao-mudancas.md) aprovado no PR #83. A implementação v1.21.0 está no [PR #84](https://github.com/sonmook/portal-chamados/pull/84), com 742 testes PostgreSQL e 39 cenários por backend aprovados; ainda sem merge ou publicação.
 
 **Versão anterior:** 1.19.1, integrada no [PR #78](https://github.com/sonmook/portal-chamados/pull/78), [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.19.1) e com regressão PostgreSQL/Chromium aprovados no Windows do operador. [Registro local e limites](relatorios/v1.19.1-windows-2026-12-02.md). O inventário v1.19.0 foi integrado no [PR #77](https://github.com/sonmook/portal-chamados/pull/77) e [publicado em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.19.0). A v1.18.0 está integrada no [PR #75](https://github.com/sonmook/portal-chamados/pull/75), [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.18.0) e com validações automatizadas confirmadas no Windows do operador. [Evidências de CI e execução local](relatorios/v1.18.0-2026-12-02.md).
 
@@ -83,9 +83,9 @@ Os relatórios permanentes de [migração fictícia](relatorios/ensaio-postgresq
 
 ## Próxima etapa
 
-Revisar o [planejamento da Gestão de Mudanças v1.21.0](planejamento-gestao-mudancas.md), principalmente a aprovação independente, a invalidação por revisão, as janelas e os desfechos de execução/reversão. Após a revisão, implementar em branch própria: domínio/migração, planejamento/aprovação, interface/execução e validação integrada.
+Revisar a [implementação da Gestão de Mudanças no PR #84](https://github.com/sonmook/portal-chamados/pull/84), com [guia](gestao-mudancas.md), [evidências](relatorios/v1.21.0-2026-12-03.md) e [capturas](imagens/v1.21.0/README.md). Após merge, acompanhar a publicação e validar a atualização no Windows do operador.
 
-A exploração de PRBs de 03/12 foi concluída e registrada, com seus limites. Os 29 cenários automatizados anteriores permanecem como base; o plano propõe dez próprios de mudanças em massa/processo separados. A versão funcional continua 1.20.0. Preparação operacional e entrada de outros testadores continuam etapas futuras.
+A versão do código é 1.21.0; a versão publicada continua 1.20.0 até a integração e a publicação. Preparação operacional e entrada de outros testadores continuam etapas futuras.
 
 ## Padrão de acompanhamento
 
@@ -114,3 +114,9 @@ As capturas da v1.20.0 usam a fonte PostgreSQL `d35d3bd`/integração `a03bb8d`,
 O operador autorizou preparar o plano e abrir um PR com o registro das validações. A [proposta da v1.21.0](planejamento-gestao-mudancas.md) define mudanças normais por equipe, impacto/risco, janela, planos, aprovação independente vinculada à revisão, execução, validação, reversão/falha e histórico. Relaciona PRBs/ativos com acesso atual e preserva atendimento, inventário e resultados anteriores.
 
 São 24 critérios de aceite e dez cenários de navegador propostos, além dos 29 existentes, sem aprovação antecipada de implementação ou de testes. A [exploração administrativa dos PRBs](relatorios/v1.20.0-exploracao-prbs-2026-12-03.md) fica registrada separadamente da regressão Windows anterior. Este planejamento preserva VERSION 1.20.0, código, migrações, dependências, workflows, notas publicadas e imagens.
+
+## Implementação de Gestão de Mudanças — 03/12/2026
+
+O [PR #84](https://github.com/sonmook/portal-chamados/pull/84) implementa o plano aprovado no PR #83. A revisão funcional `2fe3402`, testada como merge `3fc3253`, aprovou 742 testes PostgreSQL sem ignorados e 39 cenários Chromium em cada backend, preservando os 29 anteriores. Linux e Windows aprovaram 742 testes SQLite com 19 exclusivos de PostgreSQL ignorados. Ensaio: 460 registros/quatro arquivos; backup: 54 tabelas/quatro arquivos. Os nove modelos novos e suas sequências integram a recuperação.
+
+Os seis jobs principais e o ambiente PostgreSQL passaram, com 45 verificações visuais e quatro Excel sem erros Open XML. [Relatório, revisões e limites](relatorios/v1.21.0-2026-12-03.md). Capturas próprias de Chromium/SQLite têm manifesto e foram revisadas em desktop/celular. O PR permanece sem merge e a instalação local do operador não foi atualizada.

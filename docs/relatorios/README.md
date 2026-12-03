@@ -4,6 +4,7 @@
 
 | Registro | Escopo e origem da evidência |
 | --- | --- |
+| [Gestão de Mudanças v1.21.0 — 03/12/2026](v1.21.0-2026-12-03.md) | PR #84: 742 testes PostgreSQL, 39 cenários por backend e recuperação aprovados; capturas reais, revisões e limites identificados |
 | [Exploração local dos PRBs — 03/12/2026](v1.20.0-exploracao-prbs-2026-12-03.md) | Assistente na interface autenticada: 14 pontos conferidos, dois ciclos, vínculos/nota preservados e chamado inalterado; versão 1.20.0 observada, backend/commit local não identificados |
 | [v1.20.0 no Windows — 02/12/2026](v1.20.0-windows-2026-12-02.md) | 693 testes PostgreSQL em 151,939 s, zero ignorados, 29 cenários Chromium, código 0, cópias confirmadas e limites da transcrição |
 | [Problemas/PRBs v1.20.0 — 02/12/2026](v1.20.0-2026-12-02.md) | 693 testes PostgreSQL sem ignorados, 29 cenários por backend, concorrência, migração/recuperação e capturas com origem própria |

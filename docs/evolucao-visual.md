@@ -4,6 +4,10 @@ O projeto começou como **Portal de TI** e passou a usar a identidade **Nexaltri
 
 As datas abaixo são registros de integração no Git, no fuso **America/Sao_Paulo**; não representam necessariamente a hora em que uma imagem foi capturada. Capturas de desenvolvimento e experimentos não significam que todas as telas estavam na Release final. A página de [Releases oficiais](https://github.com/sonmook/portal-chamados/releases), o [CHANGELOG](../CHANGELOG.md) e as notas de cada versão registram a publicação e o comportamento.
 
+## v1.21.0 — Gestão de Mudanças em revisão
+
+[Capturas de desktop/celular e fila](imagens/v1.21.0/README.md), geradas pelo Chromium/SQLite em 03/12/2026, fonte `3fc3253` da revisão funcional `2fe3402` no [PR #84](https://github.com/sonmook/portal-chamados/pull/84). O manifesto identifica workflow, artefato e hashes. As imagens anteriores permanecem preservadas.
+
 ## Linha do tempo
 
 A implementação de Problemas/PRBs da **v1.20.0**, no [PR #81](https://github.com/sonmook/portal-chamados/pull/81), tem [capturas próprias de desktop e celular](imagens/v1.20.0/README.md), com fonte Chromium/PostgreSQL e manifesto. A tabela histórica abaixo preserva as integrações anteriores; a nova publicação depende da integração e dos checks.

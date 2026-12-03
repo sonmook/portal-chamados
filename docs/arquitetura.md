@@ -74,10 +74,14 @@ Não há troca automática de SQLite para PostgreSQL. Os ensaios geram dados fic
 
 ## Investigação de Problemas/PRBs
 
-O conjunto descrito abaixo foi ampliado na v1.21.0 com o terceiro roteiro de mudanças.
-
 A v1.20.0 acrescenta [models_problemas.py](../helpdesk/models_problemas.py), registrado pelo módulo de modelos do app, e [problemas.py](../helpdesk/problemas.py) para serviços transacionais. [Formulários](../helpdesk/forms_problemas.py) e [views](../helpdesk/views_problemas.py) aplicam escopo por equipe e apresentação autorizada de referências.
 
 Seis modelos separam cadastro, notas, eventos, resultado de ciclo e pares de vínculo com chamados/ativos. Não há tabela de notificações ou SLA de PRB. Resolver o problema não chama os serviços de transição do atendimento. Resultados congelam campos técnicos, autoria/equipe e referências; a apresentação dos chamados é reavaliada conforme o acesso atual.
 
 [homologar_navegador.py](../scripts/homologar_navegador.py) executa os roteiros de atendimento/inventário e PRBs em processos e massas independentes. O relatório conjunto só aprova depois dos dois processos e das verificações de recuperação/limpeza. O [guia](problemas-prb.md) descreve o protocolo de bloqueios e os limites.
+
+## Gestão de Mudanças — v1.21.0
+
+[models_mudancas.py](../helpdesk/models_mudancas.py) separa planejamento, revisão, decisão, execução, participantes, notas/eventos e pares de referência em nove modelos. [mudancas.py](../helpdesk/mudancas.py) centraliza autorização, versão, transação e auditoria. Ordem dos bloqueios: equipes por PK, mudança/revisões/execução, PRBs, ativos, administradores e demais usuários por PK. Alterações em usuários/equipes compartilham os bloqueios que protegem executores pendentes.
+
+O início revalida a revisão exata, decisão e elegibilidade atuais, janela e referências. Autores não aprovam o plano; participantes não aceitam o próprio resultado. Consultas redigem referências sem acesso e não escrevem pela passagem do tempo. Não há transição automática de PRB/atendimento ou movimentação de ativos. O orquestrador exige três processos e 39 casos, com origem/cópia próprias. [Guia](gestao-mudancas.md) · [Validações](relatorios/v1.21.0-2026-12-03.md).

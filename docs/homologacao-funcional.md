@@ -1,5 +1,7 @@
 # Homologação funcional no navegador
 
+Na v1.21.0, o comando completo acrescenta MUD-01–10 em um terceiro processo isolado. O resumo exige os 39 casos e relatórios novos com versão, revisão, backend, recuperação e limpeza coerentes. Evidências de mudanças ficam em `mudancas/`. [Cobertura e resultados](relatorios/v1.21.0-2026-12-03.md); o histórico abaixo preserva as versões anteriores.
+
 Desde a v1.20.0, execute `python scripts/homologar_navegador.py` para a homologação completa: 21 cenários deste roteiro e oito de [Problemas/PRBs](problemas-prb.md), com processos, massas e recuperação independentes. `resumo.json` só aprova se os dois roteiros e a limpeza forem aprovados. O comando antigo continua executando somente a parte de atendimento/inventário.
 
 [Resultado aprovado em 24/11/2026, com capturas e uma observação de interface](relatorios/homologacao-v1.17.2-2026-11-24.md).
