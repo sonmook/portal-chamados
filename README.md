@@ -4,7 +4,7 @@
 
 **Versão do código: 1.21.0** · [Notas da versão](docs/releases/v1.21.0.md) · [Releases oficiais](https://github.com/sonmook/portal-chamados/releases) · [Documentação](docs/README.md) · [Progresso](docs/progresso.md)
 
-Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, equipes, inventário, investigação de problemas, prazos de SLA, conversas, notas internas, indicadores e auditoria em uma aplicação web em português.
+Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, equipes, inventário, investigação de problemas, gestão de mudanças, prazos de SLA, conversas, notas internas, indicadores e auditoria em uma aplicação web em português.
 
 ## Por onde começar
 
@@ -21,23 +21,27 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 
 | Área | Situação |
 | --- | --- |
-| Produto | Problemas/PRBs integrados no [PR #81](https://github.com/sonmook/portal-chamados/pull/81); Release publicada: [v1.20.0](https://github.com/sonmook/portal-chamados/releases/tag/v1.20.0); 693 testes/29 cenários aprovados no Windows |
+| Produto | Gestão de Mudanças integrada no [PR #84](https://github.com/sonmook/portal-chamados/pull/84) e publicada na [v1.21.0](https://github.com/sonmook/portal-chamados/releases/tag/v1.21.0); 745 testes/39 cenários aprovados no Windows |
 | Desenvolvimento local | SQLite, perfil `core.settings`, porta 8000 |
 | PostgreSQL | Ambiente isolado de testes na porta 8001; banco, migração fictícia e recuperação automatizada validados |
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
-| Entrega em revisão | [Gestão de Mudanças v1.21.0](docs/gestao-mudancas.md): implementação em branch própria; publicação após revisão e checks |
+| Instalação local | v1.21.0 confirmada no Windows/Docker Desktop em 04/12/2026; backup verificado, dados/arquivo privado preservados e configuração original reutilizada. [Registro e limites](docs/relatorios/v1.21.0-windows-2026-12-04.md) |
 
-O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O fluxo Chromium com PostgreSQL foi aprovado na CI e no Windows/Docker Desktop do operador. O uso atual é individual e local, com dados fictícios. O [inventário](docs/inventario-ativos.md) foi integrado no PR #77; a correção v1.19.1 foi integrada e publicada, com 650 testes e 21 cenários aprovados no Windows do operador; a v1.20.0 acrescentou PRBs, com 693 testes e 29 cenários aprovados no Windows. [Registro local e limites](docs/relatorios/v1.20.0-windows-2026-12-02.md). A abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
+O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O uso atual é individual e local, com dados fictícios. A instalação PostgreSQL do operador foi atualizada da v1.20.0 para a v1.21.0, com comparação dos dados anteriores e do arquivo privado, 745 testes sem ignorados e 39 cenários Chromium aprovados. [Registro local e limites](docs/relatorios/v1.21.0-windows-2026-12-04.md). A abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
 
-### v1.21.0 — Gestão de Mudanças (em revisão)
+### 04/12/2026 — v1.21.0 instalada e validada no Docker do operador
 
-Planejamento gradual, aprovação independente por revisão, janela autorizada, execução, validação/reversão e histórico privado. Vínculos com PRBs e ativos preservam o atendimento e o inventário. Migração aditiva 0033 e dez cenários Chromium em um terceiro processo isolado. [Guia](docs/gestao-mudancas.md) · [Validações e limites](docs/relatorios/v1.21.0-2026-12-03.md). A versão publicada mais recente continua v1.20.0 até a integração e a publicação desta entrega.
+Atualização da instalação local PostgreSQL com o `.env` existente e os mesmos volumes configurados. Backup anterior verificado; registros de 42 tabelas anteriores, 41 sequências e um arquivo privado preservados. As três tabelas de metadados Django recebem a migração e as permissões novas. **745 testes PostgreSQL em 205,74 s, zero falhas/erros/ignorados e 39 cenários Chromium aprovados**, com recuperação isolada e limpeza de seis bancos temporários. O assistente inspecionou os relatórios locais e confirmou HTTP 200 e versão 1.21.0 no portal. [Evidências, origem e limites](docs/relatorios/v1.21.0-windows-2026-12-04.md).
+
+### v1.21.0 — Gestão de Mudanças
+
+Planejamento gradual, aprovação independente por revisão, janela autorizada, execução, validação/reversão e histórico privado. Vínculos com PRBs e ativos preservam o atendimento e o inventário. Migração aditiva 0033 e dez cenários Chromium em um terceiro processo isolado. Integrada no [PR #84](https://github.com/sonmook/portal-chamados/pull/84) e [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.21.0). [Guia](docs/gestao-mudancas.md) · [Validações da implementação](docs/relatorios/v1.21.0-2026-12-03.md) · [Atualização Windows](docs/relatorios/v1.21.0-windows-2026-12-04.md).
 
 ### 03/12/2026 — Planejamento de mudanças e exploração dos PRBs
 
-Proposta da **v1.21.0 — Gestão de Mudanças**, com planos, impacto/risco, janela, aprovação independente por revisão, execução, validação e reversão. O [planejamento](docs/planejamento-gestao-mudancas.md) define permissões, vínculos com PRBs/ativos, 24 critérios de aceite e dez cenários de navegador propostos. A funcionalidade ainda será implementada; a versão do código permanece **1.20.0**.
+Registro histórico da proposta da **v1.21.0 — Gestão de Mudanças**, com planos, impacto/risco, janela, aprovação independente por revisão, execução, validação e reversão. O [planejamento](docs/planejamento-gestao-mudancas.md) define permissões, vínculos com PRBs/ativos, 24 critérios de aceite e dez cenários de navegador propostos. Naquele momento, a funcionalidade ainda seria implementada e a versão do código era **1.20.0**.
 
 A exploração direta do portal local conferiu **14 pontos do fluxo de PRBs**: cadastro, vínculos, investigação, recusa de resolução incompleta, aceite, reabertura e dois resultados preservados. O chamado relacionado manteve situação, ciclo e prazo. [Registro, origem e limites](docs/relatorios/v1.20.0-exploracao-prbs-2026-12-03.md). Essa exploração administrativa é distinta dos 693 testes/29 cenários anteriores; o backend e o commit do processo local não foram identificados independentemente.
 
@@ -91,7 +95,7 @@ O detalhe identifica o técnico responsável e orienta a resposta conforme o ace
 
 ## Próxima evolução
 
-Revisar a implementação da [Gestão de Mudanças no PR #84](https://github.com/sonmook/portal-chamados/pull/84), com [guia e critérios](docs/gestao-mudancas.md), [capturas](docs/imagens/v1.21.0/README.md) e [validações](docs/relatorios/v1.21.0-2026-12-03.md). Depois do merge, acompanhar a publicação e validar a atualização no Windows do operador. O código está em 1.21.0; a publicação e a instalação local ainda não foram atualizadas por este PR.
+Explorar o uso da [Gestão de Mudanças](docs/gestao-mudancas.md) com dados fictícios e registrar observações para definir a próxima entrega. A v1.21.0 está integrada, publicada e [instalada/validada no Windows do operador](docs/relatorios/v1.21.0-windows-2026-12-04.md). A v1.22.0 ainda precisa de escopo e planejamento próprios. A preparação operacional e a entrada de outros testadores permanecem futuras.
 
 ## Funcionalidades
 
@@ -99,6 +103,7 @@ Revisar a implementação da [Gestão de Mudanças no PR #84](https://github.com
 
 | Módulo | Recursos e documentação |
 | --- | --- |
+| Gestão de Mudanças | [Planos, revisão e aprovação independente, janela, execução, validação e reversão](docs/gestao-mudancas.md) |
 | Problemas / PRBs | [Investigação interna, causa, contorno, vínculos e resultados por ciclo](docs/problemas-prb.md) |
 | Chamados | Abertura com anexo, busca, filtros, prioridades, responsável, conversas e [fechamento estruturado por ciclo](docs/fechamento-estruturado.md) |
 | Fila de atendimento | [Minha fila](docs/minha-fila.md), [resumo operacional](docs/resumo-operacional.md), [colunas personalizáveis](docs/ordem-colunas.md) e [respostas prontas](docs/respostas-prontas.md) |
@@ -208,4 +213,4 @@ Anexos e fotos são privados e passam por autorização. Cadastros de usuários 
 - [Progresso](docs/progresso.md): entregas implementadas, validadas e pendentes.
 - [Guia de contribuição](CONTRIBUTING.md) e [versionamento](docs/versionamento.md): fluxo das próximas entregas.
 
-Inventário está disponível desde a v1.19.0. Problemas/PRBs da v1.20.0 estão integrados, publicados e com validação automatizada no Windows e exploração local registradas. Gestão de Mudanças v1.21.0 está implementada no [PR #84](https://github.com/sonmook/portal-chamados/pull/84), com [guia](docs/gestao-mudancas.md), [capturas](docs/imagens/v1.21.0/README.md) e [validações próprias](docs/relatorios/v1.21.0-2026-12-03.md); ainda sem publicação. A definição de uma licença de distribuição e de um canal privado para relatos de segurança permanece pendente de decisão do mantenedor.
+Inventário está disponível desde a v1.19.0. Problemas/PRBs da v1.20.0 estão integrados, publicados e com validação automatizada no Windows e exploração local registradas. Gestão de Mudanças v1.21.0 foi integrada no [PR #84](https://github.com/sonmook/portal-chamados/pull/84), publicada e instalada no Windows/Docker Desktop do operador, com [guia](docs/gestao-mudancas.md), [capturas](docs/imagens/v1.21.0/README.md), [validações da implementação](docs/relatorios/v1.21.0-2026-12-03.md) e [registro da atualização com dados preservados](docs/relatorios/v1.21.0-windows-2026-12-04.md). A definição de uma licença de distribuição e de um canal privado para relatos de segurança permanece pendente de decisão do mantenedor.

@@ -1,12 +1,19 @@
 # Histórico de atualizações
 
+## Documentação — atualização Docker/Windows da v1.21.0 (04/12/2026)
+
+- Registrados o merge do PR #84, a Release v1.21.0 e a instalação local do commit `d3b8195b521d235c45753ededbcdf0d99472c2dd` no Windows/Docker Desktop, executada pelo operador e conferida pelo assistente nos arquivos locais e no portal.
+- Backup da v1.20.0 criado e verificado antes da reconstrução, com cópia local e hashes conferidos. Mantidos `.env` e volumes configurados; 45 tabelas anteriores passam a 54 com os nove modelos de mudanças. Registros de 42 tabelas e 41 sequências anteriores permanecem idênticos; três tabelas de metadados Django recebem alterações esperadas. Um arquivo privado preservado.
+- PostgreSQL: 745 testes em 205,74 s, zero falhas/erros/ignorados. Chromium: 39 cenários aprovados, recuperação isolada e seis bancos temporários removidos. Portal com HTTP 200 e versão 1.21.0; evidências resumidas em `docs/relatorios/v1.21.0-windows-2026-12-04.md`, com hashes de origem e resumo JSON sem dados privados.
+- README, progresso, guia, planejamento e índices alinhados ao estado instalado. Revisão apenas documental, mantendo VERSION 1.21.0 e as notas/relatórios históricos da publicação.
+
 ## v1.21.0 — Gestão de Mudanças
 
 - Planejamento gradual, impacto/risco, janela e planos de execução, validação e reversão; referências da equipe a PRBs/ativos.
 - Revisão imutável por submissão, decisão independente e única, invalidação explícita, execução na janela e aceite por quem não executou. Passagem de executor preserva participantes; finais são somente consulta.
 - Notas/eventos privados, filtros, contadores, CSV administrativo, sigilo após transferências e proteção de pendências em usuários/equipes. Registros de mudanças preservam atendimento, SLA, PRBs e inventário.
 - Migração aditiva 0033, ensaio/recuperação dos nove modelos, disputas PostgreSQL e dez casos Chromium em processo próprio. O conjunto passa a exigir 39 cenários em três massas independentes.
-- Guia, notas e registro de validação próprios. Implementação em revisão; resultados reais e limites em `docs/relatorios/v1.21.0-2026-12-03.md`. Publicação após merge e checks.
+- Guia, notas e registro de validação próprios. Integrada no PR #84 e publicada na Release v1.21.0; resultados da implementação e limites em `docs/relatorios/v1.21.0-2026-12-03.md`. Atualização local posterior registrada separadamente em `docs/relatorios/v1.21.0-windows-2026-12-04.md`.
 
 ## Planejamento — Gestão de Mudanças v1.21.0 e exploração dos PRBs (03/12/2026)
 
