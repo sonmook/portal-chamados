@@ -1,5 +1,11 @@
 # Histórico de atualizações
 
+## Documentação — exploração de Mudanças e propostas de evolução (04/12/2026)
+
+- Assistente explorou a v1.21.0 pela interface local autenticada, com dados fictícios e 18 pontos registrados. Identificada falha P1 no planejamento mínimo sem executor: criação persiste, mas detalhe e fila apresentam `VariableDoesNotExist`; contorno pela atribuição de executor confirmou a recuperação das telas. Correção candidata à v1.21.1, sem implementação nesta revisão.
+- Plano, janela inválida/válida, referências a PRB/ativo, nota, busca/filtros, CSV e cancelamento conferidos. MUD #1 terminou Cancelada, revisão 0, com uma nota, dois vínculos e sete eventos; chamado, PRB e ativo anteriores preservados no recorte visível. Aprovação independente/execução não exploradas por falta de aprovador elegível; nenhuma conta/permissão alterada.
+- Registradas quatro propostas para o planejamento da v1.22.0: checklist de prontidão, troca de equipe preservando textos, orientação da aprovação e campos alterados legíveis no histórico. Relatório permanente em `docs/relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md`, com reprodução, critérios propostos, hash do CSV e limites. README, progresso, guia e índice alinhados; VERSION permanece 1.21.0.
+
 ## Documentação — atualização Docker/Windows da v1.21.0 (04/12/2026)
 
 - Registrados o merge do PR #84, a Release v1.21.0 e a instalação local do commit `d3b8195b521d235c45753ededbcdf0d99472c2dd` no Windows/Docker Desktop, executada pelo operador e conferida pelo assistente nos arquivos locais e no portal.
