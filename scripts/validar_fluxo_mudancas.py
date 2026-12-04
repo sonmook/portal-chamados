@@ -37,6 +37,7 @@ def main():
     from scripts.validar_fluxo_atendimento import Silencioso
     from playwright.sync_api import sync_playwright, expect
     resultados, capturas, erros_js = [], [], []
+    rascunho_sem_executor = {'cadastro_e_detalhe': False, 'fila': False, 'atribuicao_posterior': False}
     concluido, dados = False, None
     commit = os.environ.get('NEXALTRI_VALIDACAO_COMMIT')
     if not commit:
@@ -195,10 +196,28 @@ def main():
                     with etapa('MUD-01', 'Rascunho gradual, acesso por equipe e layouts desktop/celular'):
                         autor.goto(base+reverse('criar_mudanca')+f'?equipe={origem.pk}')
                         autor.locator('#id_titulo').fill('Homologação MUD: configuração planejada')
-                        autor.locator('#id_responsavel').select_option(str(usuarios['executor'].pk))
                         autor.get_by_role('button', name='Salvar planejamento', exact=True).click()
                         expect(autor.get_by_role('heading', name='Plano de trabalho')).to_be_visible()
                         m = Mudanca.objects.get(pk=int(re.search(r'/mudancas/(\d+)/', autor.url).group(1)))
+                        assert m.responsavel_id is None
+                        expect(autor.get_by_text('Executor: A definir', exact=False)).to_be_visible()
+                        assert ver(autor, base, m).status == 200
+                        rascunho_sem_executor['cadastro_e_detalhe'] = True
+                        capturar(autor, '00-rascunho-sem-executor-detalhe')
+                        assert autor.goto(base+reverse('listar_mudancas')).status == 200
+                        linha = autor.get_by_role('row').filter(has_text=m.titulo)
+                        expect(linha).to_contain_text('Sem executor')
+                        rascunho_sem_executor['fila'] = True
+                        capturar(autor, '00-rascunho-sem-executor-fila')
+                        ver(autor, base, m)
+                        autor.get_by_role('link', name='Responsabilidade', exact=True).click()
+                        autor.locator('#id_mud_distribuir_responsavel').select_option(str(usuarios['executor'].pk))
+                        autor.locator('#id_mud_distribuir_motivo').fill('Atribuição posterior ao rascunho fictício sem executor')
+                        autor.get_by_role('button', name='Salvar responsabilidade', exact=True).click()
+                        expect(autor.get_by_role('heading', name='Plano de trabalho')).to_be_visible()
+                        m.refresh_from_db()
+                        assert m.responsavel_id == usuarios['executor'].pk
+                        rascunho_sem_executor['atribuicao_posterior'] = True
                         assert destino_ctx.request.get(autor.url).status == cliente_ctx.request.get(autor.url).status == 404
                         inativo_ctx, inativo = entrar(browser, base, 'inativo')
                         assert '/contas/login/' in inativo.url
@@ -384,6 +403,7 @@ def main():
             'ambiente': dados.informacoes if dados else {'backend': 'postgresql' if args.postgresql else 'sqlite'},
             'dados': 'Fictícios e independentes dos dois outros roteiros e da instalação do operador.',
             'resultados': resultados, 'capturas': capturas,
+            'rascunho_sem_executor': rascunho_sem_executor,
             'limites': ['Relatos textuais e relógio controlado; nenhuma intervenção física em infraestrutura.',
                 'Sem SMTP/OAuth externos, carga ou políticas de aprovação múltipla.']}
         (saida/'resultados.json').write_text(json.dumps(relatorio, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
