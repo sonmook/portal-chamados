@@ -209,15 +209,16 @@ def main():
                         expect(linha).to_contain_text('Sem executor')
                         rascunho_sem_executor['fila'] = True
                         capturar(autor, '00-rascunho-sem-executor-fila')
-                        ver(autor, base, m)
-                        autor.get_by_role('link', name='Responsabilidade', exact=True).click()
-                        autor.locator('#id_mud_distribuir_responsavel').select_option(str(usuarios['executor'].pk))
-                        autor.locator('#id_mud_distribuir_motivo').fill('Atribuição posterior ao rascunho fictício sem executor')
-                        autor.get_by_role('button', name='Salvar responsabilidade', exact=True).click()
-                        expect(autor.get_by_role('heading', name='Plano de trabalho')).to_be_visible()
+                        ver(coord, base, m)
+                        coord.get_by_role('link', name='Responsabilidade', exact=True).click()
+                        coord.locator('#id_mud_distribuir_responsavel').select_option(str(usuarios['executor'].pk))
+                        coord.locator('#id_mud_distribuir_motivo').fill('Atribuição posterior ao rascunho fictício sem executor')
+                        coord.get_by_role('button', name='Salvar responsabilidade', exact=True).click()
+                        expect(coord.get_by_role('heading', name='Plano de trabalho')).to_be_visible()
                         m.refresh_from_db()
                         assert m.responsavel_id == usuarios['executor'].pk
                         rascunho_sem_executor['atribuicao_posterior'] = True
+                        ver(autor, base, m)
                         assert destino_ctx.request.get(autor.url).status == cliente_ctx.request.get(autor.url).status == 404
                         inativo_ctx, inativo = entrar(browser, base, 'inativo')
                         assert '/contas/login/' in inativo.url
