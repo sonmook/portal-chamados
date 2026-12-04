@@ -1,0 +1,121 @@
+{
+  "formato": 1,
+  "data": "2026-12-04",
+  "fuso": "America/Sao_Paulo",
+  "status": "aprovado",
+  "versao": "1.21.0",
+  "commit_instalado": "d3b8195b521d235c45753ededbcdf0d99472c2dd",
+  "execucao": "operador_no_windows",
+  "conferencia": "assistente_arquivos_locais_e_http",
+  "identificador_execucao": "validacao-v1.21.0-20261204-111027-c92dbac0",
+  "configuracao_original_reutilizada": true,
+  "dados_preservados": true,
+  "backup": {
+    "app_version": "1.20.0",
+    "criado_em": "2026-12-04T14:10:38.009076+00:00",
+    "arquivos_listados_no_manifesto": 2
+  },
+  "preservacao": {
+    "status": "aprovado",
+    "conferido_em_utc": "2026-12-04T14:29:51.6874857Z",
+    "versao": "1.21.0",
+    "commit": "d3b8195b521d235c45753ededbcdf0d99472c2dd",
+    "tabelas_anteriores": 45,
+    "tabelas_atuais": 54,
+    "tabelas_com_registros_identicos": 42,
+    "metadados_aditivos": [
+      "django_migrations",
+      "django_content_type",
+      "auth_permission"
+    ],
+    "sequencias_anteriores_identicas": 41,
+    "arquivos_backup_integridade_confirmada": 2,
+    "arquivos_privados_preservados": 1
+  },
+  "regressao": {
+    "status": "aprovado",
+    "escopo": "regressao_django_completa",
+    "backend_padrao": "postgresql",
+    "banco_temporario": "test_nexaltri_test",
+    "versao": "1.21.0",
+    "commit": "d3b8195b521d235c45753ededbcdf0d99472c2dd",
+    "inicio_utc": "2026-12-04T14:11:22.382506+00:00",
+    "testes": 745,
+    "falhas": [],
+    "erros": [],
+    "ignorados": [],
+    "falhas_esperadas": [],
+    "sucessos_inesperados": [],
+    "duracao_segundos": 205.74
+  },
+  "navegador": {
+    "status": "aprovado",
+    "backend": "postgresql",
+    "versao": "1.21.0",
+    "roteiros": [
+      {
+        "nome": "atendimento",
+        "relatorio": "resultados.json",
+        "status": "aprovado",
+        "cenarios": 21
+      },
+      {
+        "nome": "problemas",
+        "relatorio": "prbs/resultados.json",
+        "status": "aprovado",
+        "cenarios": 8
+      },
+      {
+        "nome": "mudancas",
+        "relatorio": "mudancas/resultados.json",
+        "status": "aprovado",
+        "cenarios": 10
+      }
+    ],
+    "total_cenarios": 39,
+    "executado_em": "2026-12-04T11:16:39.080513-03:00",
+    "commit": "d3b8195b521d235c45753ededbcdf0d99472c2dd"
+  },
+  "recuperacao_por_roteiro": [
+    {
+      "relatorio": "resultados.json",
+      "status": "aprovado",
+      "versao": "1.21.0",
+      "commit": "d3b8195b521d235c45753ededbcdf0d99472c2dd",
+      "backend": "postgresql",
+      "recuperacao_verificada": true,
+      "bancos_temporarios_criados": 2,
+      "bancos_temporarios_removidos": 2
+    },
+    {
+      "relatorio": "prbs/resultados.json",
+      "status": "aprovado",
+      "versao": "1.21.0",
+      "commit": "d3b8195b521d235c45753ededbcdf0d99472c2dd",
+      "backend": "postgresql",
+      "recuperacao_verificada": true,
+      "bancos_temporarios_criados": 2,
+      "bancos_temporarios_removidos": 2
+    },
+    {
+      "relatorio": "mudancas/resultados.json",
+      "status": "aprovado",
+      "versao": "1.21.0",
+      "commit": "d3b8195b521d235c45753ededbcdf0d99472c2dd",
+      "backend": "postgresql",
+      "recuperacao_verificada": true,
+      "bancos_temporarios_criados": 2,
+      "bancos_temporarios_removidos": 2
+    }
+  ],
+  "fontes_sha256": {
+    "execucao.txt": "d07d7b2cee771b2348b157d07cc6c5501b9e11336f6eb7c38b367a988dc02ee0",
+    "resultado.json": "359aac96328984aaafbaa22f8677520a22d7c73239e72154cea51fbeb6fe957c",
+    "preservacao-dados.json": "a30a985fbfc2ffca90dff3dec552c60447f692399762686e15652b59e2a32fca",
+    "conferencia-final.json": "6344833bd748741ce45a6d9472b86f0eb2d40cd71b7ccd89f07efb7e37c5fa28",
+    "regressao.json": "e08b19e9801114e07014cc3c5b76ddbc9edaec20a5b36cbbe2e14826fdecb8a0",
+    "navegador.json": "fb0b948c40c42f3c4c78c0a05570cef1e407e6eccc91febf30646afa97d637c8",
+    "backup/manifest.json": "8b73bbae1699458eac6efe73f01c4ebac27cb40e511df77d53e032aa6534548c",
+    "transcricao_colada.txt": "1d6c6ada8f85152b7d12b0eef37a3f073b59793d74e8c771e8394f689805de0a"
+  }
+}

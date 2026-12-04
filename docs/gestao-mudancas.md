@@ -53,6 +53,8 @@ Uma tela antiga recebe conflito 409 e conserva o preenchimento para revisão. Re
 
 ## Atualizar e recuperar
 
+**Instalação local confirmada em 04/12/2026:** v1.21.0 no Windows/Docker Desktop com PostgreSQL, configuração original reutilizada e dados/arquivo privado preservados após backup verificado. Foram aprovados 745 testes sem ignorados e os 39 cenários Chromium. O [registro da atualização](relatorios/v1.21.0-windows-2026-12-04.md) identifica o commit, os arquivos inspecionados e os limites desta validação.
+
 A migração `0033_gestao_mudancas` é aditiva e não infere mudanças a partir de dados antigos. Faça backup de banco e arquivos compatíveis antes da atualização. Use o inicializador do seu perfil, confira as migrações e execute `-ValidarCompleto` e `-HomologarNavegador` no ambiente PostgreSQL de testes.
 
 O orquestrador executa 21 casos de atendimento/inventário, oito de PRBs e dez de mudanças em três processos e massas independentes. Exige relatórios novos com a mesma versão/revisão/backend, recuperação verificada e limpeza das origens/cópias temporárias. Consulte os resultados reais no relatório da entrega; a existência do roteiro não comprova sua aprovação.

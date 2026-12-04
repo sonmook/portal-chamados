@@ -17,6 +17,7 @@
 
 | Tema | Guias |
 | --- | --- |
+| Gestão de Mudanças | [Planos, aprovação independente, janela, execução, validação e reversão](gestao-mudancas.md) |
 | Fila | [Minha fila](minha-fila.md), [resumo operacional](resumo-operacional.md), [ordem das colunas](ordem-colunas.md) |
 | Problemas / PRBs | [Investigação, acesso, ciclos, vínculos e CSV](problemas-prb.md) |
 | Inventário | [Ativos, locais, responsáveis e vínculos](inventario-ativos.md) |
@@ -32,11 +33,10 @@
 ## Desenvolver e validar
 
 | Guia | Conteúdo |
-| [Gestão de Mudanças](gestao-mudancas.md) | Planos, aprovação independente, janela, execução e resultados; v1.21.0 em revisão |
 | --- | --- |
 | [Arquitetura](arquitetura.md) | Componentes, módulos, dados e contratos de integração |
 | [Contribuição](../CONTRIBUTING.md) | Branches, PRs, validação e documentação |
-| [Gestão de Mudanças — planejamento](planejamento-gestao-mudancas.md) | Proposta da v1.21.0: planos, risco, janela, aprovação por revisão, execução, validação/reversão e critérios de aceite; ainda não implementada |
+| [Gestão de Mudanças — planejamento](planejamento-gestao-mudancas.md) | Plano aprovado no PR #83, implementado no PR #84 e publicado na v1.21.0; instalação Docker/Windows validada em 04/12/2026 |
 | [Problemas/PRBs — planejamento](planejamento-problemas-prb.md) | Plano aprovado no PR #80, referência da v1.20.0 integrada no PR #81, publicada e com validação Windows registrada |
 | [Fechamento estruturado — planejamento](planejamento-fechamento-estruturado.md) | Plano histórico da entrega implementada na v1.18.0; comportamento atual no guia do módulo |
 | [Validação de atualizações](validacao-atualizacoes.md) | Comando único e checks no GitHub |

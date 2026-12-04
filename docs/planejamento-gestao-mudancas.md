@@ -1,6 +1,6 @@
 # Planejamento da Gestão de Mudanças — v1.21.0
 
-**Data:** 03/12/2026. **Situação:** planejamento aprovado e integrado no [PR #83](https://github.com/sonmook/portal-chamados/pull/83). Implementação v1.21.0 em revisão, com comportamento no [guia](gestao-mudancas.md) e evidências no [relatório](relatorios/v1.21.0-2026-12-03.md). A proposta original abaixo é preservada; a versão publicada permanece v1.20.0 até a entrega funcional.
+**Data do plano:** 03/12/2026. **Situação atualizada em 04/12/2026:** planejamento aprovado no [PR #83](https://github.com/sonmook/portal-chamados/pull/83), implementação integrada no [PR #84](https://github.com/sonmook/portal-chamados/pull/84) e [publicada na v1.21.0](https://github.com/sonmook/portal-chamados/releases/tag/v1.21.0). A instalação Docker/Windows foi atualizada com dados preservados, 745 testes e 39 cenários aprovados; [registro local e limites](relatorios/v1.21.0-windows-2026-12-04.md). O comportamento implementado está no [guia](gestao-mudancas.md) e as evidências da implementação, no [relatório de 03/12](relatorios/v1.21.0-2026-12-03.md). A proposta original abaixo é preservada como referência histórica.
 
 [Documentação](README.md) · [Progresso](progresso.md) · [Problemas/PRBs](problemas-prb.md) · [Inventário](inventario-ativos.md) · [Exploração local dos PRBs](relatorios/v1.20.0-exploracao-prbs-2026-12-03.md)
 
