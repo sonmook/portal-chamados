@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 from django.contrib.auth.models import User, Permission
 from django.core.exceptions import PermissionDenied, ValidationError
-from django.test import TestCase, Client
+from django.test import TestCase, Client, override_settings
 from django.db import IntegrityError, transaction
 from django.urls import reverse
 from django.utils import timezone
@@ -75,6 +75,64 @@ class MudancasTests(TestCase):
         self.assertEqual(self.m.estado, 'planejamento')
         with self.assertRaises(ValidationError):
             self.agir('submeter')
+        self.assertFalse(self.m.revisoes.exists())
+
+    def test_cadastro_minimo_sem_executor_redireciona_para_detalhe(self):
+        for debug in (False, True):
+            for usuario in (self.criador, self.admin):
+                with self.subTest(debug=debug, usuario=usuario.username), override_settings(DEBUG=debug):
+                    self.client.force_login(usuario)
+                    titulo = f'Rascunho sem executor {usuario.username} {debug}'
+                    resposta = self.client.post(reverse('criar_mudanca'), {
+                        'titulo': titulo, 'equipe': self.equipe.pk, 'versao_atual': 0,
+                    }, follow=True)
+                    rascunho = Mudanca.objects.get(titulo=titulo)
+                    self.assertRedirects(resposta, reverse('detalhe_mudanca', args=[rascunho.pk]))
+                    self.assertContains(resposta, 'Executor: A definir')
+                    self.assertEqual(rascunho.estado, 'planejamento')
+                    self.assertIsNone(rascunho.responsavel_id)
+                    self.assertEqual(rascunho.revisao_numero, 0)
+                    self.assertEqual(rascunho.eventos.count(), 1)
+                    self.assertFalse(rascunho.revisoes.exists())
+
+    def test_fila_com_executor_ausente_preserva_dados_e_eventos(self):
+        rascunho = criar_mudanca(self.criador, {
+            'titulo': 'Rascunho sem executor na fila', 'equipe': self.equipe, 'versao_atual': 0,
+        })
+        dados_antes = list(Mudanca.objects.order_by('pk').values())
+        eventos_antes = list(EventoMudanca.objects.order_by('pk').values())
+        for debug in (False, True):
+            for usuario in (self.criador, self.admin):
+                with self.subTest(debug=debug, usuario=usuario.username), override_settings(DEBUG=debug):
+                    self.client.force_login(usuario)
+                    resposta = self.client.get(reverse('listar_mudancas'))
+                    self.assertContains(resposta, 'Sem executor')
+                    self.assertContains(resposta, rascunho.titulo)
+                    self.assertContains(resposta, self.m.titulo)
+                    self.assertEqual(resposta.context['resumo']['total'], 2)
+        self.assertEqual(list(Mudanca.objects.order_by('pk').values()), dados_antes)
+        self.assertEqual(list(EventoMudanca.objects.order_by('pk').values()), eventos_antes)
+
+    def test_executor_atribuido_mostra_nome_ou_username_no_detalhe_e_fila(self):
+        self.client.force_login(self.criador)
+        for nome, sobrenome, esperado in (
+                ('', '', self.executor.username), ('Técnica', 'QA', 'Técnica QA')):
+            self.executor.first_name, self.executor.last_name = nome, sobrenome
+            self.executor.save(update_fields=['first_name', 'last_name'])
+            for pagina in (reverse('detalhe_mudanca', args=[self.m.pk]), reverse('listar_mudancas')):
+                with self.subTest(nome=esperado, pagina=pagina):
+                    self.assertContains(self.client.get(pagina), esperado)
+
+    def test_plano_completo_sem_executor_continua_impedindo_submissao(self):
+        self.m = criar_mudanca(self.criador, {**self.cadastro(), 'responsavel': None})
+        versao_antes, eventos_antes = self.m.versao, self.m.eventos.count()
+        with self.assertRaisesMessage(ValidationError, 'executor'):
+            self.agir('submeter')
+        self.m.refresh_from_db()
+        self.assertIsNone(self.m.responsavel_id)
+        self.assertEqual(self.m.estado, 'planejamento')
+        self.assertEqual(self.m.versao, versao_antes)
+        self.assertEqual(self.m.eventos.count(), eventos_antes)
         self.assertFalse(self.m.revisoes.exists())
 
     def test_aprovacao_revalida_executor_atual(self):
