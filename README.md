@@ -26,10 +26,15 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 | PostgreSQL | Ambiente isolado de testes na porta 8001; banco, migração fictícia e recuperação automatizada validados |
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
 | Instalação local | v1.21.0 confirmada no Windows/Docker Desktop em 04/12/2026; backup verificado, dados/arquivo privado preservados e configuração original reutilizada. [Registro e limites](docs/relatorios/v1.21.0-windows-2026-12-04.md) |
+| Exploração de Mudanças | Em 04/12/2026, 18 pontos observados; rascunho sem executor causa erro no detalhe e na fila. Contorno e quatro melhorias candidatas registrados; [achados e limites](docs/relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md) |
 
 O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O uso atual é individual e local, com dados fictícios. A instalação PostgreSQL do operador foi atualizada da v1.20.0 para a v1.21.0, com comparação dos dados anteriores e do arquivo privado, 745 testes sem ignorados e 39 cenários Chromium aprovados. [Registro local e limites](docs/relatorios/v1.21.0-windows-2026-12-04.md). A abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
+
+### 04/12/2026 — Exploração de Mudanças e melhorias para a próxima entrega
+
+Exploração direta pela interface local com dados fictícios: 18 pontos observados, incluindo cadastro, validação de janela, vínculos, nota, filtros, CSV e cancelamento. **Falha prioritária:** salvar planejamento sem executor cria o registro, mas quebra a apresentação do detalhe e da fila. A atribuição de executor recuperou as telas; a MUD fictícia terminou Cancelada com histórico preservado. Aprovação/execução não foram exploradas por falta de outro aprovador elegível. Registradas propostas de checklist, preservação do preenchimento, orientação de aprovação e histórico legível. [Reprodução, prioridades e critérios propostos](docs/relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md). A correção P1 é candidata à v1.21.1 antes do planejamento da v1.22.0; nenhuma implementação nesta revisão documental.
 
 ### 04/12/2026 — v1.21.0 instalada e validada no Docker do operador
 
@@ -95,7 +100,7 @@ O detalhe identifica o técnico responsável e orienta a resposta conforme o ace
 
 ## Próxima evolução
 
-Explorar o uso da [Gestão de Mudanças](docs/gestao-mudancas.md) com dados fictícios e registrar observações para definir a próxima entrega. A v1.21.0 está integrada, publicada e [instalada/validada no Windows do operador](docs/relatorios/v1.21.0-windows-2026-12-04.md). A v1.22.0 ainda precisa de escopo e planejamento próprios. A preparação operacional e a entrada de outros testadores permanecem futuras.
+Priorizar a correção do rascunho sem executor, candidata à v1.21.1, e revisar as quatro propostas da [exploração de Mudanças](docs/relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md) para definir a v1.22.0. O foco sugerido é preparação e revisão de mudanças, com checklist, preenchimento preservado e orientação de aprovação. A v1.21.0 continua instalada; a v1.22.0 ainda precisa de escopo e planejamento próprios. Preparação operacional e entrada de outros testadores permanecem futuras.
 
 ## Funcionalidades
 

@@ -4,6 +4,7 @@
 
 | Registro | Escopo e origem da evidência |
 | --- | --- |
+| [Exploração de Mudanças — 04/12/2026](v1.21.0-exploracao-mudancas-2026-12-04.md) | Assistente na interface local: 18 pontos; falha de rascunho sem executor no detalhe/fila, contorno, CSV e cancelamento com histórico; quatro propostas de evolução e limites de aprovação |
 | [v1.21.0 no Docker/Windows — 04/12/2026](v1.21.0-windows-2026-12-04.md) | Atualização executada pelo operador; assistente conferiu os arquivos locais, backup e preservação de dados/arquivo privado, 745 testes sem ignorados, 39 cenários e HTTP 200/versão 1.21.0 |
 | [Gestão de Mudanças v1.21.0 — 03/12/2026](v1.21.0-2026-12-03.md) | PR #84: 745 testes PostgreSQL, 39 cenários por backend e recuperação aprovados; capturas reais, revisões e limites identificados |
 | [Exploração local dos PRBs — 03/12/2026](v1.20.0-exploracao-prbs-2026-12-03.md) | Assistente na interface autenticada: 14 pontos conferidos, dois ciclos, vínculos/nota preservados e chamado inalterado; versão 1.20.0 observada, backend/commit local não identificados |

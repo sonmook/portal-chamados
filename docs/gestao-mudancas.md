@@ -8,6 +8,8 @@ O módulo registra intervenções normais planejadas por uma equipe. O portal co
 
 Na navegação **Mudanças**, técnicos e administradores consultam a fila e criam um planejamento com título e equipe. O executor pode ser definido depois. Ao mudar a equipe no cadastro, carregue os executores antes de preencher o plano.
 
+**Falha conhecida na v1.21.0, observada em 04/12/2026:** salvar sem executor pode impedir a apresentação do detalhe e da fila. Até a correção, atribuir um executor ao criar evita esse erro de apresentação. Para um rascunho já criado, a tela autenticada de responsabilidade em `/mudancas/<id>/distribuir/` permitiu atribuir um executor elegível e recuperar as telas. O responsável continua opcional na regra do rascunho; esse contorno não é a correção da falha. [Reprodução, contorno e melhorias propostas](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md).
+
 Complete objetivo, escopo, impacto, risco e justificativa, início/fim planejados, planos de execução, validação e reversão. Os horários são apresentados no fuso de São Paulo. A submissão e a aprovação exigem início futuro. Se não houver reversão técnica, justifique a irreversibilidade e descreva a contingência no plano de reversão; o aprovador deverá confirmar ciência.
 
 Relacione PRBs e ativos da mesma equipe durante o planejamento. Ativos baixados não podem ser acrescentados. Remover e reativar uma referência conserva seu histórico. Uma mudança não resolve PRBs, não altera chamados, SLA ou notificações e não movimenta o inventário.

@@ -6,6 +6,8 @@
 
 **Continuidade em 04/12/2026:** o operador executou a atualização da v1.20.0 para a v1.21.0 no Windows/Docker Desktop. O assistente inspecionou os arquivos locais: backup verificado, dados/arquivo privado preservados, 745 testes PostgreSQL sem falhas/erros/ignorados e 39 cenários Chromium aprovados, com recuperação e limpeza dos seis bancos temporários. Portal conferido com HTTP 200 e versão 1.21.0. [Evidências e origem](relatorios/v1.21.0-windows-2026-12-04.md).
 
+**Exploração posterior em 04/12/2026:** o assistente percorreu 18 pontos de Gestão de Mudanças pela interface e encontrou falha P1: rascunho sem executor quebra detalhe e fila. A atribuição de executor recuperou as telas; MUD fictícia cancelada com histórico preservado. Ausência de outro aprovador elegível impediu explorar aprovação/execução. Registradas quatro propostas para a v1.22.0; prioridade recomendada para corrigir a falha, candidata à v1.21.1. [Achados, critérios propostos e limites](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md).
+
 **Versão anterior imediata:** v1.20.0, Problemas/PRBs integrada no [PR #81](https://github.com/sonmook/portal-chamados/pull/81), publicada e com [validação Windows de 02/12/2026](relatorios/v1.20.0-windows-2026-12-02.md). A [exploração dos PRBs](relatorios/v1.20.0-exploracao-prbs-2026-12-03.md) e o [planejamento de mudanças aprovado no PR #83](planejamento-gestao-mudancas.md) permanecem como registros anteriores.
 
 **Versão anterior:** 1.19.1, integrada no [PR #78](https://github.com/sonmook/portal-chamados/pull/78), [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.19.1) e com regressão PostgreSQL/Chromium aprovados no Windows do operador. [Registro local e limites](relatorios/v1.19.1-windows-2026-12-02.md). O inventário v1.19.0 foi integrado no [PR #77](https://github.com/sonmook/portal-chamados/pull/77) e [publicado em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.19.0). A v1.18.0 está integrada no [PR #75](https://github.com/sonmook/portal-chamados/pull/75), [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.18.0) e com validações automatizadas confirmadas no Windows do operador. [Evidências de CI e execução local](relatorios/v1.18.0-2026-12-02.md).
@@ -41,6 +43,7 @@
 | v1.20.0 — problemas / PRBs | Integrado, publicado e validado no Windows | Cadastro, investigação, notas, vínculos, ciclos, acesso, CSV e recuperação; [guia](problemas-prb.md) |
 | Exploração direta dos PRBs em 03/12/2026 | Executada pelo assistente na interface local | 14 pontos conferidos com conta administrativa, dois ciclos e chamado preservados; [origem e limites](relatorios/v1.20.0-exploracao-prbs-2026-12-03.md) |
 | v1.21.0 — mudanças | Integrada no PR #84, publicada e instalada no Docker/Windows | Migração aditiva 0033, backup verificado, dados/arquivo privado preservados, 745 testes e 39 cenários aprovados; [registro da atualização](relatorios/v1.21.0-windows-2026-12-04.md) |
+| Exploração direta de Mudanças em 04/12/2026 | Executada; falha prioritária e melhorias registradas | 18 pontos, rascunho sem executor falha em duas telas, contorno e cancelamento conferidos; [relatório](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md) |
 
 A base PostgreSQL para os **testes locais individuais está validada**. A instalação do operador foi atualizada para a v1.21.0, com configuração original e volumes configurados preservados. A comparação do backup com o inventário após a migração conferiu as tabelas/sequências anteriores e o arquivo privado; a regressão aprovou 745 testes e o navegador, 39 cenários em três processos independentes. [Resultado, evidências e limites](relatorios/v1.21.0-windows-2026-12-04.md). As validações anteriores de 35, 7, 588 testes e 15 cenários permanecem no histórico. A instalação operacional e a recuperação externa continuam pendentes para a adoção futura; a próxima evolução funcional será desenvolvida e validada no ambiente local.
 
@@ -60,12 +63,13 @@ O PR #72 acrescentou o roteiro Chromium com PostgreSQL, bancos temporários pró
 
 ## Validação e registros
 
-Exploração direta mais recente: **14 pontos do fluxo de PRBs conferidos em 03/12/2026** pelo assistente na interface local, após autenticação administrativa pelo operador. Dois ciclos encerrados com soluções distintas; vínculos/nota preservados e chamado com situação, ciclo e prazo originais. [Registro e limites](relatorios/v1.20.0-exploracao-prbs-2026-12-03.md). Versão 1.20.0 observada; backend e commit local não identificados independentemente.
+Exploração direta mais recente: **18 pontos de Gestão de Mudanças observados em 04/12/2026**, com falha P1 no detalhe/fila para rascunho sem executor, contorno pela responsabilidade e quatro melhorias propostas. MUD fictícia cancelada com nota, vínculos e histórico preservados; aprovação/execução não exploradas por ausência de aprovador independente elegível. [Origem, reprodução e limites](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md). A [exploração anterior de 14 pontos dos PRBs em 03/12](relatorios/v1.20.0-exploracao-prbs-2026-12-03.md) permanece como registro próprio.
 
 Última regressão completa local: **745 testes PostgreSQL em 205,74 s, zero falhas/erros/ignorados**, seguida de 39 cenários Chromium com código 0. O assistente inspecionou os JSONs, a transcrição completa, o manifesto e a cópia do backup, além do inventário posterior; conferiu integridade/preservação e HTTP 200/versão 1.21.0. [Registro de 04/12/2026](relatorios/v1.21.0-windows-2026-12-04.md). O commit instalado foi confirmado como `d3b8195b521d235c45753ededbcdf0d99472c2dd`. A [regressão anterior de 693 testes/29 cenários](relatorios/v1.20.0-windows-2026-12-02.md) e a exploração de PRBs mantêm suas origens e limites próprios.
 
 | Registro | Resultado | Referência |
 | --- | --- | --- |
+| Assistente na interface local — Mudanças em 04/12/2026 | 18 pontos; uma falha reproduzida no detalhe/fila, contorno confirmado, cancelamento e preservação visível dos relacionados; quatro propostas de melhoria | [Exploração direta e limites](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md) |
 | Operador no Windows — atualização v1.21.0 em 04/12/2026 | Backup verificado, registros de 42 tabelas/41 sequências e um arquivo privado preservados; 745 testes sem ignorados, 39 cenários e HTTP 200/versão 1.21.0 | [Arquivos inspecionados, hashes e limites](relatorios/v1.21.0-windows-2026-12-04.md) |
 | Assistente na interface local — PRBs em 03/12/2026 | 14 pontos conferidos, sem defeito funcional no recorte; dois ciclos, vínculos e chamado preservados | [Exploração direta e limites](relatorios/v1.20.0-exploracao-prbs-2026-12-03.md) |
 | Operador no Windows — v1.20.0 | 693 testes, zero ignorados; 29 cenários Chromium, código 0 e cópias confirmadas | [Registro local e limites](relatorios/v1.20.0-windows-2026-12-02.md) |
@@ -86,9 +90,11 @@ Os relatórios permanentes de [migração fictícia](relatorios/ensaio-postgresq
 
 ## Próxima etapa
 
-Explorar o uso da [Gestão de Mudanças](gestao-mudancas.md) com dados fictícios e registrar observações de usabilidade para definir a próxima entrega. A v1.21.0 está integrada, publicada e [instalada/validada no Docker/Windows](relatorios/v1.21.0-windows-2026-12-04.md). Este fechamento documental registra o resultado; a v1.22.0 ainda precisa de escopo e planejamento próprios.
+Priorizar a correção da falha P1 do rascunho sem executor, candidata à v1.21.1, e revisar MEL-M01–04 da [exploração de Mudanças](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md). O foco sugerido da v1.22.0 é preparação/revisão de mudanças: checklist, preenchimento preservado, orientação de aprovação e histórico legível. São propostas para planejamento, sem implementação ou versão nova nesta revisão. A v1.21.0 continua instalada com o contorno aplicado somente ao registro fictício da exploração.
 
 Código, Release e instalação local estão na v1.21.0. Preparação operacional e entrada de outros testadores continuam etapas futuras.
+
+Para concluir a exploração direta da aprovação e da execução, será necessário um cenário de testes com contas independentes elegíveis. Este registro não solicita nem aplica mudanças de contas, credenciais ou permissões na instalação atual.
 
 ## Padrão de acompanhamento
 
