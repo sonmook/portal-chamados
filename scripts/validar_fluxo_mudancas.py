@@ -209,14 +209,16 @@ def main():
                         expect(linha).to_contain_text('Sem executor')
                         rascunho_sem_executor['fila'] = True
                         capturar(autor, '00-rascunho-sem-executor-fila')
-                        ver(coord, base, m)
-                        coord.get_by_role('link', name='Responsabilidade', exact=True).click()
-                        coord.locator('#id_mud_distribuir_responsavel').select_option(str(usuarios['executor'].pk))
-                        coord.locator('#id_mud_distribuir_motivo').fill('Atribuição posterior ao rascunho fictício sem executor')
-                        coord.get_by_role('button', name='Salvar responsabilidade', exact=True).click()
-                        expect(coord.get_by_role('heading', name='Plano de trabalho')).to_be_visible()
+                        ver(admin, base, m)
+                        admin.get_by_role('link', name='Responsabilidade', exact=True).click()
+                        admin.locator('#id_mud_distribuir_responsavel').select_option(str(usuarios['executor'].pk))
+                        admin.locator('#id_mud_distribuir_motivo').fill('Atribuição posterior ao rascunho fictício sem executor')
+                        admin.get_by_role('button', name='Salvar responsabilidade', exact=True).click()
+                        expect(admin.get_by_role('heading', name='Plano de trabalho')).to_be_visible()
                         m.refresh_from_db()
                         assert m.responsavel_id == usuarios['executor'].pk
+                        assert usuarios['admin'].pk in m.autores_plano
+                        assert usuarios['coord'].pk not in m.autores_plano
                         rascunho_sem_executor['atribuicao_posterior'] = True
                         ver(autor, base, m)
                         assert destino_ctx.request.get(autor.url).status == cliente_ctx.request.get(autor.url).status == 404
@@ -253,7 +255,7 @@ def main():
                         assert m.vinculos_ativos.count() == m.vinculos_problemas.count() == 1
                     with etapa('MUD-03', 'Submissão congelada, autoaprovação recusada e decisão independente'):
                         acao(autor, base, m, 'submeter', status=302)
-                        for page in (autor, executor):
+                        for page in (autor, executor, admin):
                             ver(page, base, m)
                             assert page.locator('#id_mud_transicao_acao option[value="aprovar"]').count() == 0
                         propria = nova('Plano criado pelo administrador', 'admin')
