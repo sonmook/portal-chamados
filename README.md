@@ -28,10 +28,15 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
 | Instalação local | v1.21.1 confirmada no Windows/Docker Desktop em 06/12/2026; `.env` reutilizado, backup verificado, 54 tabelas/53 sequências e um arquivo privado preservados. [Registro e limites](docs/relatorios/v1.21.1-windows-2026-12-06.md) |
 | Exploração de Mudanças | 18 pontos observados em 04/12/2026; falha do rascunho corrigida na v1.21.1. Quatro melhorias candidatas à v1.22.0 nos [achados e limites](docs/relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md) |
+| Próxima versão em planejamento | [v1.22.0 — preparação e revisão de mudanças](docs/planejamento-gestao-mudancas-v1.22.0.md): checklist, preenchimento preservado, orientação de aprovação e campos alterados legíveis; proposta sem implementação |
 
 O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O uso atual é individual e local, com dados fictícios. A instalação PostgreSQL do operador foi atualizada da v1.21.0 para a v1.21.1, com configuração original reutilizada, comparação integral dos dados anteriores e do arquivo privado, 749 testes sem ignorados e 39 cenários Chromium aprovados. [Registro local e limites](docs/relatorios/v1.21.1-windows-2026-12-06.md). A abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
+
+### 06/12/2026 — Planejamento da v1.22.0
+
+Proposta baseada em MEL-M01–04 da exploração de Gestão de Mudanças: checklist de todas as pendências do plano salvo, carregamento de executores sem perder o formulário, orientação sobre aprovador independente e nomes dos campos alterados no histórico. O [plano](docs/planejamento-gestao-mudancas-v1.22.0.md) define limites, 20 critérios de aceite, proteção dos dados e quatro cenários Chromium novos propostos, levando o conjunto futuro a 43. Comparação completa de valores/revisões fica para uma evolução própria. Esta etapa é documental; código, Release e instalação continuam na v1.21.1.
 
 ### 06/12/2026 — v1.21.1 instalada e validada no Docker do operador
 
@@ -109,7 +114,7 @@ O detalhe identifica o técnico responsável e orienta a resposta conforme o ace
 
 ## Próxima evolução
 
-Com a correção v1.21.1 publicada e instalada, revisar as quatro propostas da [exploração de Mudanças](docs/relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md) para planejar a v1.22.0. O foco sugerido é preparação e revisão de mudanças, com checklist, preenchimento preservado, orientação de aprovação e histórico legível. A próxima versão ainda precisa de escopo e critérios próprios. Preparação operacional e entrada de outros testadores permanecem futuras.
+Revisar o [plano proposto da v1.22.0](docs/planejamento-gestao-mudancas-v1.22.0.md), com foco em preparação e revisão de mudanças: checklist, preenchimento preservado, orientação de aprovação e histórico legível. MEL-M01–03 entram completas; MEL-M04 usa os marcadores existentes para mostrar nomes de campos, sem comparação integral de valores. Após a revisão do plano, seguir com implementação e validações em entrega própria. Código, Release e instalação permanecem na v1.21.1; preparação operacional e entrada de outros testadores continuam futuras.
 
 ## Funcionalidades
 

@@ -64,3 +64,7 @@ A migração `0033_gestao_mudancas` é aditiva e não infere mudanças a partir 
 O orquestrador executa 21 casos de atendimento/inventário, oito de PRBs e dez de mudanças em três processos e massas independentes. Exige relatórios novos com a mesma versão/revisão/backend, recuperação verificada e limpeza das origens/cópias temporárias. Consulte os resultados reais no relatório da entrega; a existência do roteiro não comprova sua aprovação.
 
 Reverter a migração apaga os novos registros de mudanças. Para recuperar uma instalação, use código, banco e arquivos compatíveis, em destino novo conforme os [procedimentos de backup](backup-postgresql.md). A restauração é validada sem alterar a origem.
+
+## Evolução proposta para a v1.22.0
+
+O [plano de preparação e revisão de mudanças](planejamento-gestao-mudancas-v1.22.0.md) reúne MEL-M01–04: checklist de pendências, carregamento de executores preservando valores, orientação sobre aprovador independente e nomes dos campos alterados no histórico. Comparação integral de valores/revisões fica fora desta entrega proposta. O documento contém critérios de aceite, cenários e preservação dos dados; as melhorias ainda não estão implementadas. O comportamento e a instalação confirmados neste guia continuam na v1.21.1.
