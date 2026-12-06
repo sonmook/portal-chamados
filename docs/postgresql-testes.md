@@ -6,6 +6,8 @@ Esta preparação corresponde à etapa 0 do plano de evolução. O perfil `core.
 
 ## Recomendação para o Windows
 
+**Instalação local confirmada em 06/12/2026:** v1.21.1 atualizada a partir da v1.21.0, com `.env` e volumes existentes reutilizados, backup íntegro e 54 tabelas/53 sequências/um arquivo privado preservados. Aprovados 749 testes PostgreSQL sem ignorados e 39 cenários Chromium, incluindo rascunho sem executor e recuperação isolada. [Registro, origem e limites](relatorios/v1.21.1-windows-2026-12-06.md). O [registro da v1.21.0 em 04/12](relatorios/v1.21.0-windows-2026-12-04.md) permanece como histórico anterior.
+
 Use **Docker Desktop com WSL 2 e contêineres Linux**. O Compose inicia PostgreSQL 18.7 e o Nexaltri com Python 3.12; não é necessário instalar PostgreSQL ou as dependências Python diretamente no Windows para este caminho.
 
 Confira a versão de Windows suportada, WSL 2, virtualização habilitada e pelo menos 8 GB de RAM na [documentação oficial do Docker](https://docs.docker.com/desktop/setup/install/windows-install/). A licença do Docker Desktop permite uso pessoal gratuito; uso profissional depende das condições da organização, conforme a [licença oficial](https://docs.docker.com/subscription-billing/desktop-license/).

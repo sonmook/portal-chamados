@@ -1,5 +1,12 @@
 # Histórico de atualizações
 
+## Documentação — atualização Docker/Windows da v1.21.1 (06/12/2026)
+
+- Registrados o merge do PR #87, a Release v1.21.1 e a instalação local do commit `9e8dd46f6daf5eebe79e151cd310ded479ba7fb3`, executada pelo operador no Windows e conferida pelo assistente nos arquivos locais e no portal.
+- `.env` original reutilizado, volumes existentes confirmados e backup da v1.21.0 criado/verificado antes da reconstrução, com cópia local íntegra. Mesmas 54 tabelas, incluindo metadados Django, 53 sequências e um arquivo privado preservados após a atualização e novamente após os testes, sem migração nova.
+- PostgreSQL: 749 testes em 203,511 s no relatório, zero falhas/erros/ignorados. Chromium: 39 cenários aprovados, três indicadores do rascunho sem executor confirmados, recuperação isolada e seis bancos temporários removidos. Portal com HTTP 200 e versão 1.21.1.
+- Relatório permanente e resumo sanitizado com hashes de origem em `docs/relatorios/v1.21.1-windows-2026-12-06.md`. README, progresso, guias e índices alinhados; revisão somente documental, mantendo VERSION 1.21.1, notas publicadas e evidências históricas.
+
 ## v1.21.1 — Rascunho de mudança sem executor
 
 - Detalhe e fila verificam a existência do responsável antes de acessar nome/username. O planejamento mínimo abre com “A definir”/“Sem executor”, mantendo a atribuição opcional no rascunho e obrigatória na submissão.

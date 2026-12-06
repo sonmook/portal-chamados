@@ -58,6 +58,7 @@
 
 - [Progresso e planejamento](progresso.md): situação real das entregas e próximos módulos.
 - [Relatórios permanentes](relatorios/README.md): resultados, backend, revisão e limites de cada ensaio.
+- [Atualização v1.21.1 no Docker/Windows](relatorios/v1.21.1-windows-2026-12-06.md): instalação local em 06/12/2026, configuração/dados preservados, 749 testes e 39 cenários aprovados.
 - [CHANGELOG](../CHANGELOG.md), [notas das versões](releases/README.md), [destaques históricos](historico-atualizacoes.md) e [publicação](versionamento.md).
 - [Identidade visual](identidade-visual.md), [evolução visual](evolucao-visual.md) e [acervo de imagens](imagens/README.md).
 - [Imagens v1.15.0](imagens/v1.15.0/README.md), [prévia Excel v1.17.0](imagens/v1.17.0/README.md) e [fontes locais](../helpdesk/static/helpdesk/fonts/README.md).

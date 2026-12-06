@@ -21,21 +21,25 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 
 | Área | Situação |
 | --- | --- |
-| Correção em revisão | [v1.21.1](docs/releases/v1.21.1.md): detalhe/fila de mudanças sem executor corrigidos em branch; publicação e atualização local dependem da integração |
-| Produto | Gestão de Mudanças integrada no [PR #84](https://github.com/sonmook/portal-chamados/pull/84) e publicada na [v1.21.0](https://github.com/sonmook/portal-chamados/releases/tag/v1.21.0); 745 testes/39 cenários aprovados no Windows |
+| Correção publicada | [v1.21.1](docs/releases/v1.21.1.md), integrada no [PR #87](https://github.com/sonmook/portal-chamados/pull/87) e [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.21.1): detalhe/fila de mudanças sem executor corrigidos e validados no Docker local |
+| Produto | Gestão de Mudanças entregue na v1.21.0; correção v1.21.1 com 749 testes PostgreSQL e 39 cenários Chromium aprovados no Windows |
 | Desenvolvimento local | SQLite, perfil `core.settings`, porta 8000 |
 | PostgreSQL | Ambiente isolado de testes na porta 8001; banco, migração fictícia e recuperação automatizada validados |
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
-| Instalação local | v1.21.0 confirmada no Windows/Docker Desktop em 04/12/2026; backup verificado, dados/arquivo privado preservados e configuração original reutilizada. [Registro e limites](docs/relatorios/v1.21.0-windows-2026-12-04.md) |
-| Exploração de Mudanças | Em 04/12/2026, 18 pontos observados; rascunho sem executor causa erro no detalhe e na fila. Contorno e quatro melhorias candidatas registrados; [achados e limites](docs/relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md) |
+| Instalação local | v1.21.1 confirmada no Windows/Docker Desktop em 06/12/2026; `.env` reutilizado, backup verificado, 54 tabelas/53 sequências e um arquivo privado preservados. [Registro e limites](docs/relatorios/v1.21.1-windows-2026-12-06.md) |
+| Exploração de Mudanças | 18 pontos observados em 04/12/2026; falha do rascunho corrigida na v1.21.1. Quatro melhorias candidatas à v1.22.0 nos [achados e limites](docs/relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md) |
 
-O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O uso atual é individual e local, com dados fictícios. A instalação PostgreSQL do operador foi atualizada da v1.20.0 para a v1.21.0, com comparação dos dados anteriores e do arquivo privado, 745 testes sem ignorados e 39 cenários Chromium aprovados. [Registro local e limites](docs/relatorios/v1.21.0-windows-2026-12-04.md). A abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
+O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O uso atual é individual e local, com dados fictícios. A instalação PostgreSQL do operador foi atualizada da v1.21.0 para a v1.21.1, com configuração original reutilizada, comparação integral dos dados anteriores e do arquivo privado, 749 testes sem ignorados e 39 cenários Chromium aprovados. [Registro local e limites](docs/relatorios/v1.21.1-windows-2026-12-06.md). A abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
 
-### v1.21.1 — Rascunho de mudança sem executor (em revisão)
+### 06/12/2026 — v1.21.1 instalada e validada no Docker do operador
 
-O detalhe e a fila passam a apresentar o planejamento mínimo sem tentar ler o nome de um responsável ausente. Atribuição posterior preservada e executor ainda exigido na submissão. Quatro testes de regressão e percurso Chromium ampliado para criação sem executor, detalhe, fila e atribuição posterior. Sem migração ou mudança dos dados existentes. [Notas e atualização](docs/releases/v1.21.1.md) · [Registro das validações](docs/relatorios/v1.21.1-2026-12-04.md) · [Capturas da correção](docs/imagens/v1.21.1/README.md). A instalação local continua na v1.21.0 até a atualização após merge e publicação.
+Atualização executada pelo operador e conferida pelo assistente nos arquivos locais e no portal. Backup anterior íntegro, `.env` original reutilizado e dados de 54 tabelas, 53 sequências e um arquivo privado preservados após a atualização e as validações. **749 testes PostgreSQL e 39 cenários Chromium aprovados**, incluindo cadastro/detalhe, fila e atribuição posterior do rascunho sem executor. HTTP 200 e versão 1.21.1 confirmados. [Registro, resumo JSON e limites](docs/relatorios/v1.21.1-windows-2026-12-06.md).
+
+### v1.21.1 — Rascunho de mudança sem executor
+
+O detalhe e a fila apresentam o planejamento mínimo sem tentar ler o nome de um responsável ausente. Atribuição posterior preservada e executor ainda exigido na submissão. Quatro testes de regressão e percurso Chromium ampliado para criação sem executor, detalhe, fila e atribuição posterior. Sem migração ou mudança dos dados existentes. Integrada no PR #87, publicada e instalada localmente em 06/12/2026. [Notas e atualização](docs/releases/v1.21.1.md) · [Validações da correção](docs/relatorios/v1.21.1-2026-12-04.md) · [Capturas](docs/imagens/v1.21.1/README.md) · [Atualização Windows](docs/relatorios/v1.21.1-windows-2026-12-06.md).
 
 ### 04/12/2026 — Exploração de Mudanças e melhorias para a próxima entrega
 
@@ -105,7 +109,7 @@ O detalhe identifica o técnico responsável e orienta a resposta conforme o ace
 
 ## Próxima evolução
 
-Priorizar a correção do rascunho sem executor, candidata à v1.21.1, e revisar as quatro propostas da [exploração de Mudanças](docs/relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md) para definir a v1.22.0. O foco sugerido é preparação e revisão de mudanças, com checklist, preenchimento preservado e orientação de aprovação. A v1.21.0 continua instalada; a v1.22.0 ainda precisa de escopo e planejamento próprios. Preparação operacional e entrada de outros testadores permanecem futuras.
+Com a correção v1.21.1 publicada e instalada, revisar as quatro propostas da [exploração de Mudanças](docs/relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md) para planejar a v1.22.0. O foco sugerido é preparação e revisão de mudanças, com checklist, preenchimento preservado, orientação de aprovação e histórico legível. A próxima versão ainda precisa de escopo e critérios próprios. Preparação operacional e entrada de outros testadores permanecem futuras.
 
 ## Funcionalidades
 
