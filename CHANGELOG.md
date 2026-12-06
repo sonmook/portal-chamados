@@ -1,5 +1,12 @@
 # Histórico de atualizações
 
+## Planejamento — preparação e revisão de mudanças v1.22.0 (06/12/2026)
+
+- Confirmado o merge do PR #88. Proposta baseada em MEL-M01–04: checklist agregado do plano salvo, troca de equipe/carregamento de executores sem perder valores, elegibilidade independente explicada junto à submissão e nomes dos campos alterados no histórico.
+- Plano define avaliação compartilhada com revalidação transacional, carregamento por POST sem gravação e com suporte sem JavaScript, versão preservada, autorização atual e uso dos marcadores históricos existentes. Comparação completa antes/depois, novo armazenamento de rascunhos e mudanças nas regras de aprovação ficam fora do escopo.
+- Vinte critérios de aceite e quatro novos cenários MUD propostos: previsão de 14 MUD/43 no conjunto, mantendo os cenários atuais e a recuperação. As contagens 749/39 da v1.21.1 continuam como evidência anterior, sem atribuição à versão planejada.
+- Novo `docs/planejamento-gestao-mudancas-v1.22.0.md`; README, progresso, índice e guia apontam para a proposta. Revisão apenas documental; VERSION/Release/instalação permanecem na v1.21.1, sem alteração de código, modelos, migrações, configuração ou dados.
+
 ## Documentação — atualização Docker/Windows da v1.21.1 (06/12/2026)
 
 - Registrados o merge do PR #87, a Release v1.21.1 e a instalação local do commit `9e8dd46f6daf5eebe79e151cd310ded479ba7fb3`, executada pelo operador no Windows e conferida pelo assistente nos arquivos locais e no portal.

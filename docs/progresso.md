@@ -6,9 +6,11 @@
 
 **Versão publicada e instalada localmente:** 1.21.1, [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.21.1) e confirmada no Windows/Docker Desktop em 06/12/2026. Commit instalado: `9e8dd46f6daf5eebe79e151cd310ded479ba7fb3`. [Guia](gestao-mudancas.md) · [Atualização Docker/Windows e limites](relatorios/v1.21.1-windows-2026-12-06.md).
 
+**Próxima versão em planejamento:** [v1.22.0 — preparação e revisão de mudanças](planejamento-gestao-mudancas-v1.22.0.md), após o merge do [PR #88](https://github.com/sonmook/portal-chamados/pull/88). Proposta para MEL-M01–03 completas e MEL-M04 limitada a nomes dos campos alterados; 20 critérios de aceite, quatro novos cenários MUD e preservação dos dados. Ainda sem implementação ou publicação.
+
 **Continuidade em 06/12/2026:** o operador executou a atualização da v1.21.0 para a v1.21.1. O assistente conferiu os arquivos locais e o portal: `.env` original reutilizado, volumes existentes confirmados, backup íntegro e mesmas 54 tabelas/53 sequências/um arquivo privado preservados após atualização e testes. Aprovados 749 testes PostgreSQL sem falhas/erros/ignorados e 39 cenários Chromium, com os três indicadores do rascunho sem executor, recuperação isolada e seis bancos temporários removidos. HTTP 200 e versão 1.21.1 confirmados. [Evidências e origem](relatorios/v1.21.1-windows-2026-12-06.md).
 
-**Exploração em 04/12/2026:** o assistente percorreu 18 pontos de Gestão de Mudanças e encontrou falha P1 no detalhe/fila do rascunho sem executor, agora corrigida e instalada na v1.21.1. A MUD fictícia foi cancelada com histórico preservado. Ausência de outro aprovador elegível impediu explorar diretamente aprovação/execução. As quatro propostas para a v1.22.0 continuam pendentes de planejamento. [Achados, critérios propostos e limites](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md).
+**Exploração em 04/12/2026:** o assistente percorreu 18 pontos de Gestão de Mudanças e encontrou falha P1 no detalhe/fila do rascunho sem executor, agora corrigida e instalada na v1.21.1. A MUD fictícia foi cancelada com histórico preservado. Ausência de outro aprovador elegível impediu explorar diretamente aprovação/execução. As quatro melhorias têm planejamento proposto para revisão na v1.22.0. [Achados, critérios propostos e limites](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md).
 
 **Versão anterior imediata:** v1.21.0, Gestão de Mudanças integrada no [PR #84](https://github.com/sonmook/portal-chamados/pull/84), publicada e com [atualização Windows de 04/12/2026](relatorios/v1.21.0-windows-2026-12-04.md). A v1.20.0 de Problemas/PRBs, integrada no [PR #81](https://github.com/sonmook/portal-chamados/pull/81), conserva sua [validação Windows](relatorios/v1.20.0-windows-2026-12-02.md) e [exploração](relatorios/v1.20.0-exploracao-prbs-2026-12-03.md). O [planejamento aprovado no PR #83](planejamento-gestao-mudancas.md) permanece histórico.
 
@@ -24,7 +26,7 @@
 - Em 02/12/2026, o operador definiu uso individual e local no próprio Windows, com Docker/PostgreSQL e dados fictícios. Outras pessoas testarão em uma etapa futura, quando o acesso for planejado. A evolução funcional segue no ambiente local; a preparação da instalação operacional permanece planejada para adoção futura.
 - O piloto é planejado para uma empresa por instalação. Lojas/locais, departamentos e equipes pertencem a essa empresa; o atendimento de várias empresas na mesma instalação exige uma evolução própria.
 - O operador informou que a instalação antiga contém apenas dados de teste. A etapa atual usa origem fictícia, sem solicitar ou importar um banco pessoal.
-- A sequência funcional fechamento estruturado, inventário, problemas e mudanças foi entregue até a v1.21.0. Gestão de Mudanças está integrada, publicada e instalada no ambiente local; a [proposta original](planejamento-gestao-mudancas.md) permanece como referência histórica. A próxima versão ainda precisa de escopo e planejamento.
+- A sequência funcional fechamento estruturado, inventário, problemas e mudanças foi entregue até a v1.21.0, com a correção v1.21.1 instalada. A [proposta original](planejamento-gestao-mudancas.md) permanece histórica; a [evolução v1.22.0](planejamento-gestao-mudancas-v1.22.0.md) tem escopo e critérios propostos para revisão, sem implementação.
 
 ## Situação das entregas
 
@@ -46,6 +48,7 @@
 | Exploração direta dos PRBs em 03/12/2026 | Executada pelo assistente na interface local | 14 pontos conferidos com conta administrativa, dois ciclos e chamado preservados; [origem e limites](relatorios/v1.20.0-exploracao-prbs-2026-12-03.md) |
 | v1.21.0 — mudanças | Integrada no PR #84, publicada e instalada no Docker/Windows | Migração aditiva 0033, backup verificado, dados/arquivo privado preservados, 745 testes e 39 cenários aprovados; [registro da atualização](relatorios/v1.21.0-windows-2026-12-04.md) |
 | v1.21.1 — rascunho sem executor | Integrada no PR #87, publicada e instalada no Docker/Windows | Sem migração nova; `.env`, 54 tabelas/53 sequências e um arquivo preservados. 749 testes/39 cenários aprovados, incluindo detalhe/fila e atribuição posterior; [atualização e limites](relatorios/v1.21.1-windows-2026-12-06.md) |
+| v1.22.0 — preparação e revisão | Planejamento proposto, sem código novo | MEL-M01–03 e nomes de campos da MEL-M04; 20 critérios e quatro cenários novos previstos. [Escopo, desenho e preservação](planejamento-gestao-mudancas-v1.22.0.md) |
 | Exploração direta de Mudanças em 04/12/2026 | Executada; falha prioritária e melhorias registradas | 18 pontos, rascunho sem executor falha em duas telas, contorno e cancelamento conferidos; [relatório](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md) |
 
 A base PostgreSQL para os **testes locais individuais está validada**. A instalação do operador foi atualizada para a v1.21.1, com configuração original e volumes existentes reutilizados. A comparação integral do backup com os inventários após atualização e testes confirmou as mesmas 54 tabelas, 53 sequências e um arquivo privado. A regressão aprovou 749 testes e o navegador, 39 cenários em três processos independentes. [Resultado, evidências e limites](relatorios/v1.21.1-windows-2026-12-06.md). As validações anteriores permanecem no histórico. A instalação operacional e a recuperação externa continuam pendentes para a adoção futura; a próxima evolução funcional será desenvolvida e validada no ambiente local.
@@ -94,9 +97,11 @@ Os relatórios permanentes de [migração fictícia](relatorios/ensaio-postgresq
 
 ## Próxima etapa
 
-Planejar a v1.22.0 a partir de MEL-M01–04 da [exploração de Mudanças](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md): checklist, preenchimento preservado, orientação de aprovação e histórico legível. Definir escopo e critérios próprios antes da implementação. A correção prioritária da v1.21.1 já foi integrada, publicada e instalada, com backup e validações registrados.
+Revisar o [plano da v1.22.0](planejamento-gestao-mudancas-v1.22.0.md), baseado em MEL-M01–04: checklist agregado do plano salvo, carregamento de executores preservando o formulário, submissão orientada pela elegibilidade e nomes dos campos alterados no histórico. A comparação integral de valores/revisões requer evolução própria. Após a revisão do plano, implementar em branch/PR funcional separados, com testes de regras, concorrência, autorização, formulário e recuperação.
 
 Código, Release e instalação local confirmados na v1.21.1. Preparação operacional e entrada de outros testadores continuam etapas futuras.
+
+São propostos 14 cenários MUD e 43 no conjunto, preservando os dez MUD e os demais 29 existentes. Esses cenários ainda não foram implementados/executados; os 749 testes e 39 cenários da instalação v1.21.1 não são apresentados como validação da versão futura.
 
 Para concluir a exploração direta da aprovação e da execução, será necessário um cenário de testes com contas independentes elegíveis. Este registro não solicita nem aplica mudanças de contas, credenciais ou permissões na instalação atual.
 
@@ -153,3 +158,9 @@ A revisão funcional `093ad54`, validada como merge `f7aa845`, aprovou os sete c
 Após merge e publicação, o operador executou o atualizador preparado pelo assistente no Windows. Backup da v1.21.0 criado/verificado com a imagem anterior e copiado antes da reconstrução. O `.env` original e os mesmos volumes foram reutilizados. As 54 tabelas, incluindo metadados Django, 53 sequências e um arquivo privado ficaram idênticos ao backup após a atualização e após as validações.
 
 O assistente conferiu as fontes locais e o portal: 749 testes PostgreSQL em 203,511 s no relatório, zero falhas/erros/ignorados; 39 cenários Chromium, com os três indicadores do rascunho sem executor, recuperação isolada e seis bancos temporários removidos. HTTP 200 e versão 1.21.1 no commit `9e8dd46f6daf5eebe79e151cd310ded479ba7fb3`. [Relatório, resumo sanitizado e limites](relatorios/v1.21.1-windows-2026-12-06.md).
+
+## Planejamento da v1.22.0 — 06/12/2026
+
+Após confirmação do merge documental do PR #88, preparado [plano de preparação e revisão de mudanças](planejamento-gestao-mudancas-v1.22.0.md) sobre a main `0e03fb8e805115ffcf82fc0f59ee55a811344614`. As quatro melhorias da exploração foram confrontadas com serviços, formulários, consultas, templates e marcadores históricos atuais. O escopo inclui MEL-M01–03 e a parte de rótulos da MEL-M04, sem armazenar diferenças completas de valores.
+
+Proposta define diagnóstico compartilhado sem escrita, revalidação transacional na submissão, carregamento POST sem perder valores/versão, orientação acessível e compatibilidade com eventos antigos. Vinte critérios de aceite e quatro novos cenários MUD guiam a implementação futura. Este trabalho é documental em checkout separado: VERSION, notas publicadas, Docker, `.env`, volumes e dados da instalação não foram alterados.
