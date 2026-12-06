@@ -1,0 +1,25 @@
+{
+  "versao": "1.21.1",
+  "backend": "sqlite",
+  "commit": "f7aa8451b81a2572afe098c0c26216ced2133f60",
+  "head_pr": "093ad5459e3260e4c182d51f7aa71f000c0220ac",
+  "executado_em": "2026-12-04T17:10:58.863443-03:00",
+  "workflow": "https://github.com/sonmook/portal-chamados/actions/runs/47415547331",
+  "artefato": 15883393152,
+  "roteiro": "scripts/validar_fluxo_mudancas.py",
+  "rascunho_sem_executor": {
+    "cadastro_e_detalhe": true,
+    "fila": true,
+    "atribuicao_posterior": true
+  },
+  "capturas": [
+    {
+      "arquivo": "00-rascunho-sem-executor-detalhe.png",
+      "sha256": "4bd42931d4a50a669bf5b062495e6b61ea414b3a66fe0d8a6ef4edc11483d323"
+    },
+    {
+      "arquivo": "00-rascunho-sem-executor-fila.png",
+      "sha256": "b616f412dae6bdd0e47caab1dca726f76f62adb025482046bd4f9ab0abbdea48"
+    }
+  ]
+}

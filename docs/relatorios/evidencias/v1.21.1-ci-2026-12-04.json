@@ -1,0 +1,182 @@
+{
+  "formato": 1,
+  "validacoes_em": "2026-12-04",
+  "registro_concluido_em": "2026-12-06",
+  "versao": "1.21.1",
+  "revisao_funcional": "093ad5459e3260e4c182d51f7aa71f000c0220ac",
+  "merge_testado": "f7aa8451b81a2572afe098c0c26216ced2133f60",
+  "checks": [
+    {
+      "nome": "windows",
+      "status": "completed",
+      "resultado": "success",
+      "url": "https://github.com/sonmook/portal-chamados/actions/runs/47415547331/job/145330171189"
+    },
+    {
+      "nome": "dependencies",
+      "status": "completed",
+      "resultado": "success",
+      "url": "https://github.com/sonmook/portal-chamados/actions/runs/47415547331/job/145330171058"
+    },
+    {
+      "nome": "visual",
+      "status": "completed",
+      "resultado": "success",
+      "url": "https://github.com/sonmook/portal-chamados/actions/runs/47415547331/job/145330171041"
+    },
+    {
+      "nome": "homologacao",
+      "status": "completed",
+      "resultado": "success",
+      "url": "https://github.com/sonmook/portal-chamados/actions/runs/47415547331/job/145330170978"
+    },
+    {
+      "nome": "tests",
+      "status": "completed",
+      "resultado": "success",
+      "url": "https://github.com/sonmook/portal-chamados/actions/runs/47415547331/job/145330170800"
+    },
+    {
+      "nome": "excel",
+      "status": "completed",
+      "resultado": "success",
+      "url": "https://github.com/sonmook/portal-chamados/actions/runs/47415547331/job/145330170618"
+    },
+    {
+      "nome": "compose",
+      "status": "completed",
+      "resultado": "success",
+      "url": "https://github.com/sonmook/portal-chamados/actions/runs/47415547399/job/145330170284"
+    }
+  ],
+  "artefatos": [
+    {
+      "id": 15883393152,
+      "nome": "nexaltri-visual-f7aa8451b81a2572afe098c0c26216ced2133f60",
+      "digest": "sha256:225c43a3f17f75c8ee03494b7b0b94a910c1c598abb95dc0d3b0d47fae3eb0b3",
+      "workflow": 47415547331,
+      "head": "093ad5459e3260e4c182d51f7aa71f000c0220ac"
+    },
+    {
+      "id": 15885132900,
+      "nome": "nexaltri-navegador-postgresql",
+      "digest": "sha256:56b5cc5262c30212de0988698be70de5b586a26bc8d21c978093f95a22f25f24",
+      "workflow": 47415547399,
+      "head": "093ad5459e3260e4c182d51f7aa71f000c0220ac"
+    },
+    {
+      "id": 15884131777,
+      "nome": "nexaltri-backup-postgresql",
+      "digest": "sha256:e37383ff3a105b973f78a031f728d46c0ae0ab79b7be69b5a776500bb3e2da1e",
+      "workflow": 47415547399,
+      "head": "093ad5459e3260e4c182d51f7aa71f000c0220ac"
+    },
+    {
+      "id": 15883558290,
+      "nome": "nexaltri-ensaio-migracao",
+      "digest": "sha256:ab7e17e5238ead80fd9350694f06e96400d445f5c7e75859831551592d0c7d9a",
+      "workflow": 47415547399,
+      "head": "093ad5459e3260e4c182d51f7aa71f000c0220ac"
+    },
+    {
+      "id": 15883463427,
+      "nome": "nexaltri-regressao-postgresql",
+      "digest": "sha256:a36f7303da734c753e221ee575a7c422a97563399f22c344efbb88bb57593e0e",
+      "workflow": 47415547399,
+      "head": "093ad5459e3260e4c182d51f7aa71f000c0220ac"
+    }
+  ],
+  "sqlite_ci": {
+    "linux": {
+      "testes": 749,
+      "ignorados": 21,
+      "segundos": 143.755
+    },
+    "windows": {
+      "testes": 749,
+      "ignorados": 21,
+      "segundos": 134.762
+    }
+  },
+  "postgresql_regressao": {
+    "status": "aprovado",
+    "escopo": "regressao_django_completa",
+    "backend_padrao": "postgresql",
+    "banco_temporario": "test_nexaltri_test",
+    "versao": "1.21.1",
+    "commit": "f7aa8451b81a2572afe098c0c26216ced2133f60",
+    "inicio_utc": "2026-12-04T20:09:43.415530+00:00",
+    "testes": 749,
+    "falhas": [],
+    "erros": [],
+    "ignorados": [],
+    "falhas_esperadas": [],
+    "sucessos_inesperados": [],
+    "duracao_segundos": 273.486
+  },
+  "postgresql_backup": {
+    "status": "aprovado",
+    "tabelas": 54,
+    "registros_sql": 532,
+    "arquivos": 4
+  },
+  "ensaio": {
+    "status": "aprovado",
+    "registros": 460,
+    "arquivos": 4
+  },
+  "navegador": {
+    "sqlite_cenarios": 39,
+    "postgresql_cenarios": 39,
+    "rascunho_sqlite": {
+      "cadastro_e_detalhe": true,
+      "fila": true,
+      "atribuicao_posterior": true
+    },
+    "rascunho_postgresql": {
+      "cadastro_e_detalhe": true,
+      "fila": true,
+      "atribuicao_posterior": true
+    },
+    "bancos_postgresql_criados_removidos": 6
+  },
+  "visual_verificacoes": 45,
+  "excel_arquivos_sem_erros_openxml": 4,
+  "local": {
+    "regressao_antes": {
+      "testes": 4,
+      "erros": 8
+    },
+    "regressao_depois": {
+      "testes": 4,
+      "segundos": 1.164,
+      "aprovado": true
+    },
+    "modulo": {
+      "testes": 45,
+      "segundos": 7.27,
+      "aprovado": true
+    },
+    "suite_completa": {
+      "testes": 749,
+      "erros": 237,
+      "ignorados": 21,
+      "segundos": 382.332,
+      "aprovado": false,
+      "limite": "Acesso negado a diretorios e arquivos temporarios."
+    },
+    "navegador": {
+      "aprovado": false,
+      "limite": "Banco temporario inacessivel antes dos cenarios."
+    },
+    "fontes_sha256": {
+      "regressao-antes.txt": "6ef49ab69ad3128b59ec305241b54a65957413d957b68a558f45bee1ec1a2404",
+      "regressao-depois.txt": "5449a9ff87d8c84d1d87a7597dab5c8494c1a0f0f82dd2a76a2cbf43f92603a3",
+      "modulo-mudancas.txt": "b064e28501542c41ca388ce660baf791b4cfb31e011bd34e9f667a23eabb2ccd",
+      "validacao-completa.txt": "71ce6303baa9c5755acf3f28c9fdc6c7671f1f49ee9a49e2fe72eba5d8026744",
+      "chromium-mudancas.txt": "895e4d223055cdab85cd7db9a25bed0b557fabc3a9111aa29c2a0921ecf4b290"
+    }
+  },
+  "instalacao_docker_atualizada_nesta_entrega": false,
+  "migracao_nova": false
+}

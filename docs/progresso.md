@@ -1,8 +1,10 @@
 # Progresso da evolução do Nexaltri
 
-**Atualizado em:** 04/12/2026
+**Atualizado em:** 06/12/2026
 
-**Versão do código, publicada e instalada localmente:** 1.21.0, Gestão de Mudanças integrada no [PR #84](https://github.com/sonmook/portal-chamados/pull/84) e [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.21.0). Commit instalado: `d3b8195b521d235c45753ededbcdf0d99472c2dd`. [Guia](gestao-mudancas.md) · [Validações da implementação](relatorios/v1.21.0-2026-12-03.md) · [Atualização Docker/Windows e limites](relatorios/v1.21.0-windows-2026-12-04.md).
+**Versão do código:** 1.21.1 em revisão no [PR #87](https://github.com/sonmook/portal-chamados/pull/87), corrigindo detalhe/fila de rascunhos de mudanças sem executor. [Notas](releases/v1.21.1.md) · [Validações da correção](relatorios/v1.21.1-2026-12-04.md).
+
+**Versão publicada e instalada localmente:** 1.21.0, Gestão de Mudanças integrada no [PR #84](https://github.com/sonmook/portal-chamados/pull/84) e [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.21.0). Commit instalado: `d3b8195b521d235c45753ededbcdf0d99472c2dd`. [Guia](gestao-mudancas.md) · [Validações da implementação](relatorios/v1.21.0-2026-12-03.md) · [Atualização Docker/Windows e limites](relatorios/v1.21.0-windows-2026-12-04.md).
 
 **Continuidade em 04/12/2026:** o operador executou a atualização da v1.20.0 para a v1.21.0 no Windows/Docker Desktop. O assistente inspecionou os arquivos locais: backup verificado, dados/arquivo privado preservados, 745 testes PostgreSQL sem falhas/erros/ignorados e 39 cenários Chromium aprovados, com recuperação e limpeza dos seis bancos temporários. Portal conferido com HTTP 200 e versão 1.21.0. [Evidências e origem](relatorios/v1.21.0-windows-2026-12-04.md).
 
@@ -43,6 +45,7 @@
 | v1.20.0 — problemas / PRBs | Integrado, publicado e validado no Windows | Cadastro, investigação, notas, vínculos, ciclos, acesso, CSV e recuperação; [guia](problemas-prb.md) |
 | Exploração direta dos PRBs em 03/12/2026 | Executada pelo assistente na interface local | 14 pontos conferidos com conta administrativa, dois ciclos e chamado preservados; [origem e limites](relatorios/v1.20.0-exploracao-prbs-2026-12-03.md) |
 | v1.21.0 — mudanças | Integrada no PR #84, publicada e instalada no Docker/Windows | Migração aditiva 0033, backup verificado, dados/arquivo privado preservados, 745 testes e 39 cenários aprovados; [registro da atualização](relatorios/v1.21.0-windows-2026-12-04.md) |
+| v1.21.1 — rascunho sem executor | Correção implementada em branch, PR #87 em revisão | 45 testes do módulo aprovados localmente; CI funcional com 749 testes PostgreSQL sem ignorados e 39 cenários por backend. [Resultados e limites da revisão](relatorios/v1.21.1-2026-12-04.md). Sem migração, publicação ou atualização local confirmadas |
 | Exploração direta de Mudanças em 04/12/2026 | Executada; falha prioritária e melhorias registradas | 18 pontos, rascunho sem executor falha em duas telas, contorno e cancelamento conferidos; [relatório](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md) |
 
 A base PostgreSQL para os **testes locais individuais está validada**. A instalação do operador foi atualizada para a v1.21.0, com configuração original e volumes configurados preservados. A comparação do backup com o inventário após a migração conferiu as tabelas/sequências anteriores e o arquivo privado; a regressão aprovou 745 testes e o navegador, 39 cenários em três processos independentes. [Resultado, evidências e limites](relatorios/v1.21.0-windows-2026-12-04.md). As validações anteriores de 35, 7, 588 testes e 15 cenários permanecem no histórico. A instalação operacional e a recuperação externa continuam pendentes para a adoção futura; a próxima evolução funcional será desenvolvida e validada no ambiente local.
@@ -90,9 +93,9 @@ Os relatórios permanentes de [migração fictícia](relatorios/ensaio-postgresq
 
 ## Próxima etapa
 
-Priorizar a correção da falha P1 do rascunho sem executor, candidata à v1.21.1, e revisar MEL-M01–04 da [exploração de Mudanças](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md). O foco sugerido da v1.22.0 é preparação/revisão de mudanças: checklist, preenchimento preservado, orientação de aprovação e histórico legível. São propostas para planejamento, sem implementação ou versão nova nesta revisão. A v1.21.0 continua instalada com o contorno aplicado somente ao registro fictício da exploração.
+Revisar a correção v1.21.1 no [PR #87](https://github.com/sonmook/portal-chamados/pull/87), conferir os checks e, após merge/publicação, validar a atualização da instalação com backup. A versão local permanece 1.21.0. Em seguida, revisar MEL-M01–04 da [exploração de Mudanças](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md) para planejar a v1.22.0: checklist, preenchimento preservado, orientação de aprovação e histórico legível. Essas melhorias não fazem parte da correção de apresentação.
 
-Código, Release e instalação local estão na v1.21.0. Preparação operacional e entrada de outros testadores continuam etapas futuras.
+Código em revisão na v1.21.1; Release e instalação local confirmadas na v1.21.0. Preparação operacional e entrada de outros testadores continuam etapas futuras.
 
 Para concluir a exploração direta da aprovação e da execução, será necessário um cenário de testes com contas independentes elegíveis. Este registro não solicita nem aplica mudanças de contas, credenciais ou permissões na instalação atual.
 
@@ -139,3 +142,7 @@ O PR #84 foi integrado e a Release v1.21.0 publicada em 03/12/2026, no commit `d
 O assistente conferiu os arquivos locais: 45 tabelas antes e 54 depois, com os nove modelos novos; registros de 42 tabelas e 41 sequências anteriores idênticos. As três tabelas de metadados Django e suas sequências admitem os acréscimos da migração/permissões. O dump e um arquivo privado listados no manifesto tiveram hashes conferidos; o arquivo privado manteve nome relativo e conteúdo.
 
 Regressão PostgreSQL aprovada: 745 testes em 205,74 s, zero falhas/erros/ignorados. Chromium: 21 casos de atendimento/inventário, oito de PRBs e dez de mudanças, recuperação isolada e seis bancos temporários criados/removidos. Resultado final `aprovado`; portal com HTTP 200 e versão 1.21.0. [Relatório permanente e resumo sem dados privados](relatorios/v1.21.0-windows-2026-12-04.md).
+
+## Fechamento da correção v1.21.1 — 06/12/2026
+
+A revisão funcional `093ad54`, validada como merge `f7aa845`, aprovou os sete checks em 04/12: 749 testes PostgreSQL sem ignorados, 749 testes SQLite em Linux/Windows com 21 exclusivos de PostgreSQL ignorados, 39 cenários Chromium por backend e recuperação. O novo percurso de rascunho sem executor e atribuição posterior foi confirmado nos dois backends. Capturas e digests dos artefatos foram conferidos. Localmente, quatro regressões e os 45 testes do módulo passaram; as tentativas ampliadas locais ficaram reprovadas por restrições de acesso a temporários e são registradas separadamente. [Fontes e limites](relatorios/v1.21.1-2026-12-04.md). O PR #87 continua em revisão; não houve atualização da instalação Docker nesta entrega.

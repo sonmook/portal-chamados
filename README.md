@@ -35,7 +35,7 @@ O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL 
 
 ### v1.21.1 — Rascunho de mudança sem executor (em revisão)
 
-O detalhe e a fila passam a apresentar o planejamento mínimo sem tentar ler o nome de um responsável ausente. Atribuição posterior preservada e executor ainda exigido na submissão. Quatro testes de regressão e percurso Chromium ampliado para criação sem executor, detalhe, fila e atribuição posterior. Sem migração ou mudança dos dados existentes. [Notas e atualização](docs/releases/v1.21.1.md). A instalação local continua na v1.21.0 até a atualização após merge e publicação.
+O detalhe e a fila passam a apresentar o planejamento mínimo sem tentar ler o nome de um responsável ausente. Atribuição posterior preservada e executor ainda exigido na submissão. Quatro testes de regressão e percurso Chromium ampliado para criação sem executor, detalhe, fila e atribuição posterior. Sem migração ou mudança dos dados existentes. [Notas e atualização](docs/releases/v1.21.1.md) · [Registro das validações](docs/relatorios/v1.21.1-2026-12-04.md) · [Capturas da correção](docs/imagens/v1.21.1/README.md). A instalação local continua na v1.21.0 até a atualização após merge e publicação.
 
 ### 04/12/2026 — Exploração de Mudanças e melhorias para a próxima entrega
 
