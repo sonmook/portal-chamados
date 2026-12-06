@@ -4,6 +4,7 @@
 
 | Registro | Escopo e origem da evidência |
 | --- | --- |
+| [v1.21.1 no Docker/Windows — 06/12/2026](v1.21.1-windows-2026-12-06.md) | Atualização executada pelo operador e arquivos/HTTP conferidos pelo assistente; `.env` e volumes reutilizados, backup íntegro, 54 tabelas/53 sequências e um arquivo preservados; 749 testes/39 cenários, incluindo rascunho sem executor |
 | [v1.21.1 — rascunho sem executor — 04/12/2026](v1.21.1-2026-12-04.md) | PR #87: reprodução antes/depois no detalhe/fila, quatro regressões, cenário Chromium ampliado e preservação dos dados por correção de apresentação; fontes e limites identificados |
 | [Exploração de Mudanças — 04/12/2026](v1.21.0-exploracao-mudancas-2026-12-04.md) | Assistente na interface local: 18 pontos; falha de rascunho sem executor no detalhe/fila, contorno, CSV e cancelamento com histórico; quatro propostas de evolução e limites de aprovação |
 | [v1.21.0 no Docker/Windows — 04/12/2026](v1.21.0-windows-2026-12-04.md) | Atualização executada pelo operador; assistente conferiu os arquivos locais, backup e preservação de dados/arquivo privado, 745 testes sem ignorados, 39 cenários e HTTP 200/versão 1.21.0 |

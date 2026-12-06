@@ -6,11 +6,11 @@ O módulo registra intervenções normais planejadas por uma equipe. O portal co
 
 ## Planejar e submeter
 
-**Correção v1.21.1 em revisão no [PR #87](https://github.com/sonmook/portal-chamados/pull/87):** detalhe e fila verificam o executor ausente e apresentam “A definir”/“Sem executor”. O rascunho continua permitindo atribuição posterior; a submissão continua exigindo um executor elegível. [Testes e limites da revisão](relatorios/v1.21.1-2026-12-04.md). Publicação e atualização da instalação precisam de confirmação posterior.
+**Correção v1.21.1 integrada no [PR #87](https://github.com/sonmook/portal-chamados/pull/87), publicada e instalada localmente em 06/12/2026:** detalhe e fila verificam o executor ausente e apresentam “A definir”/“Sem executor”. O rascunho continua permitindo atribuição posterior; a submissão continua exigindo um executor elegível. [Testes da correção](relatorios/v1.21.1-2026-12-04.md) · [Atualização Docker/Windows e limites](relatorios/v1.21.1-windows-2026-12-06.md).
 
 Na navegação **Mudanças**, técnicos e administradores consultam a fila e criam um planejamento com título e equipe. O executor pode ser definido depois. Ao mudar a equipe no cadastro, carregue os executores antes de preencher o plano.
 
-**Falha conhecida na v1.21.0, observada em 04/12/2026:** salvar sem executor pode impedir a apresentação do detalhe e da fila. Até a correção, atribuir um executor ao criar evita esse erro de apresentação. Para um rascunho já criado, a tela autenticada de responsabilidade em `/mudancas/<id>/distribuir/` permitiu atribuir um executor elegível e recuperar as telas. O responsável continua opcional na regra do rascunho; esse contorno não é a correção da falha. [Reprodução, contorno e melhorias propostas](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md).
+**Histórico da falha na v1.21.0, observada em 04/12/2026 e corrigida na v1.21.1:** salvar sem executor impedia a apresentação do detalhe e da fila. Naquela versão, atribuir um executor ao criar evitava o erro; para um rascunho já criado, a tela autenticada `/mudancas/<id>/distribuir/` permitiu atribuir um executor elegível e recuperar as telas. Esse contorno não é necessário na v1.21.1; o responsável continua opcional no rascunho. [Reprodução e propostas de evolução](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md).
 
 Complete objetivo, escopo, impacto, risco e justificativa, início/fim planejados, planos de execução, validação e reversão. Os horários são apresentados no fuso de São Paulo. A submissão e a aprovação exigem início futuro. Se não houver reversão técnica, justifique a irreversibilidade e descreva a contingência no plano de reversão; o aprovador deverá confirmar ciência.
 
@@ -57,7 +57,7 @@ Uma tela antiga recebe conflito 409 e conserva o preenchimento para revisão. Re
 
 ## Atualizar e recuperar
 
-**Instalação local confirmada em 04/12/2026:** v1.21.0 no Windows/Docker Desktop com PostgreSQL, configuração original reutilizada e dados/arquivo privado preservados após backup verificado. Foram aprovados 745 testes sem ignorados e os 39 cenários Chromium. O [registro da atualização](relatorios/v1.21.0-windows-2026-12-04.md) identifica o commit, os arquivos inspecionados e os limites desta validação.
+**Instalação local confirmada em 06/12/2026:** v1.21.1 no Windows/Docker Desktop com PostgreSQL, `.env` e volumes existentes reutilizados. Backup verificado, mesmas 54 tabelas/53 sequências e um arquivo privado preservados após atualização e testes. Foram aprovados 749 testes sem ignorados e 39 cenários Chromium, incluindo cadastro/detalhe, fila e atribuição posterior sem executor inicial. O [registro da atualização](relatorios/v1.21.1-windows-2026-12-06.md) identifica commit, fontes e limites; o [registro da v1.21.0](relatorios/v1.21.0-windows-2026-12-04.md) permanece histórico.
 
 A migração `0033_gestao_mudancas` é aditiva e não infere mudanças a partir de dados antigos. Faça backup de banco e arquivos compatíveis antes da atualização. Use o inicializador do seu perfil, confira as migrações e execute `-ValidarCompleto` e `-HomologarNavegador` no ambiente PostgreSQL de testes.
 
