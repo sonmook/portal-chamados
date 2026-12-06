@@ -2,7 +2,7 @@
 
 ![Marca Nexaltri](helpdesk/static/helpdesk/brand/logo.svg)
 
-**Versão do código: 1.21.0** · [Notas da versão](docs/releases/v1.21.0.md) · [Releases oficiais](https://github.com/sonmook/portal-chamados/releases) · [Documentação](docs/README.md) · [Progresso](docs/progresso.md)
+**Versão do código: 1.21.1** · [Notas da versão](docs/releases/v1.21.1.md) · [Releases oficiais](https://github.com/sonmook/portal-chamados/releases) · [Documentação](docs/README.md) · [Progresso](docs/progresso.md)
 
 Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, equipes, inventário, investigação de problemas, gestão de mudanças, prazos de SLA, conversas, notas internas, indicadores e auditoria em uma aplicação web em português.
 
@@ -21,6 +21,7 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 
 | Área | Situação |
 | --- | --- |
+| Correção em revisão | [v1.21.1](docs/releases/v1.21.1.md): detalhe/fila de mudanças sem executor corrigidos em branch; publicação e atualização local dependem da integração |
 | Produto | Gestão de Mudanças integrada no [PR #84](https://github.com/sonmook/portal-chamados/pull/84) e publicada na [v1.21.0](https://github.com/sonmook/portal-chamados/releases/tag/v1.21.0); 745 testes/39 cenários aprovados no Windows |
 | Desenvolvimento local | SQLite, perfil `core.settings`, porta 8000 |
 | PostgreSQL | Ambiente isolado de testes na porta 8001; banco, migração fictícia e recuperação automatizada validados |
@@ -31,6 +32,10 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O uso atual é individual e local, com dados fictícios. A instalação PostgreSQL do operador foi atualizada da v1.20.0 para a v1.21.0, com comparação dos dados anteriores e do arquivo privado, 745 testes sem ignorados e 39 cenários Chromium aprovados. [Registro local e limites](docs/relatorios/v1.21.0-windows-2026-12-04.md). A abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
+
+### v1.21.1 — Rascunho de mudança sem executor (em revisão)
+
+O detalhe e a fila passam a apresentar o planejamento mínimo sem tentar ler o nome de um responsável ausente. Atribuição posterior preservada e executor ainda exigido na submissão. Quatro testes de regressão e percurso Chromium ampliado para criação sem executor, detalhe, fila e atribuição posterior. Sem migração ou mudança dos dados existentes. [Notas e atualização](docs/releases/v1.21.1.md) · [Registro das validações](docs/relatorios/v1.21.1-2026-12-04.md) · [Capturas da correção](docs/imagens/v1.21.1/README.md). A instalação local continua na v1.21.0 até a atualização após merge e publicação.
 
 ### 04/12/2026 — Exploração de Mudanças e melhorias para a próxima entrega
 
@@ -213,7 +218,7 @@ Anexos e fotos são privados e passam por autorização. Cadastros de usuários 
 ## Histórico e evolução
 
 - [CHANGELOG completo](CHANGELOG.md): mudanças técnicas e funcionais.
-- [26 versões com notas, v1.1.0 a v1.21.0](docs/releases/README.md): resumos e notas de atualização.
+- [27 versões com notas, v1.1.0 a v1.21.1](docs/releases/README.md): resumos e notas de atualização.
 - [Destaques históricos](docs/historico-atualizacoes.md): conteúdo anterior de atualizações do README.
 - [Progresso](docs/progresso.md): entregas implementadas, validadas e pendentes.
 - [Guia de contribuição](CONTRIBUTING.md) e [versionamento](docs/versionamento.md): fluxo das próximas entregas.

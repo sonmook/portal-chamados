@@ -6,6 +6,8 @@ O módulo registra intervenções normais planejadas por uma equipe. O portal co
 
 ## Planejar e submeter
 
+**Correção v1.21.1 em revisão no [PR #87](https://github.com/sonmook/portal-chamados/pull/87):** detalhe e fila verificam o executor ausente e apresentam “A definir”/“Sem executor”. O rascunho continua permitindo atribuição posterior; a submissão continua exigindo um executor elegível. [Testes e limites da revisão](relatorios/v1.21.1-2026-12-04.md). Publicação e atualização da instalação precisam de confirmação posterior.
+
 Na navegação **Mudanças**, técnicos e administradores consultam a fila e criam um planejamento com título e equipe. O executor pode ser definido depois. Ao mudar a equipe no cadastro, carregue os executores antes de preencher o plano.
 
 **Falha conhecida na v1.21.0, observada em 04/12/2026:** salvar sem executor pode impedir a apresentação do detalhe e da fila. Até a correção, atribuir um executor ao criar evita esse erro de apresentação. Para um rascunho já criado, a tela autenticada de responsabilidade em `/mudancas/<id>/distribuir/` permitiu atribuir um executor elegível e recuperar as telas. O responsável continua opcional na regra do rascunho; esse contorno não é a correção da falha. [Reprodução, contorno e melhorias propostas](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md).

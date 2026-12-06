@@ -1,5 +1,12 @@
 # Histórico de atualizações
 
+## v1.21.1 — Rascunho de mudança sem executor
+
+- Detalhe e fila verificam a existência do responsável antes de acessar nome/username. O planejamento mínimo abre com “A definir”/“Sem executor”, mantendo a atribuição opcional no rascunho e obrigatória na submissão.
+- Quatro testes de regressão: criação e redirecionamento, fila mista sem gravações de dados/eventos, nome completo/username e recusa de submissão sem executor. Detalhe/fila cobertos com DEBUG ligado/desligado e com técnico/administrador.
+- Validação funcional da revisão `093ad54`: sete checks aprovados; 749 testes PostgreSQL sem ignorados, 39 cenários por backend, recuperação e capturas verificadas. [Registro e limites](docs/relatorios/v1.21.1-2026-12-04.md).
+- MUD-01 no Chromium passa a criar sem executor, conferir HTTP 200 no detalhe/fila e atribuir o responsável depois, mantendo os dez cenários de mudanças e 39 do conjunto. Correção de apresentação sem migração, dependência ou alteração de dados existentes.
+
 ## Documentação — exploração de Mudanças e propostas de evolução (04/12/2026)
 
 - Assistente explorou a v1.21.0 pela interface local autenticada, com dados fictícios e 18 pontos registrados. Identificada falha P1 no planejamento mínimo sem executor: criação persiste, mas detalhe e fila apresentam `VariableDoesNotExist`; contorno pela atribuição de executor confirmou a recuperação das telas. Correção candidata à v1.21.1, sem implementação nesta revisão.
