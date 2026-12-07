@@ -125,7 +125,7 @@ jobs:
           path: artifacts/backup-postgresql/relatorio.json
           if-no-files-found: warn
           retention-days: 14
-      - name: Homologar 39 cenários no Chromium e recuperar PostgreSQL
+      - name: Homologar 43 cenários no Chromium e recuperar PostgreSQL
         id: navegador
         env:
           NEXALTRI_VALIDACAO_COMMIT: ${{ github.sha }}
@@ -162,16 +162,17 @@ jobs:
               assert prb['ambiente']['bancos_temporarios_criados'] == prb['ambiente']['bancos_temporarios_removidos'] == 2
               mud = json.loads(Path('artifacts/homologacao-postgresql/mudancas/resultados.json').read_text())
               assert mud['status'] == 'aprovado'
-              assert len(mud['resultados']) == 10 and {c['codigo'] for c in mud['resultados']} == {f'MUD-{n:02}' for n in range(1, 11)}
+              assert len(mud['resultados']) == 14 and {c['codigo'] for c in mud['resultados']} == {f'MUD-{n:02}' for n in range(1, 15)}
               assert all(c['resultado'] == 'aprovado' for c in mud['resultados'])
+              assert mud['preparacao_revisao'] == dict(checklist=True, preenchimento=True, independencia=True, historico=True)
               assert mud['ambiente']['backend'] == 'postgresql'
               assert mud['ambiente']['bancos_temporarios_criados'] == mud['ambiente']['bancos_temporarios_removidos'] == 2
               assert r['commit'] == prb['commit'] == mud['commit'] == os.environ['GITHUB_SHA']
               assert r['versao'] == prb['versao'] == mud['versao'] == Path('VERSION').read_text().strip()
               resumo = json.loads(Path('artifacts/homologacao-postgresql/resumo.json').read_text())
-              assert resumo['status'] == 'aprovado' and resumo['total_cenarios'] == 39
+              assert resumo['status'] == 'aprovado' and resumo['total_cenarios'] == 43
               with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as out:
-                  out.write('\n## Chromium + PostgreSQL\n\n39 cenários aprovados: 21 de atendimento/inventário, 8 de PRBs e 10 de mudanças; seis bancos temporários removidos após a navegação.\n')
+                  out.write('\n## Chromium + PostgreSQL\n\n43 cenários aprovados: 21 de atendimento/inventário, 8 de PRBs e 14 de mudanças; seis bancos temporários removidos após a navegação.\n')
           PY_BROWSER
       - uses: actions/upload-artifact@v4
         if: always()

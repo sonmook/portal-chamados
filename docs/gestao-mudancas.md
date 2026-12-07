@@ -1,6 +1,6 @@
 # Gestão de Mudanças
 
-[Documentação](README.md) · [Planejamento aprovado](planejamento-gestao-mudancas.md) · [Notas v1.21.0](releases/v1.21.0.md) · [Validação](relatorios/v1.21.0-2026-12-03.md)
+[Documentação](README.md) · [Plano v1.22.0 aprovado](planejamento-gestao-mudancas-v1.22.0.md) · [Notas v1.22.0](releases/v1.22.0.md) · [Validações e limites](relatorios/v1.22.0-2026-12-07.md)
 
 O módulo registra intervenções normais planejadas por uma equipe. O portal conserva plano, autorização, fatos e aceite; a equipe realiza a intervenção nos equipamentos. Não há execução automática, agendamento de comandos, aprovação emergencial, anexos próprios ou aprovação por vários revisores neste MVP.
 
@@ -8,13 +8,17 @@ O módulo registra intervenções normais planejadas por uma equipe. O portal co
 
 **Correção v1.21.1 integrada no [PR #87](https://github.com/sonmook/portal-chamados/pull/87), publicada e instalada localmente em 06/12/2026:** detalhe e fila verificam o executor ausente e apresentam “A definir”/“Sem executor”. O rascunho continua permitindo atribuição posterior; a submissão continua exigindo um executor elegível. [Testes da correção](relatorios/v1.21.1-2026-12-04.md) · [Atualização Docker/Windows e limites](relatorios/v1.21.1-windows-2026-12-06.md).
 
-Na navegação **Mudanças**, técnicos e administradores consultam a fila e criam um planejamento com título e equipe. O executor pode ser definido depois. Ao mudar a equipe no cadastro, carregue os executores antes de preencher o plano.
+Na navegação **Mudanças**, técnicos e administradores consultam a fila e criam um planejamento com título e equipe. O executor pode ser definido depois. Ao mudar a equipe, use **Carregar executores**: os demais campos permanecem preenchidos, sem gravação. Um executor elegível continua selecionado; se não for elegível, somente essa seleção é limpa com explicação. A ação funciona sem JavaScript; **Salvar planejamento/Salvar responsabilidade** é que grava e valida os dados. Isso também preserva o motivo e a versão na distribuição. O formulário não é recuperado automaticamente se você fechar ou abandonar a página.
 
 **Histórico da falha na v1.21.0, observada em 04/12/2026 e corrigida na v1.21.1:** salvar sem executor impedia a apresentação do detalhe e da fila. Naquela versão, atribuir um executor ao criar evitava o erro; para um rascunho já criado, a tela autenticada `/mudancas/<id>/distribuir/` permitiu atribuir um executor elegível e recuperar as telas. Esse contorno não é necessário na v1.21.1; o responsável continua opcional no rascunho. [Reprodução e propostas de evolução](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md).
 
 Complete objetivo, escopo, impacto, risco e justificativa, início/fim planejados, planos de execução, validação e reversão. Os horários são apresentados no fuso de São Paulo. A submissão e a aprovação exigem início futuro. Se não houver reversão técnica, justifique a irreversibilidade e descreva a contingência no plano de reversão; o aprovador deverá confirmar ciência.
 
 Relacione PRBs e ativos da mesma equipe durante o planejamento. Ativos baixados não podem ser acrescentados. Remover e reativar uma referência conserva seu histórico. Uma mudança não resolve PRBs, não altera chamados, SLA ou notificações e não movimenta o inventário.
+
+No detalhe em Planejamento, **Prontidão para submeter** reúne todas as pendências do plano salvo, com versão e horário da consulta. Campos, janela, equipe, executor, referências e aprovador independente são avaliados. Os links de correção aparecem somente para ações autorizadas. Salve alterações ainda abertas no formulário antes de conferir o checklist.
+
+Enquanto houver pendências, a opção de submissão fica indisponível com explicação; outras ações conservam suas permissões. Quando estiver pronto, selecione a submissão e informe o motivo. A existência de aprovador elegível é informada sem listar contas ou reservar a decisão. O servidor revalida as regras e a versão ao receber o envio, inclusive se a janela ou o acesso mudaram após a consulta. A recusa não cria revisão/evento parcial.
 
 ## Aprovar uma revisão
 
@@ -61,10 +65,12 @@ Uma tela antiga recebe conflito 409 e conserva o preenchimento para revisão. Re
 
 A migração `0033_gestao_mudancas` é aditiva e não infere mudanças a partir de dados antigos. Faça backup de banco e arquivos compatíveis antes da atualização. Use o inicializador do seu perfil, confira as migrações e execute `-ValidarCompleto` e `-HomologarNavegador` no ambiente PostgreSQL de testes.
 
-O orquestrador executa 21 casos de atendimento/inventário, oito de PRBs e dez de mudanças em três processos e massas independentes. Exige relatórios novos com a mesma versão/revisão/backend, recuperação verificada e limpeza das origens/cópias temporárias. Consulte os resultados reais no relatório da entrega; a existência do roteiro não comprova sua aprovação.
+O orquestrador executa 21 casos de atendimento/inventário, oito de PRBs e 14 de mudanças em três processos e massas independentes: 43 cenários. Exige relatórios novos com a mesma versão/revisão/backend, recuperação verificada e limpeza das origens/cópias temporárias. Consulte os resultados reais no relatório da entrega; a existência do roteiro não comprova sua aprovação.
 
 Reverter a migração apaga os novos registros de mudanças. Para recuperar uma instalação, use código, banco e arquivos compatíveis, em destino novo conforme os [procedimentos de backup](backup-postgresql.md). A restauração é validada sem alterar a origem.
 
-## Evolução proposta para a v1.22.0
+## Histórico e entrega v1.22.0
 
-O [plano de preparação e revisão de mudanças](planejamento-gestao-mudancas-v1.22.0.md) reúne MEL-M01–04: checklist de pendências, carregamento de executores preservando valores, orientação sobre aprovador independente e nomes dos campos alterados no histórico. Comparação integral de valores/revisões fica fora desta entrega proposta. O documento contém critérios de aceite, cenários e preservação dos dados; as melhorias ainda não estão implementadas. O comportamento e a instalação confirmados neste guia continuam na v1.21.1.
+Eventos **Plano atualizado** apresentam os nomes dos campos efetivamente marcados, com autor/data. Chaves internas e valores antigos não são expostos; quando os marcadores não permitem identificar os campos, o histórico explica a limitação. Eventos legados são consultados sem regravação; salvar um plano idêntico continua sem criar evento/versão. Acesso, referências e paginação conservam suas regras.
+
+O [plano aprovado no PR #89](planejamento-gestao-mudancas-v1.22.0.md) é atendido por esta implementação em revisão. Comparação integral de valores/revisões permanece fora do escopo. Código v1.22.0 não implica publicação ou atualização da instalação: o Docker do operador continua na v1.21.1, com evidências próprias.

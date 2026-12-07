@@ -1,5 +1,13 @@
 # Histórico de atualizações
 
+## v1.22.0 — Preparação e revisão de mudanças
+
+- Avaliação de prontidão reúne pendências do plano salvo, janela, equipe, executor, referências e aprovador independente, com versão/horário e correções autorizadas. A submissão reutiliza as regras sob transação e bloqueios, recusando POST direto ou diagnóstico antigo sem efeitos parciais.
+- Carregar executores usa intenção POST separada de Salvar, com CSRF, preservação dos textos/datas/motivo e da versão recebida. Funciona sem JavaScript, conserva executor elegível e limpa somente seleção incompatível; equipes alheias não expõem candidatos.
+- Histórico apresenta rótulos dos campos marcados em “Plano atualizado”, sem chaves internas, valores antigos inventados ou regravação dos eventos. Legados, dados desconhecidos, paginação e edição sem mudança são cobertos.
+- Testes de domínio/HTTP/formulário e duas verificações PostgreSQL entre conexões acrescentados; MUD-11–14 cobrem checklist, preenchimento, independência e histórico. Conjunto Chromium passa a 43 cenários, mantendo os dez MUD anteriores, demais módulos e recuperação isolada.
+- Roteiro fecha conexões também no contexto Playwright e na thread do servidor, permitindo remover os bancos SQLite temporários no Windows. Sem migração, dependência ou alteração de dados/configuração da instalação. [Validações, origem e limites](docs/relatorios/v1.22.0-2026-12-07.md).
+
 ## Planejamento — preparação e revisão de mudanças v1.22.0 (06/12/2026)
 
 - Confirmado o merge do PR #88. Proposta baseada em MEL-M01–04: checklist agregado do plano salvo, troca de equipe/carregamento de executores sem perder valores, elegibilidade independente explicada junto à submissão e nomes dos campos alterados no histórico.

@@ -36,7 +36,7 @@
 | --- | --- |
 | [Arquitetura](arquitetura.md) | Componentes, módulos, dados e contratos de integração |
 | [Contribuição](../CONTRIBUTING.md) | Branches, PRs, validação e documentação |
-| [v1.22.0 — preparação e revisão de mudanças](planejamento-gestao-mudancas-v1.22.0.md) | Proposta para MEL-M01–04: checklist, preenchimento, aprovação e histórico; 20 critérios de aceite e quatro cenários novos previstos, sem implementação |
+| [v1.22.0 — preparação e revisão de mudanças](planejamento-gestao-mudancas-v1.22.0.md) | Plano aprovado no PR #89; implementação em revisão, com [notas](releases/v1.22.0.md) e [validações](relatorios/v1.22.0-2026-12-07.md) |
 | [Gestão de Mudanças — planejamento](planejamento-gestao-mudancas.md) | Plano aprovado no PR #83, implementado no PR #84 e publicado na v1.21.0; instalação Docker/Windows validada em 04/12/2026 |
 | [Problemas/PRBs — planejamento](planejamento-problemas-prb.md) | Plano aprovado no PR #80, referência da v1.20.0 integrada no PR #81, publicada e com validação Windows registrada |
 | [Fechamento estruturado — planejamento](planejamento-fechamento-estruturado.md) | Plano histórico da entrega implementada na v1.18.0; comportamento atual no guia do módulo |

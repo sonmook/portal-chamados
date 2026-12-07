@@ -1,14 +1,16 @@
 from django import forms
 from django.contrib.auth.models import User
+from django.core.exceptions import ValidationError
 from django.db.models import Q
+from django.forms.utils import ErrorDict
 
 from .acesso import equipes_acessiveis
 from .ativos import ativos_acessiveis
-from .estados_mudancas import ESTADOS, RISCOS, EM_EXECUCAO
+from .estados_mudancas import ESTADOS, RISCOS, EM_EXECUCAO, PLANEJAMENTO
 from .forms_problemas import _id
 from .inventario import estilizar, UsuarioAtivoChoice
 from .models import Mudanca, Equipe
-from .mudancas import PLANO, RELATOS, permissoes, mudancas_acessiveis
+from .mudancas import PLANO, RELATOS, permissoes, mudancas_acessiveis, avaliar_prontidao
 from .problemas import problemas_acessiveis
 
 
@@ -16,6 +18,33 @@ def executores(equipe_id):
     return User.objects.filter(is_active=True, is_staff=True).filter(
         Q(is_superuser=True) | Q(vinculos_equipes__equipe_id=equipe_id,
             vinculos_equipes__equipe__ativa=True)).distinct().order_by('username')
+
+
+def validar_carregamento(form):
+    """Valida só seletores/versão, sem ModelForm.clean nem validação dos textos."""
+    form._errors = ErrorDict()
+    form.cleaned_data = {}
+    for nome in ('equipe', 'versao_atual'):
+        try:
+            form.cleaned_data[nome] = form.fields[nome].clean(form.data.get(nome))
+        except ValidationError as erro:
+            form.add_error(nome, erro)
+    aviso = ''
+    if 'equipe' in form.cleaned_data:
+        selecionado = form.data.get('responsavel')
+        if selecionado and not form.fields['responsavel'].queryset.filter(pk=_id(selecionado)).exists():
+            form.data = form.data.copy()
+            form.data['responsavel'] = ''
+            aviso = 'O executor anterior não é elegível na equipe selecionada. Escolha outro executor.'
+            if not form.fields['responsavel'].required:
+                aviso += ' No planejamento, você também pode deixar o executor a definir.'
+    return aviso
+
+
+def recusar_intencao(form):
+    form._errors = ErrorDict()
+    form.cleaned_data = {}
+    form.add_error(None, 'Escolha Carregar executores ou Salvar para continuar.')
 
 
 class PlanoMudancaForm(forms.ModelForm):
@@ -44,12 +73,18 @@ class PlanoMudancaForm(forms.ModelForm):
             if not self.is_bound and not equipes.filter(pk=equipe_id).exists():
                 equipe_id = equipes.values_list('pk', flat=True).first()
             self.initial['equipe'] = equipe_id
-            self.fields['equipe'].widget = forms.HiddenInput()
-            self.fields['responsavel'].queryset = executores(equipe_id) if equipe_id else User.objects.none()
+            self.fields['responsavel'].queryset = executores(equipe_id) if equipes.filter(pk=equipe_id).exists() else User.objects.none()
+            self.order_fields(['equipe', 'responsavel', *PLANO, 'versao_atual'])
         self.fields['risco'].empty_label = 'Definir durante o planejamento'
         for c in ('janela_inicio', 'janela_fim'):
             self.fields[c].input_formats = ['%Y-%m-%dT%H:%M', '%Y-%m-%dT%H:%M:%S']
             self.fields[c].help_text = 'Horário local de São Paulo. A janela precisa ser futura ao submeter e aprovar.'
+            if self.is_bound and self.data.get(c):
+                try:
+                    self.fields[c].to_python(self.data[c])
+                except ValidationError:
+                    # datetime-local apagaria visualmente uma data inválida ao reapresentar o HTML.
+                    self.fields[c].widget = forms.TextInput(attrs={'placeholder': 'AAAA-MM-DDTHH:MM'})
         self.fields['irreversibilidade'].help_text = 'Se não houver reversão técnica, justifique e descreva a contingência no plano de reversão. O aprovador precisará confirmar ciência.'
         estilizar(self)
 
@@ -81,14 +116,28 @@ def acoes_disponiveis(usuario, m):
     return [(c, n) for c, n in NOMES_ACOES if p['decidir' if c in ('aprovar', 'reprovar') else c]]
 
 
+class AcoesMudancaSelect(forms.Select):
+    bloquear_submissao = False
+
+    def create_option(self, name, value, label, selected, index, subindex=None, attrs=None):
+        opcao = super().create_option(name, value, label, selected, index, subindex, attrs)
+        if value == 'submeter' and self.bloquear_submissao:
+            opcao['attrs']['disabled'] = True
+        return opcao
+
+
 class AcaoMudancaForm(MotivoMudancaForm):
-    acao = forms.ChoiceField(label='Próxima ação')
+    acao = forms.ChoiceField(label='Próxima ação', widget=AcoesMudancaSelect)
     ciencia_irreversibilidade = forms.BooleanField(required=False, label='Li a irreversibilidade e a contingência desta revisão')
     resultado_confirmado = forms.BooleanField(required=False, label='Confirmei os critérios de sucesso ou a restauração efetiva')
 
-    def __init__(self, usuario, m, *args, **kwargs):
+    def __init__(self, usuario, m, *args, prontidao=None, **kwargs):
         super().__init__(m, *args, nome='transicao', **kwargs)
         self.fields['acao'].choices = acoes_disponiveis(usuario, m)
+        if m.estado == PLANEJAMENTO:
+            prontidao = prontidao if prontidao is not None else avaliar_prontidao(m)
+            self.fields['acao'].widget.bloquear_submissao = not prontidao['pronto']
+            self.fields['acao'].widget.attrs['aria-describedby'] = 'orientacao-submissao-mud'
         if not m.irreversibilidade or not permissoes(usuario, m)['decidir']:
             self.fields.pop('ciencia_irreversibilidade')
         if m.estado not in EM_EXECUCAO:
@@ -120,10 +169,10 @@ class DistribuicaoMudancaForm(MotivoMudancaForm):
             self.fields['responsavel'].required = True
         pk = _id(self.data.get('equipe')) if self.is_bound else (_id(equipe_inicial) or m.equipe_id)
         self.initial['equipe'] = pk
-        self.fields['equipe'].widget = forms.HiddenInput()
         self.fields['responsavel'].queryset = executores(pk) if self.fields['equipe'].queryset.filter(pk=pk).exists() else User.objects.none()
         if self.fields['responsavel'].queryset.filter(pk=m.responsavel_id).exists():
             self.initial['responsavel'] = m.responsavel_id
+        self.order_fields(['equipe', 'responsavel', 'motivo', 'versao_atual'])
         estilizar(self)
 
 

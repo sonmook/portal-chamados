@@ -13,7 +13,7 @@ from django.test import Client
 from django.urls import reverse
 
 from .models import DecisaoMudanca, ExecucaoMudanca
-from .mudancas import editar_mudanca, transicionar_mudanca, vincular_mudanca, distribuir_mudanca, ConflitoMudanca
+from .mudancas import editar_mudanca, transicionar_mudanca, vincular_mudanca, distribuir_mudanca, avaliar_prontidao, ConflitoMudanca
 from .test_helpers import restaurar_migracoes_atuais
 from . import test_mudancas as casos
 
@@ -57,6 +57,49 @@ class ConcorrenciaMudancasTests(TransactionTestCase):
 
     def setUp(self):
         casos.MudancasTests.setUp(self)
+
+    def test_prontidao_nao_reserva_aprovador_revogado_em_outra_conexao(self):
+        from .models import Mudanca
+        Mudanca.objects.filter(pk=self.m.pk).update(criado_por=self.admin, autores_plano=[self.admin.pk])
+        self.m.refresh_from_db()
+        self.assertTrue(avaliar_prontidao(self.m)['pronto'])
+        def revogar():
+            connections.close_all()
+            try:
+                with transaction.atomic():
+                    User.objects.select_for_update().get(pk=self.coord.pk)
+                    User.objects.filter(pk=self.coord.pk).update(is_active=False)
+            finally:
+                connections.close_all()
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            pool.submit(revogar).result(timeout=15)
+        versao, eventos = self.m.versao, self.m.eventos.count()
+        with self.assertRaisesMessage(ValidationError, 'aprovador independente'):
+            self.agir('submeter', self.admin)
+        self.m.refresh_from_db()
+        self.assertEqual((self.m.versao, self.m.eventos.count()), (versao, eventos))
+        self.assertFalse(self.m.revisoes.exists())
+
+    def test_prontidao_revalida_referencia_transferida_em_outra_conexao(self):
+        from .models import Ativo
+        self.m, _ = vincular_mudanca(self.m.pk, self.criador, self.dados(motivo='Referência fictícia'), 'ativo', self.ativo.pk)
+        self.assertTrue(avaliar_prontidao(self.m)['pronto'])
+        def transferir():
+            connections.close_all()
+            try:
+                with transaction.atomic():
+                    Ativo.objects.select_for_update().get(pk=self.ativo.pk)
+                    Ativo.objects.filter(pk=self.ativo.pk).update(equipe=self.destino)
+            finally:
+                connections.close_all()
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            pool.submit(transferir).result(timeout=15)
+        versao, eventos = self.m.versao, self.m.eventos.count()
+        with self.assertRaisesMessage(ValidationError, 'Referências mudaram'):
+            self.agir('submeter')
+        self.m.refresh_from_db()
+        self.assertEqual((self.m.versao, self.m.eventos.count()), (versao, eventos))
+        self.assertFalse(self.m.revisoes.exists())
 
     def disputar(self, operacoes, esperado=('aceito', 'conflito')):
         barreira = Barrier(2, timeout=10)

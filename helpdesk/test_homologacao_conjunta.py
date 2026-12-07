@@ -95,3 +95,28 @@ class HomologacaoConjuntaTests(SimpleTestCase):
             caminho.write_text(json.dumps(r))
             with self.assertRaisesRegex(ValueError, 'Revisão Git'):
                 conjunto.conferir_relatorio(caminho, self.codigos, 'postgresql', time.time(), '1.20.0')
+
+    def test_conjunto_exige_14_mudancas_e_totaliza_43_cenarios(self):
+        with TemporaryDirectory() as tmp:
+            raiz = Path(tmp); (raiz/'VERSION').write_text('1.22.0\n')
+            pasta = raiz/'artifacts/homologacao-funcional'
+            chamadas = []
+            def executar(comando, **kwargs):
+                indice = len(chamadas); chamadas.append(comando)
+                _, _, arquivo, codigos = conjunto.ROTEIROS[indice]
+                r = self.relatorio('sqlite'); r['versao'] = '1.22.0'
+                r['resultados'] = [{'codigo': c, 'resultado': 'aprovado'} for c in sorted(codigos)]
+                alvo = pasta/arquivo; alvo.parent.mkdir(parents=True, exist_ok=True)
+                alvo.write_text(json.dumps(r))
+                return SimpleNamespace(returncode=0)
+            with patch.object(conjunto, 'ROOT', raiz), patch.object(conjunto.sys, 'argv', ['homologar_navegador.py']), \
+                    patch.object(conjunto.subprocess, 'run', side_effect=executar):
+                conjunto.main()
+            resumo = json.loads((pasta/'resumo.json').read_text())
+            self.assertEqual((resumo['status'], resumo['total_cenarios']), ('aprovado', 43))
+            self.assertEqual([r['cenarios'] for r in resumo['roteiros']], [21, 8, 14])
+            mud = pasta/'mudancas/resultados.json'
+            r = json.loads(mud.read_text()); r['resultados'].pop()
+            mud.write_text(json.dumps(r))
+            with self.assertRaises(ValueError):
+                conjunto.conferir_relatorio(mud, conjunto.ROTEIROS[2][3], 'sqlite', time.time(), '1.22.0')

@@ -1,4 +1,4 @@
-"""Dez cenários Chromium de mudanças em processo, massa e recuperação próprios."""
+"""Quatorze cenários Chromium de mudanças em processo, massa e recuperação próprios."""
 from contextlib import contextmanager
 from datetime import datetime, timedelta
 import argparse
@@ -38,6 +38,7 @@ def main():
     from playwright.sync_api import sync_playwright, expect
     resultados, capturas, erros_js = [], [], []
     rascunho_sem_executor = {'cadastro_e_detalhe': False, 'fila': False, 'atribuicao_posterior': False}
+    preparacao_revisao = dict(checklist=False, preenchimento=False, independencia=False, historico=False)
     concluido, dados = False, None
     commit = os.environ.get('NEXALTRI_VALIDACAO_COMMIT')
     if not commit:
@@ -85,8 +86,8 @@ def main():
             from django.utils import timezone
             from helpdesk.backups import digest
             from helpdesk.models import (Equipe, IntegranteEquipe, LocalAtivo, Ativo, Chamado, Problema,
-                Mudanca, DecisaoMudanca, ExecucaoMudanca)
-            from helpdesk.mudancas import criar_mudanca, transicionar_mudanca
+                Mudanca, DecisaoMudanca, ExecucaoMudanca, EventoMudanca, RevisaoMudanca)
+            from helpdesk.mudancas import criar_mudanca, editar_mudanca, transicionar_mudanca
             from PIL import Image
             call_command('migrate', interactive=False, verbosity=0)
             senha = secrets.token_urlsafe(24)
@@ -124,7 +125,12 @@ def main():
                 connections['default'].settings_dict['NAME'] = db_path
                 with override_settings(MEDIA_ROOT=media_path):
                     servidor = make_server('127.0.0.1', 0, StaticFilesHandler(get_wsgi_application()), handler_class=Silencioso)
-                    thread = Thread(target=servidor.serve_forever, daemon=True); thread.start()
+                    def atender():
+                        try:
+                            servidor.serve_forever()
+                        finally:
+                            connections.close_all()
+                    thread = Thread(target=atender, daemon=True); thread.start()
                     try:
                         yield f'http://127.0.0.1:{servidor.server_port}'
                     finally:
@@ -139,8 +145,8 @@ def main():
                 conteudo, tipo = cdn[url]
                 route.fulfill(status=200, body=conteudo, content_type=tipo, headers={'Access-Control-Allow-Origin': '*'})
 
-            def entrar(browser, base, nome):
-                ctx = browser.new_context(viewport={'width': 1440, 'height': 1000}, reduced_motion='reduce')
+            def entrar(browser, base, nome, **opcoes):
+                ctx = browser.new_context(viewport={'width': 1440, 'height': 1000}, reduced_motion='reduce', **opcoes)
                 ctx.route('https://cdn.jsdelivr.net/**', recurso)
                 page = ctx.new_page()
                 page.on('pageerror', lambda erro: erros_js.append(str(erro)))
@@ -157,6 +163,12 @@ def main():
 
             def acao(page, base, m, nome, *, status=200, **campos):
                 ver(page, base, m)
+                if status == 400 and page.locator(f'#id_mud_transicao_acao option[value="{nome}"][disabled]').count():
+                    # Exercita POST direto: a indisponibilidade no HTML não é autorização.
+                    resposta = post_acao(page, base, m, nome, **campos)
+                    assert resposta.status == 400
+                    m.refresh_from_db()
+                    return
                 page.locator('#id_mud_transicao_acao').select_option(nome)
                 page.locator('#id_mud_transicao_motivo').fill('Evidência fictícia de homologação '+nome)
                 for c, v in campos.items():
@@ -168,6 +180,16 @@ def main():
                 if status == 302:
                     expect(page.get_by_role('heading', name='Plano de trabalho', exact=True)).to_be_visible()
                 m.refresh_from_db()
+
+            def post_acao(page, base, m, nome, **campos):
+                token = page.locator('input[name="csrfmiddlewaretoken"]').first.input_value()
+                return page.context.request.post(base+reverse('acao_mudanca', args=[m.pk]), form={
+                    'csrfmiddlewaretoken': token, 'versao_atual': str(m.versao),
+                    'acao': nome, 'motivo': 'Verificação fictícia de POST direto', **campos})
+
+            def estado_mudancas():
+                return {modelo.__name__: list(modelo.objects.order_by('pk').values())
+                    for modelo in (Mudanca, EventoMudanca, RevisaoMudanca, DecisaoMudanca)}
 
             def nova(titulo, autor='autor'):
                 return criar_mudanca(usuarios[autor], dict(titulo=titulo, objetivo='PLANO-MUD-PRIVADO',
@@ -359,6 +381,113 @@ def main():
                         admin.goto(base+reverse('listar_mudancas')+'?q=Homologação+MUD')
                         capturar(admin, '06-fila-e-filtros')
                         assert not erros_js, erros_js
+                    with etapa('MUD-11', 'Checklist agregado do plano salvo, correções e consultas sem escrita'):
+                        diagnostico = nova('Homologação MUD: checklist de prontidão')
+                        diagnostico, _ = editar_mudanca(diagnostico.pk, usuarios['autor'], dict(
+                            versao_atual=diagnostico.versao, objetivo='', impacto=''))
+                        antes = estado_mudancas()
+                        ver(autor, base, diagnostico)
+                        checklist = autor.locator('section[aria-labelledby="prontidao-mud"]')
+                        expect(checklist).to_contain_text('Planejamento salvo · Registro 2')
+                        expect(checklist.locator('[data-prontidao="objetivo"]')).to_contain_text('Pendente')
+                        expect(checklist.locator('[data-prontidao="impacto"]')).to_contain_text('Pendente')
+                        expect(autor.locator('#id_mud_transicao_acao option[value="submeter"]')).to_be_disabled()
+                        assert estado_mudancas() == antes
+                        capturar(autor, '08-checklist-pendencias')
+                        checklist.get_by_role('link', name='Corrigir justificativa e objetivo', exact=True).click()
+                        autor.locator('#id_objetivo').fill('Plano fictício pronto para revisão')
+                        autor.locator('#id_impacto').fill('Impacto restrito ao laboratório')
+                        autor.get_by_role('button', name='Salvar planejamento', exact=True).click()
+                        expect(autor.get_by_text('Pronto para submeter.', exact=True)).to_be_visible()
+                        expect(autor.locator('#id_mud_transicao_acao option[value="submeter"]')).to_be_enabled()
+                        preparacao_revisao['checklist'] = True
+                    with etapa('MUD-12', 'Equipe preserva cadastro e motivo de distribuição sem JavaScript ou gravação'):
+                        semjs_ctx, semjs = entrar(browser, base, 'admin', java_script_enabled=False)
+                        try:
+                            semjs.goto(base+reverse('criar_mudanca')+f'?equipe={origem.pk}')
+                            titulo = 'Formulário fictício ainda não salvo'
+                            objetivo = '<b>Texto literal preservado</b>\n' + 'Preenchimento fictício. ' * 40
+                            semjs.locator('#id_titulo').fill(titulo)
+                            semjs.locator('#id_objetivo').fill(objetivo)
+                            semjs.locator('#id_risco').select_option('alto')
+                            semjs.locator('#id_janela_inicio').fill(timezone.localtime(inicio).strftime('%Y-%m-%dT%H:%M'))
+                            semjs.locator('#id_responsavel').select_option(str(usuarios['executor'].pk))
+                            semjs.locator('#id_equipe').select_option(str(destino.pk))
+                            antes = estado_mudancas()
+                            semjs.get_by_role('button', name='Carregar executores', exact=True).click()
+                            expect(semjs.locator('#id_titulo')).to_have_value(titulo)
+                            expect(semjs.locator('#id_objetivo')).to_have_value(objetivo)
+                            expect(semjs.locator('#id_risco')).to_have_value('alto')
+                            expect(semjs.locator('#id_responsavel')).to_have_value('')
+                            assert titulo not in semjs.url and objetivo not in semjs.url
+                            token = semjs.locator('input[name="csrfmiddlewaretoken"]').first.input_value()
+                            invalido = semjs_ctx.request.post(base+reverse('criar_mudanca'), form={
+                                'csrfmiddlewaretoken': token, 'intencao': 'carregar_executores',
+                                'equipe': '999999999', 'versao_atual': '0', 'titulo': titulo})
+                            assert invalido.status == 400 and titulo in invalido.text()
+                            assert estado_mudancas() == antes
+                            capturar(semjs, '09-preenchimento-preservado')
+                            semjs.goto(base+reverse('distribuir_mudanca', args=[diagnostico.pk]))
+                            motivo = 'Motivo fictício\ncom preenchimento preservado'
+                            semjs.locator('#id_mud_distribuir_motivo').fill(motivo)
+                            semjs.locator('#id_mud_distribuir_equipe').select_option(str(destino.pk))
+                            semjs.get_by_role('button', name='Carregar executores', exact=True).click()
+                            expect(semjs.locator('#id_mud_distribuir_motivo')).to_have_value(motivo)
+                            expect(semjs.locator('#id_mud_distribuir_responsavel')).to_have_value('')
+                            expect(semjs.locator('#id_mud_distribuir_versao_atual')).to_have_value(str(diagnostico.versao+1))
+                            assert estado_mudancas() == antes
+                        finally:
+                            semjs_ctx.close()
+                        preparacao_revisao['preenchimento'] = True
+                    with etapa('MUD-13', 'Independência explicada e revalidação após perder elegibilidade'):
+                        sem_candidato = nova('Homologação MUD: sem aprovador', 'admin')
+                        sem_candidato, _ = editar_mudanca(sem_candidato.pk, usuarios['coord'], dict(
+                            versao_atual=sem_candidato.versao, objetivo='Coordenação também autora deste plano'))
+                        ver(admin, base, sem_candidato)
+                        expect(admin.locator('#id_mud_transicao_acao option[value="submeter"]')).to_be_disabled()
+                        expect(admin.get_by_text('Não existe aprovador independente elegível.', exact=False).first).to_be_visible()
+                        antes = estado_mudancas()
+                        assert post_acao(admin, base, sem_candidato, 'submeter').status == 400
+                        assert estado_mudancas() == antes
+                        reavaliar = nova('Homologação MUD: elegibilidade atual', 'admin')
+                        ver(admin, base, reavaliar)
+                        expect(admin.locator('#id_mud_transicao_acao option[value="submeter"]')).to_be_enabled()
+                        User.objects.filter(pk=usuarios['coord'].pk).update(is_active=False)
+                        try:
+                            antes = estado_mudancas()
+                            assert post_acao(admin, base, reavaliar, 'submeter').status == 400
+                            assert estado_mudancas() == antes
+                        finally:
+                            User.objects.filter(pk=usuarios['coord'].pk).update(is_active=True)
+                        acao(admin, base, reavaliar, 'submeter', status=302)
+                        assert reavaliar.revisoes.count() == 1
+                        preparacao_revisao['independencia'] = True
+                    with etapa('MUD-14', 'Histórico legível e legado, ausência de alteração e paginação sem escrita'):
+                        historico = nova('Homologação MUD: histórico legível')
+                        historico, _ = editar_mudanca(historico.pk, usuarios['autor'], dict(
+                            versao_atual=historico.versao, impacto='Impacto revisado', plano_validacao='Validação revisada'))
+                        ver(autor, base, historico)
+                        expect(autor.locator('.campos-alterados')).to_contain_text('Impacto previsto; Plano de validação')
+                        capturar(autor, '10-historico-campos-alterados')
+                        antes = estado_mudancas()
+                        _, mudou = editar_mudanca(historico.pk, usuarios['autor'], dict(
+                            versao_atual=historico.versao, impacto='Impacto revisado', plano_validacao='Validação revisada'))
+                        assert not mudou and estado_mudancas() == antes
+                        for numero in range(20):
+                            historico, _ = editar_mudanca(historico.pk, usuarios['autor'], dict(
+                                versao_atual=historico.versao, titulo=f'Histórico fictício {numero}'))
+                            EventoMudanca.objects.filter(mudanca=historico, versao=historico.versao).update(
+                                alteracoes={} if numero % 2 else {'<script>chave não apresentada</script>': {'alterado': True}})
+                        antes = estado_mudancas()
+                        ver(autor, base, historico)
+                        expect(autor.get_by_text('A lista de campos alterados não está disponível neste registro.', exact=True).first).to_be_visible()
+                        assert '<script>chave não apresentada</script>' not in autor.content()
+                        autor.goto(base+reverse('detalhe_mudanca', args=[historico.pk])+'?eventos_page=2')
+                        expect(autor.get_by_role('heading', name='Histórico da mudança')).to_be_visible()
+                        assert estado_mudancas() == antes
+                        assert destino_ctx.request.get(autor.url).status == cliente_ctx.request.get(autor.url).status == 404
+                        preparacao_revisao['historico'] = True
+                        assert not erros_js, erros_js
                 except Exception:
                     for i, ctx in enumerate(browser.contexts):
                         for j, page in enumerate(ctx.pages):
@@ -367,6 +496,9 @@ def main():
                     raise
                 finally:
                     browser.close()
+                    # Fechar também enquanto o contexto assíncrono do Playwright
+                    # ainda está ativo: no Windows ele pode manter outro SQLite aberto.
+                    connections.close_all()
             with etapa('MUD-10', 'Recuperação de todas as tabelas, revisões e anexos com edição isolada e hashes'):
                 esperado, assinatura = retrato(banco), dados.assinatura(banco)
                 restaurado, media_restaurada = dados.recuperar(Path(temp))
@@ -394,10 +526,12 @@ def main():
                         assert not erros_js, erros_js
                     finally:
                         browser.close()
+                        connections.close_all()
         assert not Path(temp).exists()
         if args.postgresql:
             assert dados.informacoes['bancos_temporarios_criados'] == dados.informacoes['bancos_temporarios_removidos'] == 2
-        assert len(resultados) == 10 and {r['codigo'] for r in resultados} == {f'MUD-{n:02}' for n in range(1, 11)}
+        assert len(resultados) == 14 and {r['codigo'] for r in resultados} == {f'MUD-{n:02}' for n in range(1, 15)}
+        assert all(preparacao_revisao.values())
         assert all(r['resultado'] == 'aprovado' for r in resultados)
         concluido = True
     finally:
@@ -407,10 +541,11 @@ def main():
             'dados': 'Fictícios e independentes dos dois outros roteiros e da instalação do operador.',
             'resultados': resultados, 'capturas': capturas,
             'rascunho_sem_executor': rascunho_sem_executor,
+            'preparacao_revisao': preparacao_revisao,
             'limites': ['Relatos textuais e relógio controlado; nenhuma intervenção física em infraestrutura.',
                 'Sem SMTP/OAuth externos, carga ou políticas de aprovação múltipla.']}
         (saida/'resultados.json').write_text(json.dumps(relatorio, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    print('PASS: 10 cenários de Gestão de Mudanças no Chromium, incluindo restauração isolada.', flush=True)
+    print('PASS: 14 cenários de Gestão de Mudanças no Chromium, incluindo restauração isolada.', flush=True)
 
 
 if __name__ == '__main__':

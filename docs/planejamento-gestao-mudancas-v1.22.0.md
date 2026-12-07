@@ -2,6 +2,8 @@
 
 **Data:** 06/12/2026. **Situação:** proposta para revisão, sem implementação. Código, Release e instalação local continuam na **v1.21.1**. Este plano não publica versão nem atualiza o Docker.
 
+**Continuidade em 07/12/2026:** planejamento integrado no [PR #89](https://github.com/sonmook/portal-chamados/pull/89); implementação v1.22.0 em revisão própria, com [notas](releases/v1.22.0.md) e [validações](relatorios/v1.22.0-2026-12-07.md). A proposta original abaixo permanece histórica; Release e instalação confirmadas continuam na v1.21.1.
+
 [Documentação](README.md) · [Progresso](progresso.md) · [Guia atual](gestao-mudancas.md) · [Exploração de origem](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md) · [Instalação v1.21.1](relatorios/v1.21.1-windows-2026-12-06.md)
 
 ## Objetivo e base confirmada

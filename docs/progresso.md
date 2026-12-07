@@ -1,12 +1,12 @@
 # Progresso da evolução do Nexaltri
 
-**Atualizado em:** 06/12/2026
+**Atualizado em:** 07/12/2026
 
-**Versão do código:** 1.21.1 integrada no [PR #87](https://github.com/sonmook/portal-chamados/pull/87), corrigindo detalhe/fila de rascunhos de mudanças sem executor. [Notas](releases/v1.21.1.md) · [Validações da correção](relatorios/v1.21.1-2026-12-04.md).
+**Versão do código:** 1.22.0 em revisão, implementando prontidão do plano salvo, carregamento de executores sem perder valores, orientação de aprovação independente e campos alterados no histórico. [Notas](releases/v1.22.0.md) · [Validações e limites](relatorios/v1.22.0-2026-12-07.md).
 
 **Versão publicada e instalada localmente:** 1.21.1, [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.21.1) e confirmada no Windows/Docker Desktop em 06/12/2026. Commit instalado: `9e8dd46f6daf5eebe79e151cd310ded479ba7fb3`. [Guia](gestao-mudancas.md) · [Atualização Docker/Windows e limites](relatorios/v1.21.1-windows-2026-12-06.md).
 
-**Próxima versão em planejamento:** [v1.22.0 — preparação e revisão de mudanças](planejamento-gestao-mudancas-v1.22.0.md), após o merge do [PR #88](https://github.com/sonmook/portal-chamados/pull/88). Proposta para MEL-M01–03 completas e MEL-M04 limitada a nomes dos campos alterados; 20 critérios de aceite, quatro novos cenários MUD e preservação dos dados. Ainda sem implementação ou publicação.
+**Entrega funcional em revisão:** [plano v1.22.0 aprovado no PR #89](planejamento-gestao-mudancas-v1.22.0.md), com MEL-M01–03 e a parte de rótulos da MEL-M04 implementadas em checkout separado. MUD-11–14 ampliam o conjunto a 43 cenários. Publicação e instalação são etapas posteriores; nenhum dado do portal em uso foi usado nos testes.
 
 **Continuidade em 06/12/2026:** o operador executou a atualização da v1.21.0 para a v1.21.1. O assistente conferiu os arquivos locais e o portal: `.env` original reutilizado, volumes existentes confirmados, backup íntegro e mesmas 54 tabelas/53 sequências/um arquivo privado preservados após atualização e testes. Aprovados 749 testes PostgreSQL sem falhas/erros/ignorados e 39 cenários Chromium, com os três indicadores do rascunho sem executor, recuperação isolada e seis bancos temporários removidos. HTTP 200 e versão 1.21.1 confirmados. [Evidências e origem](relatorios/v1.21.1-windows-2026-12-06.md).
 
@@ -48,7 +48,7 @@
 | Exploração direta dos PRBs em 03/12/2026 | Executada pelo assistente na interface local | 14 pontos conferidos com conta administrativa, dois ciclos e chamado preservados; [origem e limites](relatorios/v1.20.0-exploracao-prbs-2026-12-03.md) |
 | v1.21.0 — mudanças | Integrada no PR #84, publicada e instalada no Docker/Windows | Migração aditiva 0033, backup verificado, dados/arquivo privado preservados, 745 testes e 39 cenários aprovados; [registro da atualização](relatorios/v1.21.0-windows-2026-12-04.md) |
 | v1.21.1 — rascunho sem executor | Integrada no PR #87, publicada e instalada no Docker/Windows | Sem migração nova; `.env`, 54 tabelas/53 sequências e um arquivo preservados. 749 testes/39 cenários aprovados, incluindo detalhe/fila e atribuição posterior; [atualização e limites](relatorios/v1.21.1-windows-2026-12-06.md) |
-| v1.22.0 — preparação e revisão | Planejamento proposto, sem código novo | MEL-M01–03 e nomes de campos da MEL-M04; 20 critérios e quatro cenários novos previstos. [Escopo, desenho e preservação](planejamento-gestao-mudancas-v1.22.0.md) |
+| v1.22.0 — preparação e revisão | Plano aprovado no PR #89; implementação em revisão | MEL-M01–03 e nomes de campos da MEL-M04, testes e quatro cenários adicionais; [resultados e limites](relatorios/v1.22.0-2026-12-07.md). Sem migração ou atualização da instalação |
 | Exploração direta de Mudanças em 04/12/2026 | Executada; falha prioritária e melhorias registradas | 18 pontos, rascunho sem executor falha em duas telas, contorno e cancelamento conferidos; [relatório](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md) |
 
 A base PostgreSQL para os **testes locais individuais está validada**. A instalação do operador foi atualizada para a v1.21.1, com configuração original e volumes existentes reutilizados. A comparação integral do backup com os inventários após atualização e testes confirmou as mesmas 54 tabelas, 53 sequências e um arquivo privado. A regressão aprovou 749 testes e o navegador, 39 cenários em três processos independentes. [Resultado, evidências e limites](relatorios/v1.21.1-windows-2026-12-06.md). As validações anteriores permanecem no histórico. A instalação operacional e a recuperação externa continuam pendentes para a adoção futura; a próxima evolução funcional será desenvolvida e validada no ambiente local.
@@ -97,11 +97,11 @@ Os relatórios permanentes de [migração fictícia](relatorios/ensaio-postgresq
 
 ## Próxima etapa
 
-Revisar o [plano da v1.22.0](planejamento-gestao-mudancas-v1.22.0.md), baseado em MEL-M01–04: checklist agregado do plano salvo, carregamento de executores preservando o formulário, submissão orientada pela elegibilidade e nomes dos campos alterados no histórico. A comparação integral de valores/revisões requer evolução própria. Após a revisão do plano, implementar em branch/PR funcional separados, com testes de regras, concorrência, autorização, formulário e recuperação.
+Revisar o PR funcional da v1.22.0 e seus resultados, conforme o [plano aprovado](planejamento-gestao-mudancas-v1.22.0.md). Após merge e publicação, preparar atualização própria do Docker com backup e comparação dos dados. Comparação integral de valores/revisões permanece uma evolução separada.
 
-Código, Release e instalação local confirmados na v1.21.1. Preparação operacional e entrada de outros testadores continuam etapas futuras.
+Código v1.22.0 em revisão; Release e instalação local confirmadas na v1.21.1. Preparação operacional e entrada de outros testadores continuam etapas futuras.
 
-São propostos 14 cenários MUD e 43 no conjunto, preservando os dez MUD e os demais 29 existentes. Esses cenários ainda não foram implementados/executados; os 749 testes e 39 cenários da instalação v1.21.1 não são apresentados como validação da versão futura.
+O roteiro implementa 14 cenários MUD e 43 no conjunto, preservando os dez MUD e os demais 29 existentes. Resultados e revisão constam no relatório próprio da v1.22.0; os 749 testes e 39 cenários da instalação v1.21.1 conservam sua origem histórica.
 
 Para concluir a exploração direta da aprovação e da execução, será necessário um cenário de testes com contas independentes elegíveis. Este registro não solicita nem aplica mudanças de contas, credenciais ou permissões na instalação atual.
 
