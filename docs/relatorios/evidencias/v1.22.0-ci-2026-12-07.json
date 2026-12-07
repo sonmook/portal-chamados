@@ -1,0 +1,189 @@
+{
+  "formato": 1,
+  "data_registro": "2026-12-07",
+  "versao": "1.22.0",
+  "base": "8f568feaca463d7dd731815ec0d898bf4d84bb22",
+  "revisao_funcional": "0e988ec675d90da102e9c43aa7c67f03c2b4be3c",
+  "merge_de_teste": "1af3a8db52aa77cf1584346c084abdf6fc352ff7",
+  "ci": {
+    "fonte": "logs completos e verificações dos workflows",
+    "runs": [
+      47873804722,
+      47873804697
+    ],
+    "checks": [
+      {
+        "id": 146820031361,
+        "nome": "windows",
+        "status": "completed",
+        "conclusao": "success"
+      },
+      {
+        "id": 146820031926,
+        "nome": "homologacao",
+        "status": "completed",
+        "conclusao": "success"
+      },
+      {
+        "id": 146820032088,
+        "nome": "excel",
+        "status": "completed",
+        "conclusao": "success"
+      },
+      {
+        "id": 146820032209,
+        "nome": "visual",
+        "status": "completed",
+        "conclusao": "success"
+      },
+      {
+        "id": 146820032252,
+        "nome": "dependencies",
+        "status": "completed",
+        "conclusao": "success"
+      },
+      {
+        "id": 146820032255,
+        "nome": "tests",
+        "status": "completed",
+        "conclusao": "success"
+      },
+      {
+        "id": 146820020860,
+        "nome": "compose",
+        "status": "completed",
+        "conclusao": "success"
+      }
+    ],
+    "regressao": {
+      "sqlite_linux": {
+        "testes": 773,
+        "duracao_unittest_segundos": 191.914,
+        "ignorados": 23,
+        "status": "aprovado"
+      },
+      "sqlite_windows": {
+        "testes": 773,
+        "duracao_unittest_segundos": 241.842,
+        "ignorados": 23,
+        "status": "aprovado"
+      },
+      "postgresql": {
+        "testes": 773,
+        "duracao_unittest_segundos": 286.426,
+        "ignorados": 0,
+        "falhas": 0,
+        "erros": 0,
+        "status": "aprovado"
+      }
+    },
+    "chromium": {
+      "cenarios_por_backend": 43,
+      "atendimento_inventario": 21,
+      "prbs": 8,
+      "mudancas": 14,
+      "recuperacao_verificada": true,
+      "bancos_temporarios_postgresql_criados": 6,
+      "bancos_temporarios_postgresql_removidos": 6,
+      "indicadores_preparacao_confirmados_pelo_workflow": [
+        "checklist",
+        "preenchimento",
+        "independencia",
+        "historico"
+      ]
+    },
+    "ensaio": {
+      "registros": 460,
+      "arquivos": 4
+    },
+    "backup": {
+      "tabelas": 54,
+      "arquivos": 4
+    },
+    "visual": {
+      "verificacoes": 45
+    },
+    "excel": {
+      "downloads_validados": 4,
+      "erros_open_xml": 0
+    }
+  },
+  "local": {
+    "origem": "copia de trabalho durante implementacao; HEAD de base nao representa os arquivos alterados",
+    "mudancas": {
+      "testes": 66,
+      "duracao_segundos": 5.63,
+      "status": "aprovado"
+    },
+    "publicacao_isolada": {
+      "testes": 14,
+      "duracao_segundos": 24.175,
+      "status": "aprovado"
+    },
+    "completa": {
+      "testes": 773,
+      "duracao_segundos": 292.218,
+      "erros_git_init": 14,
+      "ignorados": 24,
+      "status": "nao_aprovado"
+    },
+    "chromium_mudancas": {
+      "cenarios": 14,
+      "status": "aprovado",
+      "recuperacao_verificada": true,
+      "limpeza_verificada": true,
+      "teclado_celular_sem_javascript": true
+    },
+    "fontes_sha256": {
+      "regressao-mudancas-local.txt": "ff7cdf351c665418883edd8791aca625a477a6a18d57b1813ad8f21963c97483",
+      "regressao-publicacao-local.txt": "b8397d7e4af668bf72028e7d89cfdf0930b87b5bbde6d5e7ba6a697bac160452",
+      "regressao-completa-final-local.txt": "c1ebfb99ef8a2c37c2849bb79199fd96373d2ae060817ebb3f48442436a3bc46",
+      "chromium-mudancas-local.txt": "19a2d5125eb1a31dc738278f756faa57367cd7bf395fd50bdf318394d3d21f68",
+      "chromium-mudancas-final-local.txt": "19a2d5125eb1a31dc738278f756faa57367cd7bf395fd50bdf318394d3d21f68",
+      "homologacao-funcional/mudancas/resultados.json": "d2eb5de4f65892f22346196bc1333a3f3a781c4581eff2bba07d444dec794a67"
+    }
+  },
+  "artefatos": [
+    {
+      "id": 16085545790,
+      "nome": "nexaltri-visual-1af3a8db52aa77cf1584346c084abdf6fc352ff7",
+      "bytes": 8798476,
+      "digest_informado_pela_api": "sha256:7e285e9efd0c7159eac220b4f0779692f8870cf1836b71f2b7dff9c2d2868a9f",
+      "zip_inspecionado": false
+    },
+    {
+      "id": 16085212047,
+      "nome": "nexaltri-backup-postgresql",
+      "bytes": 515,
+      "digest_informado_pela_api": "sha256:8363c01ebf62badb6338b75c03ee1a5226e3d7c21d1e9cbce34ad04da9f19fe6",
+      "zip_inspecionado": false
+    },
+    {
+      "id": 16084578671,
+      "nome": "nexaltri-regressao-postgresql",
+      "bytes": 401,
+      "digest_informado_pela_api": "sha256:554849931a28680146bf7242fcd3e5125c2af4465e87e846bacca553be5cf242",
+      "zip_inspecionado": false
+    },
+    {
+      "id": 16084183199,
+      "nome": "nexaltri-navegador-postgresql",
+      "bytes": 6320250,
+      "digest_informado_pela_api": "sha256:ede956c081a0ab0330e532c0059b33e49ffb525fb4bafa1466bfb0e8ff938b29",
+      "zip_inspecionado": false
+    },
+    {
+      "id": 16083933037,
+      "nome": "nexaltri-ensaio-migracao",
+      "bytes": 1040,
+      "digest_informado_pela_api": "sha256:c553c7e70ba6d642c70380b0e3787a39cd9a210739862bd8c32ac8d35f553874",
+      "zip_inspecionado": false
+    }
+  ],
+  "preservacao": {
+    "instalacao_do_operador_alterada": false,
+    "env_copiado_para_checkout": false,
+    "modelos_ou_migracoes_alterados": false,
+    "testes_em_bancos_e_arquivos_temporarios": true
+  }
+}

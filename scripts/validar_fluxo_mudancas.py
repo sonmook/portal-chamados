@@ -394,12 +394,19 @@ def main():
                         expect(autor.locator('#id_mud_transicao_acao option[value="submeter"]')).to_be_disabled()
                         assert estado_mudancas() == antes
                         capturar(autor, '08-checklist-pendencias')
-                        checklist.get_by_role('link', name='Corrigir justificativa e objetivo', exact=True).click()
+                        autor.set_viewport_size({'width': 390, 'height': 844})
+                        assert autor.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                        capturar(autor, '08b-checklist-celular')
+                        checklist.get_by_role('link', name='Corrigir justificativa e objetivo', exact=True).focus()
+                        autor.keyboard.press('Enter')
+                        expect(autor.locator('#id_objetivo')).to_be_visible()
                         autor.locator('#id_objetivo').fill('Plano fictício pronto para revisão')
                         autor.locator('#id_impacto').fill('Impacto restrito ao laboratório')
                         autor.get_by_role('button', name='Salvar planejamento', exact=True).click()
                         expect(autor.get_by_text('Pronto para submeter.', exact=True)).to_be_visible()
                         expect(autor.locator('#id_mud_transicao_acao option[value="submeter"]')).to_be_enabled()
+                        diagnostico.refresh_from_db()
+                        autor.set_viewport_size({'width': 1440, 'height': 1000})
                         preparacao_revisao['checklist'] = True
                     with etapa('MUD-12', 'Equipe preserva cadastro e motivo de distribuição sem JavaScript ou gravação'):
                         semjs_ctx, semjs = entrar(browser, base, 'admin', java_script_enabled=False)
@@ -414,7 +421,8 @@ def main():
                             semjs.locator('#id_responsavel').select_option(str(usuarios['executor'].pk))
                             semjs.locator('#id_equipe').select_option(str(destino.pk))
                             antes = estado_mudancas()
-                            semjs.get_by_role('button', name='Carregar executores', exact=True).click()
+                            semjs.get_by_role('button', name='Carregar executores', exact=True).focus()
+                            semjs.keyboard.press('Enter')
                             expect(semjs.locator('#id_titulo')).to_have_value(titulo)
                             expect(semjs.locator('#id_objetivo')).to_have_value(objetivo)
                             expect(semjs.locator('#id_risco')).to_have_value('alto')
@@ -434,7 +442,7 @@ def main():
                             semjs.get_by_role('button', name='Carregar executores', exact=True).click()
                             expect(semjs.locator('#id_mud_distribuir_motivo')).to_have_value(motivo)
                             expect(semjs.locator('#id_mud_distribuir_responsavel')).to_have_value('')
-                            expect(semjs.locator('#id_mud_distribuir_versao_atual')).to_have_value(str(diagnostico.versao+1))
+                            expect(semjs.locator('#id_mud_distribuir_versao_atual')).to_have_value(str(diagnostico.versao))
                             assert estado_mudancas() == antes
                         finally:
                             semjs_ctx.close()
