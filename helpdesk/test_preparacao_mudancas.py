@@ -79,6 +79,18 @@ class PreparacaoMudancasTests(TestCase):
         self.assertNotContains(r, self.admin.username)
         self.assertEqual(antes, self.retrato())
 
+    def test_pendencias_nao_preselecionam_cancelamento_e_acao_e_explicita(self):
+        self.m, _ = editar_mudanca(self.m.pk, self.criador, self.dados(objetivo=''))
+        r = self.detalhe()
+        self.assertContains(r, '<option value="" selected>Selecione uma ação</option>')
+        self.assertContains(r, '<option value="submeter" disabled>')
+        antes = self.retrato()
+        r = self.client.post(reverse('acao_mudanca', args=[self.m.pk]), self.dados(motivo='Pretendia submeter'))
+        self.assertEqual(r.status_code, 400)
+        self.assertEqual(antes, self.retrato())
+        self.m.refresh_from_db()
+        self.assertEqual(self.m.estado, 'planejamento')
+
     def test_independencia_exclui_autores_criador_executor_inativos(self):
         models.User.objects.filter(pk=self.admin.pk).update(is_active=False)
         models.Mudanca.objects.filter(pk=self.m.pk).update(autores_plano=[self.coord.pk])

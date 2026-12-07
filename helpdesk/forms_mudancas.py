@@ -133,7 +133,7 @@ class AcaoMudancaForm(MotivoMudancaForm):
 
     def __init__(self, usuario, m, *args, prontidao=None, **kwargs):
         super().__init__(m, *args, nome='transicao', **kwargs)
-        self.fields['acao'].choices = acoes_disponiveis(usuario, m)
+        self.fields['acao'].choices = [('', 'Selecione uma ação'), *acoes_disponiveis(usuario, m)]
         if m.estado == PLANEJAMENTO:
             prontidao = prontidao if prontidao is not None else avaliar_prontidao(m)
             self.fields['acao'].widget.bloquear_submissao = not prontidao['pronto']

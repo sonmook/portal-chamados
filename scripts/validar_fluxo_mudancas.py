@@ -392,6 +392,7 @@ def main():
                         expect(checklist.locator('[data-prontidao="objetivo"]')).to_contain_text('Pendente')
                         expect(checklist.locator('[data-prontidao="impacto"]')).to_contain_text('Pendente')
                         expect(autor.locator('#id_mud_transicao_acao option[value="submeter"]')).to_be_disabled()
+                        expect(autor.locator('#id_mud_transicao_acao')).to_have_value('')
                         assert estado_mudancas() == antes
                         capturar(autor, '08-checklist-pendencias')
                         autor.set_viewport_size({'width': 390, 'height': 844})
