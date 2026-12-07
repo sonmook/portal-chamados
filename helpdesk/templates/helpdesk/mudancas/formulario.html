@@ -5,6 +5,13 @@
 <h1 class="h3">{% if distribuicao %}Responsabilidade da mudança{% elif mudanca.pk %}Editar planejamento{% else %}Nova mudança{% endif %}</h1>
 <p class="text-muted">{% if distribuicao %}Trocar equipe ou executor antes de iniciar exige novo planejamento e aprovação. Durante a execução, a passagem mantém a equipe e preserva todos os participantes.{% else %}Prepare o plano gradualmente. Submeter exige os planos completos, janela futura e um aprovador independente. O portal registra a intervenção; não executa comandos nos equipamentos.{% endif %}</p>
 {% if mudanca.pk %}<p>MUD #{{ mudanca.pk }} · {{ mudanca.titulo }}</p>{% endif %}
-{% if equipes_selecao %}<form method="get" class="card card-body mb-4" aria-label="Selecionar equipe da mudança"><label class="form-label" for="equipe-preparar-mud">Equipe {% if distribuicao %}de destino{% else %}proprietária{% endif %}</label><select class="form-select mb-2" id="equipe-preparar-mud" name="equipe">{% for equipe in equipes_selecao %}<option value="{{ equipe.pk }}"{% if equipe.pk|stringformat:'s' == equipe_selecionada|stringformat:'s' %} selected{% endif %}>{{ equipe.nome }}</option>{% endfor %}</select><button class="btn btn-outline-primary align-self-start" type="submit">Carregar executores</button><p class="form-text mb-0">Carregue a equipe antes de preencher os demais campos; a gravação só ocorre ao salvar abaixo.</p></form>{% endif %}
-<form method="post" class="card card-body" aria-label="{% if distribuicao %}Distribuir mudança{% else %}Planejar mudança{% endif %}">{% csrf_token %}{% include 'helpdesk/mudancas/campos.html' %}<div class="d-flex flex-wrap gap-2"><button class="btn btn-primary" type="submit">{% if distribuicao %}Salvar responsabilidade{% else %}Salvar planejamento{% endif %}</button><a class="btn btn-outline-secondary" href="{% if mudanca.pk %}{% url 'detalhe_mudanca' mudanca.pk %}{% else %}{% url 'listar_mudancas' %}{% endif %}">Cancelar</a></div></form>
+{% if aviso_carregamento %}<div class="alert alert-warning" role="status">{{ aviso_carregamento }}</div>{% endif %}
+<form method="post" class="card card-body" aria-label="{% if distribuicao %}Distribuir mudança{% else %}Planejar mudança{% endif %}">
+  {% csrf_token %}
+  {% include 'helpdesk/mudancas/campos.html' with carregar_executores=equipes_selecao %}
+  <div class="d-flex flex-wrap gap-2">
+    <button class="btn btn-primary" type="submit" name="intencao" value="salvar">{% if distribuicao %}Salvar responsabilidade{% else %}Salvar planejamento{% endif %}</button>
+    <a class="btn btn-outline-secondary" href="{% if mudanca.pk %}{% url 'detalhe_mudanca' mudanca.pk %}{% else %}{% url 'listar_mudancas' %}{% endif %}">Cancelar</a>
+  </div>
+</form>
 {% endblock %}

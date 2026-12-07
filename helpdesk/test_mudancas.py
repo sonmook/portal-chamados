@@ -84,7 +84,7 @@ class MudancasTests(TestCase):
                     self.client.force_login(usuario)
                     titulo = f'Rascunho sem executor {usuario.username} {debug}'
                     resposta = self.client.post(reverse('criar_mudanca'), {
-                        'titulo': titulo, 'equipe': self.equipe.pk, 'versao_atual': 0,
+                        'titulo': titulo, 'equipe': self.equipe.pk, 'versao_atual': 0, 'intencao': 'salvar',
                     }, follow=True)
                     rascunho = Mudanca.objects.get(titulo=titulo)
                     self.assertRedirects(resposta, reverse('detalhe_mudanca', args=[rascunho.pk]))
@@ -419,7 +419,7 @@ class MudancasTests(TestCase):
         anterior = self.m.versao
         self.m, _ = editar_mudanca(self.m.pk, self.criador, self.dados(titulo='Plano atual'))
         self.client.force_login(self.criador)
-        r = self.client.post(reverse('editar_mudanca', args=[self.m.pk]), {'titulo': 'Texto da tela antiga', 'versao_atual': anterior})
+        r = self.client.post(reverse('editar_mudanca', args=[self.m.pk]), {'titulo': 'Texto da tela antiga', 'versao_atual': anterior, 'intencao': 'salvar'})
         self.assertEqual(r.status_code, 409)
         self.assertContains(r, 'Texto da tela antiga', status_code=409)
         self.m.refresh_from_db()

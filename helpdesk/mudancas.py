@@ -219,6 +219,46 @@ def aprovadores_disponiveis(m):
     ).exclude(pk__in={m.criado_por_id, m.responsavel_id, *m.autores_plano}-{None}).distinct()
 
 
+def avaliar_prontidao(m, *, agora=None, usuarios=None, prbs=None, ativos=None):
+    """Diagnóstico do plano salvo, sem escrita; a transição usa os objetos bloqueados."""
+    agora = agora if agora is not None else timezone.now()
+    itens = []
+
+    def incluir(codigo, rotulo, pronto, mensagem, correcao='', campo=''):
+        itens.append(dict(codigo=codigo, rotulo=rotulo, pronto=bool(pronto),
+            mensagem=mensagem, correcao=correcao, campo=campo))
+
+    incluir('estado', 'Situação', m.estado == PLANEJAMENTO, 'A mudança precisa estar em Planejamento.')
+    for c in ('objetivo', 'escopo', 'impacto', 'risco', 'justificativa_risco',
+            'plano_execucao', 'plano_validacao', 'plano_reversao'):
+        nome = Mudanca._meta.get_field(c).verbose_name
+        incluir(c, nome.capitalize(), bool(getattr(m, c).strip()),
+            f'Complete o planejamento: {nome}.', 'plano', c)
+    incluir('janela', 'Janela futura', m.janela_inicio and m.janela_fim and
+        m.janela_inicio > agora and m.janela_fim > m.janela_inicio,
+        'A submissão exige janela futura completa, com fim depois do início.', 'plano', 'janela_inicio')
+    incluir('equipe', 'Equipe ativa', m.equipe.ativa, 'Escolha uma equipe ativa antes de submeter.', 'responsabilidade')
+    executor = usuarios.get(m.responsavel_id) if usuarios is not None else m.responsavel
+    incluir('executor', 'Responsável executor', executor_elegivel(executor, m.equipe),
+        'Defina um executor ativo e elegível antes de submeter.', 'responsabilidade')
+    refs = referencias(m)
+    if prbs is None:
+        prbs = {p.pk: p for p in Problema.objects.filter(pk__in=refs['problemas'])}
+    if ativos is None:
+        ativos = {a.pk: a for a in Ativo.objects.filter(pk__in=[v['ativo_id'] for v in refs['ativos']])}
+    try:
+        _validar_referencias(m, prbs, ativos)
+        referencias_validas = True
+    except ValidationError:
+        referencias_validas = False
+    incluir('referencias', 'PRBs e ativos relacionados', referencias_validas,
+        'Referências mudaram de equipe ou disponibilidade. Replaneje e revise os vínculos.', 'referencias')
+    incluir('aprovador', 'Aprovador independente', aprovadores_disponiveis(m).exists(),
+        'Não existe aprovador independente elegível. Outra conta de coordenação ou administração deve revisar o plano.')
+    pendencias = [i for i in itens if not i['pronto']]
+    return dict(versao=m.versao, avaliado_em=agora, itens=itens, pendencias=pendencias, pronto=not pendencias)
+
+
 def autorizacao_vigente(m, agora=None):
     agora = agora or timezone.now()
     r = m.revisao_atual
@@ -255,17 +295,9 @@ def transicionar_mudanca(pk, ator, dados):
     motivo = _texto(dados.get('motivo'), 2000)
     agora = timezone.now()
     if acao == 'submeter':
-        for c in ('objetivo', 'escopo', 'impacto', 'risco', 'justificativa_risco',
-                'plano_execucao', 'plano_validacao', 'plano_reversao'):
-            if not getattr(m, c).strip():
-                raise ValidationError(f'Complete o planejamento: {Mudanca._meta.get_field(c).verbose_name}.')
-        if not m.janela_inicio or not m.janela_fim or m.janela_inicio <= agora or m.janela_fim <= m.janela_inicio:
-            raise ValidationError('A submissão exige janela futura completa, com fim depois do início.')
-        if not executor_elegivel(usuarios.get(m.responsavel_id), m.equipe):
-            raise ValidationError('Defina um executor ativo e elegível antes de submeter.')
-        if not aprovadores_disponiveis(m).exists():
-            raise ValidationError('Não existe aprovador independente elegível. Outra conta de coordenação ou administração deve revisar o plano.')
-        _validar_referencias(m, prbs, ativos)
+        prontidao = avaliar_prontidao(m, agora=agora, usuarios=usuarios, prbs=prbs, ativos=ativos)
+        if not prontidao['pronto']:
+            raise ValidationError([i['mensagem'] for i in prontidao['pendencias']])
         plano = {c: getattr(m, c).isoformat() if c in ('janela_inicio', 'janela_fim') else getattr(m, c) for c in PLANO}
         plano.update(equipe_id=m.equipe_id, equipe_nome=m.equipe.nome, responsavel_id=m.responsavel_id,
             responsavel_nome=usuarios[m.responsavel_id].get_full_name() or usuarios[m.responsavel_id].username)

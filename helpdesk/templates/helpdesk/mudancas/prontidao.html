@@ -1,0 +1,16 @@
+{% if prontidao_mud %}
+<section class="card card-body mb-4" aria-labelledby="prontidao-mud">
+  <h2 class="h5" id="prontidao-mud">Prontidão para submeter</h2>
+  <p class="small text-muted">Planejamento salvo · Registro {{ prontidao_mud.versao }} · Avaliação em {{ prontidao_mud.avaliado_em|date:'d/m/Y H:i:s' }} (São Paulo). Salve suas alterações antes de conferir novamente.</p>
+  <p id="orientacao-submissao-mud" role="status">{% if prontidao_mud.pronto %}<strong>Pronto para submeter.</strong> Escolha Submeter à aprovação e informe o motivo, se essa ação estiver disponível para você.{% else %}<strong>Submissão indisponível: há pendências no planejamento salvo.</strong> Corrija os itens abaixo; as outras ações continuam seguindo suas permissões.{% endif %}</p>
+  <ul class="list-unstyled mb-2">
+    {% for item in prontidao_mud.itens %}
+    <li class="border-top py-2" data-prontidao="{{ item.codigo }}">
+      <strong>{% if item.pronto %}Conferido{% else %}Pendente{% endif %}: {{ item.rotulo }}</strong>
+      {% if not item.pronto %}<p class="mb-1">{{ item.mensagem }}{% if item.url %}<a class="ms-1" href="{{ item.url }}">Corrigir {{ item.rotulo|lower }}</a>{% endif %}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  <p class="small text-muted mb-0">A revisão exige outra conta ativa de coordenação da equipe ou administração, independente do criador, executor e autores do plano. Autoaprovação não é permitida. A submissão confere novamente as regras, a janela e o acesso naquele momento.</p>
+</section>
+{% endif %}

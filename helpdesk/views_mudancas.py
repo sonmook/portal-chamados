@@ -17,13 +17,14 @@ from django.views.decorators.http import require_GET, require_http_methods, requ
 from .ativos import ativos_acessiveis
 from .estados_mudancas import PLANEJAMENTO, APROVACAO, APROVADA, REPROVADA, EM_EXECUCAO, FINAIS
 from .forms_mudancas import (PlanoMudancaForm, AcaoMudancaForm, NotaMudancaForm,
-    MotivoMudancaForm, DistribuicaoMudancaForm, VinculoMudancaForm, FiltrosMudancas, acoes_disponiveis)
+    MotivoMudancaForm, DistribuicaoMudancaForm, VinculoMudancaForm, FiltrosMudancas, acoes_disponiveis,
+    validar_carregamento, recusar_intencao)
 from .forms_problemas import _id
 from .indicadores import celula_csv
 from .inventario import erros_form, exigir_ti
 from .models import Mudanca, ExecucaoMudanca, VinculoMudancaProblema, VinculoMudancaAtivo
 from .mudancas import (PLANO, ACOES, ConflitoMudanca, administrador, mudancas_acessiveis,
-    permissoes, aprovadores_disponiveis, autorizacao_vigente, referencias,
+    permissoes, avaliar_prontidao, autorizacao_vigente, referencias,
     criar_mudanca, editar_mudanca, distribuir_mudanca, transicionar_mudanca,
     registrar_nota_mudanca, vincular_mudanca)
 from .problemas import problemas_acessiveis
@@ -109,7 +110,9 @@ def contexto(request, m):
         e.acao_legivel = ACOES.get(e.acao, e.acao)
         e.referencias_visiveis = referencias_visiveis(u, {'problemas': [e.problema_id] if e.problema_id else [],
             'ativos': [{'ativo_id': e.ativo_id, 'patrimonio': e.ativo_patrimonio, 'nome': e.ativo_nome}] if e.ativo_id else []})
-        e.situacao = e.alteracoes.get('estado')
+        alteracoes = e.alteracoes if isinstance(e.alteracoes, dict) else {}
+        e.situacao = alteracoes.get('estado')
+        e.campos_alterados = campos_evento(e)
     vinculos_prb = _pagina(request, m.vinculos_problemas.all(), 'problemas_page')
     refs = referencias_visiveis(u, {'problemas': [v.problema_id for v in vinculos_prb]})['problemas']
     vinculos_prb.object_list = [{'pk': v.pk, 'vigente': v.vigente, 'referencia': r,
@@ -129,16 +132,33 @@ def contexto(request, m):
     if Problema.objects.filter(pk__in=atuais['problemas']).exclude(equipe_id=m.equipe_id).exists() or Ativo.objects.filter(
             pk__in=[a['ativo_id'] for a in atuais['ativos']]).filter(~Q(equipe_id=m.equipe_id) | Q(status='baixado')).exists():
         avisos.append('Uma referência mudou de equipe ou disponibilidade. Antes de iniciar, replaneje os vínculos; após o início, registre o desfecho sem ampliar o acesso ao alvo.')
-    if p['submeter'] and not aprovadores_disponiveis(m).exists():
-        avisos.append('Não existe aprovador independente elegível. Outra conta de coordenação ou administração deve revisar o plano; autoaprovação não é permitida.')
+    prontidao = avaliar_prontidao(m) if m.estado == PLANEJAMENTO else None
+    if prontidao:
+        for item in prontidao['pendencias']:
+            item['url'] = ''
+            if item['correcao'] == 'plano' and p['editar']:
+                item['url'] = reverse('editar_mudanca', args=[m.pk]) + '#id_' + item['campo']
+            elif item['correcao'] == 'responsabilidade' and p['distribuir']:
+                item['url'] = reverse('distribuir_mudanca', args=[m.pk])
+            elif item['correcao'] == 'referencias' and p['vincular']:
+                item['url'] = reverse('detalhe_mudanca', args=[m.pk]) + '#referencias-mud'
     return {'mudanca': m, 'permissoes_mud': p, 'campos_plano': campos_plano({c: getattr(m, c) for c in PLANO}),
         'revisoes_mud': revisoes, 'eventos_mud': eventos, 'notas_mud': _pagina(request, m.notas.select_related('autor'), 'notas_page'),
         'problemas_mud': vinculos_prb, 'ativos_mud': vinculos_ativos, 'execucao_mud': e,
         'participantes_mud': e.participantes.select_related('usuario') if e else [], 'avisos_mud': avisos,
-        'acao_form': AcaoMudancaForm(u, m), 'tem_acoes': bool(acoes_disponiveis(u, m)),
+        'prontidao_mud': prontidao, 'acao_form': AcaoMudancaForm(u, m, prontidao=prontidao), 'tem_acoes': bool(acoes_disponiveis(u, m)),
         'nota_form': NotaMudancaForm(m, nome='nota'), 'remover_form': MotivoMudancaForm(m, nome='remover'),
         'problema_form': VinculoMudancaForm(u, m, 'problema') if p['vincular'] else None,
         'ativo_form': VinculoMudancaForm(u, m, 'ativo') if p['vincular'] else None}
+
+
+def campos_evento(evento):
+    if evento.acao != 'planejamento' or not isinstance(evento.alteracoes, dict):
+        return []
+    if set(evento.alteracoes) - {*PLANO, 'autores_plano'}:
+        return []
+    return [Mudanca._meta.get_field(c).verbose_name.capitalize() for c in PLANO
+        if isinstance(evento.alteracoes.get(c), dict) and evento.alteracoes[c].get('alterado') is True]
 
 
 @login_required
@@ -175,8 +195,19 @@ def editar(request, mudanca_id=None):
     form = PlanoMudancaForm(request.user, request.POST if request.method == 'POST' else None,
         instance=m, equipe_inicial=request.GET.get('equipe'))
     status = 200
+    aviso = ''
     if request.method == 'POST':
-        valido, status = _validar(form, m)
+        if request.POST.get('intencao') == 'carregar_executores' and 'equipe' in form.fields:
+            aviso = validar_carregamento(form)
+            status = 400 if form.errors else 200
+            if form.cleaned_data.get('versao_atual') is not None and form.cleaned_data['versao_atual'] != (m.versao if m.pk else 0):
+                status = _erro(form, ConflitoMudanca())
+            valido = False
+        elif request.POST.get('intencao') == 'salvar':
+            valido, status = _validar(form, m)
+        else:
+            recusar_intencao(form)
+            valido, status = False, 400
         if valido:
             try:
                 salvo, mudou = editar_mudanca(m.pk, request.user, form.cleaned_data) if m.pk else (criar_mudanca(request.user, form.cleaned_data), True)
@@ -188,7 +219,7 @@ def editar(request, mudanca_id=None):
     return render(request, 'helpdesk/mudancas/formulario.html', {'form': form, 'mudanca': m,
         'equipes_selecao': form.fields['equipe'].queryset if 'equipe' in form.fields else None,
         'equipe_selecionada': form['equipe'].value() if 'equipe' in form.fields else None,
-        'distribuicao': False}, status=status)
+        'aviso_carregamento': aviso, 'distribuicao': False}, status=status)
 
 
 @login_required
@@ -200,8 +231,19 @@ def distribuir(request, mudanca_id):
         raise PermissionDenied
     form = DistribuicaoMudancaForm(m, request.POST if request.method == 'POST' else None, equipe_inicial=request.GET.get('equipe'))
     status = 200
+    aviso = ''
     if request.method == 'POST':
-        valido, status = _validar(form, m)
+        if request.POST.get('intencao') == 'carregar_executores':
+            aviso = validar_carregamento(form)
+            status = 400 if form.errors else 200
+            if form.cleaned_data.get('versao_atual') is not None and form.cleaned_data['versao_atual'] != m.versao:
+                status = _erro(form, ConflitoMudanca())
+            valido = False
+        elif request.POST.get('intencao') == 'salvar':
+            valido, status = _validar(form, m)
+        else:
+            recusar_intencao(form)
+            valido, status = False, 400
         if valido:
             try:
                 salvo, mudou = distribuir_mudanca(m.pk, request.user, form.cleaned_data)
@@ -211,7 +253,8 @@ def distribuir(request, mudanca_id):
                 messages.success(request, 'Responsabilidade registrada.' if mudou else 'Nenhuma alteração necessária.')
                 return redirect('detalhe_mudanca', mudanca_id=salvo.pk)
     return render(request, 'helpdesk/mudancas/formulario.html', {'form': form, 'mudanca': m,
-        'equipes_selecao': form.fields['equipe'].queryset, 'equipe_selecionada': form['equipe'].value(), 'distribuicao': True}, status=status)
+        'equipes_selecao': form.fields['equipe'].queryset, 'equipe_selecionada': form['equipe'].value(),
+        'aviso_carregamento': aviso, 'distribuicao': True}, status=status)
 
 
 @login_required

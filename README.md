@@ -2,7 +2,7 @@
 
 ![Marca Nexaltri](helpdesk/static/helpdesk/brand/logo.svg)
 
-**Versão do código: 1.21.1** · [Notas da versão](docs/releases/v1.21.1.md) · [Releases oficiais](https://github.com/sonmook/portal-chamados/releases) · [Documentação](docs/README.md) · [Progresso](docs/progresso.md)
+**Versão do código: 1.22.0** · [Notas da versão](docs/releases/v1.22.0.md) · [Releases oficiais](https://github.com/sonmook/portal-chamados/releases) · [Documentação](docs/README.md) · [Progresso](docs/progresso.md)
 
 Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, equipes, inventário, investigação de problemas, gestão de mudanças, prazos de SLA, conversas, notas internas, indicadores e auditoria em uma aplicação web em português.
 
@@ -28,11 +28,15 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
 | Instalação local | v1.21.1 confirmada no Windows/Docker Desktop em 06/12/2026; `.env` reutilizado, backup verificado, 54 tabelas/53 sequências e um arquivo privado preservados. [Registro e limites](docs/relatorios/v1.21.1-windows-2026-12-06.md) |
 | Exploração de Mudanças | 18 pontos observados em 04/12/2026; falha do rascunho corrigida na v1.21.1. Quatro melhorias candidatas à v1.22.0 nos [achados e limites](docs/relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md) |
-| Próxima versão em planejamento | [v1.22.0 — preparação e revisão de mudanças](docs/planejamento-gestao-mudancas-v1.22.0.md): checklist, preenchimento preservado, orientação de aprovação e campos alterados legíveis; proposta sem implementação |
+| Entrega em revisão | [v1.22.0 — preparação e revisão de mudanças](docs/releases/v1.22.0.md): checklist, carregamento de executores sem perder valores, orientação de aprovação e campos alterados legíveis. [Validações e limites](docs/relatorios/v1.22.0-2026-12-07.md); publicação e instalação posteriores |
 
 O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O uso atual é individual e local, com dados fictícios. A instalação PostgreSQL do operador foi atualizada da v1.21.0 para a v1.21.1, com configuração original reutilizada, comparação integral dos dados anteriores e do arquivo privado, 749 testes sem ignorados e 39 cenários Chromium aprovados. [Registro local e limites](docs/relatorios/v1.21.1-windows-2026-12-06.md). A abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
+
+### v1.22.0 — Preparação e revisão de mudanças (em revisão)
+
+Checklist agregado do planejamento salvo, com correções autorizadas e submissão revalidada no servidor. Carregamento de executores preserva formulário/motivo/versão e funciona sem JavaScript; só Salvar grava. Histórico identifica campos alterados sem reescrever eventos antigos. Quatro novos cenários MUD ampliam o conjunto a 43, com recuperação isolada preservada. [Notas](docs/releases/v1.22.0.md) · [Validações](docs/relatorios/v1.22.0-2026-12-07.md). Sem nova migração ou dependência; instalação local continua na v1.21.1.
 
 ### 06/12/2026 — Planejamento da v1.22.0
 
@@ -114,7 +118,7 @@ O detalhe identifica o técnico responsável e orienta a resposta conforme o ace
 
 ## Próxima evolução
 
-Revisar o [plano proposto da v1.22.0](docs/planejamento-gestao-mudancas-v1.22.0.md), com foco em preparação e revisão de mudanças: checklist, preenchimento preservado, orientação de aprovação e histórico legível. MEL-M01–03 entram completas; MEL-M04 usa os marcadores existentes para mostrar nomes de campos, sem comparação integral de valores. Após a revisão do plano, seguir com implementação e validações em entrega própria. Código, Release e instalação permanecem na v1.21.1; preparação operacional e entrada de outros testadores continuam futuras.
+Revisar a implementação da v1.22.0 conforme o [plano aprovado no PR #89](docs/planejamento-gestao-mudancas-v1.22.0.md), com seus testes e resultados identificados. Após merge/publicação, preparar atualização própria da instalação com backup e comparação dos dados. A Release e a instalação confirmadas continuam na v1.21.1; preparação operacional e entrada de outros testadores permanecem futuras.
 
 ## Funcionalidades
 
