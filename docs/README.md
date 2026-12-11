@@ -36,6 +36,7 @@
 | --- | --- |
 | [Arquitetura](arquitetura.md) | Componentes, módulos, dados e contratos de integração |
 | [Contribuição](../CONTRIBUTING.md) | Branches, PRs, validação e documentação |
+| [v1.23.0 — execução, encerramento e comparação](planejamento-gestao-mudancas-v1.23.0.md) | Proposta baseada em MEL-M05–08; 28 critérios, testes previstos e preservação; sem implementação ou nova versão instalada |
 | [v1.22.0 — preparação e revisão de mudanças](planejamento-gestao-mudancas-v1.22.0.md) | Plano do PR #89 implementado no PR #90, publicado e [instalado no Docker/Windows em 07/12](relatorios/v1.22.0-windows-2026-12-07.md), com dados preservados, 774 testes e 43 cenários aprovados |
 | [Gestão de Mudanças — planejamento](planejamento-gestao-mudancas.md) | Plano aprovado no PR #83, implementado no PR #84 e publicado na v1.21.0; instalação Docker/Windows validada em 04/12/2026 |
 | [Problemas/PRBs — planejamento](planejamento-problemas-prb.md) | Plano aprovado no PR #80, referência da v1.20.0 integrada no PR #81, publicada e com validação Windows registrada |
@@ -58,6 +59,7 @@
 ## Evidências, versões e identidade
 
 - [Progresso e planejamento](progresso.md): situação real das entregas e próximos módulos.
+- [Exploração completa de Mudanças em 10/12/2026](relatorios/v1.22.0-exploracao-mudancas-2026-12-10.md): sete contas fictícias independentes, cinco mudanças finais, 18 pontos, preservação e quatro melhorias candidatas à v1.23.0.
 - [Relatórios permanentes](relatorios/README.md): resultados, backend, revisão e limites de cada ensaio.
 - [Atualização v1.22.0 no Docker/Windows](relatorios/v1.22.0-windows-2026-12-07.md): instalação local em 07/12/2026, `.env`/volumes reutilizados, backup íntegro, dados preservados e 774 testes/43 cenários aprovados.
 - [Atualização v1.21.1 no Docker/Windows](relatorios/v1.21.1-windows-2026-12-06.md): instalação local em 06/12/2026, configuração/dados preservados, 749 testes e 39 cenários aprovados.

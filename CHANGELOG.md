@@ -1,5 +1,19 @@
 # Histórico de atualizações
 
+## Planejamento — execução, encerramento e comparação de mudanças v1.23.0 (11/12/2026)
+
+- Proposta inclui MEL-M05–08: condições para iniciar com horário do servidor e revalidação transacional; preparar/registrar ação sem perder valores/versão e sem novas exigências de negócio; marcos finais por leitura; comparação autorizada de dois snapshots existentes.
+- Vinte e oito critérios de aceite, matriz dos requisitos atuais e testes de domínio, HTTP, formulários, concorrência e legados. MUD-15–18 propostos levam a previsão a 18 cenários MUD/47 no conjunto, mantendo os 43 existentes e recuperação isolada; resultados anteriores não são atribuídos à versão planejada.
+- Plano exige igualdade dos dados anteriores em ensaio isolado e futura atualização: `.env`/volumes mantidos, backup verificado com imagem anterior antes da troca do código e comparações após atualização/testes. Sem migração, dependência ou mudança de armazenamento esperadas; nenhum backfill de datas/histórico.
+- [Planejamento](docs/planejamento-gestao-mudancas-v1.23.0.md) e relatório/JSON sanitizado da exploração incorporados; README, progresso, guia e índices alinhados. Revisão apenas documental em checkout separado, baseada no PR #91 ainda aberto na consulta; VERSION 1.22.0, notas publicadas, Docker e dados da instalação preservados.
+
+## Documentação — exploração completa de Mudanças e propostas para a v1.23.0 (10/12/2026)
+
+- Sete contas fictícias em projeto Docker separado, sem importar dados do operador. Interface percorrida em 18 pontos; cinco mudanças finais, seis revisões/decisões, três execuções e 38 eventos conferidos.
+- Aprovação e aceite independentes, passagem com participantes preservados, reprovação/nova revisão/invalidação, ciência de irreversibilidade, recusas de campos incompletos, isolamento de equipe/solicitante, filtros e CSV verificados. Mesmas 54 tabelas, 53 sequências, um arquivo privado e `.env` da instalação original.
+- Propostas MEL-M05–08: prontidão para iniciar, orientação de campos por ação, encerramento/marcos coerentes e comparação autorizada de revisões congeladas. Prioridades sugeridas P2/P3; planejamento da v1.23.0 ainda próprio, sem implementação.
+- [Relatório e resumo sanitizado](docs/relatorios/v1.22.0-exploracao-mudancas-2026-12-10.md), com hashes de oito fontes. Apenas documentação, preservando código, VERSION 1.22.0, notas publicadas e evidências anteriores. Suítes completas de 774 testes/43 cenários não repetidas nem atribuídas à exploração.
+
 ## Documentação — atualização Docker/Windows da v1.22.0 (10/12/2026)
 
 - Registrados o merge do PR #90, a publicação e a atualização local executada pelo assistente em 07/12/2026, no commit `6100a2f378b0b2fbf9acc232d2529b9d312d3945`.

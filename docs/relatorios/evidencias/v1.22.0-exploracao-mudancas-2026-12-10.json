@@ -1,0 +1,412 @@
+{
+  "formato": 1,
+  "data": "2026-12-10",
+  "fuso": "America/Sao_Paulo",
+  "status": "exploracao_concluida",
+  "versao_explorada": "1.22.0",
+  "codigo_referencia": "6100a2f378b0b2fbf9acc232d2529b9d312d3945",
+  "base_documental": "d1687c66c819b0370c40c2eff1414cddfdec947e",
+  "pr91_na_consulta": {
+    "estado": "aberto",
+    "merge_confirmado_pela_api": false,
+    "checks_aprovados": 7
+  },
+  "origem": "assistente_na_interface_com_contas_ficticias_e_conferencia_orm_somente_leitura",
+  "ambiente": {
+    "projeto": "nexaltri-exploracao-mudancas-v123-20261210",
+    "backend": "postgresql",
+    "porta_local": 8002,
+    "imagem": "sha256:c842f3766a6cb4a02d453a5b562cf53c622d41a7896caf055097ec9a7fa64be4",
+    "banco_e_arquivos_proprios": true,
+    "contas_ficticias": 7,
+    "dados_do_operador_importados": false,
+    "containers_parados_ao_final": true,
+    "volumes_ficticios_mantidos_para_reproducao": true,
+    "relogio_simulado": false
+  },
+  "observacoes": [
+    {
+      "codigo": "EXP23-01",
+      "resultado": "aprovado",
+      "observacao": "Rascunho sem executor criado pela interface; detalhe abre, checklist agrega pendencias com links, submissao bloqueada e acao inicial vazia."
+    },
+    {
+      "codigo": "EXP23-02",
+      "resultado": "aprovado",
+      "observacao": "Motivo preservado ao carregar outra equipe e retornar; executor atribuido depois do rascunho; checklist pronto."
+    },
+    {
+      "codigo": "EXP23-03",
+      "resultado": "aprovado",
+      "observacao": "PRB e ativo vinculados, nota registrada e revisao 1 submetida; autor nao recebe opcao de aprovar."
+    },
+    {
+      "codigo": "EXP23-04",
+      "resultado": "aprovado",
+      "observacao": "Revisor independente aprovou MUD1-3 e reprovou MUD4 com parecer; revisao congelada apresenta plano e referencias."
+    },
+    {
+      "codigo": "EXP23-05",
+      "resultado": "aprovado_com_melhoria",
+      "observacao": "Antes de 23:38, Iniciar execucao aparece disponivel, mas envio e recusado com Inicie somente dentro da janela aprovada; estado Aprovada e historico preservados."
+    },
+    {
+      "codigo": "EXP23-06",
+      "resultado": "aprovado_com_melhoria",
+      "observacao": "Reprovacao retornou ao planejamento; alteracao da validacao gerou evento legivel e revisao 2. Comparar revisoes 1 e 2 exige abrir dois blocos e conferir textos manualmente."
+    },
+    {
+      "codigo": "EXP23-07",
+      "resultado": "aprovado",
+      "observacao": "Retorno da revisao 2 aprovada invalidou autorizacao preservando decisao e revisao 1 reprovada; cancelamento antes da execucao confirmado."
+    },
+    {
+      "codigo": "EXP23-08",
+      "resultado": "aprovado",
+      "observacao": "MUD5 com irreversibilidade recusou aprovacao sem ciencia; apos checkbox, decisao independente aprovada e registro cancelado antes da execucao."
+    },
+    {
+      "codigo": "EXP23-09",
+      "resultado": "aprovado",
+      "observacao": "Conta externa a equipe recebeu pagina 404 no detalhe de MUD1 e fila vazia; referencias do laboratorio nao exibidas."
+    },
+    {
+      "codigo": "EXP23-10",
+      "resultado": "aprovado_com_melhoria",
+      "observacao": "MUD1 iniciou dentro da janela real. Enviar para validacao sem relato foi recusado; salvar relato manteve Em execucao. Formulario apresenta cinco relatos e checkbox sem requisitos especificos por acao antes do envio."
+    },
+    {
+      "codigo": "EXP23-11",
+      "resultado": "aprovado",
+      "observacao": "Passagem MUD1 ao sucessor preservou relato, plano autorizado e dois participantes. Em MUD2 o coordenador revisor iniciou reversao, virou participante e deixou de receber formulario de aceite."
+    },
+    {
+      "codigo": "EXP23-12",
+      "resultado": "aprovado_com_melhoria",
+      "observacao": "MUD1 passou Em validacao e concluiu com revisor independente. Ausencia de validacao e ausencia de confirmacao foram recusadas em envios sucessivos."
+    },
+    {
+      "codigo": "EXP23-13",
+      "resultado": "aprovado_com_melhoria",
+      "observacao": "MUD3 terminou Falhou com tentativa de restauracao, validacao, impacto e encaminhamento. Pendencias apareceram em etapas; checkbox de sucesso ou restauracao exibido tambem na falha, sem ser exigido para falhar."
+    },
+    {
+      "codigo": "EXP23-14",
+      "resultado": "aprovado_com_melhoria",
+      "observacao": "MUD2 recusou aceite sem relato de reversao e terminou Revertida por autor coordenador que nao executou. Revisor participante sem aceite. Revertida e Falhou mostram Fim da execucao: Ainda nao registrado embora tenham resultado e data de encerramento."
+    },
+    {
+      "codigo": "EXP23-15",
+      "resultado": "aprovado",
+      "observacao": "Cinco registros finais: Concluida, Revertida, Falhou e dois Cancelada. Autor sem formularios de acao/nota nem link de editar nos cinco detalhes."
+    },
+    {
+      "codigo": "EXP23-16",
+      "resultado": "aprovado",
+      "observacao": "Busca QA V123, Concluida, Medio e executor sucessor retornou apenas MUD1; fila geral mostrou cinco finais."
+    },
+    {
+      "codigo": "EXP23-17",
+      "resultado": "aprovado",
+      "observacao": "Administracao filtrou Revertida e QA V123; fila exibiu apenas MUD2. CSV baixado e conferido localmente: cabecalho e uma linha de MUD2, situacao Revertida, autorizacao vigente Nao."
+    },
+    {
+      "codigo": "EXP23-18",
+      "resultado": "aprovado",
+      "observacao": "Solicitante QA sem Mudancas no menu; acesso direto a fila respondeu 403. Sessao ficticia encerrada ao fim."
+    }
+  ],
+  "mudancas": [
+    {
+      "id": 1,
+      "titulo": "QA V123 - Atualizacao de roteador com sucesso",
+      "estado": "concluida",
+      "versao": 13,
+      "revisoes": 1,
+      "executor": "qa.mud.sucessor",
+      "criador": "qa.mud.autor",
+      "eventos": 13,
+      "janela_inicio": "2026-12-11T02:38:00Z",
+      "janela_fim": "2026-12-11T04:38:00Z"
+    },
+    {
+      "id": 2,
+      "titulo": "QA V123 - Reversao de configuracao simulada",
+      "estado": "revertida",
+      "versao": 6,
+      "revisoes": 1,
+      "executor": "qa.mud.executor",
+      "criador": "qa.mud.autor",
+      "eventos": 6,
+      "janela_inicio": "2026-12-11T02:38:00Z",
+      "janela_fim": "2026-12-11T04:38:00Z"
+    },
+    {
+      "id": 3,
+      "titulo": "QA V123 - Falha residual com encaminhamento",
+      "estado": "falhou",
+      "versao": 6,
+      "revisoes": 1,
+      "executor": "qa.mud.executor",
+      "criador": "qa.mud.autor",
+      "eventos": 6,
+      "janela_inicio": "2026-12-11T02:38:00Z",
+      "janela_fim": "2026-12-11T04:38:00Z"
+    },
+    {
+      "id": 4,
+      "titulo": "QA V123 - Reprovacao e nova revisao",
+      "estado": "cancelada",
+      "versao": 9,
+      "revisoes": 2,
+      "executor": "qa.mud.executor",
+      "criador": "qa.mud.autor",
+      "eventos": 9,
+      "janela_inicio": "2026-12-11T02:38:00Z",
+      "janela_fim": "2026-12-11T04:38:00Z"
+    },
+    {
+      "id": 5,
+      "titulo": "QA V123 - Ciencia de irreversibilidade e contingencia",
+      "estado": "cancelada",
+      "versao": 4,
+      "revisoes": 1,
+      "executor": "qa.mud.executor",
+      "criador": "qa.mud.autor",
+      "eventos": 4,
+      "janela_inicio": "2026-12-11T02:51:00Z",
+      "janela_fim": "2026-12-11T04:51:00Z"
+    }
+  ],
+  "revisoes": [
+    {
+      "mudanca": 1,
+      "numero": 1,
+      "situacao": "aprovada",
+      "decisao": "aprovada",
+      "autor_decisao": "qa.mud.revisor",
+      "decisao_em": "2026-12-11T02:35:17.270Z",
+      "ciencia_irreversibilidade": false,
+      "plano_validacao": "Testar tres conexoes e conferir retorno sem perda ficticia.",
+      "sha256_plano": "09483e997a5edba36c5ff99f419774fc28c39546dd4393829843e0ba8f0657f6"
+    },
+    {
+      "mudanca": 2,
+      "numero": 1,
+      "situacao": "aprovada",
+      "decisao": "aprovada",
+      "autor_decisao": "qa.mud.revisor",
+      "decisao_em": "2026-12-11T02:35:17.863Z",
+      "ciencia_irreversibilidade": false,
+      "plano_validacao": "Testar tres conexoes e conferir retorno sem perda ficticia.",
+      "sha256_plano": "dd5075600fbd7d8981b83f57a2038d378bb13394bd86d1716f79d418c72dbf2d"
+    },
+    {
+      "mudanca": 3,
+      "numero": 1,
+      "situacao": "aprovada",
+      "decisao": "aprovada",
+      "autor_decisao": "qa.mud.revisor",
+      "decisao_em": "2026-12-11T02:35:18.411Z",
+      "ciencia_irreversibilidade": false,
+      "plano_validacao": "Testar tres conexoes e conferir retorno sem perda ficticia.",
+      "sha256_plano": "727f94b2a7f53ba8c134cab376dbbf67fdd63c8452355ace8b0534c243c3778d"
+    },
+    {
+      "mudanca": 4,
+      "numero": 1,
+      "situacao": "reprovada",
+      "decisao": "reprovada",
+      "autor_decisao": "qa.mud.revisor",
+      "decisao_em": "2026-12-11T02:35:19.305Z",
+      "ciencia_irreversibilidade": false,
+      "plano_validacao": "Testar tres conexoes e conferir retorno sem perda ficticia.",
+      "sha256_plano": "1d7d2300b03fbc6d73790b62f961f4e24a1c15dfca1832a7354f760e6425a386"
+    },
+    {
+      "mudanca": 4,
+      "numero": 2,
+      "situacao": "invalidada",
+      "decisao": "aprovada",
+      "autor_decisao": "qa.mud.revisor",
+      "decisao_em": "2026-12-11T02:36:12.953Z",
+      "ciencia_irreversibilidade": false,
+      "plano_validacao": "Testar tres conexoes apos ajuste e novamente apos eventual retorno; registrar horario e resultado.",
+      "sha256_plano": "a56f00bcc797e90f0b84275a4bfe66d7b4f744d322ac9b7bf4309218d8e2b2dc"
+    },
+    {
+      "mudanca": 5,
+      "numero": 1,
+      "situacao": "invalidada",
+      "decisao": "aprovada",
+      "autor_decisao": "qa.mud.revisor",
+      "decisao_em": "2026-12-11T02:36:47.758Z",
+      "ciencia_irreversibilidade": true,
+      "plano_validacao": "Testar tres conexoes e conferir retorno sem perda ficticia.",
+      "sha256_plano": "2d80d6a363c432a9d9f5bba406988e9bf9762b5644d002ed9d1ee62545c98db9"
+    }
+  ],
+  "execucoes": [
+    {
+      "mudanca": 1,
+      "resultado": "concluida",
+      "iniciado_por": "qa.mud.executor",
+      "iniciado_em": "2026-12-11T02:39:17.108Z",
+      "fim_execucao": "2026-12-11T02:41:02.921Z",
+      "reversao_iniciada_em": null,
+      "concluido_em": "2026-12-11T02:41:43.805Z",
+      "finalizado_por": "qa.mud.revisor",
+      "participantes": [
+        "qa.mud.executor",
+        "qa.mud.sucessor"
+      ]
+    },
+    {
+      "mudanca": 2,
+      "resultado": "revertida",
+      "iniciado_por": "qa.mud.executor",
+      "iniciado_em": "2026-12-11T02:40:12.311Z",
+      "fim_execucao": null,
+      "reversao_iniciada_em": "2026-12-11T02:40:43.441Z",
+      "concluido_em": "2026-12-11T02:42:40.052Z",
+      "finalizado_por": "qa.mud.autor",
+      "participantes": [
+        "qa.mud.executor",
+        "qa.mud.revisor"
+      ]
+    },
+    {
+      "mudanca": 3,
+      "resultado": "falhou",
+      "iniciado_por": "qa.mud.executor",
+      "iniciado_em": "2026-12-11T02:40:13.148Z",
+      "fim_execucao": null,
+      "reversao_iniciada_em": "2026-12-11T02:40:22.512Z",
+      "concluido_em": "2026-12-11T02:42:10.308Z",
+      "finalizado_por": "qa.mud.revisor",
+      "participantes": [
+        "qa.mud.executor"
+      ]
+    }
+  ],
+  "totais": {
+    "pontos_explorados": 18,
+    "mudancas": 5,
+    "revisoes": 6,
+    "decisoes": 6,
+    "execucoes": 3,
+    "eventos": 38,
+    "notas": 1,
+    "vinculos_prb": 1,
+    "vinculos_ativo": 1
+  },
+  "conferencias": {
+    "independencia_decisoes_confirmada": true,
+    "independencia_aceites_confirmada": true,
+    "inicios_dentro_janela_sem_simular_relogio": true,
+    "versoes_e_eventos_sem_efeitos_parciais": true,
+    "tabelas_relacionadas_preservadas": [
+      "helpdesk_ativo",
+      "helpdesk_chamado",
+      "helpdesk_cicloatendimento",
+      "helpdesk_notificacao",
+      "helpdesk_problema"
+    ]
+  },
+  "codigo_conferido_sha256": {
+    "VERSION": "db0b187b3bace115d87aa98f0ad0db72ea30143526c91803c7af90c631c02a2a",
+    "helpdesk/mudancas.py": "97cc45c256791bddc4870816376aa0ed52c057f8d5ade26efa17d69e59637b83",
+    "helpdesk/forms_mudancas.py": "7c997306a6bbcb58d78d75c4cd521a1963e4c848b7200b6ebcad9284c9922fca",
+    "helpdesk/views_mudancas.py": "f3dfd90153f2709ed3ae3544f263f89c5d089b01463860033f5b0944ec009dfd",
+    "helpdesk/models_mudancas.py": "dd36d6b5ab111869b09a39b1a70db31513014ce1ed9a658d858b53104548be6e",
+    "helpdesk/templates/helpdesk/mudancas/detalhe.html": "3ff4c18d24dc1b12c4d538b2e71ed7305cb8f6c335750e8dc9ba682b04972781"
+  },
+  "preservacao_instalacao_original": {
+    "status": "aprovado",
+    "conferido_em_utc": "2026-12-11T02:49:02.5002727Z",
+    "tabelas": 54,
+    "sequencias": 53,
+    "arquivos_privados": 1,
+    "instalacao_original_identica": true,
+    "env_original_inalterado": true
+  },
+  "portal_original_apos_encerramento": {
+    "porta": 8001,
+    "http": 200,
+    "versao": "1.22.0"
+  },
+  "csv": {
+    "linhas": 1,
+    "mudanca": 2,
+    "situacao": "Revertida",
+    "autorizacao_vigente": "Não",
+    "colunas": [
+      "Mudança",
+      "Título",
+      "Situação",
+      "Risco",
+      "Equipe",
+      "Executor",
+      "Início planejado",
+      "Fim planejado",
+      "Revisão",
+      "Autorização vigente"
+    ]
+  },
+  "melhorias_propostas": [
+    {
+      "id": "MEL-M05",
+      "prioridade_sugerida": "P2",
+      "tema": "Prontidao para iniciar dentro da janela",
+      "origem": [
+        "EXP23-05"
+      ]
+    },
+    {
+      "id": "MEL-M06",
+      "prioridade_sugerida": "P2",
+      "tema": "Requisitos e campos orientados pela acao",
+      "origem": [
+        "EXP23-10",
+        "EXP23-12",
+        "EXP23-13",
+        "EXP23-14"
+      ]
+    },
+    {
+      "id": "MEL-M07",
+      "prioridade_sugerida": "P2",
+      "tema": "Resumo final e marcos temporais coerentes",
+      "origem": [
+        "EXP23-13",
+        "EXP23-14"
+      ]
+    },
+    {
+      "id": "MEL-M08",
+      "prioridade_sugerida": "P3",
+      "tema": "Comparacao autorizada entre revisoes congeladas; continuidade da MEL-M04",
+      "origem": [
+        "EXP23-06"
+      ]
+    }
+  ],
+  "fontes_sha256": {
+    "observacoes-interface.json": "722b35c0b740e8e96229509776288cc6986799fe5815d141462775f96ad4ed9b",
+    "resultado-orm.json": "702b8c3b88093c8845372d6fa1339508531bb0f800b95d3929b546d064bf7878",
+    "massa.json": "aa3215f49bbf00ed7480ac5eeb1426344de11044f1d6156489375336346e074a",
+    "instalacao-antes.json": "8bc29eb48963948fd6cb0eeb2f7dfe0f7b660b4a995e34913f93d6e688b3eee0",
+    "instalacao-depois.json": "8bc29eb48963948fd6cb0eeb2f7dfe0f7b660b4a995e34913f93d6e688b3eee0",
+    "preservacao-resumo.json": "8e372d86fad70db3ecdc5c2146f4ce58a46ca2800606582b9debf24de1c39ef7",
+    "mudancas-revertida.csv": "8ad9648aada1d0d1fbe3e9a1fac506c01dc33dd0f1eee2856a00928b3ae92ce6",
+    "compose.yml": "b3214026fe7f19f3636d48ac75af59570427f1aaaa81e99202392de335bc5e48"
+  },
+  "limites": [
+    "Observacoes manuais assistidas pelo navegador, sem capturas versionadas.",
+    "Intermitencias da automacao de clique foram recuperadas por teclado apos conferir o estado; nao atribuidas a defeito do aplicativo.",
+    "O 404 tecnico foi observado no perfil local DEBUG=True; nao representa pagina de producao.",
+    "Nao repete as suites completas de 774 testes e 43 cenarios da atualizacao de 07/12.",
+    "Nao valida carga, concorrencia forjada, recuperacao externa, SMTP/OAuth ou instalacao operacional.",
+    "O escopo e a versao da proxima implementacao ainda precisam de planejamento proprio."
+  ]
+}

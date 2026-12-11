@@ -1,6 +1,6 @@
 # Progresso da evolução do Nexaltri
 
-**Atualizado em:** 10/12/2026. Atualização e validações da instalação realizadas em 07/12/2026.
+**Atualizado em:** 11/12/2026. Instalação validada em 07/12, exploração em 10/12 e planejamento em 11/12; resultados identificados por sua origem.
 
 **Versão do código:** 1.22.0, integrada no [PR #90](https://github.com/sonmook/portal-chamados/pull/90), com prontidão do plano salvo, carregamento de executores sem perder valores, orientação de aprovação independente e campos alterados no histórico. [Notas](releases/v1.22.0.md) · [Validações da implementação](relatorios/v1.22.0-2026-12-07.md).
 
@@ -11,6 +11,10 @@
 **Histórico da validação funcional v1.22.0:** revisão `0e988ec` aprovada nos sete checks da CI, com 773 testes PostgreSQL sem ignorados e 43 cenários por backend, recuperação isolada, 45 verificações visuais e quatro downloads Excel sem erros Open XML. Localmente, 66 testes de mudanças e 14 cenários passaram; a suíte completa daquela revisão teve 14 erros de criação Git, preservados como limite. [Fontes e revisões da implementação](relatorios/v1.22.0-2026-12-07.md). O resultado posterior da instalação publicada é independente: 774 testes e 43 cenários aprovados em 07/12, conforme o registro abaixo.
 
 **Continuidade em 06/12/2026:** o operador executou a atualização da v1.21.0 para a v1.21.1. O assistente conferiu os arquivos locais e o portal: `.env` original reutilizado, volumes existentes confirmados, backup íntegro e mesmas 54 tabelas/53 sequências/um arquivo privado preservados após atualização e testes. Aprovados 749 testes PostgreSQL sem falhas/erros/ignorados e 39 cenários Chromium, com os três indicadores do rascunho sem executor, recuperação isolada e seis bancos temporários removidos. HTTP 200 e versão 1.21.1 confirmados. [Evidências e origem](relatorios/v1.21.1-windows-2026-12-06.md).
+
+**Planejamento em 11/12/2026:** [v1.23.0 proposta para revisão](planejamento-gestao-mudancas-v1.23.0.md), incluindo MEL-M05–08: condições para iniciar, orientação por ação, encerramento/marcos claros e comparação de revisões. Vinte e oito critérios, testes previstos e MUD-15–18, com previsão de 47 cenários no conjunto. Sem implementação, nova Release ou atualização da instalação nesta revisão.
+
+**Exploração em 10/12/2026:** ciclo de mudanças percorrido pelo assistente com sete contas fictícias independentes, banco/arquivos separados e relógio real. Dezoito pontos conferidos; cinco mudanças finais, seis revisões e 38 eventos, com aprovação/aceite independentes, passagem de executor e desfechos Concluída, Revertida, Falhou e Cancelada. Dados relacionados da massa e instalação original preservados. MEL-M05–08 propõem prontidão de início, ações orientadas, marcos finais claros e comparação de revisões. [Achados e limites](relatorios/v1.22.0-exploracao-mudancas-2026-12-10.md).
 
 **Exploração em 04/12/2026:** o assistente percorreu 18 pontos de Gestão de Mudanças e encontrou falha P1 no detalhe/fila do rascunho sem executor, corrigida na v1.21.1 e mantida na v1.22.0. A MUD fictícia foi cancelada com histórico preservado. Ausência de outro aprovador elegível impediu explorar diretamente aprovação/execução. As quatro melhorias originaram o planejamento implementado na v1.22.0. [Achados, critérios e limites](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md).
 
@@ -100,11 +104,11 @@ Os relatórios permanentes de [migração fictícia](relatorios/ensaio-postgresq
 
 ## Próxima etapa
 
-Revisar o registro documental da atualização v1.22.0 e avaliar novas melhorias de Gestão de Mudanças para planejar a v1.23.0, com escopo e critérios próprios. A comparação integral de valores/revisões permanece uma evolução separada.
+Confirmar a integração da documentação do PR #91 e revisar o [planejamento da v1.23.0](planejamento-gestao-mudancas-v1.23.0.md), que reúne as quatro melhorias MEL-M05–08. O novo PR parte da branch documental enquanto #91 aparece aberto na API; antes do merge do planejamento, confirmar a base na main e resolver eventuais conflitos.
 
-Código, Release e instalação local estão na v1.22.0, com atualização e validações de 07/12. Preparação operacional e entrada de outros testadores continuam etapas futuras. O roteiro aprovou 14 cenários MUD e 43 no conjunto, mantendo os dez MUD e os demais 29 anteriores.
+Após revisão do escopo, implementar as quatro melhorias em entrega funcional própria, com critérios AC23-01–28, testes de autorização/versão/atomicidade, legados, preservação e MUD-15–18. A previsão é 18 cenários MUD/47 no conjunto, sem reatribuir os resultados anteriores à versão planejada. Código, Release e Docker continuam na v1.22.0.
 
-A exploração direta da aprovação e da execução na interface local ainda exige contas independentes elegíveis. A cobertura automatizada usa essas contas nas massas temporárias; este registro não altera contas, credenciais ou permissões da instalação.
+Atualização local para a versão futura será etapa própria após integração/publicação, com `.env` e volumes existentes, backup verificado antes da troca de código e igualdade dos dados anteriores após atualização e testes. Preparação operacional, recuperação externa e entrada de outros testadores seguem fora deste escopo.
 
 ## Padrão de acompanhamento
 
@@ -171,3 +175,15 @@ Proposta define diagnóstico compartilhado sem escrita, revalidação transacion
 Após merge do PR #90 e publicação, o assistente executou o atualizador no Windows. O `.env` existente foi mantido e conferido por hash; os mesmos volumes foram confirmados. Backup criado/verificado com a imagem v1.21.1 e copiado antes da troca do código. A imagem anterior foi preservada. As 54 tabelas, incluindo metadados Django, 53 sequências e um arquivo privado ficaram idênticos ao backup após atualização e novamente após testes.
 
 A regressão aprovou 774 testes PostgreSQL em 222,445 s, zero falhas/erros/ignorados. O Chromium aprovou 43 cenários, com três indicadores de rascunho, quatro de preparação/revisão, recuperação isolada e seis bancos temporários removidos. HTTP 200/versão 1.22.0 e checkout limpo no commit `6100a2f378b0b2fbf9acc232d2529b9d312d3945` confirmados ao término. [Relatório, resumo sanitizado e limites](relatorios/v1.22.0-windows-2026-12-07.md). Registro documental preparado em 10/12 com reconferência dos arquivos históricos, sem repetir a atualização ou as suítes.
+
+## Exploração completa de Gestão de Mudanças — 10/12/2026
+
+Planejamento e atribuição posterior, vínculos/nota, decisões independentes, reprovação/revisão 2, invalidação explícita, ciência de irreversibilidade, janela real, passagem de executor, relato parcial, validação, restauração, falha e cancelamento percorridos pela interface. Filtros/CSV e recusas para outra equipe/solicitante conferidos. Cinco mudanças finais, seis decisões e 38 eventos; o revisor que iniciou reversão não pôde aceitá-la.
+
+MEL-M05–08 registram quatro oportunidades de clareza, sem alteração das regras. O projeto isolado foi parado mantendo seus volumes fictícios. Instalação original: 54 tabelas, 53 sequências, um arquivo privado e `.env` idênticos antes/depois, HTTP 200/versão 1.22.0 ao término. [Relatório, evidências e limites](relatorios/v1.22.0-exploracao-mudancas-2026-12-10.md). Os 774 testes/43 cenários de 07/12 permanecem históricos, sem repetição neste trabalho.
+
+## Planejamento da v1.23.0 — 11/12/2026
+
+A exploração com sete contas e cinco mudanças fundamenta quatro melhorias de orientação e leitura. O plano inclui prontidão para iniciar com relógio do servidor e regras transacionais, preparação de ação sem gravar e com requisitos compartilhados, apresentação de marcos sem preencher nulos e comparação de dois snapshots da mesma mudança com autorização atual e referências redigidas.
+
+Foram definidos 28 critérios e quatro novos casos Chromium propostos, além de domínio/HTTP/formulários, disputas PostgreSQL, legados e ensaio de preservação/recuperação. Nenhuma suíte funcional foi repetida por esta revisão documental. VERSION, modelos, migrações, configuração, dados e notas publicadas permanecem preservados. [Plano, matriz e testes previstos](planejamento-gestao-mudancas-v1.23.0.md).

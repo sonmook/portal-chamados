@@ -27,12 +27,21 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 | PostgreSQL | Ambiente isolado de testes na porta 8001; banco, migração fictícia e recuperação automatizada validados |
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
 | Instalação local | v1.22.0 confirmada no Windows/Docker Desktop em 07/12/2026; `.env` e volumes reutilizados, backup verificado, 54 tabelas/53 sequências e um arquivo privado preservados. [Registro e limites](docs/relatorios/v1.22.0-windows-2026-12-07.md) |
-| Exploração de Mudanças | 18 pontos observados em 04/12/2026; falha do rascunho corrigida na v1.21.1 e quatro melhorias implementadas na v1.22.0. [Achados e limites](docs/relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md) |
+| Exploração de Mudanças | Ciclo completo percorrido em 10/12/2026 com sete contas fictícias independentes; 18 pontos, cinco finais e dados originais preservados. [Achados e limites](docs/relatorios/v1.22.0-exploracao-mudancas-2026-12-10.md) |
+| Planejamento proposto | [v1.23.0 — execução, encerramento e comparação](docs/planejamento-gestao-mudancas-v1.23.0.md): quatro melhorias MEL-M05–08, 28 critérios de aceite e quatro cenários novos previstos; sem implementação ou atualização do Docker nesta revisão |
 | Validação local | 21 cenários de atendimento/inventário, oito de PRBs e 14 de mudanças; recuperação isolada e seis bancos temporários removidos. [Implementação e CI](docs/relatorios/v1.22.0-2026-12-07.md) · [Atualização Windows](docs/relatorios/v1.22.0-windows-2026-12-07.md) |
 
 O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O uso atual é individual e local, com dados fictícios. A instalação PostgreSQL foi atualizada da v1.21.1 para a v1.22.0 em 07/12/2026, com `.env` e volumes existentes reutilizados, backup íntegro e comparação integral dos dados antes/depois. Foram aprovados 774 testes sem ignorados e 43 cenários Chromium. [Registro local e limites](docs/relatorios/v1.22.0-windows-2026-12-07.md). A abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
+
+### 11/12/2026 — Planejamento da v1.23.0
+
+Proposta baseada na exploração do ciclo completo: prontidão para iniciar, campos/requisitos conforme a ação, marcos de encerramento claros e comparação autorizada entre revisões congeladas. O [plano](docs/planejamento-gestao-mudancas-v1.23.0.md) define 28 critérios, testes de domínio/HTTP/formulário/concorrência e MUD-15–18, com previsão de 47 cenários no conjunto. Preserva dados, independência e histórico, sem backfill ou migração esperada. Código, Release e instalação permanecem na v1.22.0; implementação e atualização serão entregas próprias.
+
+### 10/12/2026 — Exploração do ciclo completo de Gestão de Mudanças
+
+O assistente percorreu 18 pontos com sete contas fictícias em ambiente separado: planejamento, decisões independentes, passagem de executor, validação, reversão, falha, cancelamento, filtros e CSV. Cinco mudanças terminaram em estados finais, com seis revisões e 38 eventos conferidos por leitura do banco. Instalação original preservada: mesmas 54 tabelas, 53 sequências, um arquivo privado e `.env`. Quatro melhorias candidatas ao planejamento da v1.23.0: prontidão para iniciar, formulário orientado pela ação, marcos de encerramento claros e comparação entre revisões congeladas. [Relatório, evidências e limites](docs/relatorios/v1.22.0-exploracao-mudancas-2026-12-10.md). Registro de exploração; VERSION permanece 1.22.0.
 
 ### 10/12/2026 — Registro da atualização Docker/Windows da v1.22.0
 
