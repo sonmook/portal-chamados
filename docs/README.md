@@ -58,6 +58,7 @@
 
 ## Evidências, versões e identidade
 
+- [Exploração da v1.23.0 para planejar a v1.24.0](relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md): sete contas fictícias, seis finais, sete revisões, seis decisões, 47 eventos e quatro propostas MEL-M09–12; capturas e preservação conferidas em 11/12/2026.
 - [Atualização v1.23.0 no Docker/Windows](relatorios/v1.23.0-windows-2026-12-11.md): instalação local em 11/12/2026, `.env`/volumes reutilizados, backup íntegro, dados preservados e 805 testes/47 cenários aprovados.
 
 - [Progresso e planejamento](progresso.md): situação real das entregas e próximos módulos.

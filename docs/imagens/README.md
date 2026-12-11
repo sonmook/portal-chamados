@@ -1,5 +1,9 @@
 # Capturas do sistema
 
+## Exploração de Mudanças em 11/12/2026
+
+Seis [capturas reais da v1.23.0](v1.23.0-exploracao-2026-12-11/README.md) registram formulário, mensagem de relato inalterado, comparação, fila e restauração aceita em ambiente fictício separado. O [relatório](../relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md) identifica resultados e propostas para planejar a v1.24.0; as imagens não representam implementação da versão futura.
+
 ## Organização atual
 
 As imagens do README principal ficam em [`v1.15.0/`](v1.15.0/), com a identidade
