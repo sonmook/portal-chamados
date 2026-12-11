@@ -36,7 +36,7 @@
 | --- | --- |
 | [Arquitetura](arquitetura.md) | Componentes, módulos, dados e contratos de integração |
 | [Contribuição](../CONTRIBUTING.md) | Branches, PRs, validação e documentação |
-| [v1.24.0 — relatos, navegação, revisões e janela](planejamento-gestao-mudancas-v1.24.0.md) | Plano do PR #95 implementado para revisão; [826 testes PostgreSQL/51 cenários por backend, ensaio e preservação](relatorios/v1.24.0-2026-12-11.md), sem atualização da instalação |
+| [v1.24.0 — relatos, navegação, revisões e janela](planejamento-gestao-mudancas-v1.24.0.md) | Plano do PR #95 implementado no PR #96, publicado e instalado; [implementação/CI](relatorios/v1.24.0-2026-12-11.md) e [atualização Docker/Windows](relatorios/v1.24.0-windows-2026-12-11.md), com dados preservados, 826 testes e 51 cenários aprovados |
 | [v1.23.0 — execução, encerramento e comparação](planejamento-gestao-mudancas-v1.23.0.md) | MEL-M05–08 integradas e publicadas; [implementação/CI](relatorios/v1.23.0-2026-12-11.md) e [atualização Docker/Windows](relatorios/v1.23.0-windows-2026-12-11.md), com dados preservados, 805 testes e 47 cenários aprovados |
 | [v1.22.0 — preparação e revisão de mudanças](planejamento-gestao-mudancas-v1.22.0.md) | Plano do PR #89 implementado no PR #90, publicado e [instalado no Docker/Windows em 07/12](relatorios/v1.22.0-windows-2026-12-07.md), com dados preservados, 774 testes e 43 cenários aprovados |
 | [Gestão de Mudanças — planejamento](planejamento-gestao-mudancas.md) | Plano aprovado no PR #83, implementado no PR #84 e publicado na v1.21.0; instalação Docker/Windows validada em 04/12/2026 |
@@ -58,6 +58,8 @@
 | [Configuração](configuracao.md) | Comparação dos perfis e variáveis de infraestrutura |
 
 ## Evidências, versões e identidade
+
+- [Atualização v1.24.0 no Docker/Windows](relatorios/v1.24.0-windows-2026-12-11.md): instalação local em 11/12/2026, `.env`/volumes reutilizados, backup anterior íntegro, dados preservados e 826 testes/51 cenários aprovados.
 
 - [Exploração da v1.23.0 para planejar a v1.24.0](relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md): sete contas fictícias, seis finais, sete revisões, seis decisões, 47 eventos e quatro propostas MEL-M09–12; capturas e preservação conferidas em 11/12/2026.
 - [Atualização v1.23.0 no Docker/Windows](relatorios/v1.23.0-windows-2026-12-11.md): instalação local em 11/12/2026, `.env`/volumes reutilizados, backup íntegro, dados preservados e 805 testes/47 cenários aprovados.

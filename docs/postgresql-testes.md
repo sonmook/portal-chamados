@@ -6,7 +6,7 @@ Esta preparação corresponde à etapa 0 do plano de evolução. O perfil `core.
 
 ## Recomendação para o Windows
 
-**Instalação local confirmada em 07/12/2026:** v1.22.0 atualizada a partir da v1.21.1, com `.env` existente mantido, mesmos volumes, backup íntegro e 54 tabelas/53 sequências/um arquivo privado preservados. Aprovados 774 testes PostgreSQL sem ignorados e 43 cenários Chromium, incluindo preparação/revisão de mudanças e recuperação isolada. [Registro, origem e limites](relatorios/v1.22.0-windows-2026-12-07.md). O [registro da v1.21.1 em 06/12](relatorios/v1.21.1-windows-2026-12-06.md) permanece histórico.
+**Instalação local confirmada em 11/12/2026:** v1.24.0 atualizada a partir da v1.23.0, com `.env` existente mantido, mesmos volumes, backup íntegro criado com a imagem anterior antes da troca de código e 54 tabelas/53 sequências/um arquivo privado preservados. Aprovados 826 testes PostgreSQL sem ignorados e 51 cenários Chromium, incluindo as quatro melhorias de relatos/consulta e recuperação isolada. [Registro, origem e limites](relatorios/v1.24.0-windows-2026-12-11.md). O [registro da v1.23.0](relatorios/v1.23.0-windows-2026-12-11.md) permanece histórico.
 
 Use **Docker Desktop com WSL 2 e contêineres Linux**. O Compose inicia PostgreSQL 18.7 e o Nexaltri com Python 3.12; não é necessário instalar PostgreSQL ou as dependências Python diretamente no Windows para este caminho.
 

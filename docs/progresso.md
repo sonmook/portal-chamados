@@ -1,16 +1,16 @@
 # Progresso da evolução do Nexaltri
 
-**Atualizado em:** 11/12/2026. Código v1.24.0 implementado para revisão; instalação e Release continuam na v1.23.0. Resultados históricos conservam sua origem.
+**Atualizado em:** 11/12/2026. Código v1.24.0 integrado no PR #96, publicado e instalado no Docker/Windows. Resultados históricos conservam sua origem.
 
-**Versão do código:** 1.24.0, implementada conforme o planejamento integrado no PR #95. Entrega MEL-M09–12: relatos com confirmação fiel, retomada acessível, contexto das revisões e condição da janela na fila. [Notas](releases/v1.24.0.md) · [Validações, revisões e preservação](relatorios/v1.24.0-2026-12-11.md). Publicação e atualização local terão etapas próprias.
+**Versão do código:** 1.24.0, implementada conforme o planejamento integrado no PR #95. Entrega MEL-M09–12: relatos com confirmação fiel, retomada acessível, contexto das revisões e condição da janela na fila. [Notas](releases/v1.24.0.md) · [Validações, revisões e preservação](relatorios/v1.24.0-2026-12-11.md). A [atualização Docker/Windows](relatorios/v1.24.0-windows-2026-12-11.md) tem execução e evidências próprias.
 
-**Versão publicada e instalada localmente:** 1.23.0, [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.23.0) e confirmada no Docker/Windows em 11/12/2026. Commit instalado: `8c25e1f5ebdc29f056e1b822dd3d528478d1cf9e`. `.env`/volumes reutilizados, backup anterior íntegro, 54 tabelas/53 sequências/um arquivo preservados, 805 testes sem ignorados e 47 cenários aprovados. [Registro, evidências e limites](relatorios/v1.23.0-windows-2026-12-11.md).
+**Versão publicada e instalada localmente:** 1.24.0, [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.24.0) e confirmada no Docker/Windows em 11/12/2026. Commit instalado: `ce5a70fcc5c3f38a175c79f812ea5da4ddd10dd3`. `.env`/volumes reutilizados, backup criado/verificado com a imagem v1.23.0 antes da troca do código, 54 tabelas/53 sequências/um arquivo preservados, 826 testes sem ignorados e 51 cenários aprovados. [Registro, evidências e limites](relatorios/v1.24.0-windows-2026-12-11.md).
 
-**Histórico da instalação anterior:** v1.22.0, [instalada em 07/12/2026](relatorios/v1.22.0-windows-2026-12-07.md); seus resultados permanecem separados da instalação v1.23.0 e da implementação v1.24.0.
+**Histórico da instalação anterior:** v1.23.0, [instalada em 11/12/2026](relatorios/v1.23.0-windows-2026-12-11.md); seus 805 testes/47 cenários permanecem separados da instalação v1.24.0 e dos resultados da implementação.
 
-**Exploração em 11/12/2026:** após o merge confirmado do PR #94, sete contas fictícias percorreram seis mudanças em ambiente separado. Sete revisões, seis decisões, três execuções e 47 eventos conferidos; todos os registros finais e instalação original preservada. MEL-M09–12 propõem relato com confirmação fiel, foco/posição após preparar ou recusar, contexto da comparação e condição da janela na fila. [Relatório, capturas e limites](relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md). Os achados fundamentam a proposta de planejamento abaixo; implementação e atualização terão entregas próprias.
+**Exploração em 11/12/2026:** após o merge confirmado do PR #94, sete contas fictícias percorreram seis mudanças em ambiente separado. Sete revisões, seis decisões, três execuções e 47 eventos conferidos; todos os registros finais e instalação original preservada. MEL-M09–12 propõem relato com confirmação fiel, foco/posição após preparar ou recusar, contexto da comparação e condição da janela na fila. [Relatório, capturas e limites](relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md). Os achados fundamentaram o planejamento integrado no PR #95, implementado no PR #96; a instalação posterior tem registro próprio.
 
-**Origem da v1.24.0:** [planejamento MEL-M09–12](planejamento-gestao-mudancas-v1.24.0.md), integrado no PR #95. Os 32 critérios orientaram a implementação, com 21 testes Django novos, MUD-19–22, acessibilidade, sigilo, concorrência PostgreSQL e ensaio de preservação. [Resultados e limites](relatorios/v1.24.0-2026-12-11.md). Código para revisão; instalação continua na v1.23.0.
+**Origem da v1.24.0:** [planejamento MEL-M09–12](planejamento-gestao-mudancas-v1.24.0.md), integrado no PR #95. Os 32 critérios orientaram a implementação, com 21 testes Django novos, MUD-19–22, acessibilidade, sigilo, concorrência PostgreSQL e ensaio de preservação. [Resultados e limites](relatorios/v1.24.0-2026-12-11.md). Implementação integrada no PR #96; publicação e instalação confirmadas no registro acima.
 
 **Histórico da entrega v1.22.0:** [plano aprovado no PR #89](planejamento-gestao-mudancas-v1.22.0.md), implementado no PR #90 e instalado em 07/12. MEL-M01–03 e os rótulos da MEL-M04 foram entregues; MUD-11–14 ampliaram o conjunto daquela versão a 43 cenários. Massas temporárias independentes da instalação.
 
@@ -42,10 +42,10 @@
 
 ## Situação das entregas
 
-| Etapa | Situação registrada em 10/12/2026 | Evidência ou critério de conclusão |
+| Etapa | Situação registrada em 11/12/2026 | Evidência ou critério de conclusão |
 | --- | --- | --- |
 | Organização profissional da documentação | Validada e integrada à main no PR #69 | README, índices, guias e modelo de PR; [relatório da revisão](relatorios/revisao-documentacao-2026-12-01.md) |
-| Regressão Django inteira com PostgreSQL | Integrada no PR #70 e ampliada até a v1.22.0 | Windows em 07/12: 774 testes em 222,445 s no relatório, zero falhas/erros/ignorados; [evidência local](relatorios/v1.22.0-windows-2026-12-07.md). Execuções anteriores preservadas no histórico |
+| Regressão Django inteira com PostgreSQL | Integrada no PR #70 e ampliada até a v1.24.0 | Windows em 11/12: 826 testes em 225,469 s no relatório, zero falhas/erros/ignorados; [evidência local](relatorios/v1.24.0-windows-2026-12-11.md). Execuções anteriores preservadas no histórico |
 | Ambiente PostgreSQL local | Validado e integrado à main | Compose, perfil próprio, porta 8001, dados isolados e inicializador PowerShell; CI aprovada |
 | Execução do ambiente no Windows do operador | Inicialização corrigida e confirmada | Saída inicial: 35 testes, `OK`; após clone/atualização, PostgreSQL e aplicação Healthy no Docker Desktop |
 | Ensaio SQLite → PostgreSQL com origem fictícia | Validado e integrado à main | 223 registros e 4 arquivos comparados; 4 testes do ensaio aprovados na CI |
@@ -61,9 +61,11 @@
 | v1.21.0 — mudanças | Integrada no PR #84, publicada e instalada no Docker/Windows | Migração aditiva 0033, backup verificado, dados/arquivo privado preservados, 745 testes e 39 cenários aprovados; [registro da atualização](relatorios/v1.21.0-windows-2026-12-04.md) |
 | v1.21.1 — rascunho sem executor | Integrada no PR #87, publicada e instalada no Docker/Windows | Sem migração nova; `.env`, 54 tabelas/53 sequências e um arquivo preservados. 749 testes/39 cenários aprovados, incluindo detalhe/fila e atribuição posterior; [atualização e limites](relatorios/v1.21.1-windows-2026-12-06.md) |
 | v1.22.0 — preparação e revisão | Integrada no PR #90, publicada e instalada no Docker/Windows em 07/12 | `.env` e volumes reutilizados, backup íntegro, dados preservados, 774 testes/43 cenários e indicadores de preparação/revisão aprovados; [atualização e limites](relatorios/v1.22.0-windows-2026-12-07.md) |
+| v1.23.0 — execução e revisões | Integrada nos PRs #93/#91, publicada e instalada no Docker/Windows em 11/12 | Dados preservados, 805 testes/47 cenários aprovados; [registro anterior](relatorios/v1.23.0-windows-2026-12-11.md) |
+| v1.24.0 — relatos e consultas | Integrada no PR #96, publicada e instalada no Docker/Windows em 11/12 | `.env`/volumes reutilizados, backup anterior íntegro, 54 tabelas/53 sequências/um arquivo preservados; 826 testes/51 cenários e recuperação isolada aprovados; [registro atual](relatorios/v1.24.0-windows-2026-12-11.md) |
 | Exploração direta de Mudanças em 04/12/2026 | Executada; falha prioritária e melhorias registradas | 18 pontos, rascunho sem executor falha em duas telas, contorno e cancelamento conferidos; [relatório](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md) |
 
-A base PostgreSQL para os **testes locais individuais está validada**. A instalação foi atualizada para a v1.22.0 em 07/12/2026, com `.env` e volumes existentes reutilizados e backup verificado antes da troca de código. A comparação integral confirmou as mesmas 54 tabelas, 53 sequências e um arquivo privado após atualização e testes. Aprovados 774 testes e 43 cenários em três processos independentes. [Resultado, evidências e limites](relatorios/v1.22.0-windows-2026-12-07.md). Validações anteriores permanecem históricas. Instalação operacional e recuperação externa continuam como etapas futuras.
+A base PostgreSQL para os **testes locais individuais está validada**. A instalação foi atualizada para a v1.24.0 em 11/12/2026, com `.env` e volumes existentes reutilizados e backup verificado com a imagem anterior antes da troca de código. A comparação integral confirmou as mesmas 54 tabelas, 53 sequências e um arquivo privado após atualização e testes. Aprovados 826 testes e 51 cenários em três processos independentes. [Resultado, evidências e limites](relatorios/v1.24.0-windows-2026-12-11.md). Validações anteriores permanecem históricas. Instalação operacional e recuperação externa continuam como etapas futuras.
 
 ## Entregas integradas em 01/12/2026
 
@@ -83,12 +85,13 @@ O PR #72 acrescentou o roteiro Chromium com PostgreSQL, bancos temporários pró
 
 Exploração direta mais recente: **ciclo da v1.23.0 em 11/12/2026**, com sete contas fictícias independentes, seis finais, sete revisões, seis decisões e 47 eventos. Mensagem enganosa de relato inalterado e três melhorias de orientação/consulta registradas para a v1.24.0; instalação original preservada. [Origem, capturas e limites](relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md). As explorações de [Mudanças em 04/12](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md), [Mudanças em 10/12](relatorios/v1.22.0-exploracao-mudancas-2026-12-10.md) e [PRBs em 03/12](relatorios/v1.20.0-exploracao-prbs-2026-12-03.md) permanecem históricas.
 
-Última regressão completa local da implementação: **826 testes PostgreSQL sem ignorados e 826 SQLite/Linux com 29 exclusivos PostgreSQL ignorados**, revisão funcional `5631eac4cdd7006a9681e4e3ddf71ff5d2821ba8`, seguida de **51 cenários Chromium por backend**. [Comandos, fontes, ensaio e preservação](relatorios/v1.24.0-2026-12-11.md). Os 805 testes/47 cenários da atualização da instalação v1.23.0 permanecem [registro separado](relatorios/v1.23.0-windows-2026-12-11.md).
+Última regressão completa local da implementação: **826 testes PostgreSQL sem ignorados e 826 SQLite/Linux com 29 exclusivos PostgreSQL ignorados**, revisão funcional `5631eac4cdd7006a9681e4e3ddf71ff5d2821ba8`, seguida de **51 cenários Chromium por backend**. [Comandos, fontes, ensaio e preservação](relatorios/v1.24.0-2026-12-11.md). A instalação na tag oficial `ce5a70f` aprovou outros **826 testes PostgreSQL em 225,469 s e 51 cenários**, com seis bancos temporários removidos; [registro Docker próprio](relatorios/v1.24.0-windows-2026-12-11.md). Os 805 testes/47 cenários da v1.23.0 permanecem históricos.
 
 Regressão anterior: **774 testes PostgreSQL em 222,445 s conforme o relatório, zero falhas/erros/ignorados**, seguida de **43 cenários Chromium** em 07/12/2026. O assistente executou a atualização, acompanhou a saída e conferiu JSONs, backup e os dois inventários posteriores. A transcrição contém somente os marcos do atualizador. HTTP 200/versão 1.22.0 e checkout limpo foram confirmados ao término. [Registro de 07/12](relatorios/v1.22.0-windows-2026-12-07.md); commit `6100a2f378b0b2fbf9acc232d2529b9d312d3945`. Os [749 testes/39 cenários da v1.21.1](relatorios/v1.21.1-windows-2026-12-06.md) permanecem como evidência anterior.
 
 | Registro | Resultado | Referência |
 | --- | --- | --- |
+| Assistente no Windows — atualização v1.24.0 em 11/12/2026 | `.env`/volumes reutilizados, backup anterior íntegro, 54 tabelas/53 sequências/um arquivo preservados; 826 testes/51 cenários, recuperação isolada e seis bancos temporários removidos | [Fontes locais, hashes e HTTP 200/versão 1.24.0 ao término](relatorios/v1.24.0-windows-2026-12-11.md) |
 | Assistente no Windows — atualização v1.22.0 em 07/12/2026 | `.env`/volumes reutilizados, backup íntegro, 54 tabelas/53 sequências e um arquivo preservados; 774 testes/43 cenários, preparação/revisão e recuperação isolada aprovados | [Fontes locais, hashes e HTTP 200/versão 1.22.0 ao término](relatorios/v1.22.0-windows-2026-12-07.md) |
 | Operador no Windows — atualização v1.21.1 em 06/12/2026 | `.env` reutilizado, backup íntegro, 54 tabelas/53 sequências e um arquivo privado preservados; 749 testes sem ignorados, 39 cenários e rascunho sem executor confirmado | [Arquivos conferidos pelo assistente, hashes e HTTP 200/versão 1.21.1](relatorios/v1.21.1-windows-2026-12-06.md) |
 | Assistente na interface local — Mudanças em 04/12/2026 | 18 pontos; uma falha reproduzida no detalhe/fila, contorno confirmado, cancelamento e preservação visível dos relacionados; quatro propostas de melhoria | [Exploração direta e limites](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md) |
@@ -112,11 +115,11 @@ Os relatórios permanentes de [migração fictícia](relatorios/ensaio-postgresq
 
 ## Próxima etapa
 
-Revisar/integrar a implementação da **v1.24.0**, com os [32 critérios e seus resultados](relatorios/v1.24.0-2026-12-11.md). Depois, acompanhar publicação pelo workflow existente e preparar atualização local própria, com backup anterior verificado e preservação integral dos dados.
+Revisar/integrar o registro documental da **atualização v1.24.0**, com [backup, preservação e validações](relatorios/v1.24.0-windows-2026-12-11.md). O planejamento do PR #95 e a implementação do PR #96 estão integrados; publicação e atualização local foram concluídas.
 
-O planejamento do PR #95 está integrado. Código **1.24.0** para revisão; Release e Docker continuam na **v1.23.0**. Implementação, CI, publicação e instalação conservam resultados e confirmações próprios.
+Código, Release e Docker estão na **v1.24.0**. Implementação, CI, publicação e instalação conservam resultados e confirmações próprios.
 
-Atualização local para a versão futura será etapa própria após integração/publicação, com `.env` e volumes existentes, backup verificado antes da troca de código e igualdade dos dados anteriores após atualização e testes. Preparação operacional, recuperação externa e entrada de outros testadores seguem fora deste escopo.
+A próxima evolução poderá partir de nova exploração do ciclo completo com contas fictícias independentes, a definir com o operador. Atualizações futuras mantêm backup anterior e comparação integral dos dados; preparação operacional, recuperação externa e entrada de outros testadores têm planejamento próprio.
 
 ## Padrão de acompanhamento
 

@@ -1,12 +1,18 @@
 # Histórico de atualizações
 
+## Documentação — atualização Docker/Windows da v1.24.0 (11/12/2026)
+
+- Atualização da v1.23.0 para a tag oficial v1.24.0 após o merge do PR #96, com `.env` e volumes originais reutilizados. Backup criado/verificado com a imagem anterior antes da troca do código, com cópia local e imagem preservada.
+- Mesmas 54 tabelas, 53 sequências e um arquivo privado após reconstrução e após validações. Aprovados 826 testes PostgreSQL sem ignorados e 51 cenários Chromium, com MUD-19–22, recuperação isolada e seis bancos temporários removidos.
+- [Relatório](docs/relatorios/v1.24.0-windows-2026-12-11.md) e JSON sanitizado com hashes de 16 fontes; README, progresso, guias e índices alinhados à versão publicada/instalada. Conferência documental sem repetir a atualização; código, VERSION, notas publicadas e registros anteriores preservados.
+
 ## v1.24.0 — relatos, navegação, revisões e janela (11/12/2026)
 
 - Salvar relato apresenta os cinco relatos opcionais e informa se houve gravação efetiva, sem criar evento/versão quando nada mudou. Resultado decidido pelo serviço sob os bloqueios e verificações existentes; retorno anterior dos chamadores preservado.
 - Preparação e recusas retomam a ação com âncora, resumo navegável de erros e foco progressivo; preenchimento e conflito 409 preservados, com alternativa sem JavaScript.
 - Comparação apresenta submissão, situação da revisão e decisão preservada separadamente; identidades atuais explicitadas, ausência de metadados tratada e singular/plural corrigido, sem reconstruir snapshots.
 - Fila apresenta condição temporal das linhas Aprovadas, com instante único do servidor e classificação compartilhada com o detalhe, sem N+1 ou promessa de prontidão. CSV mantém seus filtros e dez colunas.
-- MUD-19–22 e indicadores consumidos pelo orquestrador levam o conjunto a 22 mudanças/51 cenários; testes de domínio/HTTP/concorrência e preservação. Sem migração/dependência/configuração nova. [Validações e limites](docs/relatorios/v1.24.0-2026-12-11.md). Implementação em revisão; publicação e atualização local terão etapas próprias.
+- MUD-19–22 e indicadores consumidos pelo orquestrador levam o conjunto a 22 mudanças/51 cenários; testes de domínio/HTTP/concorrência e preservação. Sem migração/dependência/configuração nova. [Validações e limites](docs/relatorios/v1.24.0-2026-12-11.md). Implementação integrada no PR #96 e publicada; a [atualização Docker posterior](docs/relatorios/v1.24.0-windows-2026-12-11.md) tem registro próprio.
 
 ## Planejamento — relatos, navegação, revisões e janela v1.24.0 (11/12/2026)
 
