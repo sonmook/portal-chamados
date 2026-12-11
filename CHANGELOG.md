@@ -1,5 +1,18 @@
 # Histórico de atualizações
 
+## Planejamento — relatos, navegação, revisões e janela v1.24.0 (11/12/2026)
+
+- Proposta MEL-M09–12: campos opcionais visíveis e confirmação conforme a gravação efetiva; posição/foco após preparar/recusar; contexto de submissão/decisão sem reconstruir nomes históricos; janela futura/aberta/encerrada na fila sem confundir com prontidão.
+- [Plano](docs/planejamento-gestao-mudancas-v1.24.0.md) com 32 critérios, testes de domínio/HTTP/formulário/acessibilidade/concorrência e MUD-19–22 previstos. Previsão de 22 MUD/51 no conjunto; testes futuros ainda não executados. CSV mantém dez colunas e não ganha filtro temporal nesta entrega.
+- Sem migração/dependência/configuração esperadas; preservação integral em ensaio fictício e futura atualização própria, com `.env`/volumes mantidos, backup verificado com imagem anterior antes da troca de código e comparação de tabelas/metadados/sequências/arquivos após atualização/testes.
+- PR documental inclui a exploração de origem, JSON sanitizado e seis capturas reais; README, guia, progresso e índices atualizados. VERSION 1.23.0, código, notas publicadas, Docker e dados existentes preservados.
+
+## Documentação — exploração da v1.23.0 e propostas para a v1.24.0 (11/12/2026)
+
+- Sete contas fictícias independentes em ambiente separado; seis mudanças finais, sete revisões, seis decisões, três execuções e 47 eventos conferidos. Aprovação/aceites independentes, passagem, reversão/falha, cancelamento, conflito entre abas, sigilo após transferência e CSV observados.
+- Reproduzida confirmação de histórico ao salvar relato sem alteração, sem evento/versão novos; outras propostas tratam de retomada do formulário, contexto das revisões e leitura da janela na fila.
+- [Relatório, evidências e limites](docs/relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md), com seis capturas reais. Instalação original manteve 54 tabelas, 53 sequências, arquivo privado e `.env`; somente serviços fictícios foram parados. Suítes anteriores de 805 testes/47 cenários não repetidas pela exploração.
+
 ## Documentação — atualização Docker/Windows da v1.23.0 (11/12/2026)
 
 - Atualização da tag oficial executada pelo assistente, reutilizando o `.env` sem regravação e os mesmos volumes. Backup criado/verificado com a imagem anterior antes da troca do código; cópia local e imagem anterior preservadas.

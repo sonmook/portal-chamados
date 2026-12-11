@@ -1,6 +1,6 @@
 # Progresso da evolução do Nexaltri
 
-**Atualizado em:** 11/12/2026. v1.23.0 instalada e explorada; quatro propostas registradas para planejar a v1.24.0. Resultados históricos conservam sua origem.
+**Atualizado em:** 11/12/2026. v1.23.0 instalada e explorada; planejamento da v1.24.0 proposto para revisão. Resultados históricos conservam sua origem.
 
 **Versão do código:** 1.23.0, implementada no PR #93 e levada à main pelo PR #91. Entrega MEL-M05–08: condições para iniciar, preparação de ações sem gravação, marcos finais e comparação autorizada de revisões. [Notas](releases/v1.23.0.md) · [Implementação e CI](relatorios/v1.23.0-2026-12-11.md).
 
@@ -8,7 +8,9 @@
 
 **Versão anterior imediata:** v1.22.0, [instalada em 07/12/2026](relatorios/v1.22.0-windows-2026-12-07.md); seus resultados permanecem separados dos testes da atualização para a v1.23.0.
 
-**Exploração em 11/12/2026:** após o merge confirmado do PR #94, sete contas fictícias percorreram seis mudanças em ambiente separado. Sete revisões, seis decisões, três execuções e 47 eventos conferidos; todos os registros finais e instalação original preservada. MEL-M09–12 propõem relato com confirmação fiel, foco/posição após preparar ou recusar, contexto da comparação e condição da janela na fila. [Relatório, capturas e limites](relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md). A v1.24.0 ainda depende de planejamento e implementação próprios.
+**Exploração em 11/12/2026:** após o merge confirmado do PR #94, sete contas fictícias percorreram seis mudanças em ambiente separado. Sete revisões, seis decisões, três execuções e 47 eventos conferidos; todos os registros finais e instalação original preservada. MEL-M09–12 propõem relato com confirmação fiel, foco/posição após preparar ou recusar, contexto da comparação e condição da janela na fila. [Relatório, capturas e limites](relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md). Os achados fundamentam a proposta de planejamento abaixo; implementação e atualização terão entregas próprias.
+
+**Planejamento da v1.24.0 em 11/12/2026:** [proposta MEL-M09–12](planejamento-gestao-mudancas-v1.24.0.md) com 32 critérios de aceite, testes de domínio/HTTP/formulários, acessibilidade, sigilo, concorrência PostgreSQL e MUD-19–22. Previsão de 22 MUD/51 cenários no conjunto, sem aprovação antecipada. Mantém CSV de dez colunas, não acrescenta filtro temporal e exige preservação integral em ensaio/atualização próprios. A exploração local é incorporada ao mesmo PR documental; nenhuma implementação ou atualização Docker nesta etapa.
 
 **Histórico da entrega v1.22.0:** [plano aprovado no PR #89](planejamento-gestao-mudancas-v1.22.0.md), implementado no PR #90 e instalado em 07/12. MEL-M01–03 e os rótulos da MEL-M04 foram entregues; MUD-11–14 ampliaram o conjunto daquela versão a 43 cenários. Massas temporárias independentes da instalação.
 
@@ -110,9 +112,9 @@ Os relatórios permanentes de [migração fictícia](relatorios/ensaio-postgresq
 
 ## Próxima etapa
 
-Preparar o planejamento da **v1.24.0** a partir dos achados **MEL-M09–12** da [exploração de 11/12](relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md), com prioridades, critérios de aceite, testes de domínio/HTTP/interface, acessibilidade, sigilo e preservação dos dados. O defeito de confirmação de relato sem alteração tem reprodução registrada; os outros três itens tratam de orientação e consulta.
+Revisar/integrar a [proposta da v1.24.0](planejamento-gestao-mudancas-v1.24.0.md), baseada em **MEL-M09–12** da exploração de 11/12. Depois, implementar em PR funcional próprio os 32 critérios, com cobertura de domínio/HTTP/interface, acessibilidade, sigilo, concorrência, preservação e MUD-19–22. O defeito de confirmação de relato sem alteração tem reprodução registrada; os outros três itens tratam de orientação e consulta.
 
-O plano da v1.23.0 e MEL-M05–08 já foram implementados/publicados; o PR #94 de documentação foi integrado. Código, Release e Docker continuam na **v1.23.0**. Esta exploração não repete as suítes de 805 testes/47 cenários da instalação nem entrega antecipadamente a v1.24.0.
+O plano da v1.23.0 e MEL-M05–08 já foram implementados/publicados; o PR #94 de documentação foi integrado. Código, Release e Docker continuam na **v1.23.0**. Exploração e planejamento não repetem as suítes de 805 testes/47 cenários da instalação nem entregam antecipadamente as funcionalidades da v1.24.0.
 
 Atualização local para a versão futura será etapa própria após integração/publicação, com `.env` e volumes existentes, backup verificado antes da troca de código e igualdade dos dados anteriores após atualização e testes. Preparação operacional, recuperação externa e entrada de outros testadores seguem fora deste escopo.
 

@@ -36,6 +36,7 @@
 | --- | --- |
 | [Arquitetura](arquitetura.md) | Componentes, módulos, dados e contratos de integração |
 | [Contribuição](../CONTRIBUTING.md) | Branches, PRs, validação e documentação |
+| [v1.24.0 — relatos, navegação, revisões e janela](planejamento-gestao-mudancas-v1.24.0.md) | Proposta MEL-M09–12, 32 critérios, quatro casos novos previstos, acessibilidade/sigilo e preservação integral; código/Release/Docker continuam na v1.23.0 |
 | [v1.23.0 — execução, encerramento e comparação](planejamento-gestao-mudancas-v1.23.0.md) | MEL-M05–08 integradas e publicadas; [implementação/CI](relatorios/v1.23.0-2026-12-11.md) e [atualização Docker/Windows](relatorios/v1.23.0-windows-2026-12-11.md), com dados preservados, 805 testes e 47 cenários aprovados |
 | [v1.22.0 — preparação e revisão de mudanças](planejamento-gestao-mudancas-v1.22.0.md) | Plano do PR #89 implementado no PR #90, publicado e [instalado no Docker/Windows em 07/12](relatorios/v1.22.0-windows-2026-12-07.md), com dados preservados, 774 testes e 43 cenários aprovados |
 | [Gestão de Mudanças — planejamento](planejamento-gestao-mudancas.md) | Plano aprovado no PR #83, implementado no PR #84 e publicado na v1.21.0; instalação Docker/Windows validada em 04/12/2026 |

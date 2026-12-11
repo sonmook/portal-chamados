@@ -29,11 +29,16 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 | Instalação local | v1.23.0 confirmada em 11/12/2026; `.env` e volumes reutilizados, backup verificado, 54 tabelas/53 sequências e um arquivo privado preservados. [Registro e limites](docs/relatorios/v1.23.0-windows-2026-12-11.md) |
 | Exploração de Mudanças | Ciclo da v1.23.0 percorrido em 11/12/2026 com sete contas fictícias e seis finais; sete revisões, seis decisões e 47 eventos conferidos; dados originais preservados e MEL-M09–12 propostas para a v1.24.0. [Achados, capturas e limites](docs/relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md) |
 | Entrega atual | [v1.23.0](docs/releases/v1.23.0.md) integrada e publicada; [implementação e CI](docs/relatorios/v1.23.0-2026-12-11.md) e [atualização local](docs/relatorios/v1.23.0-windows-2026-12-11.md) conservam evidências próprias |
+| Próxima entrega proposta | [Planejamento v1.24.0](docs/planejamento-gestao-mudancas-v1.24.0.md): MEL-M09–12, 32 critérios, quatro novos cenários previstos e preservação integral dos dados; sem implementação neste PR |
 | Validação local | 805 testes sem ignorados e 47 cenários: 21 de atendimento/inventário, oito de PRBs e 18 de mudanças; recuperação isolada e seis bancos temporários removidos. [Atualização Windows](docs/relatorios/v1.23.0-windows-2026-12-11.md) |
 
 O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O uso atual é individual e local, com dados fictícios. A instalação PostgreSQL foi atualizada da v1.22.0 para a v1.23.0 em 11/12/2026, reutilizando `.env` e volumes, com backup verificado antes da troca do código e comparação integral após atualização/testes. Aprovados 805 testes sem ignorados e 47 cenários Chromium. [Registro local e limites](docs/relatorios/v1.23.0-windows-2026-12-11.md). A abertura a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
+
+### 11/12/2026 — Planejamento da v1.24.0
+
+Proposta para as quatro melhorias da exploração: relatos visíveis com confirmação fiel, retomada acessível do formulário, contexto das revisões/decisões e condição temporal na fila. O [plano](docs/planejamento-gestao-mudancas-v1.24.0.md) define 32 critérios de aceite, testes de domínio/HTTP/concorrência e MUD-19–22, com previsão de 22 cenários de mudanças/51 no conjunto. Preserva o contrato de dez colunas do CSV e as regras de autorização/independência. Sem migração/configuração/dependência esperada; exige ensaio isolado, backup anterior e comparação integral dos dados para a futura atualização. A exploração com evidências e seis capturas é incorporada ao PR. Código, Release e Docker continuam na v1.23.0.
 
 ### 11/12/2026 — Exploração para planejar a v1.24.0
 
