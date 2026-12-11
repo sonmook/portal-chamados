@@ -469,6 +469,16 @@
       "arquivo": "conferir-original.ps1",
       "sha256": "b86be411b1ca5350197fdff24f160d79ccb15ace1132d9c1e98019d12a6e3340",
       "versionado": false
+    },
+    {
+      "arquivo": "verificador-ci.json",
+      "sha256": "1a1516fea5856a06e21a54d847188803f3c0d83e91d33348ba1898f77677e408",
+      "versionado": false
+    },
+    {
+      "arquivo": "validar-verificador-ci.py",
+      "sha256": "80afa6361cc44fedadcae6d03f0290174d88b4595fc341a0286ba85149fa7a2e",
+      "versionado": false
     }
   ],
   "sem_migracao_dependencia_configuracao_nova": true,
@@ -476,5 +486,40 @@
     "Windows, visual global e Open XML são verificações da CI; consultar a descrição do PR.",
     "Runtime existente com código montado; publicação/build/atualização local têm etapas próprias.",
     "Dados fictícios, relógio controlado; sem carga, SMTP/OAuth externos ou intervenção física."
-  ]
+  ],
+  "verificador_ci": {
+    "status": "aprovado",
+    "arquivo": ".github/workflows/postgres-test.yml",
+    "sha256": "ade599c8451e38ab5956640ff4f9064faac0ff29a34c21bb5413a48a30c60505",
+    "casos": [
+      {
+        "caso": "completo",
+        "aceito": true
+      },
+      {
+        "caso": "sem_indicadores",
+        "aceito": false
+      },
+      {
+        "caso": "indicador_falso",
+        "aceito": false
+      },
+      {
+        "caso": "sem_MUD22",
+        "aceito": false
+      },
+      {
+        "caso": "total_antigo",
+        "aceito": false
+      }
+    ],
+    "relatorios_originais_inalterados": true
+  },
+  "primeira_ci_postgresql": {
+    "run": 48851971367,
+    "head": "238fd923a727c35ea21d9e699201e60a031ef792",
+    "resultado": "falhou",
+    "etapa": "Reunir evidências do navegador PostgreSQL",
+    "causa": "Verificador anterior ainda exigia 18 MUD e 47 no total; contrato atualizado para 22/51 e quatro indicadores novos."
+  }
 }
