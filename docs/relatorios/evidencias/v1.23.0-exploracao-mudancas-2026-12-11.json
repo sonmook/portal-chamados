@@ -1,0 +1,840 @@
+{
+  "status": "exploracao_concluida_com_melhorias_registradas",
+  "data": "2026-12-11",
+  "fuso": "America/Sao_Paulo",
+  "versao_explorada": "1.23.0",
+  "versao_a_planejar": "1.24.0",
+  "base_documental": "dcc4431babc831c81ebcc70ae71644cb57e775b7",
+  "commit_instalado": "8c25e1f5ebdc29f056e1b822dd3d528478d1cf9e",
+  "imagem": "sha256:d20b062c5717b8c4fd1c33de3d3c4abcc75d5885265589c51cbc9a21d0e2413c",
+  "ambiente": {
+    "projeto": "nexaltri-exploracao-mudancas-v124-20261211",
+    "porta": 8004,
+    "postgresql": "18.7",
+    "perfil": "core.settings_postgres_test",
+    "env_proprio": true,
+    "segredos_independentes": true,
+    "dados_originais_importados": false,
+    "sessoes_separadas_por_host_local": true,
+    "ajuste_local": "ALLOWED_HOSTS permite hosts .localhost somente no inicializador isolado",
+    "servicos_isolados_parados": true,
+    "volumes_ficticios_mantidos": true
+  },
+  "usuarios": {
+    "admin": {
+      "id": 1,
+      "username": "qa24.admin"
+    },
+    "autor": {
+      "id": 2,
+      "username": "qa24.autor"
+    },
+    "executor": {
+      "id": 3,
+      "username": "qa24.executor"
+    },
+    "revisor": {
+      "id": 4,
+      "username": "qa24.revisor"
+    },
+    "sucessor": {
+      "id": 5,
+      "username": "qa24.sucessor"
+    },
+    "externo": {
+      "id": 6,
+      "username": "qa24.externo"
+    },
+    "cliente": {
+      "id": 7,
+      "username": "qa24.cliente"
+    }
+  },
+  "conferencia_somente_leitura": {
+    "status": "aprovado",
+    "conferido_em": "2026-12-11T17:06:21.200Z",
+    "versao": "1.23.0",
+    "origem": "interface seguida de conferencia ORM em transacao somente leitura",
+    "mudancas": [
+      {
+        "id": 1,
+        "titulo": "V124 — Atualização de rede com validação",
+        "estado": "concluida",
+        "versao": 17,
+        "revisoes": 2,
+        "equipe": 7,
+        "executor": 5,
+        "criador": 2,
+        "janela_inicio": "2026-12-11T16:44:00Z",
+        "janela_fim": "2026-12-11T17:54:00Z",
+        "eventos": [
+          {
+            "versao": 1,
+            "acao": "criado",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:38:47.249Z"
+          },
+          {
+            "versao": 2,
+            "acao": "planejamento",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:39:54.941Z"
+          },
+          {
+            "versao": 3,
+            "acao": "responsabilidade",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:40:12.277Z"
+          },
+          {
+            "versao": 4,
+            "acao": "vinc_problema",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:40:40.336Z"
+          },
+          {
+            "versao": 5,
+            "acao": "vinc_ativo",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:40:49.581Z"
+          },
+          {
+            "versao": 6,
+            "acao": "nota",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:40:49.987Z"
+          },
+          {
+            "versao": 7,
+            "acao": "submeter",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:41:26.956Z"
+          },
+          {
+            "versao": 8,
+            "acao": "reprovar",
+            "autor_id": 4,
+            "criado_em": "2026-12-11T16:41:51.176Z"
+          },
+          {
+            "versao": 9,
+            "acao": "replanejar",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:42:02.393Z"
+          },
+          {
+            "versao": 10,
+            "acao": "planejamento",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:42:03.280Z"
+          },
+          {
+            "versao": 11,
+            "acao": "submeter",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:42:03.804Z"
+          },
+          {
+            "versao": 12,
+            "acao": "aprovar",
+            "autor_id": 4,
+            "criado_em": "2026-12-11T16:42:19.045Z"
+          },
+          {
+            "versao": 13,
+            "acao": "iniciar",
+            "autor_id": 3,
+            "criado_em": "2026-12-11T16:44:43.465Z"
+          },
+          {
+            "versao": 14,
+            "acao": "relato",
+            "autor_id": 3,
+            "criado_em": "2026-12-11T16:46:03.709Z"
+          },
+          {
+            "versao": 15,
+            "acao": "responsabilidade",
+            "autor_id": 4,
+            "criado_em": "2026-12-11T16:46:12.494Z"
+          },
+          {
+            "versao": 16,
+            "acao": "validar",
+            "autor_id": 5,
+            "criado_em": "2026-12-11T16:46:13.366Z"
+          },
+          {
+            "versao": 17,
+            "acao": "concluir",
+            "autor_id": 4,
+            "criado_em": "2026-12-11T16:46:50.069Z"
+          }
+        ]
+      },
+      {
+        "id": 2,
+        "titulo": "V124 — Contingência e restauração",
+        "estado": "revertida",
+        "versao": 6,
+        "revisoes": 1,
+        "equipe": 7,
+        "executor": 3,
+        "criador": 2,
+        "janela_inicio": "2026-12-11T16:50:00Z",
+        "janela_fim": "2026-12-11T18:02:00Z",
+        "eventos": [
+          {
+            "versao": 1,
+            "acao": "criado",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:47:20.295Z"
+          },
+          {
+            "versao": 2,
+            "acao": "submeter",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:47:20.784Z"
+          },
+          {
+            "versao": 3,
+            "acao": "aprovar",
+            "autor_id": 4,
+            "criado_em": "2026-12-11T16:47:21.496Z"
+          },
+          {
+            "versao": 4,
+            "acao": "iniciar",
+            "autor_id": 3,
+            "criado_em": "2026-12-11T16:51:41.938Z"
+          },
+          {
+            "versao": 5,
+            "acao": "reverter",
+            "autor_id": 4,
+            "criado_em": "2026-12-11T16:52:06.907Z"
+          },
+          {
+            "versao": 6,
+            "acao": "revertida",
+            "autor_id": 1,
+            "criado_em": "2026-12-11T16:54:12.410Z"
+          }
+        ]
+      },
+      {
+        "id": 3,
+        "titulo": "V124 — Falha com impacto residual",
+        "estado": "falhou",
+        "versao": 7,
+        "revisoes": 1,
+        "equipe": 7,
+        "executor": 3,
+        "criador": 2,
+        "janela_inicio": "2026-12-11T16:50:00Z",
+        "janela_fim": "2026-12-11T18:02:00Z",
+        "eventos": [
+          {
+            "versao": 1,
+            "acao": "criado",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:47:22.580Z"
+          },
+          {
+            "versao": 2,
+            "acao": "submeter",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:47:23.089Z"
+          },
+          {
+            "versao": 3,
+            "acao": "aprovar",
+            "autor_id": 4,
+            "criado_em": "2026-12-11T16:47:24.204Z"
+          },
+          {
+            "versao": 4,
+            "acao": "iniciar",
+            "autor_id": 3,
+            "criado_em": "2026-12-11T16:54:14.355Z"
+          },
+          {
+            "versao": 5,
+            "acao": "relato",
+            "autor_id": 3,
+            "criado_em": "2026-12-11T16:54:36.574Z"
+          },
+          {
+            "versao": 6,
+            "acao": "reverter",
+            "autor_id": 3,
+            "criado_em": "2026-12-11T16:55:04.561Z"
+          },
+          {
+            "versao": 7,
+            "acao": "falhou",
+            "autor_id": 4,
+            "criado_em": "2026-12-11T16:55:21.651Z"
+          }
+        ]
+      },
+      {
+        "id": 4,
+        "titulo": "V124 — Irreversibilidade com cancelamento",
+        "estado": "cancelada",
+        "versao": 4,
+        "revisoes": 1,
+        "equipe": 7,
+        "executor": 3,
+        "criador": 2,
+        "janela_inicio": "2026-12-11T17:02:00Z",
+        "janela_fim": "2026-12-11T18:02:00Z",
+        "eventos": [
+          {
+            "versao": 1,
+            "acao": "criado",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:47:35.541Z"
+          },
+          {
+            "versao": 2,
+            "acao": "submeter",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:47:35.983Z"
+          },
+          {
+            "versao": 3,
+            "acao": "aprovar",
+            "autor_id": 4,
+            "criado_em": "2026-12-11T16:47:45.685Z"
+          },
+          {
+            "versao": 4,
+            "acao": "cancelar",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:47:46.363Z"
+          }
+        ]
+      },
+      {
+        "id": 5,
+        "titulo": "V124 — Rascunho atualizado em outra aba",
+        "estado": "cancelada",
+        "versao": 3,
+        "revisoes": 0,
+        "equipe": 7,
+        "executor": null,
+        "criador": 2,
+        "janela_inicio": null,
+        "janela_fim": null,
+        "eventos": [
+          {
+            "versao": 1,
+            "acao": "criado",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:47:46.881Z"
+          },
+          {
+            "versao": 2,
+            "acao": "planejamento",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:48:24.430Z"
+          },
+          {
+            "versao": 3,
+            "acao": "cancelar",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:49:01.968Z"
+          }
+        ]
+      },
+      {
+        "id": 6,
+        "titulo": "V124 — Transferência e sigilo das revisões",
+        "estado": "cancelada",
+        "versao": 10,
+        "revisoes": 2,
+        "equipe": 8,
+        "executor": 6,
+        "criador": 2,
+        "janela_inicio": "2026-12-11T16:59:00Z",
+        "janela_fim": "2026-12-11T18:11:00Z",
+        "eventos": [
+          {
+            "versao": 1,
+            "acao": "criado",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:56:13.019Z"
+          },
+          {
+            "versao": 2,
+            "acao": "vinc_problema",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:56:13.653Z"
+          },
+          {
+            "versao": 3,
+            "acao": "submeter",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:56:14.271Z"
+          },
+          {
+            "versao": 4,
+            "acao": "aprovar",
+            "autor_id": 4,
+            "criado_em": "2026-12-11T16:56:36.981Z"
+          },
+          {
+            "versao": 5,
+            "acao": "replanejar",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:57:08.584Z"
+          },
+          {
+            "versao": 6,
+            "acao": "planejamento",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:57:09.260Z"
+          },
+          {
+            "versao": 7,
+            "acao": "submeter",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:57:09.829Z"
+          },
+          {
+            "versao": 8,
+            "acao": "replanejar",
+            "autor_id": 2,
+            "criado_em": "2026-12-11T16:57:10.202Z"
+          },
+          {
+            "versao": 9,
+            "acao": "responsabilidade",
+            "autor_id": 1,
+            "criado_em": "2026-12-11T16:57:25.988Z"
+          },
+          {
+            "versao": 10,
+            "acao": "cancelar",
+            "autor_id": 6,
+            "criado_em": "2026-12-11T16:57:42.577Z"
+          }
+        ]
+      }
+    ],
+    "revisoes": [
+      {
+        "mudanca": 1,
+        "numero": 1,
+        "situacao": "reprovada",
+        "submetido_por": 2,
+        "submetido_em": "2026-12-11T16:41:26.944Z",
+        "decisao": {
+          "resultado": "reprovada",
+          "autor": 4,
+          "em": "2026-12-11T16:41:51.163Z",
+          "ciencia_irreversibilidade": false
+        },
+        "plano_sha256": "6b4eaacfe0e0bcf869b73609f795484b17ecf2f8cd57350aedef82797b109d77"
+      },
+      {
+        "mudanca": 1,
+        "numero": 2,
+        "situacao": "aprovada",
+        "submetido_por": 2,
+        "submetido_em": "2026-12-11T16:42:03.795Z",
+        "decisao": {
+          "resultado": "aprovada",
+          "autor": 4,
+          "em": "2026-12-11T16:42:19.034Z",
+          "ciencia_irreversibilidade": false
+        },
+        "plano_sha256": "6ec743949b876c9c5e5a0ee5d2d09cba10e653bf3f694e456f31c0202ea2a85f"
+      },
+      {
+        "mudanca": 2,
+        "numero": 1,
+        "situacao": "aprovada",
+        "submetido_por": 2,
+        "submetido_em": "2026-12-11T16:47:20.772Z",
+        "decisao": {
+          "resultado": "aprovada",
+          "autor": 4,
+          "em": "2026-12-11T16:47:21.485Z",
+          "ciencia_irreversibilidade": false
+        },
+        "plano_sha256": "f11520b4279377c4b7ec04b2c76797ec6954c028d1a57f063962ed63769284ea"
+      },
+      {
+        "mudanca": 3,
+        "numero": 1,
+        "situacao": "aprovada",
+        "submetido_por": 2,
+        "submetido_em": "2026-12-11T16:47:23.074Z",
+        "decisao": {
+          "resultado": "aprovada",
+          "autor": 4,
+          "em": "2026-12-11T16:47:24.189Z",
+          "ciencia_irreversibilidade": false
+        },
+        "plano_sha256": "d1f80c228f8181c5fd0404ec3098ebf53471f67dd1d05d75a4ec6388d68d90d3"
+      },
+      {
+        "mudanca": 4,
+        "numero": 1,
+        "situacao": "invalidada",
+        "submetido_por": 2,
+        "submetido_em": "2026-12-11T16:47:35.971Z",
+        "decisao": {
+          "resultado": "aprovada",
+          "autor": 4,
+          "em": "2026-12-11T16:47:45.674Z",
+          "ciencia_irreversibilidade": true
+        },
+        "plano_sha256": "d49bbb79ae8f4fdb47171506a8b5042d180aeb2bed3ad777a6bcd8bfb412cebc"
+      },
+      {
+        "mudanca": 6,
+        "numero": 1,
+        "situacao": "invalidada",
+        "submetido_por": 2,
+        "submetido_em": "2026-12-11T16:56:14.263Z",
+        "decisao": {
+          "resultado": "aprovada",
+          "autor": 4,
+          "em": "2026-12-11T16:56:36.973Z",
+          "ciencia_irreversibilidade": false
+        },
+        "plano_sha256": "23fed45b3c3ab3c928b310569c991047eb62ac22a2765eaea129a5ec64387a6a"
+      },
+      {
+        "mudanca": 6,
+        "numero": 2,
+        "situacao": "retirada",
+        "submetido_por": 2,
+        "submetido_em": "2026-12-11T16:57:09.819Z",
+        "decisao": null,
+        "plano_sha256": "9890424793300f7ebeaf672df4e1c666c3c01dfbaea674459444b67c88b958a5"
+      }
+    ],
+    "execucoes": [
+      {
+        "mudanca": 1,
+        "resultado": "concluida",
+        "iniciado_por": 3,
+        "iniciado_em": "2026-12-11T16:44:43.436Z",
+        "fim_execucao": "2026-12-11T16:46:13.348Z",
+        "reversao_iniciada_em": null,
+        "concluido_em": "2026-12-11T16:46:50.055Z",
+        "finalizado_por": 4,
+        "participantes": [
+          3,
+          5
+        ],
+        "relatos_preenchidos": {
+          "relato_execucao": true,
+          "validacao": true,
+          "relato_reversao": false,
+          "impacto_residual": false,
+          "encaminhamento": false
+        }
+      },
+      {
+        "mudanca": 2,
+        "resultado": "revertida",
+        "iniciado_por": 3,
+        "iniciado_em": "2026-12-11T16:51:41.919Z",
+        "fim_execucao": null,
+        "reversao_iniciada_em": "2026-12-11T16:52:06.873Z",
+        "concluido_em": "2026-12-11T16:54:12.397Z",
+        "finalizado_por": 1,
+        "participantes": [
+          3,
+          4
+        ],
+        "relatos_preenchidos": {
+          "relato_execucao": false,
+          "validacao": true,
+          "relato_reversao": true,
+          "impacto_residual": false,
+          "encaminhamento": false
+        }
+      },
+      {
+        "mudanca": 3,
+        "resultado": "falhou",
+        "iniciado_por": 3,
+        "iniciado_em": "2026-12-11T16:54:14.339Z",
+        "fim_execucao": null,
+        "reversao_iniciada_em": "2026-12-11T16:55:04.547Z",
+        "concluido_em": "2026-12-11T16:55:21.638Z",
+        "finalizado_por": 4,
+        "participantes": [
+          3
+        ],
+        "relatos_preenchidos": {
+          "relato_execucao": true,
+          "validacao": true,
+          "relato_reversao": true,
+          "impacto_residual": true,
+          "encaminhamento": true
+        }
+      }
+    ],
+    "total_eventos": 47,
+    "total_decisoes": 6,
+    "total_notas": 1,
+    "vinculos_prb": 2,
+    "vinculos_ativo": 1,
+    "tabelas_relacionadas_preservadas": [
+      "helpdesk_ativo",
+      "helpdesk_chamado",
+      "helpdesk_cicloatendimento",
+      "helpdesk_notificacao",
+      "helpdesk_problema"
+    ],
+    "midia_ficticia_preservada": true,
+    "decisoes_e_aceites_independentes": true,
+    "inicios_na_janela_real": true,
+    "eventos_sem_lacunas": true,
+    "relato_sem_alteracao_nao_gerou_evento": true,
+    "conflito_nao_sobrescreveu_objetivo": true,
+    "arquivos_codigo_sha256": {
+      "VERSION": "026b8687bb1c78d7dbb2f36670b5bf0c3b08109ea34e44868ce064591037366e",
+      "helpdesk/mudancas.py": "4ff32bb3063889d06f8c92a39624d785d01a80119f39f6e6fd73997bd78adef4",
+      "helpdesk/forms_mudancas.py": "fbc7a0661f2b1e43d8f5045927f3dcaf7b6fddb4e8d9c2d76668c83995c88697",
+      "helpdesk/views_mudancas.py": "6e06009ef4d515c4e9150fd10cccfaa9d8dbee15bd0a9a0b00ab6b9db3f5cba9",
+      "helpdesk/models_mudancas.py": "dd36d6b5ab111869b09a39b1a70db31513014ce1ed9a658d858b53104548be6e",
+      "helpdesk/revisao_mudancas.py": "0a87264bc208741627ab9a7ca4583b5fc007c0c7ff6aa29c0b9c5d170585785e",
+      "helpdesk/urls.py": "c33fe84c62ee08d168a1e560e0ed508d5efc730cc3462c20c4f46af05c7a95e1",
+      "helpdesk/templates/helpdesk/mudancas/detalhe.html": "5311dca4da297be289b68212e6898563ab89a1f6118db440f57aea866865cfb4",
+      "helpdesk/templates/helpdesk/mudancas/acao.html": "1d0bf097075bb1037a50a1e9590082c4e7891564b3c04178ccfc4e3f6c934e8f",
+      "helpdesk/templates/helpdesk/mudancas/inicio.html": "91ff8beeea9fef4e06fa77078dcd61702b0209ed7f9edd064f610a82585c9474",
+      "helpdesk/templates/helpdesk/mudancas/execucao.html": "a4d420216f61a25ecec1a16cc3776a13e6cad70de937ee546e8f8544d1f8fdef",
+      "helpdesk/templates/helpdesk/mudancas/comparacao.html": "43c15990a55fd9763f7ba4d3a4c046a98f317d58dcd01105717cb7288aa10d2e",
+      "helpdesk/templates/helpdesk/mudancas/campo.html": "26bf20b004793bc2c21af8e0d8580566749f9ca1119c1e6060b3a63416930411",
+      "helpdesk/static/helpdesk/css/portal.css": "e3fd1ea807bf3614b000e977a8c38908901e3226661ef8e9c478caa930fbb1f2"
+    }
+  },
+  "observacoes_brutas_locais": 126,
+  "medicoes_interface": {
+    "preparacao": {
+      "fonte": "EXP24-05-preparar",
+      "scrollY": 0,
+      "foco": "BODY"
+    },
+    "erros_aceite": {
+      "fonte": "EXP24-20-pendencias-agregadas",
+      "scrollY": 0,
+      "foco": "BODY"
+    },
+    "relato_sem_alteracao": {
+      "mudanca": 1,
+      "registro_antes": 13,
+      "registro_depois": 13,
+      "mensagem": "Registro incluído no histórico da mudança.",
+      "fonte": "EXP24-16-relato-sem-alteracao"
+    },
+    "comparacao": {
+      "mudanca": 1,
+      "revisoes": [
+        1,
+        2
+      ],
+      "campos_alterados": 1,
+      "iguais": 13,
+      "metadados_decisao_exibidos": false,
+      "fonte": "EXP24-11-comparacao"
+    },
+    "concluido_em": "2026-12-11T17:01:14.725Z"
+  },
+  "melhorias_propostas": [
+    {
+      "id": "MEL-M09",
+      "prioridade": "P2",
+      "titulo": "Relato visível e confirmação fiel",
+      "evidencias": [
+        "EXP24-15-relato-preparado",
+        "EXP24-16-relato-sem-alteracao",
+        "EXP24-17-relatos-abertos"
+      ],
+      "natureza": "defeito de mensagem e oportunidade de orientação",
+      "comprovacao": "Registro 13 permaneceu 13; mensagem anuncia histórico; somente relato alterado gerou evento 14."
+    },
+    {
+      "id": "MEL-M10",
+      "prioridade": "P2",
+      "titulo": "Posição e foco após preparar ou recusar",
+      "evidencias": [
+        "EXP24-05-preparar",
+        "EXP24-20-pendencias-agregadas"
+      ],
+      "natureza": "orientação e acessibilidade",
+      "comprovacao": "Retorno ao topo, scrollY 0 e foco BODY, com preenchimento preservado."
+    },
+    {
+      "id": "MEL-M11",
+      "prioridade": "P3",
+      "titulo": "Contexto das revisões comparadas",
+      "evidencias": [
+        "EXP24-11-comparacao",
+        "EXP24-11-inversa",
+        "EXP24-11-mesma-revisao"
+      ],
+      "natureza": "consulta",
+      "comprovacao": "Comparação correta dos valores, sem contexto das submissões/decisões na página."
+    },
+    {
+      "id": "MEL-M12",
+      "prioridade": "P3",
+      "titulo": "Condição da janela na fila",
+      "evidencias": [
+        "EXP24-12-fila-futura",
+        "EXP24-14-inicio-aberto"
+      ],
+      "natureza": "consulta",
+      "comprovacao": "Fila aprovada apresenta datas; condição futura/aberta é explicada no detalhe."
+    }
+  ],
+  "preservacao_original": [
+    {
+      "status": "aprovado",
+      "etapa": "apos-exploracao",
+      "conferido_em_utc": "2026-12-11T17:05:49.8492227Z",
+      "tabelas": 54,
+      "sequencias": 53,
+      "arquivos_privados": 1,
+      "instalacao_original_identica": true,
+      "env_original_inalterado": true
+    },
+    {
+      "status": "aprovado",
+      "etapa": "apos-parada",
+      "conferido_em_utc": "2026-12-11T17:06:50.5780154Z",
+      "tabelas": 54,
+      "sequencias": 53,
+      "arquivos_privados": 1,
+      "instalacao_original_identica": true,
+      "env_original_inalterado": true
+    }
+  ],
+  "portal_original_final": {
+    "porta": 8001,
+    "http": 200,
+    "versao": "1.23.0",
+    "app_healthy": true,
+    "banco_healthy": true,
+    "checkout_limpo": true
+  },
+  "csv": {
+    "filtro": {
+      "q": "V124",
+      "situacao": "Aprovada"
+    },
+    "bom_utf8": true,
+    "separador": ";",
+    "colunas": 10,
+    "linhas": 2,
+    "mudancas": [
+      2,
+      3
+    ],
+    "autorizacao_vigente": "Sim",
+    "sha256": "3bf35a3875453de197948ccbd9a6abe714cab1e9f64bbb0182a00467e2a5a911"
+  },
+  "codigo_funcional_identico_entre_base_e_instalado": true,
+  "capturas": [
+    {
+      "arquivo": "docs/imagens/v1.23.0-exploracao-2026-12-11/01-preparar-retorno-topo.jpg",
+      "sha256": "c645860de6df4b9c2a66eb63ca2a3be5afa0688b6853e9c1f9925cd13a11a4e2"
+    },
+    {
+      "arquivo": "docs/imagens/v1.23.0-exploracao-2026-12-11/02-comparacao-sem-contexto-decisoes.jpg",
+      "sha256": "2b6e12afe6202a04b0a57766452e2d970f827b3a088522a083b762bcf4c632b2"
+    },
+    {
+      "arquivo": "docs/imagens/v1.23.0-exploracao-2026-12-11/03b-fila-janela-sem-indicador.jpg",
+      "sha256": "971053e173dcd9c7b424f238a6876d869f279daad17987bf1563a8940b083181"
+    },
+    {
+      "arquivo": "docs/imagens/v1.23.0-exploracao-2026-12-11/04-relato-campos-principais-recolhidos.jpg",
+      "sha256": "62e2c8d5443dcef0ec32c17a7c6d3dbbfe890fad4053525e033b2188ff100a52"
+    },
+    {
+      "arquivo": "docs/imagens/v1.23.0-exploracao-2026-12-11/05-relato-vazio-sucesso-generico.jpg",
+      "sha256": "32e9ee83b6d0aa4b1bfc33c6040809e83a55a2d5edd94972c80c968103b1036d"
+    },
+    {
+      "arquivo": "docs/imagens/v1.23.0-exploracao-2026-12-11/08-restauracao-aceita-sem-envio-validacao.jpg",
+      "sha256": "1c3d51cac357f330b0aa84c86a0e77c4ee793b9ae918536bdac5ac4645a90a4c"
+    }
+  ],
+  "fontes_locais": [
+    {
+      "arquivo": "resultado-exploracao.json",
+      "sha256": "09f4325d18a581b55d8e7e75731b32a4428e761fb448e87789659876f4795519",
+      "versionado": false
+    },
+    {
+      "arquivo": "massa.json",
+      "sha256": "bb1a4d3ac174a95e3ac626c45f2cf55bd71c67a5da8616bc87bec9749778837f",
+      "versionado": false
+    },
+    {
+      "arquivo": "medicoes-interface.json",
+      "sha256": "a089a62563a577ba7b2b78600c0f1026921c5975d09679239ab8680b50176b84",
+      "versionado": false
+    },
+    {
+      "arquivo": "observacoes-interface.json",
+      "sha256": "b2c5b13830f1de982b9182668460507c44a143cb7a736bbf77c6d0017ccb280f",
+      "versionado": false
+    },
+    {
+      "arquivo": "conferir-resultados.py",
+      "sha256": "56e630c2501bdb19f18a95efe94407c5a8bd3200ffab13b07b57d0f66eecc09e",
+      "versionado": false
+    },
+    {
+      "arquivo": "conferir-preservacao.ps1",
+      "sha256": "04d37cbc4aee6da11f41ccc8b1e9303a59183091c8def1e1d0c5a6268f59d420",
+      "versionado": false
+    },
+    {
+      "arquivo": "compose.yml",
+      "sha256": "e4f431481d514907a02cfd9a41b4f8b94ec395610a0245994b716032bd2e4e96",
+      "versionado": false
+    },
+    {
+      "arquivo": "servir.py",
+      "sha256": "6e4186d80aa1ba50833c2024cb9d4c0df5bd65f8afd8eed9d233e9a620c57389",
+      "versionado": false
+    },
+    {
+      "arquivo": "mudancas-aprovadas.csv",
+      "sha256": "3bf35a3875453de197948ccbd9a6abe714cab1e9f64bbb0182a00467e2a5a911",
+      "versionado": false
+    },
+    {
+      "arquivo": "preservacao-apos-exploracao.json",
+      "sha256": "f55fb530bb49c987fcf05553a25f6562d6ebfcea0964789cea49eff9d0dd0f0a",
+      "versionado": false
+    },
+    {
+      "arquivo": "preservacao-apos-parada.json",
+      "sha256": "35ca6890173501bc549f8dede15ead647acfe0a6c7233799b3cd785128888c52",
+      "versionado": false
+    }
+  ],
+  "diagnostico_conferidor": "Nome interno de evento ajustado para responsabilidade; conferência final aprovada, sem mutação.",
+  "limites": [
+    "805 testes e 47 cenários da atualização anterior não repetidos",
+    "Sem ensaio de recuperação ou carga neste recorte",
+    "Sem JavaScript desativado ou viewport móvel",
+    "Sem janela expirada, paginação acima de 20 itens ou snapshots legados",
+    "Conflito sequencial entre duas abas, sem disputa simultânea de transações PostgreSQL",
+    "Sem POST forjado para ações ocultas, SMTP/OAuth ou intervenção física",
+    "Quatro propostas ainda sem planejamento fechado ou implementação"
+  ]
+}
