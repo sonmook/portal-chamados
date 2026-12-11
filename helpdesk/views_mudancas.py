@@ -341,7 +341,10 @@ def agir(request, mudanca_id, acao):
                 messages.success(request, 'Registro incluído no histórico da mudança.')
             else:
                 messages.info(request, 'Nenhuma alteração necessária nos relatos.')
-            return redirect('detalhe_mudanca', mudanca_id=m.pk)
+            # Um Location sem fragmento herdaria a âncora do POST no navegador,
+            # levando o GET de sucesso ao formulário e escondendo a confirmação.
+            destino = reverse('detalhe_mudanca', args=[m.pk])
+            return redirect(destino + ('#conteudo-principal' if acao != 'nota' else ''))
     ctx = contexto(request, m)
     ctx['nota_form' if acao == 'nota' else 'acao_form'] = form
     ctx['retomar_acao'] = acao != 'nota'

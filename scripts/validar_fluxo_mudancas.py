@@ -662,6 +662,8 @@ def main():
                         antes, assinatura = retrato(banco), dados.assinatura(banco)
                         acao(executor, base, relato, 'relato', status=302)
                         expect(executor.get_by_text('Nenhuma alteração necessária nos relatos.', exact=True)).to_be_visible()
+                        expect(executor.get_by_text('Nenhuma alteração necessária nos relatos.', exact=True)).to_be_in_viewport()
+                        assert executor.url.endswith('#conteudo-principal')
                         assert retrato(banco) == antes and dados.assinatura(banco) == assinatura
                         capturar(executor, '15-relato-sem-alteracao', inteira=False)
                         versao = relato.versao

@@ -36,6 +36,7 @@ class RelatosConsultaTests(TestCase):
         resposta = self.post('relato')
         # Usar o cliente para seguir somente depois de conferir o POST.
         self.assertEqual(resposta.status_code, 302)
+        self.assertTrue(resposta.url.endswith('#conteudo-principal'))
         destino = self.client.get(resposta.url)
         self.assertContains(destino, 'Nenhuma alteração necessária nos relatos.')
         self.assertNotContains(destino, 'Registro incluído no histórico da mudança.')
