@@ -24,6 +24,87 @@ class ConcorrenciaExecucaoTests(TransactionTestCase):
     iniciar = casos.MudancasTests.iniciar
     retrato = casos_novos.ExecucaoRevisoesTests.retrato
 
+    def test_dois_relatos_informam_somente_uma_gravacao(self):
+        self.iniciar()
+        pk, versao = self.m.pk, self.m.versao
+        barreira = Barrier(2)
+
+        def registrar(texto):
+            connections.close_all()
+            try:
+                ator = models.User.objects.get(pk=self.executor.pk)
+                barreira.wait(timeout=8)
+                _, mudou = transicionar_mudanca(pk, ator, dict(acao='relato', motivo='Relatos concorrentes',
+                    relato_execucao=texto, versao_atual=versao), com_resultado=True)
+                return mudou
+            except ConflitoMudanca:
+                return False
+            finally:
+                connections.close_all()
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            resultados = [f.result(timeout=15) for f in [pool.submit(registrar,'Primeiro'),pool.submit(registrar,'Segundo')]]
+        self.assertEqual(sorted(resultados),[False,True])
+        self.m.refresh_from_db()
+        self.assertEqual(self.m.versao,versao+1)
+        self.assertEqual(self.m.eventos.filter(acao='relato').count(),1)
+
+    def test_relato_sem_alteracao_revalida_usuario_apos_esperar_lock(self):
+        self.iniciar()
+        antes = self.retrato()
+        fila = Queue()
+        pk, versao = self.m.pk, self.m.versao
+
+        def registrar():
+            connections.close_all()
+            try:
+                connections['default'].ensure_connection()
+                fila.put(connections['default'].connection.info.backend_pid)
+                ator = models.User.objects.get(pk=self.executor.pk)
+                transicionar_mudanca(pk,ator,dict(acao='relato',motivo='Relato idêntico',versao_atual=versao),com_resultado=True)
+                return 'permitido'
+            except PermissionDenied:
+                return 'negado'
+            finally:
+                connections.close_all()
+
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            with transaction.atomic():
+                models.User.objects.select_for_update().get(pk=self.executor.pk)
+                futuro=pool.submit(registrar)
+                self.aguardar_lock(fila.get(timeout=8))
+                models.User.objects.filter(pk=self.executor.pk).update(is_active=False)
+            self.assertEqual(futuro.result(timeout=15),'negado')
+        self.assertEqual(self.retrato(),antes)
+
+    def test_relato_sem_alteracao_e_passagem_nao_inventam_evento(self):
+        self.iniciar()
+        pk,versao=self.m.pk,self.m.versao
+        barreira=Barrier(2)
+
+        def disputar(tipo):
+            connections.close_all()
+            try:
+                ator=models.User.objects.get(pk=self.executor.pk if tipo=='relato' else self.coord.pk)
+                barreira.wait(timeout=8)
+                if tipo=='relato':
+                    _,mudou=transicionar_mudanca(pk,ator,dict(acao='relato',motivo='Sem alteração',versao_atual=versao),com_resultado=True)
+                else:
+                    _,mudou=distribuir_mudanca(pk,ator,dict(equipe=self.equipe,responsavel=self.membro,
+                        motivo='Passagem concorrente',versao_atual=versao))
+                return tipo, mudou
+            except ConflitoMudanca:
+                return tipo,False
+            finally:
+                connections.close_all()
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            resultados=dict(f.result(timeout=15) for f in [pool.submit(disputar,'relato'),pool.submit(disputar,'passagem')])
+        self.assertEqual(resultados,dict(relato=False,passagem=True))
+        self.m.refresh_from_db()
+        self.assertEqual((self.m.versao,self.m.responsavel_id),(versao+1,self.membro.pk))
+        self.assertEqual(self.m.eventos.filter(acao='relato').count(),0)
+
     def aguardar_lock(self, pid):
         limite = monotonic() + 8
         while monotonic() < limite:

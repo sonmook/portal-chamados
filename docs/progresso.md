@@ -1,16 +1,16 @@
 # Progresso da evolução do Nexaltri
 
-**Atualizado em:** 11/12/2026. v1.23.0 instalada e explorada; planejamento da v1.24.0 proposto para revisão. Resultados históricos conservam sua origem.
+**Atualizado em:** 11/12/2026. Código v1.24.0 implementado para revisão; instalação e Release continuam na v1.23.0. Resultados históricos conservam sua origem.
 
-**Versão do código:** 1.23.0, implementada no PR #93 e levada à main pelo PR #91. Entrega MEL-M05–08: condições para iniciar, preparação de ações sem gravação, marcos finais e comparação autorizada de revisões. [Notas](releases/v1.23.0.md) · [Implementação e CI](relatorios/v1.23.0-2026-12-11.md).
+**Versão do código:** 1.24.0, implementada conforme o planejamento integrado no PR #95. Entrega MEL-M09–12: relatos com confirmação fiel, retomada acessível, contexto das revisões e condição da janela na fila. [Notas](releases/v1.24.0.md) · [Validações, revisões e preservação](relatorios/v1.24.0-2026-12-11.md). Publicação e atualização local terão etapas próprias.
 
 **Versão publicada e instalada localmente:** 1.23.0, [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.23.0) e confirmada no Docker/Windows em 11/12/2026. Commit instalado: `8c25e1f5ebdc29f056e1b822dd3d528478d1cf9e`. `.env`/volumes reutilizados, backup anterior íntegro, 54 tabelas/53 sequências/um arquivo preservados, 805 testes sem ignorados e 47 cenários aprovados. [Registro, evidências e limites](relatorios/v1.23.0-windows-2026-12-11.md).
 
-**Versão anterior imediata:** v1.22.0, [instalada em 07/12/2026](relatorios/v1.22.0-windows-2026-12-07.md); seus resultados permanecem separados dos testes da atualização para a v1.23.0.
+**Histórico da instalação anterior:** v1.22.0, [instalada em 07/12/2026](relatorios/v1.22.0-windows-2026-12-07.md); seus resultados permanecem separados da instalação v1.23.0 e da implementação v1.24.0.
 
 **Exploração em 11/12/2026:** após o merge confirmado do PR #94, sete contas fictícias percorreram seis mudanças em ambiente separado. Sete revisões, seis decisões, três execuções e 47 eventos conferidos; todos os registros finais e instalação original preservada. MEL-M09–12 propõem relato com confirmação fiel, foco/posição após preparar ou recusar, contexto da comparação e condição da janela na fila. [Relatório, capturas e limites](relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md). Os achados fundamentam a proposta de planejamento abaixo; implementação e atualização terão entregas próprias.
 
-**Planejamento da v1.24.0 em 11/12/2026:** [proposta MEL-M09–12](planejamento-gestao-mudancas-v1.24.0.md) com 32 critérios de aceite, testes de domínio/HTTP/formulários, acessibilidade, sigilo, concorrência PostgreSQL e MUD-19–22. Previsão de 22 MUD/51 cenários no conjunto, sem aprovação antecipada. Mantém CSV de dez colunas, não acrescenta filtro temporal e exige preservação integral em ensaio/atualização próprios. A exploração local é incorporada ao mesmo PR documental; nenhuma implementação ou atualização Docker nesta etapa.
+**Origem da v1.24.0:** [planejamento MEL-M09–12](planejamento-gestao-mudancas-v1.24.0.md), integrado no PR #95. Os 32 critérios orientaram a implementação, com 21 testes Django novos, MUD-19–22, acessibilidade, sigilo, concorrência PostgreSQL e ensaio de preservação. [Resultados e limites](relatorios/v1.24.0-2026-12-11.md). Código para revisão; instalação continua na v1.23.0.
 
 **Histórico da entrega v1.22.0:** [plano aprovado no PR #89](planejamento-gestao-mudancas-v1.22.0.md), implementado no PR #90 e instalado em 07/12. MEL-M01–03 e os rótulos da MEL-M04 foram entregues; MUD-11–14 ampliaram o conjunto daquela versão a 43 cenários. Massas temporárias independentes da instalação.
 
@@ -83,7 +83,7 @@ O PR #72 acrescentou o roteiro Chromium com PostgreSQL, bancos temporários pró
 
 Exploração direta mais recente: **ciclo da v1.23.0 em 11/12/2026**, com sete contas fictícias independentes, seis finais, sete revisões, seis decisões e 47 eventos. Mensagem enganosa de relato inalterado e três melhorias de orientação/consulta registradas para a v1.24.0; instalação original preservada. [Origem, capturas e limites](relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md). As explorações de [Mudanças em 04/12](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md), [Mudanças em 10/12](relatorios/v1.22.0-exploracao-mudancas-2026-12-10.md) e [PRBs em 03/12](relatorios/v1.20.0-exploracao-prbs-2026-12-03.md) permanecem históricas.
 
-Última regressão completa local: **805 testes PostgreSQL sem ignorados e 47 cenários Chromium**, na atualização da v1.23.0 em 11/12/2026. [Origem, backup, preservação e limites](relatorios/v1.23.0-windows-2026-12-11.md). A exploração posterior do ciclo não repetiu essas suítes.
+Última regressão completa local da implementação: **826 testes PostgreSQL sem ignorados e 826 SQLite/Linux com 29 exclusivos PostgreSQL ignorados**, revisão funcional `5631eac4cdd7006a9681e4e3ddf71ff5d2821ba8`, seguida de **51 cenários Chromium por backend**. [Comandos, fontes, ensaio e preservação](relatorios/v1.24.0-2026-12-11.md). Os 805 testes/47 cenários da atualização da instalação v1.23.0 permanecem [registro separado](relatorios/v1.23.0-windows-2026-12-11.md).
 
 Regressão anterior: **774 testes PostgreSQL em 222,445 s conforme o relatório, zero falhas/erros/ignorados**, seguida de **43 cenários Chromium** em 07/12/2026. O assistente executou a atualização, acompanhou a saída e conferiu JSONs, backup e os dois inventários posteriores. A transcrição contém somente os marcos do atualizador. HTTP 200/versão 1.22.0 e checkout limpo foram confirmados ao término. [Registro de 07/12](relatorios/v1.22.0-windows-2026-12-07.md); commit `6100a2f378b0b2fbf9acc232d2529b9d312d3945`. Os [749 testes/39 cenários da v1.21.1](relatorios/v1.21.1-windows-2026-12-06.md) permanecem como evidência anterior.
 
@@ -112,9 +112,9 @@ Os relatórios permanentes de [migração fictícia](relatorios/ensaio-postgresq
 
 ## Próxima etapa
 
-Revisar/integrar a [proposta da v1.24.0](planejamento-gestao-mudancas-v1.24.0.md), baseada em **MEL-M09–12** da exploração de 11/12. Depois, implementar em PR funcional próprio os 32 critérios, com cobertura de domínio/HTTP/interface, acessibilidade, sigilo, concorrência, preservação e MUD-19–22. O defeito de confirmação de relato sem alteração tem reprodução registrada; os outros três itens tratam de orientação e consulta.
+Revisar/integrar a implementação da **v1.24.0**, com os [32 critérios e seus resultados](relatorios/v1.24.0-2026-12-11.md). Depois, acompanhar publicação pelo workflow existente e preparar atualização local própria, com backup anterior verificado e preservação integral dos dados.
 
-O plano da v1.23.0 e MEL-M05–08 já foram implementados/publicados; o PR #94 de documentação foi integrado. Código, Release e Docker continuam na **v1.23.0**. Exploração e planejamento não repetem as suítes de 805 testes/47 cenários da instalação nem entregam antecipadamente as funcionalidades da v1.24.0.
+O planejamento do PR #95 está integrado. Código **1.24.0** para revisão; Release e Docker continuam na **v1.23.0**. Implementação, CI, publicação e instalação conservam resultados e confirmações próprios.
 
 Atualização local para a versão futura será etapa própria após integração/publicação, com `.env` e volumes existentes, backup verificado antes da troca de código e igualdade dos dados anteriores após atualização e testes. Preparação operacional, recuperação externa e entrada de outros testadores seguem fora deste escopo.
 

@@ -1,0 +1,525 @@
+{
+  "status": "aprovado_localmente",
+  "versao": "1.24.0",
+  "data": "2026-12-11",
+  "fuso": "America/Sao_Paulo",
+  "base_planejamento": "b0f17caba9f5fb781fb890782597939ed9cdd981",
+  "revisao_funcional": "5631eac4cdd7006a9681e4e3ddf71ff5d2821ba8",
+  "regressoes": {
+    "postgresql": {
+      "testes": 826,
+      "segundos": 236.592,
+      "ignorados": 0,
+      "status": "aprovado",
+      "revisao": "5631eac4cdd7006a9681e4e3ddf71ff5d2821ba8",
+      "comando": "python scripts/validar_atualizacao.py",
+      "log_sha256": "2a3c2152b66c49ee91eda6c1678457846c6c60e50e6ca090586ee51489e011f4"
+    },
+    "sqlite_linux": {
+      "testes": 826,
+      "segundos": 181.027,
+      "ignorados": 29,
+      "status": "aprovado",
+      "revisao": "5631eac4cdd7006a9681e4e3ddf71ff5d2821ba8",
+      "comando": "python scripts/validar_atualizacao.py",
+      "log_sha256": "fac3fee9d415743bf0b472dee8f7d9d7b75b0178bf82628634b32320b252cca8"
+    }
+  },
+  "navegador": {
+    "sqlite": {
+      "status": "aprovado",
+      "revisao": "5631eac4cdd7006a9681e4e3ddf71ff5d2821ba8",
+      "versao": "1.24.0",
+      "total": 51,
+      "cenarios_por_modulo": [
+        21,
+        8,
+        22
+      ],
+      "consulta_relatos": {
+        "relatos": true,
+        "retomada": true,
+        "contexto": true,
+        "janela": true
+      },
+      "roteiros": [
+        {
+          "casos": [
+            "IN-01",
+            "HF-01",
+            "HF-02",
+            "HF-03",
+            "IN-02",
+            "HF-04",
+            "HF-05",
+            "HF-06",
+            "IN-03",
+            "HF-07",
+            "HF-08",
+            "HF-09",
+            "IN-04",
+            "HF-10",
+            "IN-05",
+            "HF-11",
+            "HF-12",
+            "HF-13",
+            "HF-14",
+            "HF-15",
+            "IN-06"
+          ],
+          "ambiente": {
+            "backend": "sqlite",
+            "recuperacao_verificada": true
+          }
+        },
+        {
+          "casos": [
+            "PRB-01",
+            "PRB-02",
+            "PRB-03",
+            "PRB-04",
+            "PRB-05",
+            "PRB-06",
+            "PRB-07",
+            "PRB-08"
+          ],
+          "ambiente": {
+            "backend": "sqlite",
+            "recuperacao_verificada": true
+          }
+        },
+        {
+          "casos": [
+            "MUD-01",
+            "MUD-02",
+            "MUD-03",
+            "MUD-04",
+            "MUD-05",
+            "MUD-06",
+            "MUD-07",
+            "MUD-08",
+            "MUD-09",
+            "MUD-11",
+            "MUD-12",
+            "MUD-13",
+            "MUD-14",
+            "MUD-15",
+            "MUD-16",
+            "MUD-17",
+            "MUD-18",
+            "MUD-19",
+            "MUD-20",
+            "MUD-21",
+            "MUD-22",
+            "MUD-10"
+          ],
+          "ambiente": {
+            "backend": "sqlite",
+            "recuperacao_verificada": true
+          }
+        }
+      ]
+    },
+    "postgresql": {
+      "status": "aprovado",
+      "revisao": "5631eac4cdd7006a9681e4e3ddf71ff5d2821ba8",
+      "versao": "1.24.0",
+      "total": 51,
+      "cenarios_por_modulo": [
+        21,
+        8,
+        22
+      ],
+      "consulta_relatos": {
+        "relatos": true,
+        "retomada": true,
+        "contexto": true,
+        "janela": true
+      },
+      "roteiros": [
+        {
+          "casos": [
+            "IN-01",
+            "HF-01",
+            "HF-02",
+            "HF-03",
+            "IN-02",
+            "HF-04",
+            "HF-05",
+            "HF-06",
+            "IN-03",
+            "HF-07",
+            "HF-08",
+            "HF-09",
+            "IN-04",
+            "HF-10",
+            "IN-05",
+            "HF-11",
+            "HF-12",
+            "HF-13",
+            "HF-14",
+            "HF-15",
+            "IN-06"
+          ],
+          "ambiente": {
+            "backend": "postgresql",
+            "recuperacao_verificada": true,
+            "bancos_temporarios_criados": 2,
+            "bancos_temporarios_removidos": 2,
+            "tabelas_recuperadas": 54,
+            "arquivos_recuperados": 2
+          }
+        },
+        {
+          "casos": [
+            "PRB-01",
+            "PRB-02",
+            "PRB-03",
+            "PRB-04",
+            "PRB-05",
+            "PRB-06",
+            "PRB-07",
+            "PRB-08"
+          ],
+          "ambiente": {
+            "backend": "postgresql",
+            "recuperacao_verificada": true,
+            "bancos_temporarios_criados": 2,
+            "bancos_temporarios_removidos": 2,
+            "tabelas_recuperadas": 54,
+            "arquivos_recuperados": 1
+          }
+        },
+        {
+          "casos": [
+            "MUD-01",
+            "MUD-02",
+            "MUD-03",
+            "MUD-04",
+            "MUD-05",
+            "MUD-06",
+            "MUD-07",
+            "MUD-08",
+            "MUD-09",
+            "MUD-11",
+            "MUD-12",
+            "MUD-13",
+            "MUD-14",
+            "MUD-15",
+            "MUD-16",
+            "MUD-17",
+            "MUD-18",
+            "MUD-19",
+            "MUD-20",
+            "MUD-21",
+            "MUD-22",
+            "MUD-10"
+          ],
+          "ambiente": {
+            "backend": "postgresql",
+            "recuperacao_verificada": true,
+            "bancos_temporarios_criados": 2,
+            "bancos_temporarios_removidos": 2,
+            "tabelas_recuperadas": 54,
+            "arquivos_recuperados": 1
+          }
+        }
+      ]
+    }
+  },
+  "runtime": {
+    "projeto": "nexaltri-qa-v124-20261211",
+    "imagem": "sha256:8afd05bf96e0270be13cc024554b150be543f501a615ae646190bd2d38e23c31",
+    "codigo_montado_de_checkout_separado": true,
+    "nova_imagem_do_produto_construida": false,
+    "segredos_independentes": true
+  },
+  "criterios": [
+    "AC24-01",
+    "AC24-02",
+    "AC24-03",
+    "AC24-04",
+    "AC24-05",
+    "AC24-06",
+    "AC24-07",
+    "AC24-08",
+    "AC24-09",
+    "AC24-10",
+    "AC24-11",
+    "AC24-12",
+    "AC24-13",
+    "AC24-14",
+    "AC24-15",
+    "AC24-16",
+    "AC24-17",
+    "AC24-18",
+    "AC24-19",
+    "AC24-20",
+    "AC24-21",
+    "AC24-22",
+    "AC24-23",
+    "AC24-24",
+    "AC24-25",
+    "AC24-26",
+    "AC24-27",
+    "AC24-28",
+    "AC24-29",
+    "AC24-30",
+    "AC24-31",
+    "AC24-32"
+  ],
+  "casos_novos": [
+    "MUD-19",
+    "MUD-20",
+    "MUD-21",
+    "MUD-22"
+  ],
+  "novos_testes_django": 21,
+  "preservacao_original": {
+    "status": "aprovado",
+    "etapa": "final",
+    "conferido_em_utc": "2026-12-11T18:48:18.7427117Z",
+    "tabelas": 54,
+    "sequencias": 53,
+    "arquivos": 1,
+    "igualdade_integral": true,
+    "env_inalterado": true,
+    "checkout_original_limpo": true,
+    "versao_original": "1.23.0",
+    "http": 200
+  },
+  "ensaio_v123": {
+    "origem": {
+      "status": "aprovado",
+      "origem_ficticia": "v1.23.0",
+      "codigo": "1.24.0",
+      "destino": "origem",
+      "tabelas": 54,
+      "sequencias": 53,
+      "arquivos": 1,
+      "mudancas": 8,
+      "revisoes": 8,
+      "decisoes": 7,
+      "eventos": 43,
+      "execucoes": 4,
+      "igualdade_integral_tabelas_metadados_sequencias_arquivos": true,
+      "consultas_e_relato_identico_sem_efeitos": true,
+      "backup_previo_verificado": true,
+      "recuperacao_versao_compativel_em_destino_novo": true
+    },
+    "restaurado": {
+      "status": "aprovado",
+      "origem_ficticia": "v1.23.0",
+      "codigo": "1.24.0",
+      "destino": "restaurado",
+      "tabelas": 54,
+      "sequencias": 53,
+      "arquivos": 1,
+      "mudancas": 8,
+      "revisoes": 8,
+      "decisoes": 7,
+      "eventos": 43,
+      "execucoes": 4,
+      "igualdade_integral_tabelas_metadados_sequencias_arquivos": true,
+      "consultas_e_relato_identico_sem_efeitos": true,
+      "backup_previo_verificado": true,
+      "recuperacao_versao_compativel_em_destino_novo": true
+    }
+  },
+  "limpeza": {
+    "volumes_ficticios_mantidos": true,
+    "bancos_browser_criados": 6,
+    "bancos_browser_removidos": 6,
+    "bancos_qa_restantes": [
+      "nexaltri_restore_ensaio_v124",
+      "nexaltri_test",
+      "postgres"
+    ],
+    "nenhum_banco_temporario_pendente": true,
+    "status": "aprovado"
+  },
+  "capturas": [
+    {
+      "arquivo": "docs/imagens/v1.24.0/15-relato-sem-alteracao.png",
+      "sha256": "8ddf54e4e5ad0e105adac15136b82f93d314f95385bed576acc48528342c18dc"
+    },
+    {
+      "arquivo": "docs/imagens/v1.24.0/16-retomada-conflito-celular.png",
+      "sha256": "1b51e67d0956d01786c3122be74a50f2279d757f65848742ccdd6666ce2168af"
+    },
+    {
+      "arquivo": "docs/imagens/v1.24.0/16b-retomada-sem-javascript.png",
+      "sha256": "2dc75dfd9b80980ca7acbe76dab36d32e4b858d4f0e1ef2f659f9ee8b041c145"
+    },
+    {
+      "arquivo": "docs/imagens/v1.24.0/17-contexto-das-revisoes.png",
+      "sha256": "bc560b7a26a397532cafc6f90b08fc9d7ffcfc32eadaa99b6fca8bd7636d4515"
+    },
+    {
+      "arquivo": "docs/imagens/v1.24.0/18-fila-janela-aberta.png",
+      "sha256": "e416ec581e74ee6d20f6574979402fa595a6663898d85ad2649a1098c42d98db"
+    }
+  ],
+  "arquivos_codigo_sha256": {
+    "VERSION": "1d5b3e6f57d3cdda5a4b3f00c62a33e9b693bc1a58a429676e0c44feef8d41e2",
+    "helpdesk/forms_mudancas.py": "0a043cab4a32bc7e9de3318db8df0d788557c5e828b1f3ddb1fc7f26f31cfd00",
+    "helpdesk/mudancas.py": "2e03c62ce4eb1a487e922cbb937f290c7e17c9510b5d50e5288ed43afc0c094c",
+    "helpdesk/revisao_mudancas.py": "fef62b6d0d0a9d1437263f4bfb2cebaad2f8bf0f1cbc22574cceb45fcc79bef1",
+    "helpdesk/static/helpdesk/css/portal.css": "8e71a0aca01d205bed1afd2a3b2bdf0fa52935679682bbb589b2433836c8a8a3",
+    "helpdesk/static/helpdesk/js/mudancas-acao.js": "872e1ef5f6bad2edd02374e3786235bd7ceecf27fd96912ccf04a0495380bbd0",
+    "helpdesk/templates/helpdesk/mudancas/acao.html": "96946c768465a191254622cfbf89b409570a6e2bd48f48de6bcc6dc38fcb7e60",
+    "helpdesk/templates/helpdesk/mudancas/campo.html": "d906d0f1101ac3e4be97e255b271e7ef9382ce851e693e05910d92b51947a66a",
+    "helpdesk/templates/helpdesk/mudancas/comparacao.html": "756d7a29b1e7eb0cdca3b1d85193d55fc1c0d1ccfdf826e12e6353514e3d4901",
+    "helpdesk/templates/helpdesk/mudancas/contexto-revisao.html": "dbed0f2a1571d7feecf0b6c524802b2b32bb53b5dae88bab5312120c0145c0d5",
+    "helpdesk/templates/helpdesk/mudancas/lista.html": "e7fe65abe2457727bfe01fa0aef71edb55e1a540a50132a5c872c875ef77e747",
+    "helpdesk/test_consulta_relatos_mudancas.py": "ae70aa215d872827f621a012ba0206b9d2dd25164a32980c41a6c4a1420b1008",
+    "helpdesk/test_execucao_mudancas_concorrencia.py": "d5b5f0d17e779d9655719f6b7534b81e5d3ca3ee06fc7bbb38fa1d73d7706c5e",
+    "helpdesk/test_homologacao_conjunta.py": "fd0c5adc1e404f09eaec949093b262cc8bcd59d7201d02c984572f609128a7e5",
+    "helpdesk/views_mudancas.py": "d46ef090cb0c24878828d98109b11065cb0f26feb6885106550851107bea74a8",
+    "scripts/homologar_navegador.py": "5b66bc6d9771cecf11750a3b75a2a7889119a4d00c179c98040ee36024a9b592",
+    "scripts/validar_fluxo_mudancas.py": "1d73f7752c4ff226c07c57ddf37a733db611b418135a56819fb413647f44e32e"
+  },
+  "fontes_locais": [
+    {
+      "arquivo": "artifacts/homologacao-funcional/resultados.json",
+      "sha256": "23cf079b6502cf56f4c771e9aa318326361d0fdd6d12c6010a7bb49c00f91a20",
+      "versionado": false
+    },
+    {
+      "arquivo": "artifacts/homologacao-funcional/prbs/resultados.json",
+      "sha256": "a799fbc8c4a4fff78b0c94e8ecfb8c7f5813a466d5b8222871fc08388c869843",
+      "versionado": false
+    },
+    {
+      "arquivo": "artifacts/homologacao-funcional/mudancas/resultados.json",
+      "sha256": "00d8e3b8bc379a2e4f0176b0cb14e4d33f8a697b02f09334a3f7d12767ccc2fa",
+      "versionado": false
+    },
+    {
+      "arquivo": "artifacts/homologacao-postgresql/resultados.json",
+      "sha256": "7d781e4143c3e81e0657a83f708ab6f80f2b7eb0e0e978f22dd26ce65b1447eb",
+      "versionado": false
+    },
+    {
+      "arquivo": "artifacts/homologacao-postgresql/prbs/resultados.json",
+      "sha256": "2db4635f1012705a03acf0dc3cc224cc086e983d24ab3a4bf03a973592194213",
+      "versionado": false
+    },
+    {
+      "arquivo": "artifacts/homologacao-postgresql/mudancas/resultados.json",
+      "sha256": "da16885143eff430a6fb67a535303f110419315962f2b7cdc57b889a65fa91da",
+      "versionado": false
+    },
+    {
+      "arquivo": "reproducao-antes.log",
+      "sha256": "75066acbf58c061dd3b1678006743fbab46c8a950b1a2ee597e14c7012950ceb",
+      "versionado": false
+    },
+    {
+      "arquivo": "regressao-postgresql-final.log",
+      "sha256": "2a3c2152b66c49ee91eda6c1678457846c6c60e50e6ca090586ee51489e011f4",
+      "versionado": false
+    },
+    {
+      "arquivo": "regressao-sqlite-linux-final.log",
+      "sha256": "fac3fee9d415743bf0b472dee8f7d9d7b75b0178bf82628634b32320b252cca8",
+      "versionado": false
+    },
+    {
+      "arquivo": "navegador-postgresql-final.log",
+      "sha256": "983271f16da4aa71430d03fad859b3db747dce727fbf517be4da47ccb2dafb9d",
+      "versionado": false
+    },
+    {
+      "arquivo": "navegador-sqlite-final.log",
+      "sha256": "36516ea532a5f0142013e82b83759e2e8768c083f08fb55e934b95b03adcdf0d",
+      "versionado": false
+    },
+    {
+      "arquivo": "ensaio-upgrade-origem.json",
+      "sha256": "06d9fb183908f4105cfeb3bfdd80ab9c272ebfa10be953da8cae9ecad49b9b78",
+      "versionado": false
+    },
+    {
+      "arquivo": "ensaio-upgrade-restaurado.json",
+      "sha256": "f750fbe1fc459a9cf0a2c06aa25835146b8cc80ea42a9d6e4b14fe8ac25d5649",
+      "versionado": false
+    },
+    {
+      "arquivo": "preservacao-final.json",
+      "sha256": "ba9a2d4c5f1dc83dc4ff15e92653cf16c76ce266af62d3422b8518a500f25ce1",
+      "versionado": false
+    },
+    {
+      "arquivo": "qa-limpeza.json",
+      "sha256": "ac1a70136f03ba1f7a48868ad0c0dded53a426a6aa1da50931cc67e5621355e3",
+      "versionado": false
+    },
+    {
+      "arquivo": "preparar-legado.py",
+      "sha256": "444146a11e186aed907bd94240f3e155681ef358c3de81243411adfe0df686c7",
+      "versionado": false
+    },
+    {
+      "arquivo": "conferir-upgrade.py",
+      "sha256": "9135461f01161753d805965f5f1bd9202090f37bdb11b0a67bfed07465922b21",
+      "versionado": false
+    },
+    {
+      "arquivo": "conferir-original.ps1",
+      "sha256": "b86be411b1ca5350197fdff24f160d79ccb15ace1132d9c1e98019d12a6e3340",
+      "versionado": false
+    },
+    {
+      "arquivo": "verificador-ci.json",
+      "sha256": "1a1516fea5856a06e21a54d847188803f3c0d83e91d33348ba1898f77677e408",
+      "versionado": false
+    },
+    {
+      "arquivo": "validar-verificador-ci.py",
+      "sha256": "80afa6361cc44fedadcae6d03f0290174d88b4595fc341a0286ba85149fa7a2e",
+      "versionado": false
+    }
+  ],
+  "sem_migracao_dependencia_configuracao_nova": true,
+  "limites": [
+    "Windows, visual global e Open XML são verificações da CI; consultar a descrição do PR.",
+    "Runtime existente com código montado; publicação/build/atualização local têm etapas próprias.",
+    "Dados fictícios, relógio controlado; sem carga, SMTP/OAuth externos ou intervenção física."
+  ],
+  "verificador_ci": {
+    "status": "aprovado",
+    "arquivo": ".github/workflows/postgres-test.yml",
+    "sha256": "ade599c8451e38ab5956640ff4f9064faac0ff29a34c21bb5413a48a30c60505",
+    "casos": [
+      {
+        "caso": "completo",
+        "aceito": true
+      },
+      {
+        "caso": "sem_indicadores",
+        "aceito": false
+      },
+      {
+        "caso": "indicador_falso",
+        "aceito": false
+      },
+      {
+        "caso": "sem_MUD22",
+        "aceito": false
+      },
+      {
+        "caso": "total_antigo",
+        "aceito": false
+      }
+    ],
+    "relatorios_originais_inalterados": true
+  },
+  "primeira_ci_postgresql": {
+    "run": 48851971367,
+    "head": "238fd923a727c35ea21d9e699201e60a031ef792",
+    "resultado": "falhou",
+    "etapa": "Reunir evidências do navegador PostgreSQL",
+    "causa": "Verificador anterior ainda exigia 18 MUD e 47 no total; contrato atualizado para 22/51 e quatro indicadores novos."
+  }
+}

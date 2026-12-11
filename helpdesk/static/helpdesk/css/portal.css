@@ -564,3 +564,5 @@ form label { color: var(--portal-ink); }
 .mud-revisoes th:nth-child(1) { width: 24%; }
 .mud-revisoes th:nth-child(2), .mud-revisoes th:nth-child(3) { width: 28%; }
 .mud-revisoes th:nth-child(4) { width: 20%; }
+.mud-retomada, .mud-acao :is(input, select, textarea) { scroll-margin-top: 1rem; }
+.mud-retomada:focus { outline: 3px solid #0f766e; outline-offset: 4px; }

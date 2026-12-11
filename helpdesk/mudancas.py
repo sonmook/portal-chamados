@@ -1,4 +1,5 @@
 """Serviços transacionais de mudanças. Não executam infraestrutura nem atendimento."""
+from datetime import datetime
 from django.contrib.auth.models import User
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.db import transaction
@@ -278,6 +279,14 @@ def autorizacao_vigente(m, agora=None):
         and m.janela_fim and agora < m.janela_fim and m.equipe.ativa)
 
 
+def classificar_janela(m, agora):
+    """Classificação temporal sem consultas ou escrita; instante fornecido pelo chamador."""
+    inicio, fim = m.janela_inicio, m.janela_fim
+    if not all(isinstance(v, datetime) and timezone.is_aware(v) for v in (inicio, fim, agora)) or fim <= inicio:
+        return 'indisponivel'
+    return 'futura' if agora < inicio else ('aberta' if agora < fim else 'encerrada')
+
+
 def avaliar_inicio(m, *, agora=None, usuarios=None, prbs=None, ativos=None):
     """Condições da mudança; a permissão do leitor é conferida separadamente."""
     agora = agora if agora is not None else timezone.now()
@@ -286,9 +295,7 @@ def avaliar_inicio(m, *, agora=None, usuarios=None, prbs=None, ativos=None):
     def incluir(codigo, rotulo, pronto, mensagem):
         itens.append(dict(codigo=codigo, rotulo=rotulo, pronto=bool(pronto), mensagem=mensagem))
 
-    janela = 'indisponivel'
-    if m.janela_inicio and m.janela_fim:
-        janela = 'futura' if agora < m.janela_inicio else ('aberta' if agora < m.janela_fim else 'encerrada')
+    janela = classificar_janela(m, agora)
     incluir('estado', 'Situação aprovada', m.estado == APROVADA, 'A mudança precisa estar Aprovada.')
     incluir('autorizacao', 'Autorização vigente', autorizacao_vigente(m, agora),
         'A autorização não está vigente. Revalide o aprovador e retorne ao planejamento.')
@@ -379,7 +386,15 @@ def _participar(execucao, u):
 
 
 @transaction.atomic
-def transicionar_mudanca(pk, ator, dados):
+def transicionar_mudanca(pk, ator, dados, *, com_resultado=False):
+    """Retorna Mudanca; com_resultado=True retorna (Mudanca, houve_gravacao).
+
+    O resultado é decidido sob os mesmos bloqueios/validações da transição.
+    O retorno padrão preserva os chamadores existentes.
+    """
+    def retornar(m, mudou=True):
+        return (m, mudou) if com_resultado else m
+
     m, u, equipes, usuarios, prbs, ativos = _bloquear(pk, ator, dados.get('versao_atual'))
     acao = dados.get('acao')
     permissoes_acao = {'aprovar': 'decidir', 'reprovar': 'decidir'}
@@ -402,7 +417,7 @@ def transicionar_mudanca(pk, ator, dados):
             responsavel_nome=usuarios[m.responsavel_id].get_full_name() or usuarios[m.responsavel_id].username)
         r = RevisaoMudanca.objects.create(mudanca=m, numero=m.revisao_numero+1,
             plano=plano, autores=m.autores_plano, referencias=referencias(m), submetido_por=u)
-        return _registrar(m, u, acao, {'estado': APROVACAO, 'revisao_atual_id': r.pk, 'revisao_numero': r.numero}, motivo)
+        return retornar(_registrar(m, u, acao, {'estado': APROVACAO, 'revisao_atual_id': r.pk, 'revisao_numero': r.numero}, motivo))
     if acao in ('aprovar', 'reprovar'):
         r = m.revisao_atual
         if not r or r.mudanca_id != m.pk or r.situacao != 'pendente' or DecisaoMudanca.objects.filter(revisao=r).exists():
@@ -420,24 +435,24 @@ def transicionar_mudanca(pk, ator, dados):
             ciencia_irreversibilidade=bool(dados.get('ciencia_irreversibilidade')))
         r.situacao = resultado
         r.save(update_fields=['situacao'])
-        return _registrar(m, u, acao, {'estado': resultado}, motivo)
+        return retornar(_registrar(m, u, acao, {'estado': resultado}, motivo))
     if acao == 'replanejar':
         _invalidar(m)
-        return _registrar(m, u, acao, {'estado': PLANEJAMENTO}, motivo)
+        return retornar(_registrar(m, u, acao, {'estado': PLANEJAMENTO}, motivo))
     if acao == 'cancelar':
         _invalidar(m)
-        return _registrar(m, u, acao, {'estado': CANCELADA}, motivo)
+        return retornar(_registrar(m, u, acao, {'estado': CANCELADA}, motivo))
     if acao == 'assumir':
-        return _registrar(m, u, acao, {'responsavel_id': u.pk, 'autores_plano': _autores(m, u)}, motivo)
+        return retornar(_registrar(m, u, acao, {'responsavel_id': u.pk, 'autores_plano': _autores(m, u)}, motivo))
     if acao == 'iniciar':
         inicio = avaliar_inicio(m, agora=agora, usuarios=usuarios, prbs=prbs, ativos=ativos)
         if not inicio['pronto']:
             raise ValidationError([i['mensagem'] for i in inicio['pendencias']])
         e = ExecucaoMudanca.objects.create(mudanca=m, revisao=m.revisao_atual, iniciado_por=u, iniciado_em=agora)
         _participar(e, u)
-        return _registrar(m, u, acao, {'estado': EXECUCAO}, motivo)
+        return retornar(_registrar(m, u, acao, {'estado': EXECUCAO}, motivo))
     if acao == 'relato' and not avaliacao['mudou_relato']:
-        return m
+        return retornar(m, False)
     for c, valor in avaliacao['relatos'].items():
         setattr(e, c, valor)
     destinos = {'validar': VALIDACAO, 'concluir': CONCLUIDA, 'reverter': REVERSAO,
@@ -451,7 +466,7 @@ def transicionar_mudanca(pk, ator, dados):
         e.concluido_em, e.resultado, e.finalizado_por = agora, destinos[acao], u
     e.full_clean()
     e.save()
-    return _registrar(m, u, acao, {'estado': destinos[acao]} if acao != 'relato' else {}, motivo)
+    return retornar(_registrar(m, u, acao, {'estado': destinos[acao]} if acao != 'relato' else {}, motivo))
 
 
 @transaction.atomic

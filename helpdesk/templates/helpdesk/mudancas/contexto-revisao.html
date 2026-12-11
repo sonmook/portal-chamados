@@ -1,0 +1,12 @@
+<section class="col-md-6" aria-label="Contexto da revisão {{ coluna }}">
+  <div class="card card-body h-100 text-break">
+    <h2 class="h5">Revisão {{ coluna }}: {{ contexto.numero }}</h2>
+    <dl><dt>Situação registrada da revisão</dt><dd>{{ contexto.situacao }}</dd>
+      <dt>Submissão (São Paulo)</dt><dd>{{ contexto.submetido_em }}</dd>
+      <dt>Submetida por</dt><dd>{{ contexto.submetido_por }}</dd></dl>
+    {% if contexto.decisao %}<h3 class="h6">Decisão registrada: {{ contexto.decisao.resultado }}</h3>
+    <dl><dt>Decisão por</dt><dd>{{ contexto.decisao.autor }}</dd><dt>Data da decisão (São Paulo)</dt><dd>{{ contexto.decisao.criado_em }}</dd>
+      <dt>Parecer</dt><dd>{{ contexto.decisao.parecer|linebreaksbr }}</dd><dt>Ciência da irreversibilidade e contingência</dt><dd>{{ contexto.decisao.ciencia }}</dd></dl>
+    {% else %}<p>Não há decisão registrada nesta revisão.</p>{% endif %}
+  </div>
+</section>

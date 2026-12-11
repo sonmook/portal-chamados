@@ -2,7 +2,7 @@
 
 ![Marca Nexaltri](helpdesk/static/helpdesk/brand/logo.svg)
 
-**Versão do código: 1.23.0** · [Notas da versão](docs/releases/v1.23.0.md) · [Releases oficiais](https://github.com/sonmook/portal-chamados/releases) · [Documentação](docs/README.md) · [Progresso](docs/progresso.md)
+**Versão do código: 1.24.0** · [Notas da versão](docs/releases/v1.24.0.md) · [Releases oficiais](https://github.com/sonmook/portal-chamados/releases) · [Documentação](docs/README.md) · [Progresso](docs/progresso.md)
 
 Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, equipes, inventário, investigação de problemas, gestão de mudanças, prazos de SLA, conversas, notas internas, indicadores e auditoria em uma aplicação web em português.
 
@@ -22,19 +22,24 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 | Área | Situação |
 | --- | --- |
 | Versão publicada | [v1.23.0](docs/releases/v1.23.0.md), implementada no [PR #93](https://github.com/sonmook/portal-chamados/pull/93), levada à main pelo [PR #91](https://github.com/sonmook/portal-chamados/pull/91), [publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.23.0) e [instalada no Docker em 11/12/2026](docs/relatorios/v1.23.0-windows-2026-12-11.md) |
-| Produto | Gestão de Mudanças com condições para iniciar, preparação de ações, marcos finais claros e comparação autorizada de revisões; 805 testes PostgreSQL e 47 cenários Chromium aprovados no Docker/Windows |
+| Produto | Gestão de Mudanças com confirmação fiel de relatos, retomada acessível, contexto das revisões e janela na fila; código v1.24.0 para revisão, instalação ainda na v1.23.0 |
 | Desenvolvimento local | SQLite, perfil `core.settings`, porta 8000 |
 | PostgreSQL | Ambiente isolado de testes na porta 8001; banco, migração fictícia e recuperação automatizada validados |
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
 | Instalação local | v1.23.0 confirmada em 11/12/2026; `.env` e volumes reutilizados, backup verificado, 54 tabelas/53 sequências e um arquivo privado preservados. [Registro e limites](docs/relatorios/v1.23.0-windows-2026-12-11.md) |
 | Exploração de Mudanças | Ciclo da v1.23.0 percorrido em 11/12/2026 com sete contas fictícias e seis finais; sete revisões, seis decisões e 47 eventos conferidos; dados originais preservados e MEL-M09–12 propostas para a v1.24.0. [Achados, capturas e limites](docs/relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md) |
-| Entrega atual | [v1.23.0](docs/releases/v1.23.0.md) integrada e publicada; [implementação e CI](docs/relatorios/v1.23.0-2026-12-11.md) e [atualização local](docs/relatorios/v1.23.0-windows-2026-12-11.md) conservam evidências próprias |
-| Próxima entrega proposta | [Planejamento v1.24.0](docs/planejamento-gestao-mudancas-v1.24.0.md): MEL-M09–12, 32 critérios, quatro novos cenários previstos e preservação integral dos dados; sem implementação neste PR |
-| Validação local | 805 testes sem ignorados e 47 cenários: 21 de atendimento/inventário, oito de PRBs e 18 de mudanças; recuperação isolada e seis bancos temporários removidos. [Atualização Windows](docs/relatorios/v1.23.0-windows-2026-12-11.md) |
+| Entrega atual | [v1.24.0](docs/releases/v1.24.0.md) implementada para revisão, com [validações e preservação registradas](docs/relatorios/v1.24.0-2026-12-11.md); publicação e atualização local terão etapas próprias |
+| Plano da entrega | [Planejamento v1.24.0](docs/planejamento-gestao-mudancas-v1.24.0.md), integrado no PR #95: MEL-M09–12 e 32 critérios, com MUD-19–22 implementados e histórico/dados preservados |
+| Validação da implementação | 826 testes PostgreSQL sem ignorados; 826 SQLite/Linux com 29 exclusivos PostgreSQL ignorados; 51 cenários Chromium por backend. [Revisões, ensaio e limites](docs/relatorios/v1.24.0-2026-12-11.md) |
+| Validação da instalação | v1.23.0: 805 testes e 47 cenários na atualização anterior, com recuperação isolada e seis bancos temporários removidos. [Registro Windows](docs/relatorios/v1.23.0-windows-2026-12-11.md) |
 
 O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O uso atual é individual e local, com dados fictícios. A instalação PostgreSQL foi atualizada da v1.22.0 para a v1.23.0 em 11/12/2026, reutilizando `.env` e volumes, com backup verificado antes da troca do código e comparação integral após atualização/testes. Aprovados 805 testes sem ignorados e 47 cenários Chromium. [Registro local e limites](docs/relatorios/v1.23.0-windows-2026-12-11.md). A abertura a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
+
+### 11/12/2026 — Implementação da v1.24.0
+
+MEL-M09–12 entregues conforme o plano integrado no PR #95: relatos opcionais visíveis e confirmação fiel, retomada acessível da ação, contexto de submissão/decisão e condição temporal na fila. Vinte e um testes novos, 826 testes PostgreSQL sem ignorados, 826 SQLite/Linux com 29 exclusivos PostgreSQL ignorados e 51 cenários Chromium por backend. Ensaio da v1.23.0 e cópia restaurada preservados integralmente; instalação habitual, `.env` e dados inalterados. [Relatório, fontes e limites](docs/relatorios/v1.24.0-2026-12-11.md) · [Capturas](docs/imagens/v1.24.0/README.md). Código para revisão, sem migração/configuração/dependência nova; publicação e atualização Docker posteriores.
 
 ### 11/12/2026 — Planejamento da v1.24.0
 

@@ -40,6 +40,7 @@ def main():
     rascunho_sem_executor = {'cadastro_e_detalhe': False, 'fila': False, 'atribuicao_posterior': False}
     preparacao_revisao = dict(checklist=False, preenchimento=False, independencia=False, historico=False)
     execucao_revisoes = dict(inicio=False, acoes=False, encerramento=False, comparacao=False)
+    consulta_relatos = dict(relatos=False, retomada=False, contexto=False, janela=False)
     concluido, dados = False, None
     commit = os.environ.get('NEXALTRI_VALIDACAO_COMMIT')
     if not commit:
@@ -62,8 +63,8 @@ def main():
             resultados.append({'codigo': codigo, 'cenario': nome, 'resultado': 'aprovado'})
             print(f'PASS {codigo}: {nome}', flush=True)
 
-    def capturar(page, nome):
-        conteudo = page.screenshot(path=str(saida/(nome+'.png')), full_page=True, animations='disabled')
+    def capturar(page, nome, *, inteira=True):
+        conteudo = page.screenshot(path=str(saida/(nome+'.png')), full_page=inteira, animations='disabled')
         capturas.append({'arquivo': nome+'.png', 'sha256': hashlib.sha256(conteudo).hexdigest()})
 
     try:
@@ -650,6 +651,158 @@ def main():
                         assert retrato(banco) == antes
                         execucao_revisoes['comparacao'] = True
                         assert not erros_js, erros_js
+                    with etapa('MUD-19', 'Relatos opcionais visíveis e confirmação fiel da gravação ou ausência de alteração'):
+                        relato = preparada('V124: relatos e confirmação')
+                        ver(executor, base, relato)
+                        executor.locator('#id_mud_transicao_acao').select_option('relato')
+                        executor.get_by_role('button', name='Preparar ação', exact=True).click()
+                        for campo in ('relato_execucao','validacao','relato_reversao','impacto_residual','encaminhamento'):
+                            expect(executor.locator('#id_mud_transicao_'+campo)).to_be_visible()
+                        expect(executor.get_by_text('Opcional nesta ação.', exact=False)).to_have_count(5)
+                        antes, assinatura = retrato(banco), dados.assinatura(banco)
+                        acao(executor, base, relato, 'relato', status=302)
+                        expect(executor.get_by_text('Nenhuma alteração necessária nos relatos.', exact=True)).to_be_visible()
+                        expect(executor.get_by_text('Nenhuma alteração necessária nos relatos.', exact=True)).to_be_in_viewport()
+                        assert executor.url.endswith('#conteudo-principal')
+                        assert retrato(banco) == antes and dados.assinatura(banco) == assinatura
+                        capturar(executor, '15-relato-sem-alteracao', inteira=False)
+                        versao = relato.versao
+                        acao(executor, base, relato, 'relato', status=302, relato_execucao='Trabalho fictício registrado uma vez.')
+                        assert relato.versao == versao+1 and relato.eventos.filter(acao='relato').count() == 1
+                        expect(executor.get_by_text('Registro incluído no histórico da mudança.', exact=True)).to_be_visible()
+                        antes = retrato(banco)
+                        assert post_acao(executor, base, relato, 'relato', versao_atual=str(versao)).status == 409
+                        assert retrato(banco) == antes
+                        consulta_relatos['relatos'] = True
+                    with etapa('MUD-20', 'Retomada da ação, resumo acessível, conflito e teclado com e sem JavaScript'):
+                        retomar = nova('V124: retomar formulário')
+                        ver(autor, base, retomar)
+                        autor.get_by_role('link', name='Editar planejamento', exact=True).click()
+                        autor.locator('#id_objetivo').fill(('Plano longo fictício para conferir a navegação.\n'*40).strip())
+                        autor.get_by_role('button', name='Salvar planejamento', exact=True).click()
+                        retomar.refresh_from_db()
+                        for nome, ator in (('submeter','autor'),('aprovar','coord')):
+                            retomar = transicionar_mudanca(retomar.pk,usuarios[ator],dict(
+                                versao_atual=retomar.versao,acao=nome,motivo='Preparação de navegação'))
+                        with patch('helpdesk.mudancas.timezone.now',return_value=retomar.janela_inicio):
+                            retomar = transicionar_mudanca(retomar.pk,usuarios['executor'],dict(
+                                versao_atual=retomar.versao,acao='iniciar',motivo='Início fictício'))
+                        ver(executor, base, retomar)
+                        executor.locator('#id_mud_transicao_acao').select_option('validar')
+                        antes = retrato(banco)
+                        executor.get_by_role('button', name='Preparar ação', exact=True).click()
+                        expect(executor.locator('#retorno-acao-mud')).to_be_focused()
+                        assert executor.locator('#retorno-acao-mud').bounding_box()['y'] >= 0
+                        assert retrato(banco) == antes
+                        executor.locator('#id_mud_transicao_motivo').fill('Motivo preservado na recusa')
+                        with executor.expect_response(lambda r: r.request.method=='POST' and r.url.endswith('/acao/')) as resposta:
+                            executor.get_by_role('button', name='Registrar ação', exact=True).click()
+                        assert resposta.value.status == 400
+                        expect(executor.locator('#retorno-acao-mud')).to_be_focused()
+                        executor.get_by_role('link',name='Execução realizada: Registre o que foi executado.',exact=True).focus()
+                        executor.keyboard.press('Enter')
+                        expect(executor.locator('#id_mud_transicao_relato_execucao')).to_be_focused()
+                        executor.locator('#id_mud_transicao_relato_execucao').fill('Texto preservado em conflito')
+                        token = executor.locator('input[name="csrfmiddlewaretoken"]').first.input_value()
+                        assert executor_ctx.request.post(base+reverse('acao_mudanca',args=[retomar.pk]),form={
+                            'csrfmiddlewaretoken':token,'versao_atual':str(retomar.versao),'intencao':'registrar_acao',
+                            'acao':'relato','motivo':'Outra aba fictícia','relato_execucao':'Relato de outra aba'}).status == 200
+                        with executor.expect_response(lambda r: r.request.method=='POST' and r.url.endswith('/acao/')) as resposta:
+                            executor.get_by_role('button',name='Registrar ação',exact=True).click()
+                        assert resposta.value.status == 409
+                        expect(executor.locator('#retorno-acao-mud')).to_be_focused()
+                        expect(executor.locator('#id_mud_transicao_relato_execucao')).to_have_value('Texto preservado em conflito')
+                        executor.set_viewport_size({'width':390,'height':844})
+                        executor.locator('#retorno-acao-mud').focus()
+                        assert executor.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                        capturar(executor,'16-retomada-conflito-celular',inteira=False)
+                        executor.set_viewport_size({'width':1440,'height':1000})
+                        semjs_ctx, semjs = entrar(browser,base,'executor',java_script_enabled=False)
+                        try:
+                            retomar.refresh_from_db()
+                            ver(semjs,base,retomar)
+                            semjs.locator('#id_mud_transicao_acao').select_option('relato')
+                            antes = retrato(banco)
+                            semjs.get_by_role('button',name='Preparar ação',exact=True).focus()
+                            semjs.keyboard.press('Enter')
+                            expect(semjs.locator('#retorno-acao-mud')).to_be_in_viewport()
+                            assert semjs.url.endswith('#retorno-acao-mud') and retrato(banco) == antes
+                            expect(semjs.locator('#id_mud_transicao_relato_execucao')).to_have_value('Relato de outra aba')
+                            capturar(semjs,'16b-retomada-sem-javascript',inteira=False)
+                        finally:
+                            semjs_ctx.close()
+                        consulta_relatos['retomada'] = True
+                    with etapa('MUD-21', 'Contexto de revisões e decisões, plural e referências com autorização atual'):
+                        from helpdesk.mudancas import PLANO
+                        contexto = nova('V124: contexto das revisões')
+                        contexto,_ = vincular_mudanca(contexto.pk,usuarios['autor'],dict(versao_atual=contexto.versao,
+                            motivo='Referência fictícia'),'problema',prb.pk)
+                        for nome,ator in (('submeter','autor'),('reprovar','coord'),('replanejar','autor')):
+                            contexto=transicionar_mudanca(contexto.pk,usuarios[ator],dict(versao_atual=contexto.versao,
+                                acao=nome,motivo='Parecer fictício da primeira revisão'))
+                        contexto,_=editar_mudanca(contexto.pk,usuarios['autor'],dict(
+                            **{c:getattr(contexto,c) for c in PLANO if c!='objetivo'},objetivo='Objetivo da segunda revisão',
+                            equipe=origem,responsavel=usuarios['executor'],versao_atual=contexto.versao))
+                        for nome,ator in (('submeter','autor'),('aprovar','coord'),('replanejar','autor'),('submeter','autor'),('replanejar','autor')):
+                            contexto=transicionar_mudanca(contexto.pk,usuarios[ator],dict(versao_atual=contexto.versao,
+                                acao=nome,motivo='Parecer independente <fictício>'))
+                        url=base+reverse('comparar_revisoes_mudanca',args=[contexto.pk])
+                        antes = retrato(banco)
+                        autor.goto(url+'?revisao_a=1&revisao_b=2')
+                        a=autor.get_by_role('region',name='Contexto da revisão A',exact=True)
+                        b=autor.get_by_role('region',name='Contexto da revisão B',exact=True)
+                        expect(a).to_contain_text('Reprovada')
+                        expect(b).to_contain_text('Invalidada')
+                        expect(b).to_contain_text('Decisão registrada: Aprovada')
+                        expect(autor.get_by_text('1 campo alterado',exact=False)).to_be_visible()
+                        assert '&lt;fictício&gt;' in autor.content()
+                        capturar(autor,'17-contexto-das-revisoes',inteira=False)
+                        autor.goto(url+'?revisao_a=2&revisao_b=3')
+                        expect(autor.get_by_text('0 campos alterados',exact=False)).to_be_visible()
+                        expect(autor.get_by_role('region',name='Contexto da revisão B',exact=True)).to_contain_text('Não há decisão registrada')
+                        autor.goto(url+'?revisao_a=3&revisao_b=2')
+                        expect(autor.get_by_role('region',name='Contexto da revisão A',exact=True)).to_contain_text('Retirada')
+                        assert retrato(banco) == antes
+                        contexto,_=distribuir_mudanca(contexto.pk,usuarios['admin'],dict(versao_atual=contexto.versao,
+                            equipe=destino,responsavel=usuarios['destino'],motivo='Transferência para conferir sigilo'))
+                        antes = retrato(banco)
+                        assert autor_ctx.request.get(url).status == 404
+                        destino_page.goto(url+'?revisao_a=1&revisao_b=2')
+                        expect(destino_page.get_by_text('Referência indisponível').first).to_be_visible()
+                        assert prb.titulo not in destino_page.content() and retrato(banco) == antes
+                        consulta_relatos['contexto'] = True
+                    with etapa('MUD-22', 'Janela temporal na fila, fronteiras, paginação e CSV sem alterar contrato'):
+                        janelas=[]
+                        for n in range(21):
+                            item=nova(f'V124 janela {n:02}')
+                            for nome,ator in (('submeter','autor'),('aprovar','coord')):
+                                item=transicionar_mudanca(item.pk,usuarios[ator],dict(versao_atual=item.versao,
+                                    acao=nome,motivo='Janela fictícia da fila'))
+                            janelas.append(item)
+                        nova('V124 janela rascunho')
+                        fila_url=base+reverse('listar_mudancas')+'?q=V124%20janela&estado=aprovada'
+                        antes = retrato(banco)
+                        for instante,codigo in ((inicio-timedelta(microseconds=1),'futura'),(inicio,'aberta'),
+                                (janelas[0].janela_fim,'encerrada')):
+                            with patch('helpdesk.views_mudancas.timezone.now',return_value=instante):
+                                admin.goto(fila_url)
+                            expect(admin.locator(f'[data-janela="{codigo}"]')).to_have_count(20)
+                        with patch('helpdesk.views_mudancas.timezone.now',return_value=inicio):
+                            admin.goto(fila_url)
+                            expect(admin.get_by_text('Janela aberta não significa autorização ou prontidão completa.',exact=False)).to_be_visible()
+                            capturar(admin,'18-fila-janela-aberta',inteira=False)
+                            admin.get_by_role('link',name='Próxima',exact=True).click()
+                            expect(admin.locator('[data-janela="aberta"]')).to_have_count(1)
+                            with admin.expect_download() as download:
+                                admin.get_by_role('link',name='Exportar CSV',exact=True).click()
+                            arquivo=saida/'18-fila-janelas.csv'
+                            download.value.save_as(str(arquivo))
+                        linhas=list(csv.reader(io.StringIO(arquivo.read_text(encoding='utf-8-sig')),delimiter=';'))
+                        assert arquivo.read_bytes().startswith(b'\xef\xbb\xbf')
+                        assert len(linhas)==22 and all(len(l)==10 for l in linhas)
+                        assert linhas[0][-1]=='Autorização vigente' and retrato(banco)==antes
+                        consulta_relatos['janela'] = True
+                        assert not erros_js, erros_js
                 except Exception:
                     for i, ctx in enumerate(browser.contexts):
                         for j, page in enumerate(ctx.pages):
@@ -692,9 +845,10 @@ def main():
         assert not Path(temp).exists()
         if args.postgresql:
             assert dados.informacoes['bancos_temporarios_criados'] == dados.informacoes['bancos_temporarios_removidos'] == 2
-        assert len(resultados) == 18 and {r['codigo'] for r in resultados} == {f'MUD-{n:02}' for n in range(1, 19)}
+        assert len(resultados) == 22 and {r['codigo'] for r in resultados} == {f'MUD-{n:02}' for n in range(1, 23)}
         assert all(preparacao_revisao.values())
         assert all(execucao_revisoes.values())
+        assert all(consulta_relatos.values())
         assert all(r['resultado'] == 'aprovado' for r in resultados)
         concluido = True
     finally:
@@ -706,10 +860,11 @@ def main():
             'rascunho_sem_executor': rascunho_sem_executor,
             'preparacao_revisao': preparacao_revisao,
             'execucao_revisoes': execucao_revisoes,
+            'consulta_relatos': consulta_relatos,
             'limites': ['Relatos textuais e relógio controlado; nenhuma intervenção física em infraestrutura.',
                 'Sem SMTP/OAuth externos, carga ou políticas de aprovação múltipla.']}
         (saida/'resultados.json').write_text(json.dumps(relatorio, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    print('PASS: 18 cenários de Gestão de Mudanças no Chromium, incluindo restauração isolada.', flush=True)
+    print('PASS: 22 cenários de Gestão de Mudanças no Chromium, incluindo restauração isolada.', flush=True)
 
 
 if __name__ == '__main__':

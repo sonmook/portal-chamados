@@ -23,12 +23,12 @@ from .indicadores import celula_csv
 from .inventario import erros_form, exigir_ti
 from .models import Mudanca, ExecucaoMudanca, VinculoMudancaProblema, VinculoMudancaAtivo
 from .mudancas import (PLANO, ACOES, ConflitoMudanca, administrador, mudancas_acessiveis,
-    permissoes, avaliar_prontidao, avaliar_inicio, autorizacao_vigente, referencias,
+    permissoes, avaliar_prontidao, avaliar_inicio, classificar_janela, autorizacao_vigente, referencias,
     criar_mudanca, editar_mudanca, distribuir_mudanca, transicionar_mudanca,
     registrar_nota_mudanca, vincular_mudanca)
 from .problemas import problemas_acessiveis
 from .views_problemas import _pagina
-from .revisao_mudancas import comparar_revisoes, campos_plano_revisao
+from .revisao_mudancas import comparar_revisoes, campos_plano_revisao, contexto_revisao
 
 
 def visivel(u, pk):
@@ -68,8 +68,19 @@ def listar(request):
         finais=Count('pk', filter=Q(estado__in=FINAIS)))
     parametros = request.GET.copy()
     parametros.pop('page', None)
+    pagina = Paginator(base, 20).get_page(request.GET.get('page'))
+    agora = timezone.now()
+    rotulos = {'futura': 'Janela futura', 'aberta': 'Janela aberta',
+        'encerrada': 'Janela encerrada', 'indisponivel': 'Janela indisponível'}
+    tem_janelas = False
+    for m in pagina:
+        if m.estado == APROVADA:
+            codigo = classificar_janela(m, agora)
+            m.janela_fila = dict(codigo=codigo, rotulo=rotulos[codigo])
+            tem_janelas = True
     return render(request, 'helpdesk/mudancas/lista.html', {'form': form, 'resumo': resumo,
-        'page_obj': Paginator(base, 20).get_page(request.GET.get('page')), 'filtros': parametros.urlencode()},
+        'page_obj': pagina, 'filtros': parametros.urlencode(),
+        'janela_avaliada_em': agora, 'tem_janelas': tem_janelas},
         status=200 if form.is_valid() else 400)
 
 
@@ -197,6 +208,7 @@ def comparar(request, mudanca_id):
                 raise Http404
             ra, rb = revisoes[a], revisoes[b]
             ctx.update(revisao_a=ra, revisao_b=rb, comparacao=comparar_revisoes(ra, rb),
+                contexto_a=contexto_revisao(ra), contexto_b=contexto_revisao(rb),
                 referencias_a=referencias_comparacao(request.user, ra.referencias),
                 referencias_b=referencias_comparacao(request.user, rb.referencias))
     return render(request, 'helpdesk/mudancas/comparacao.html', ctx, status=status)
@@ -319,15 +331,23 @@ def agir(request, mudanca_id, acao):
         try:
             if acao == 'nota':
                 registrar_nota_mudanca(m.pk, request.user, form.cleaned_data)
+                mudou = True
             else:
-                transicionar_mudanca(m.pk, request.user, form.cleaned_data)
+                _, mudou = transicionar_mudanca(m.pk, request.user, form.cleaned_data, com_resultado=True)
         except (ConflitoMudanca, ValidationError) as erro:
             status = _erro(form, erro)
         else:
-            messages.success(request, 'Registro incluído no histórico da mudança.')
-            return redirect('detalhe_mudanca', mudanca_id=m.pk)
+            if mudou:
+                messages.success(request, 'Registro incluído no histórico da mudança.')
+            else:
+                messages.info(request, 'Nenhuma alteração necessária nos relatos.')
+            # Um Location sem fragmento herdaria a âncora do POST no navegador,
+            # levando o GET de sucesso ao formulário e escondendo a confirmação.
+            destino = reverse('detalhe_mudanca', args=[m.pk])
+            return redirect(destino + ('#conteudo-principal' if acao != 'nota' else ''))
     ctx = contexto(request, m)
     ctx['nota_form' if acao == 'nota' else 'acao_form'] = form
+    ctx['retomar_acao'] = acao != 'nota'
     return render(request, 'helpdesk/mudancas/detalhe.html', ctx, status=status)
 
 
