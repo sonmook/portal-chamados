@@ -1,12 +1,18 @@
 # Histórico de atualizações
 
+## Documentação — atualização Docker/Windows da v1.23.0 (11/12/2026)
+
+- Atualização da tag oficial executada pelo assistente, reutilizando o `.env` sem regravação e os mesmos volumes. Backup criado/verificado com a imagem anterior antes da troca do código; cópia local e imagem anterior preservadas.
+- Igualdade das 54 tabelas, 53 sequências e um arquivo privado após reconstrução e após os testes, incluindo metadados Django. Aprovados 805 testes PostgreSQL sem ignorados e 47 cenários Chromium, com 18 MUD e seis bancos temporários removidos.
+- [Relatório](docs/relatorios/v1.23.0-windows-2026-12-11.md) e JSON sanitizado com hashes de 13 fontes; índices, README, progresso e guia alinhados à versão publicada/instalada. Registro documental sem repetir a atualização; código, VERSION, notas publicadas, Docker, configuração e dados preservados.
+
 ## v1.23.0 — execução, encerramento e comparação de mudanças (11/12/2026)
 
 - Condições para iniciar com versão, horário São Paulo, janela e pendências; consulta e transação compartilham regras, com revalidação após bloqueios.
 - Preparar ação e Registrar ação são intenções explícitas. Preparação conserva todos os valores e a versão sem gravar; campos principais e pendências agregadas seguem os requisitos atuais de cada ação.
 - Resumo apresenta resultado, encerramento e finalizador independente, distinguindo envio para validação e início de reversão, sem preencher datas antigas.
 - Comparação autorizada de revisões congeladas, incluindo revisões antigas, mesma revisão e ordem inversa; campos permitidos, legados, escape e referências com acesso atual, sem gravação ou reconstrução de nomes.
-- Testes de domínio, HTTP, formulários, concorrência e orquestrador; MUD-15–18 ampliam a homologação a 18 MUD/47 no conjunto. Sem migração/dependência/configuração nova. [Validações e preservação](docs/relatorios/v1.23.0-2026-12-11.md); instalação original mantida na v1.22.0.
+- Testes de domínio, HTTP, formulários, concorrência e orquestrador; MUD-15–18 ampliam a homologação a 18 MUD/47 no conjunto. Sem migração/dependência/configuração nova. [Validações da implementação](docs/relatorios/v1.23.0-2026-12-11.md); a [atualização Docker posterior](docs/relatorios/v1.23.0-windows-2026-12-11.md) tem registro próprio.
 
 ## Planejamento — execução, encerramento e comparação de mudanças v1.23.0 (11/12/2026)
 

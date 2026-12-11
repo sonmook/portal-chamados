@@ -1,6 +1,8 @@
 # Homologação no Chromium com PostgreSQL
 
-Na **v1.23.0 em revisão**, `scripts/homologar_navegador.py --postgresql` exige 47 cenários: 21 de atendimento/inventário, oito de PRBs e 18 de mudanças. MUD-15–18 cobrem condições de início, ações orientadas sem JavaScript, encerramento e comparação de revisões. O orquestrador exige quatro indicadores novos verdadeiros, além de versão/revisão/backend e recuperação. Continuam sendo seis bancos temporários independentes, criados e removidos. [Resultados e limites da entrega](relatorios/v1.23.0-2026-12-11.md). Os registros a seguir são históricos.
+Na **v1.23.0**, `scripts/homologar_navegador.py --postgresql` exige 47 cenários: 21 de atendimento/inventário, oito de PRBs e 18 de mudanças. MUD-15–18 cobrem condições de início, ações orientadas sem JavaScript, encerramento e comparação de revisões. O orquestrador exige quatro indicadores novos verdadeiros, além de versão/revisão/backend e recuperação. Continuam sendo seis bancos temporários independentes, criados e removidos. [Resultados e limites da entrega](relatorios/v1.23.0-2026-12-11.md). Os registros a seguir são históricos.
+
+A [atualização Docker/Windows de 11/12/2026](relatorios/v1.23.0-windows-2026-12-11.md) aprovou 805 testes PostgreSQL e 47 cenários no ambiente instalado, com dados existentes preservados. Esse registro é separado da implementação e dos resultados históricos abaixo.
 
 **v1.21.0 em revisão:** o comando completo passa a três roteiros independentes, com 21 casos de atendimento/inventário, oito de PRBs e dez de [mudanças](gestao-mudancas.md). São 39 casos, seis bancos temporários (três origens e três cópias) e relatório adicional em `mudancas/resultados.json`. `resumo.json` exige todos os casos, relatórios novos com revisão/versão/backend coerentes e limpeza confirmada. [Resultados atuais e limites](relatorios/v1.21.0-2026-12-03.md). Os registros abaixo identificam as entregas anteriores.
 

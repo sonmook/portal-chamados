@@ -21,27 +21,31 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 
 | Área | Situação |
 | --- | --- |
-| Versão publicada | [v1.22.0](docs/releases/v1.22.0.md), integrada no [PR #90](https://github.com/sonmook/portal-chamados/pull/90), [publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.22.0) e instalada no Docker local em 07/12/2026 |
-| Produto | Gestão de Mudanças com prontidão do plano salvo, preenchimento preservado, orientação de aprovação e histórico legível; 774 testes PostgreSQL e 43 cenários Chromium aprovados no Windows |
+| Versão publicada | [v1.23.0](docs/releases/v1.23.0.md), implementada no [PR #93](https://github.com/sonmook/portal-chamados/pull/93), levada à main pelo [PR #91](https://github.com/sonmook/portal-chamados/pull/91), [publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.23.0) e [instalada no Docker em 11/12/2026](docs/relatorios/v1.23.0-windows-2026-12-11.md) |
+| Produto | Gestão de Mudanças com condições para iniciar, preparação de ações, marcos finais claros e comparação autorizada de revisões; 805 testes PostgreSQL e 47 cenários Chromium aprovados no Docker/Windows |
 | Desenvolvimento local | SQLite, perfil `core.settings`, porta 8000 |
 | PostgreSQL | Ambiente isolado de testes na porta 8001; banco, migração fictícia e recuperação automatizada validados |
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
-| Instalação local | v1.22.0 confirmada no Windows/Docker Desktop em 07/12/2026; `.env` e volumes reutilizados, backup verificado, 54 tabelas/53 sequências e um arquivo privado preservados. [Registro e limites](docs/relatorios/v1.22.0-windows-2026-12-07.md) |
+| Instalação local | v1.23.0 confirmada em 11/12/2026; `.env` e volumes reutilizados, backup verificado, 54 tabelas/53 sequências e um arquivo privado preservados. [Registro e limites](docs/relatorios/v1.23.0-windows-2026-12-11.md) |
 | Exploração de Mudanças | Ciclo completo percorrido em 10/12/2026 com sete contas fictícias independentes; 18 pontos, cinco finais e dados originais preservados. [Achados e limites](docs/relatorios/v1.22.0-exploracao-mudancas-2026-12-10.md) |
-| Implementação em revisão | [v1.23.0](docs/releases/v1.23.0.md): condições para iniciar, preparação de ações sem gravação, marcos finais claros e comparação autorizada de revisões; [validações e preservação](docs/relatorios/v1.23.0-2026-12-11.md). Publicação e atualização da instalação são etapas posteriores |
-| Validação local | 21 cenários de atendimento/inventário, oito de PRBs e 14 de mudanças; recuperação isolada e seis bancos temporários removidos. [Implementação e CI](docs/relatorios/v1.22.0-2026-12-07.md) · [Atualização Windows](docs/relatorios/v1.22.0-windows-2026-12-07.md) |
+| Entrega atual | [v1.23.0](docs/releases/v1.23.0.md) integrada e publicada; [implementação e CI](docs/relatorios/v1.23.0-2026-12-11.md) e [atualização local](docs/relatorios/v1.23.0-windows-2026-12-11.md) conservam evidências próprias |
+| Validação local | 805 testes sem ignorados e 47 cenários: 21 de atendimento/inventário, oito de PRBs e 18 de mudanças; recuperação isolada e seis bancos temporários removidos. [Atualização Windows](docs/relatorios/v1.23.0-windows-2026-12-11.md) |
 
-O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O uso atual é individual e local, com dados fictícios. A instalação PostgreSQL foi atualizada da v1.21.1 para a v1.22.0 em 07/12/2026, com `.env` e volumes existentes reutilizados, backup íntegro e comparação integral dos dados antes/depois. Foram aprovados 774 testes sem ignorados e 43 cenários Chromium. [Registro local e limites](docs/relatorios/v1.22.0-windows-2026-12-07.md). A abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
+O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O uso atual é individual e local, com dados fictícios. A instalação PostgreSQL foi atualizada da v1.22.0 para a v1.23.0 em 11/12/2026, reutilizando `.env` e volumes, com backup verificado antes da troca do código e comparação integral após atualização/testes. Aprovados 805 testes sem ignorados e 47 cenários Chromium. [Registro local e limites](docs/relatorios/v1.23.0-windows-2026-12-11.md). A abertura a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
 
+### 11/12/2026 — Atualização da v1.23.0 no Docker/Windows
+
+Atualização executada pelo assistente para a tag oficial, mantendo `.env`, volumes e dados. Backup criado/verificado com a imagem anterior antes da troca do código, com cópia local e imagem preservada. Mesmas 54 tabelas, 53 sequências e um arquivo privado após reconstrução e novamente após 805 testes e 47 cenários aprovados. HTTP 200/versão 1.23.0 confirmados. [Relatório e evidências](docs/relatorios/v1.23.0-windows-2026-12-11.md). Registro documental, sem repetir a atualização.
+
 ### 11/12/2026 — Implementação da v1.23.0
 
-Entrega das quatro melhorias MEL-M05–08 do [plano](docs/planejamento-gestao-mudancas-v1.23.0.md). Condições de início compartilham as regras transacionais; Preparar ação preserva valores e versão sem gravar; encerramento distingue envio para validação, reversão e aceite; duas revisões podem ser comparadas com sigilo e tratamento de legados. Sem migração, dependência ou nova configuração. [Notas](docs/releases/v1.23.0.md) · [Testes, ensaio de preservação e limites](docs/relatorios/v1.23.0-2026-12-11.md). A instalação local permanece na v1.22.0.
+Entrega das quatro melhorias MEL-M05–08 do [plano](docs/planejamento-gestao-mudancas-v1.23.0.md). Condições de início compartilham as regras transacionais; Preparar ação preserva valores e versão sem gravar; encerramento distingue envio para validação, reversão e aceite; duas revisões podem ser comparadas com sigilo e tratamento de legados. Sem migração, dependência ou nova configuração. [Notas](docs/releases/v1.23.0.md) · [Testes, ensaio de preservação e limites](docs/relatorios/v1.23.0-2026-12-11.md). Esse registro funcional antecede a atualização Docker da v1.23.0 documentada acima.
 
 ### 11/12/2026 — Planejamento da v1.23.0
 
-Proposta baseada na exploração do ciclo completo: prontidão para iniciar, campos/requisitos conforme a ação, marcos de encerramento claros e comparação autorizada entre revisões congeladas. O [plano](docs/planejamento-gestao-mudancas-v1.23.0.md) define 28 critérios, testes de domínio/HTTP/formulário/concorrência e MUD-15–18, com previsão de 47 cenários no conjunto. Preserva dados, independência e histórico, sem backfill ou migração esperada. Código, Release e instalação permanecem na v1.22.0; implementação e atualização serão entregas próprias.
+Proposta baseada na exploração do ciclo completo: prontidão para iniciar, campos/requisitos conforme a ação, marcos de encerramento claros e comparação autorizada entre revisões congeladas. O [plano](docs/planejamento-gestao-mudancas-v1.23.0.md) define 28 critérios, testes de domínio/HTTP/formulário/concorrência e MUD-15–18, com previsão de 47 cenários no conjunto. Preserva dados, independência e histórico, sem backfill ou migração esperada. No planejamento, código, Release e instalação permaneciam na v1.22.0; implementação e atualização tiveram entregas próprias.
 
 ### 10/12/2026 — Exploração do ciclo completo de Gestão de Mudanças
 
