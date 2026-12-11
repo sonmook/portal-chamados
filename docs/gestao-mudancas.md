@@ -1,6 +1,8 @@
 # Gestão de Mudanças
 
-[Documentação](README.md) · [Plano v1.23.0](planejamento-gestao-mudancas-v1.23.0.md) · [Notas v1.23.0](releases/v1.23.0.md) · [Validações e limites](relatorios/v1.23.0-2026-12-11.md)
+[Documentação](README.md) · [Plano v1.24.0](planejamento-gestao-mudancas-v1.24.0.md) · [Notas v1.24.0](releases/v1.24.0.md) · [Validações e limites](relatorios/v1.24.0-2026-12-11.md)
+
+Este guia descreve o código v1.24.0 para revisão. A instalação local permanece na v1.23.0; publicação e atualização terão etapas próprias.
 
 O módulo registra intervenções normais planejadas por uma equipe. O portal conserva plano, autorização, fatos e aceite; a equipe realiza a intervenção nos equipamentos. Não há execução automática, agendamento de comandos, aprovação emergencial, anexos próprios ou aprovação por vários revisores neste MVP.
 
@@ -32,7 +34,11 @@ Somente o executor atribuído inicia, dentro de `início <= agora < fim`. O serv
 
 **Condições para iniciar** mostra a versão, o horário São Paulo e todas as pendências atuais. **Atualizar avaliação de início** refaz a consulta, inclusive sem JavaScript. A consulta não reserva execução; uma janela que termina ou uma permissão que muda depois da consulta é conferida novamente ao registrar.
 
-Escolha uma ação e use **Preparar ação**. Seus campos exigidos aparecem primeiro; os outros relatos e confirmações continuam em **Outros registros e confirmações**. Preparar não grava e mantém todos os valores e a versão, sem exigir preenchimento completo. **Registrar ação** agrega as pendências e efetiva a ação permitida. Relato vazio conserva o salvo; texto com apenas espaços não atende a exigência. As confirmações continuam específicas: concluir/aceitar restauração exige confirmação explícita; registrar falha não exige confirmar sucesso.
+Escolha uma ação e use **Preparar ação**. Os requisitos obrigatórios são separados dos campos úteis. Em **Salvar relato sem alterar situação**, os cinco relatos ficam visíveis e opcionais; nas outras ações, os campos exigidos aparecem primeiro e os complementares continuam acessíveis. Preparar não grava e mantém os valores e a versão, sem exigir preenchimento completo.
+
+**Registrar ação** agrega as pendências e efetiva a ação permitida. Após preparar ou receber erros, a âncora retoma a orientação/resumo, com links aos campos; com JavaScript, o foco também é ajustado. O conflito 409 conserva o preenchimento. Após gravar, a confirmação fica visível no conteúdo principal. Se os relatos não mudaram, a mensagem informa que nenhuma alteração foi necessária, sem criar evento ou versão.
+
+Relato vazio conserva o salvo; texto com apenas espaços continua inválido quando enviado como relato. As confirmações seguem a ação: concluir/aceitar restauração exige confirmação explícita; falha não exige confirmar sucesso. A navegação por âncora e o fluxo de preparação/registro funcionam sem JavaScript.
 
 O executor registra o trabalho realizado e envia para validação. Um coordenador/administrador que não participou da execução registra a validação efetiva e confirma o resultado para concluir. O plano de validação, sozinho, não comprova sucesso.
 
@@ -46,7 +52,9 @@ O resumo separa início real, **Envio para validação**, início de reversão e
 
 No detalhe, **Comparar revisões** permite escolher duas revisões da mesma mudança, inclusive anteriores à página atual. As duas últimas são selecionadas inicialmente; mesma revisão e ordem inversa também são válidas. O quadro mostra valores e situação por campo: igual, alterado ou comparação indisponível. Use a rolagem horizontal da tabela no celular.
 
-Textos e nomes vêm do registro histórico, sem reconstrução pelo cadastro atual. Datas equivalentes representam o mesmo instante. Campo ausente/inválido não é uma diferença comprovada; chaves desconhecidas não aparecem. PRBs respeitam acesso atual; ativos preservam rótulo histórico, com link somente quando autorizado. Nenhuma consulta grava plano, evento, decisão ou versão. Com menos de duas revisões, a tela explica que ainda não há par disponível.
+Os valores do plano e os nomes de equipe/executor vêm do snapshot, sem reconstrução pelo cadastro atual. Cada coluna também apresenta submissão, situação da revisão e decisão preservada, com parecer e ciência disponíveis. Nomes de submetente/decisor são do cadastro atual e isso é explicitado; uma decisão Aprovada em revisão Invalidada não equivale à autorização vigente. Ausências de metadados são explicadas sem preenchimento artificial.
+
+Datas equivalentes representam o mesmo instante. Campo ausente/inválido não é uma diferença comprovada; chaves desconhecidas não aparecem. PRBs respeitam acesso atual; ativos conservam rótulo histórico e link autorizado. Nenhuma consulta grava plano, evento, decisão ou versão. Com menos de duas revisões, a tela explica que ainda não há par disponível.
 
 ## Situações e acesso
 
@@ -67,7 +75,7 @@ Executores com mudanças pendentes não podem ser desativados, rebaixados ou rem
 
 ## Fila, CSV e conflitos
 
-A fila permite busca por número/título, situação, risco, equipe, executor e intervalo de início planejado. Contadores refletem mudanças, não revisões. O CSV administrativo exporta todo o recorte filtrado, inclusive fora da página atual, com BOM, separador `;` e neutralização de fórmulas. Planos, notas e textos de PRBs ficam fora da exportação inicial.
+A fila permite busca por número/título, situação, risco, equipe, executor e intervalo de início planejado. Nas linhas Aprovadas, informa janela futura/aberta/encerrada/indisponível, horário São Paulo da avaliação e link às condições do detalhe. Janela aberta não garante autorização ou prontidão completa. Recarregar atualiza a condição sem iniciar nada. Contadores, ordenação e paginação preservam o recorte. O CSV administrativo conserva dez colunas, BOM, `;`, proteção de fórmulas e todo o filtro, inclusive fora da página; autorização vigente mantém seu sentido, sem filtro temporal novo.
 
 Uma tela antiga recebe conflito 409 e conserva o preenchimento para revisão. Reabra a mudança, confira o histórico e reaplique a intenção na versão atual. Não existe sobrescrita silenciosa nem duplicação de decisão/execução por reenvio.
 
@@ -77,7 +85,7 @@ Uma tela antiga recebe conflito 409 e conserva o preenchimento para revisão. Re
 
 A migração `0033_gestao_mudancas` é aditiva e não infere mudanças a partir de dados antigos. Faça backup de banco e arquivos compatíveis antes da atualização. Use o inicializador do seu perfil, confira as migrações e execute `-ValidarCompleto` e `-HomologarNavegador` no ambiente PostgreSQL de testes.
 
-O orquestrador executa 21 casos de atendimento/inventário, oito de PRBs e 18 de mudanças em três processos e massas independentes: 47 cenários. Exige relatórios novos com a mesma versão/revisão/backend, os quatro indicadores novos, recuperação verificada e limpeza das origens/cópias temporárias. Consulte os resultados reais no relatório da entrega; a existência do roteiro não comprova sua aprovação.
+O orquestrador executa 21 casos de atendimento/inventário, oito de PRBs e 22 de mudanças, em três processos/massas independentes: 51 cenários. Exige relatórios novos com a mesma revisão/versão/backend, indicadores anteriores e os quatro de relatos/consulta, recuperação e limpeza das seis origens/cópias temporárias PostgreSQL. A existência do roteiro não comprova execução; consulte os resultados identificados no relatório da entrega.
 
 Reverter a migração apaga os novos registros de mudanças. Para recuperar uma instalação, use código, banco e arquivos compatíveis, em destino novo conforme os [procedimentos de backup](backup-postgresql.md). A restauração é validada sem alterar a origem.
 
@@ -88,9 +96,9 @@ Eventos **Plano atualizado** apresentam os nomes dos campos efetivamente marcado
 O [plano aprovado no PR #89](planejamento-gestao-mudancas-v1.22.0.md) foi implementado no [PR #90](https://github.com/sonmook/portal-chamados/pull/90), publicado na [Release v1.22.0](https://github.com/sonmook/portal-chamados/releases/tag/v1.22.0) e [instalado no Docker local em 07/12/2026](relatorios/v1.22.0-windows-2026-12-07.md). Na v1.22.0, a comparação integral de valores/revisões permanecia fora do escopo. Implementação/CI e atualização local mantêm relatórios próprios.
 ## Exploração do ciclo e propostas posteriores
 
-Em 11/12/2026, a v1.23.0 foi explorada com sete contas fictícias em ambiente separado: seis mudanças finais, sete revisões, seis decisões e 47 eventos conferidos. A instalação original e os relacionados permaneceram preservados. O registro propõe MEL-M09–12 para planejar a v1.24.0: confirmação fiel ao salvar relato, posição/foco do formulário, contexto das revisões e condição da janela na fila. Ao salvar relato inalterado, foi reproduzida mensagem de inclusão no histórico sem evento novo. [Relatório, capturas e limites](relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md). As propostas ainda não estão implementadas.
+Em 11/12/2026, a v1.23.0 foi explorada com sete contas fictícias em ambiente separado: seis mudanças finais, sete revisões, seis decisões e 47 eventos conferidos. A instalação original e os relacionados permaneceram preservados. O registro originou MEL-M09–12: confirmação fiel ao salvar relato, posição/foco do formulário, contexto das revisões e condição da janela na fila. Ao salvar relato inalterado, foi reproduzida mensagem de inclusão no histórico sem evento novo. [Relatório, capturas e limites](relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md). O registro conserva os achados anteriores à implementação descrita a seguir.
 
-O [planejamento da v1.24.0](planejamento-gestao-mudancas-v1.24.0.md) reúne as quatro propostas, 32 critérios e os testes previstos MUD-19–22. Relatos continuam opcionais na ação de salvar relato, e condição de janela não equivale à autorização/prontidão completa. CSV e regras de acesso/independência permanecem no contrato atual. O plano não altera o comportamento descrito neste guia nem atualiza a instalação.
+O [planejamento da v1.24.0](planejamento-gestao-mudancas-v1.24.0.md), integrado no PR #95, foi implementado para revisão com 32 critérios, MUD-19–22 e [validações próprias](relatorios/v1.24.0-2026-12-11.md). Publicação e atualização local ainda são etapas posteriores; a instalação permanece na v1.23.0.
 
 Em 10/12/2026, o assistente percorreu o ciclo completo com sete contas fictícias independentes, em banco e arquivos próprios. Cinco mudanças terminaram Concluída, Revertida, Falhou e duas Canceladas; seis revisões e 38 eventos foram conferidos. A passagem preservou participantes e relato; quem iniciou a reversão ficou impedido de aceitá-la. Instalação original e dados relacionados preservados. [Relatório e limites](relatorios/v1.22.0-exploracao-mudancas-2026-12-10.md).
 

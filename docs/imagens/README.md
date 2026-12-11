@@ -1,5 +1,9 @@
 # Capturas do sistema
 
+## Relatos e consultas da v1.24.0
+
+Cinco [capturas reais](v1.24.0/README.md), com massa fictícia da revisão funcional, mostram confirmação fiel, retomada/foco no celular e sem JavaScript, contexto das revisões e janela na fila. [Relatório e limites](../relatorios/v1.24.0-2026-12-11.md). Publicação e instalação são etapas próprias.
+
 ## Exploração de Mudanças em 11/12/2026
 
 Seis [capturas reais da v1.23.0](v1.23.0-exploracao-2026-12-11/README.md) registram formulário, mensagem de relato inalterado, comparação, fila e restauração aceita em ambiente fictício separado. O [relatório](../relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md) identifica resultados e propostas para planejar a v1.24.0; as imagens não representam implementação da versão futura.
