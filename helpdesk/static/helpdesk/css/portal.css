@@ -558,3 +558,9 @@ form label { color: var(--portal-ink); }
 /* Mantém nomes legíveis; a região da tabela oferece rolagem em telas pequenas. */
 .inventario-tabela { min-width: 900px; }
 .inventario-tabela th:first-child { min-width: 230px; }
+
+/* A comparação conserva colunas legíveis, com rolagem contida no celular. */
+.mud-revisoes { min-width: 52rem; table-layout: fixed; }
+.mud-revisoes th:nth-child(1) { width: 24%; }
+.mud-revisoes th:nth-child(2), .mud-revisoes th:nth-child(3) { width: 28%; }
+.mud-revisoes th:nth-child(4) { width: 20%; }

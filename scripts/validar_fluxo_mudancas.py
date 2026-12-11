@@ -1,4 +1,4 @@
-"""Quatorze cenários Chromium de mudanças em processo, massa e recuperação próprios."""
+"""Dezoito cenários Chromium de mudanças em processo, massa e recuperação próprios."""
 from contextlib import contextmanager
 from datetime import datetime, timedelta
 import argparse
@@ -39,6 +39,7 @@ def main():
     resultados, capturas, erros_js = [], [], []
     rascunho_sem_executor = {'cadastro_e_detalhe': False, 'fila': False, 'atribuicao_posterior': False}
     preparacao_revisao = dict(checklist=False, preenchimento=False, independencia=False, historico=False)
+    execucao_revisoes = dict(inicio=False, acoes=False, encerramento=False, comparacao=False)
     concluido, dados = False, None
     commit = os.environ.get('NEXALTRI_VALIDACAO_COMMIT')
     if not commit:
@@ -170,6 +171,10 @@ def main():
                     m.refresh_from_db()
                     return
                 page.locator('#id_mud_transicao_acao').select_option(nome)
+                page.get_by_role('button', name='Preparar ação', exact=True).click()
+                extras = page.locator('form[aria-label="Ação da mudança"] details')
+                if extras.count() and extras.get_attribute('open') is None:
+                    extras.locator('summary').click()
                 page.locator('#id_mud_transicao_motivo').fill('Evidência fictícia de homologação '+nome)
                 for c, v in campos.items():
                     campo = page.locator('#id_mud_transicao_'+c)
@@ -185,7 +190,7 @@ def main():
                 token = page.locator('input[name="csrfmiddlewaretoken"]').first.input_value()
                 return page.context.request.post(base+reverse('acao_mudanca', args=[m.pk]), form={
                     'csrfmiddlewaretoken': token, 'versao_atual': str(m.versao),
-                    'acao': nome, 'motivo': 'Verificação fictícia de POST direto', **campos})
+                    'intencao': 'registrar_acao', 'acao': nome, 'motivo': 'Verificação fictícia de POST direto', **campos})
 
             def estado_mudancas():
                 return {modelo.__name__: list(modelo.objects.order_by('pk').values())
@@ -497,6 +502,154 @@ def main():
                         assert destino_ctx.request.get(autor.url).status == cliente_ctx.request.get(autor.url).status == 404
                         preparacao_revisao['historico'] = True
                         assert not erros_js, erros_js
+                    with etapa('MUD-15', 'Condições de início, atualização sem JavaScript e revalidação da janela'):
+                        inicio_mud = nova('Homologação MUD: condições para iniciar')
+                        for nome, ator in (('submeter', 'autor'), ('aprovar', 'coord')):
+                            inicio_mud = transicionar_mudanca(inicio_mud.pk, usuarios[ator], dict(
+                                versao_atual=inicio_mud.versao, acao=nome, motivo='Autorização fictícia'))
+                        inicio_ctx, inicio_page = entrar(browser, base, 'executor', java_script_enabled=False)
+                        try:
+                            antes = retrato(banco)
+                            ver(inicio_page, base, inicio_mud)
+                            condicoes = inicio_page.locator('section[aria-labelledby="inicio-mud"]')
+                            expect(condicoes).to_contain_text('A janela ainda não abriu.')
+                            expect(inicio_page.locator('#id_mud_transicao_acao option[value="iniciar"]')).to_be_disabled()
+                            with patch('helpdesk.mudancas.timezone.now', return_value=inicio_mud.janela_inicio):
+                                condicoes.get_by_role('button', name='Atualizar avaliação de início').focus()
+                                inicio_page.keyboard.press('Enter')
+                                expect(condicoes).to_contain_text('A janela está aberta.')
+                                expect(inicio_page.locator('#id_mud_transicao_acao option[value="iniciar"]')).to_be_enabled()
+                            capturar(inicio_page, '11-inicio-janela-aberta')
+                            with patch('helpdesk.mudancas.timezone.now', return_value=inicio_mud.janela_fim):
+                                assert post_acao(inicio_page, base, inicio_mud, 'iniciar').status == 400
+                                ver(inicio_page, base, inicio_mud)
+                                expect(condicoes).to_contain_text('A janela terminou.')
+                                expect(inicio_page.locator('#id_mud_transicao_acao option[value="iniciar"]')).to_be_disabled()
+                            inicio_page.set_viewport_size({'width': 390, 'height': 844})
+                            assert inicio_page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                            capturar(inicio_page, '11b-inicio-celular')
+                            assert retrato(banco) == antes
+                        finally:
+                            inicio_ctx.close()
+                        execucao_revisoes['inicio'] = True
+                    with etapa('MUD-16', 'Preparar e trocar ação preserva valores; requisitos agregados e registro sem JavaScript'):
+                        orientada = preparada('Homologação MUD: ação orientada')
+                        orientada_ctx, orientada_page = entrar(browser, base, 'executor', java_script_enabled=False)
+                        aceite_ctx, aceite_page = entrar(browser, base, 'coord', java_script_enabled=False)
+                        try:
+                            ver(orientada_page, base, orientada)
+                            antes = retrato(banco)
+                            form = orientada_page.locator('form[aria-label="Ação da mudança"]')
+                            expect(form.locator('select')).to_have_value('')
+                            form.locator('details summary').click()
+                            motivo = 'Motivo fictício preservado\ncom duas linhas'
+                            valores = {c: '<b>Registro literal</b>\n'+c for c in
+                                ('relato_execucao', 'validacao', 'relato_reversao', 'impacto_residual', 'encaminhamento')}
+                            form.locator('#id_mud_transicao_motivo').fill(motivo)
+                            for c, valor in valores.items():
+                                form.locator('#id_mud_transicao_'+c).fill(valor)
+                            form.locator('#id_mud_transicao_resultado_confirmado').check()
+                            for nome in ('reverter', 'validar'):
+                                form.locator('select').select_option(nome)
+                                form.get_by_role('button', name='Preparar ação', exact=True).focus()
+                                orientada_page.keyboard.press('Enter')
+                                expect(form.locator('#id_mud_transicao_motivo')).to_have_value(motivo)
+                                for c, valor in valores.items():
+                                    expect(form.locator('#id_mud_transicao_'+c)).to_have_value(valor)
+                                expect(form.locator('#id_mud_transicao_resultado_confirmado')).to_be_checked()
+                                expect(form.locator('#id_mud_transicao_versao_atual')).to_have_value(str(orientada.versao))
+                            assert retrato(banco) == antes
+                            capturar(orientada_page, '12-preparacao-acao-sem-javascript')
+                            acao(orientada_page, base, orientada, 'relato', status=302, relato_execucao='Aplicação fictícia registrada')
+                            acao(orientada_page, base, orientada, 'validar', status=302)
+                            acao(aceite_page, base, orientada, 'concluir', status=400)
+                            expect(aceite_page.locator('form[aria-label="Ação da mudança"]')).to_contain_text('Validação realizada')
+                            expect(aceite_page.locator('form[aria-label="Ação da mudança"] .errorlist')).to_have_count(2)
+                            capturar(aceite_page, '12b-pendencias-agregadas')
+                            acao(aceite_page, base, orientada, 'concluir', status=302,
+                                validacao='Validação fictícia independente', resultado_confirmado=True)
+                            assert orientada.estado == 'concluida'
+                        finally:
+                            orientada_ctx.close(); aceite_ctx.close()
+                        execucao_revisoes['acoes'] = True
+                    with etapa('MUD-17', 'Finais e cancelamento exibem marcos registrados sem preencher datas antigas'):
+                        cancelada = nova('Homologação MUD: cancelada sem execução')
+                        cancelada = transicionar_mudanca(cancelada.pk, usuarios['autor'], dict(
+                            versao_atual=cancelada.versao, acao='cancelar', motivo='Cancelamento fictício'))
+                        finais = list(Mudanca.objects.filter(estado__in=['concluida', 'revertida', 'falhou']).order_by('pk'))
+                        antes = retrato(banco)
+                        for final in finais:
+                            ver(coord, base, final)
+                            resumo = coord.locator('section[aria-labelledby="execucao-mud"]')
+                            expect(resumo).to_contain_text('Resultado ')
+                            expect(resumo).to_contain_text('Encerramento ')
+                            expect(resumo).to_contain_text('Aceite por Homologação coord')
+                            expect(resumo).to_contain_text('Envio para validação:')
+                            assert not coord.locator('form[aria-label="Ação da mudança"]').count()
+                            execucao_final = ExecucaoMudanca.objects.get(mudanca=final)
+                            if final.estado in ('revertida', 'falhou'):
+                                assert execucao_final.fim_execucao is None
+                                expect(resumo).to_contain_text('Envio para validação: Não registrado neste fluxo')
+                        capturar(coord, '13-encerramento-e-marcos')
+                        ver(autor, base, cancelada)
+                        expect(autor.get_by_text('Cancelada antes da execução. Não há execução a encerrar.', exact=True)).to_be_visible()
+                        assert not ExecucaoMudanca.objects.filter(mudanca=cancelada).exists()
+                        assert retrato(banco) == antes
+                        execucao_revisoes['encerramento'] = True
+                    with etapa('MUD-18', 'Comparação de revisões antigas, legados, escape e acesso atual das referências'):
+                        comparavel = nova('Homologação MUD: comparar revisões congeladas')
+                        from helpdesk.mudancas import vincular_mudanca, distribuir_mudanca
+                        comparavel, _ = vincular_mudanca(comparavel.pk, usuarios['autor'], dict(
+                            versao_atual=comparavel.versao, motivo='Referência fictícia'), 'problema', prb.pk)
+                        for numero in range(1, 23):
+                            comparavel = transicionar_mudanca(comparavel.pk, usuarios['autor'], dict(
+                                versao_atual=comparavel.versao, acao='submeter', motivo='Congelar revisão fictícia'))
+                            if numero < 22:
+                                comparavel = transicionar_mudanca(comparavel.pk, usuarios['autor'], dict(
+                                    versao_atual=comparavel.versao, acao='replanejar', motivo='Rever plano fictício'))
+                                comparavel, _ = editar_mudanca(comparavel.pk, usuarios['autor'], dict(
+                                    versao_atual=comparavel.versao, objetivo='<script>literal fictício</script>\n'+str(numero)))
+                        legada = comparavel.revisoes.get(numero=1)
+                        legada.plano.pop('impacto'); legada.plano['janela_inicio'] = 'data-legada-inválida'
+                        legada.plano['chave_desconhecida'] = 'INTERNO-NAO-EXIBIR'
+                        legada.save(update_fields=['plano'])  # Somente a massa fictícia deste roteiro.
+                        antes = retrato(banco)
+                        url_comparar = base+reverse('comparar_revisoes_mudanca', args=[comparavel.pk])
+                        autor.goto(url_comparar)
+                        expect(autor.locator('#id_revisao_a')).to_have_value('21')
+                        expect(autor.locator('#id_revisao_b')).to_have_value('22')
+                        autor.locator('#id_revisao_a').select_option('1')
+                        autor.get_by_role('button', name='Comparar revisões', exact=True).focus()
+                        autor.keyboard.press('Enter')
+                        expect(autor.locator('[data-campo="objetivo"]')).to_contain_text('Alterado')
+                        expect(autor.locator('[data-campo="impacto"]')).to_contain_text('Comparação indisponível')
+                        expect(autor.locator('[data-campo="janela_inicio"]')).to_contain_text('Comparação indisponível')
+                        expect(autor.locator('[data-campo="objetivo"]')).to_contain_text('<script>literal fictício</script>')
+                        assert not autor.locator('script').filter(has_text='literal fictício').count()
+                        assert 'INTERNO-NAO-EXIBIR' not in autor.content()
+                        capturar(autor, '14-comparacao-revisoes-antigas')
+                        autor.set_viewport_size({'width': 390, 'height': 844})
+                        assert autor.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+                        capturar(autor, '14b-comparacao-celular')
+                        autor.set_viewport_size({'width': 1440, 'height': 1000})
+                        autor.goto(url_comparar+'?revisao_a=22&revisao_b=1')
+                        expect(autor.locator('#id_revisao_a')).to_have_value('22')
+                        autor.goto(url_comparar+'?revisao_a=22&revisao_b=22')
+                        expect(autor.get_by_text('A mesma revisão foi selecionada nas duas colunas.', exact=False)).to_be_visible()
+                        assert destino_ctx.request.get(url_comparar).status == cliente_ctx.request.get(url_comparar).status == 404
+                        assert retrato(banco) == antes
+                        comparavel = transicionar_mudanca(comparavel.pk, usuarios['autor'], dict(
+                            versao_atual=comparavel.versao, acao='replanejar', motivo='Transferência fictícia'))
+                        comparavel, _ = distribuir_mudanca(comparavel.pk, usuarios['admin'], dict(
+                            versao_atual=comparavel.versao, equipe=destino, responsavel=usuarios['destino'], motivo='Transferência fictícia'))
+                        antes = retrato(banco)
+                        assert autor_ctx.request.get(url_comparar).status == 404
+                        destino_page.goto(url_comparar)
+                        expect(destino_page.get_by_text('Referência indisponível').first).to_be_visible()
+                        assert prb.titulo not in destino_page.content()
+                        assert retrato(banco) == antes
+                        execucao_revisoes['comparacao'] = True
+                        assert not erros_js, erros_js
                 except Exception:
                     for i, ctx in enumerate(browser.contexts):
                         for j, page in enumerate(ctx.pages):
@@ -539,8 +692,9 @@ def main():
         assert not Path(temp).exists()
         if args.postgresql:
             assert dados.informacoes['bancos_temporarios_criados'] == dados.informacoes['bancos_temporarios_removidos'] == 2
-        assert len(resultados) == 14 and {r['codigo'] for r in resultados} == {f'MUD-{n:02}' for n in range(1, 15)}
+        assert len(resultados) == 18 and {r['codigo'] for r in resultados} == {f'MUD-{n:02}' for n in range(1, 19)}
         assert all(preparacao_revisao.values())
+        assert all(execucao_revisoes.values())
         assert all(r['resultado'] == 'aprovado' for r in resultados)
         concluido = True
     finally:
@@ -551,10 +705,11 @@ def main():
             'resultados': resultados, 'capturas': capturas,
             'rascunho_sem_executor': rascunho_sem_executor,
             'preparacao_revisao': preparacao_revisao,
+            'execucao_revisoes': execucao_revisoes,
             'limites': ['Relatos textuais e relógio controlado; nenhuma intervenção física em infraestrutura.',
                 'Sem SMTP/OAuth externos, carga ou políticas de aprovação múltipla.']}
         (saida/'resultados.json').write_text(json.dumps(relatorio, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    print('PASS: 14 cenários de Gestão de Mudanças no Chromium, incluindo restauração isolada.', flush=True)
+    print('PASS: 18 cenários de Gestão de Mudanças no Chromium, incluindo restauração isolada.', flush=True)
 
 
 if __name__ == '__main__':

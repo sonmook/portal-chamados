@@ -96,15 +96,16 @@ class HomologacaoConjuntaTests(SimpleTestCase):
             with self.assertRaisesRegex(ValueError, 'Revisão Git'):
                 conjunto.conferir_relatorio(caminho, self.codigos, 'postgresql', time.time(), '1.20.0')
 
-    def test_conjunto_exige_14_mudancas_e_totaliza_43_cenarios(self):
+    def test_conjunto_exige_18_mudancas_e_totaliza_47_cenarios(self):
         with TemporaryDirectory() as tmp:
-            raiz = Path(tmp); (raiz/'VERSION').write_text('1.22.0\n')
+            raiz = Path(tmp); (raiz/'VERSION').write_text('1.23.0\n')
             pasta = raiz/'artifacts/homologacao-funcional'
             chamadas = []
             def executar(comando, **kwargs):
                 indice = len(chamadas); chamadas.append(comando)
                 _, _, arquivo, codigos = conjunto.ROTEIROS[indice]
-                r = self.relatorio('sqlite'); r['versao'] = '1.22.0'
+                r = self.relatorio('sqlite'); r['versao'] = '1.23.0'
+                r['execucao_revisoes'] = dict(inicio=True, acoes=True, encerramento=True, comparacao=True)
                 r['resultados'] = [{'codigo': c, 'resultado': 'aprovado'} for c in sorted(codigos)]
                 alvo = pasta/arquivo; alvo.parent.mkdir(parents=True, exist_ok=True)
                 alvo.write_text(json.dumps(r))
@@ -113,10 +114,21 @@ class HomologacaoConjuntaTests(SimpleTestCase):
                     patch.object(conjunto.subprocess, 'run', side_effect=executar):
                 conjunto.main()
             resumo = json.loads((pasta/'resumo.json').read_text())
-            self.assertEqual((resumo['status'], resumo['total_cenarios']), ('aprovado', 43))
-            self.assertEqual([r['cenarios'] for r in resumo['roteiros']], [21, 8, 14])
+            self.assertEqual((resumo['status'], resumo['total_cenarios']), ('aprovado', 47))
+            self.assertEqual([r['cenarios'] for r in resumo['roteiros']], [21, 8, 18])
             mud = pasta/'mudancas/resultados.json'
             r = json.loads(mud.read_text()); r['resultados'].pop()
             mud.write_text(json.dumps(r))
             with self.assertRaises(ValueError):
-                conjunto.conferir_relatorio(mud, conjunto.ROTEIROS[2][3], 'sqlite', time.time(), '1.22.0')
+                conjunto.conferir_relatorio(mud, conjunto.ROTEIROS[2][3], 'sqlite', time.time(), '1.23.0')
+
+    def test_melhorias_ausentes_ou_falsas_nao_aprovam(self):
+        with TemporaryDirectory() as tmp:
+            caminho = Path(tmp)/'resultados.json'
+            for flags in (None, dict(inicio=True, acoes=True, encerramento=True, comparacao=False)):
+                r = self.relatorio('sqlite')
+                r['resultados'] = [{'codigo': c, 'resultado': 'aprovado'} for c in conjunto.ROTEIROS[2][3]]
+                r['execucao_revisoes'] = flags
+                caminho.write_text(json.dumps(r))
+                with self.assertRaisesRegex(ValueError, 'quatro melhorias'):
+                    conjunto.conferir_relatorio(caminho, conjunto.ROTEIROS[2][3], 'sqlite', time.time(), '1.20.0')

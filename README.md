@@ -2,7 +2,7 @@
 
 ![Marca Nexaltri](helpdesk/static/helpdesk/brand/logo.svg)
 
-**Versão do código: 1.22.0** · [Notas da versão](docs/releases/v1.22.0.md) · [Releases oficiais](https://github.com/sonmook/portal-chamados/releases) · [Documentação](docs/README.md) · [Progresso](docs/progresso.md)
+**Versão do código: 1.23.0** · [Notas da versão](docs/releases/v1.23.0.md) · [Releases oficiais](https://github.com/sonmook/portal-chamados/releases) · [Documentação](docs/README.md) · [Progresso](docs/progresso.md)
 
 Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, equipes, inventário, investigação de problemas, gestão de mudanças, prazos de SLA, conversas, notas internas, indicadores e auditoria em uma aplicação web em português.
 
@@ -28,12 +28,16 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
 | Instalação local | v1.22.0 confirmada no Windows/Docker Desktop em 07/12/2026; `.env` e volumes reutilizados, backup verificado, 54 tabelas/53 sequências e um arquivo privado preservados. [Registro e limites](docs/relatorios/v1.22.0-windows-2026-12-07.md) |
 | Exploração de Mudanças | Ciclo completo percorrido em 10/12/2026 com sete contas fictícias independentes; 18 pontos, cinco finais e dados originais preservados. [Achados e limites](docs/relatorios/v1.22.0-exploracao-mudancas-2026-12-10.md) |
-| Planejamento proposto | [v1.23.0 — execução, encerramento e comparação](docs/planejamento-gestao-mudancas-v1.23.0.md): quatro melhorias MEL-M05–08, 28 critérios de aceite e quatro cenários novos previstos; sem implementação ou atualização do Docker nesta revisão |
+| Implementação em revisão | [v1.23.0](docs/releases/v1.23.0.md): condições para iniciar, preparação de ações sem gravação, marcos finais claros e comparação autorizada de revisões; [validações e preservação](docs/relatorios/v1.23.0-2026-12-11.md). Publicação e atualização da instalação são etapas posteriores |
 | Validação local | 21 cenários de atendimento/inventário, oito de PRBs e 14 de mudanças; recuperação isolada e seis bancos temporários removidos. [Implementação e CI](docs/relatorios/v1.22.0-2026-12-07.md) · [Atualização Windows](docs/relatorios/v1.22.0-windows-2026-12-07.md) |
 
 O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O uso atual é individual e local, com dados fictícios. A instalação PostgreSQL foi atualizada da v1.21.1 para a v1.22.0 em 07/12/2026, com `.env` e volumes existentes reutilizados, backup íntegro e comparação integral dos dados antes/depois. Foram aprovados 774 testes sem ignorados e 43 cenários Chromium. [Registro local e limites](docs/relatorios/v1.22.0-windows-2026-12-07.md). A abertura de acesso a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
+
+### 11/12/2026 — Implementação da v1.23.0
+
+Entrega das quatro melhorias MEL-M05–08 do [plano](docs/planejamento-gestao-mudancas-v1.23.0.md). Condições de início compartilham as regras transacionais; Preparar ação preserva valores e versão sem gravar; encerramento distingue envio para validação, reversão e aceite; duas revisões podem ser comparadas com sigilo e tratamento de legados. Sem migração, dependência ou nova configuração. [Notas](docs/releases/v1.23.0.md) · [Testes, ensaio de preservação e limites](docs/relatorios/v1.23.0-2026-12-11.md). A instalação local permanece na v1.22.0.
 
 ### 11/12/2026 — Planejamento da v1.23.0
 

@@ -50,7 +50,7 @@ class MudancasTests(TestCase):
 
     def dados(self, **extras):
         self.m.refresh_from_db()
-        return {'versao_atual': self.m.versao, **extras}
+        return {'versao_atual': self.m.versao, 'intencao': 'registrar_acao', **extras}
 
     def agir(self, acao, u=None, **extras):
         self.m = transicionar_mudanca(self.m.pk, u or self.criador,

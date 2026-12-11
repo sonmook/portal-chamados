@@ -6,11 +6,12 @@ from django.forms.utils import ErrorDict
 
 from .acesso import equipes_acessiveis
 from .ativos import ativos_acessiveis
-from .estados_mudancas import ESTADOS, RISCOS, EM_EXECUCAO, PLANEJAMENTO
+from .estados_mudancas import ESTADOS, RISCOS, EM_EXECUCAO, PLANEJAMENTO, APROVADA
 from .forms_problemas import _id
 from .inventario import estilizar, UsuarioAtivoChoice
 from .models import Mudanca, Equipe
-from .mudancas import PLANO, RELATOS, permissoes, mudancas_acessiveis, avaliar_prontidao
+from .mudancas import (PLANO, RELATOS, permissoes, mudancas_acessiveis, avaliar_prontidao,
+    avaliar_inicio, requisitos_acao, avaliar_dados_acao)
 from .problemas import problemas_acessiveis
 
 
@@ -118,10 +119,13 @@ def acoes_disponiveis(usuario, m):
 
 class AcoesMudancaSelect(forms.Select):
     bloquear_submissao = False
+    bloquear_inicio = False
 
     def create_option(self, name, value, label, selected, index, subindex=None, attrs=None):
         opcao = super().create_option(name, value, label, selected, index, subindex, attrs)
         if value == 'submeter' and self.bloquear_submissao:
+            opcao['attrs']['disabled'] = True
+        if value == 'iniciar' and self.bloquear_inicio:
             opcao['attrs']['disabled'] = True
         return opcao
 
@@ -131,25 +135,83 @@ class AcaoMudancaForm(MotivoMudancaForm):
     ciencia_irreversibilidade = forms.BooleanField(required=False, label='Li a irreversibilidade e a contingência desta revisão')
     resultado_confirmado = forms.BooleanField(required=False, label='Confirmei os critérios de sucesso ou a restauração efetiva')
 
-    def __init__(self, usuario, m, *args, prontidao=None, **kwargs):
+    def __init__(self, usuario, m, *args, prontidao=None, inicio=None, **kwargs):
         super().__init__(m, *args, nome='transicao', **kwargs)
+        self.mudanca = m
+        self.execucao = None
         self.fields['acao'].choices = [('', 'Selecione uma ação'), *acoes_disponiveis(usuario, m)]
         if m.estado == PLANEJAMENTO:
             prontidao = prontidao if prontidao is not None else avaliar_prontidao(m)
             self.fields['acao'].widget.bloquear_submissao = not prontidao['pronto']
             self.fields['acao'].widget.attrs['aria-describedby'] = 'orientacao-submissao-mud'
+        if m.estado == APROVADA:
+            inicio = inicio if inicio is not None else avaliar_inicio(m)
+            self.fields['acao'].widget.bloquear_inicio = not inicio['pronto']
+            self.fields['acao'].widget.attrs['aria-describedby'] = 'orientacao-inicio-mud'
         if not m.irreversibilidade or not permissoes(usuario, m)['decidir']:
             self.fields.pop('ciencia_irreversibilidade')
         if m.estado not in EM_EXECUCAO:
             self.fields.pop('resultado_confirmado')
         else:
             from .models import ExecucaoMudanca
-            e = ExecucaoMudanca.objects.filter(mudanca=m).first()
+            self.execucao = ExecucaoMudanca.objects.filter(mudanca=m).first()
             for c in RELATOS:
                 campo = ExecucaoMudanca._meta.get_field(c)
-                self.fields[c] = forms.CharField(max_length=campo.max_length, required=False,
+                self.fields[c] = forms.CharField(max_length=campo.max_length, required=False, strip=False,
                     label=campo.verbose_name.capitalize(), widget=forms.Textarea(attrs={'rows': 3}),
-                    initial=getattr(e, c, ''))
+                    initial=getattr(self.execucao, c, ''))
+        acao = self.data.get('acao') if self.is_bound else ''
+        self.acao_selecionada = acao if acao and acao in dict(self.fields['acao'].choices) else ''
+        self.requisitos = requisitos_acao(m, self.acao_selecionada) if self.acao_selecionada else []
+        for nome in self.requisitos:
+            if nome in self.fields and nome not in ('motivo', 'acao'):
+                self.fields[nome].help_text = ('Exigido nesta ação. Relatos já salvos também são considerados.'
+                    if nome in RELATOS else 'Exigida nesta ação. Marque a confirmação explicitamente.')
+        estilizar(self)
+
+    @property
+    def campos_principais(self):
+        return [self[c] for c in dict.fromkeys(('motivo', 'acao', *self.requisitos)) if c in self.fields]
+
+    @property
+    def campos_complementares(self):
+        principais = {c.name for c in self.campos_principais}
+        return [self[c] for c in self.fields if c not in principais and not self[c].is_hidden]
+
+    def clean(self):
+        dados = super().clean()
+        if dados.get('acao'):
+            avaliacao = avaliar_dados_acao(self.mudanca, dados['acao'], dados, execucao=self.execucao)
+            for campo, mensagens in avaliacao['erros'].items():
+                if campo in self.fields and campo not in self.errors:
+                    self.add_error(campo, mensagens)
+        return dados
+
+
+def preparar_acao(form):
+    """Valida somente seleção/versão e conserva todos os valores brutos."""
+    form._errors = ErrorDict()
+    form.cleaned_data = {}
+    for campo in ('acao', 'versao_atual'):
+        try:
+            form.cleaned_data[campo] = form.fields[campo].clean(form.data.get(campo))
+        except ValidationError as erro:
+            form.add_error(campo, erro)
+
+
+def recusar_intencao_acao(form):
+    preparar_acao(form)
+    form.add_error(None, 'Escolha Preparar ação ou Registrar ação para continuar.')
+
+
+class ComparacaoMudancasForm(forms.Form):
+    revisao_a = forms.IntegerField(min_value=1, label='Revisão A', widget=forms.Select)
+    revisao_b = forms.IntegerField(min_value=1, label='Revisão B', widget=forms.Select)
+
+    def __init__(self, numeros, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for campo in self.fields.values():
+            campo.widget.choices = [(n, f'Revisão {n}') for n in numeros]
         estilizar(self)
 
 

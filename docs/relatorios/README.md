@@ -4,6 +4,7 @@
 
 | Registro | Escopo e origem da evidência |
 | --- | --- |
+| [v1.23.0 — execução e revisões — 11/12/2026](v1.23.0-2026-12-11.md) | Implementação MEL-M05–08; testes e navegador, ensaio fictício da v1.22.0 e preservação da instalação original; revisões e limites separados |
 | [Exploração completa de Mudanças — 10/12/2026](v1.22.0-exploracao-mudancas-2026-12-10.md) | Sete contas fictícias em ambiente separado; 18 pontos, cinco finais, seis revisões e 38 eventos; aprovação/aceite independentes, dados originais preservados e propostas MEL-M05–08 para planejar a v1.23.0 |
 | [v1.22.0 no Docker/Windows — 07/12/2026](v1.22.0-windows-2026-12-07.md) | Atualização executada pelo assistente; `.env` e volumes reutilizados, backup íntegro, 54 tabelas/53 sequências e um arquivo preservados; 774 testes/43 cenários, preparação/revisão e recuperação isolada aprovados; registro documental de 10/12 |
 | [v1.22.0 — preparação e revisão — 07/12/2026](v1.22.0-2026-12-07.md) | Implementação de MEL-M01–04, testes e cenários MUD-11–14; resultados locais e CI com revisões/fontes distintas, preservação e limites identificados |
