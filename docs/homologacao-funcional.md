@@ -1,5 +1,7 @@
 # Homologação funcional no navegador
 
+Na **v1.23.0 em revisão**, `python scripts/homologar_navegador.py` exige 47 cenários SQLite: 21 de atendimento/inventário, oito de PRBs e 18 de mudanças. MUD-15–18 ampliam condições para iniciar, preparação de ações, encerramento e comparação, com teclado e uso sem JavaScript. O resumo exige as quatro melhorias confirmadas e recuperação/limpeza de cada massa. [Resultados e limites](relatorios/v1.23.0-2026-12-11.md); registros abaixo preservam as versões anteriores.
+
 Na v1.21.0, o comando completo acrescenta MUD-01–10 em um terceiro processo isolado. O resumo exige os 39 casos e relatórios novos com versão, revisão, backend, recuperação e limpeza coerentes. Evidências de mudanças ficam em `mudancas/`. [Cobertura e resultados](relatorios/v1.21.0-2026-12-03.md); o histórico abaixo preserva as versões anteriores.
 
 Desde a v1.20.0, execute `python scripts/homologar_navegador.py` para a homologação completa: 21 cenários deste roteiro e oito de [Problemas/PRBs](problemas-prb.md), com processos, massas e recuperação independentes. `resumo.json` só aprova se os dois roteiros e a limpeza forem aprovados. O comando antigo continua executando somente a parte de atendimento/inventário.

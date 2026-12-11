@@ -1,0 +1,14 @@
+<form method="post" action="{% url 'acao_mudanca' mudanca.pk %}" aria-label="Ação da mudança">
+  {% csrf_token %}{{ acao_form.non_field_errors }}
+  {% for hidden in acao_form.hidden_fields %}{{ hidden }}{{ hidden.errors }}{% endfor %}
+  <p class="small text-muted">Escolha uma ação e prepare os requisitos antes de registrar. Preparar não grava e mantém seu preenchimento. Deixar um relato vazio não apaga o relato já salvo.</p>
+  <div class="border rounded p-3 mb-3" aria-label="Orientação da ação" role="region">
+    {% if acao_form.acao_selecionada %}<p class="fw-semibold mb-2">Requisitos da ação escolhida</p><ul class="mb-0">{% for field in acao_form.campos_principais %}{% if field.name != 'acao' %}<li>{{ field.label }}</li>{% endif %}{% endfor %}</ul>
+    {% else %}<p class="mb-0">Selecione uma ação e use Preparar ação para conferir os requisitos. Nenhuma ação vem selecionada.</p>{% endif %}
+    <p class="small text-muted mt-2 mb-0">As permissões, a versão e as condições da mudança são conferidas novamente ao registrar.</p>
+  </div>
+  {% for field in acao_form.campos_principais %}{% include 'helpdesk/mudancas/campo.html' %}{% endfor %}
+  <button class="btn btn-outline-primary mb-3" type="submit" name="intencao" value="preparar_acao" formnovalidate>Preparar ação</button>
+  {% if acao_form.campos_complementares %}<details class="mb-3"{% if acao_form.errors %} open{% endif %}><summary>Outros registros e confirmações (não exigidos nesta ação)</summary><div class="pt-3">{% for field in acao_form.campos_complementares %}{% include 'helpdesk/mudancas/campo.html' %}{% endfor %}</div></details>{% endif %}
+  <button class="btn btn-primary" type="submit" name="intencao" value="registrar_acao">Registrar ação</button>
+</form>

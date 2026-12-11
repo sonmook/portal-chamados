@@ -1,6 +1,6 @@
 # Gestão de Mudanças
 
-[Documentação](README.md) · [Plano v1.22.0 aprovado](planejamento-gestao-mudancas-v1.22.0.md) · [Notas v1.22.0](releases/v1.22.0.md) · [Validações e limites](relatorios/v1.22.0-2026-12-07.md)
+[Documentação](README.md) · [Plano v1.23.0](planejamento-gestao-mudancas-v1.23.0.md) · [Notas v1.23.0](releases/v1.23.0.md) · [Validações e limites](relatorios/v1.23.0-2026-12-11.md)
 
 O módulo registra intervenções normais planejadas por uma equipe. O portal conserva plano, autorização, fatos e aceite; a equipe realiza a intervenção nos equipamentos. Não há execução automática, agendamento de comandos, aprovação emergencial, anexos próprios ou aprovação por vários revisores neste MVP.
 
@@ -30,11 +30,23 @@ A aprovação ou reprovação exige parecer. Notas internas não invalidam a aut
 
 Somente o executor atribuído inicia, dentro de `início <= agora < fim`. O serviço confere novamente a decisão, a elegibilidade atual do aprovador/executor, a equipe e as referências. Uma aprovação expirada ou uma referência que mudou de equipe exige revisão do planejamento.
 
+**Condições para iniciar** mostra a versão, o horário São Paulo e todas as pendências atuais. **Atualizar avaliação de início** refaz a consulta, inclusive sem JavaScript. A consulta não reserva execução; uma janela que termina ou uma permissão que muda depois da consulta é conferida novamente ao registrar.
+
+Escolha uma ação e use **Preparar ação**. Seus campos exigidos aparecem primeiro; os outros relatos e confirmações continuam em **Outros registros e confirmações**. Preparar não grava e mantém todos os valores e a versão, sem exigir preenchimento completo. **Registrar ação** agrega as pendências e efetiva a ação permitida. Relato vazio conserva o salvo; texto com apenas espaços não atende a exigência. As confirmações continuam específicas: concluir/aceitar restauração exige confirmação explícita; registrar falha não exige confirmar sucesso.
+
 O executor registra o trabalho realizado e envia para validação. Um coordenador/administrador que não participou da execução registra a validação efetiva e confirma o resultado para concluir. O plano de validação, sozinho, não comprova sucesso.
 
 Na reversão/contingência, registre motivo, procedimentos e resultado. **Revertida** exige restauração verificada e aceite independente. **Falhou** exige relato de execução, validação, impacto residual, encaminhamento e, quando aplicável, reversão tentada. Quem inicia reversão passa a integrar os participantes e não pode aceitar a própria restauração.
 
 Durante a execução, a coordenação/administração pode passar o trabalho a outro executor elegível da mesma equipe, com motivo; o plano aprovado e todos os participantes são preservados. Não é possível mudar equipe ou escopo nessa fase. O vencimento da janela depois do início gera aviso, mas permite registrar fatos e finalizar. A passagem do tempo não altera registros por simples consulta.
+
+O resumo separa início real, **Envio para validação**, início de reversão e encerramento, com resultado e finalizador. Datas não registradas permanecem ausentes. Uma mudança revertida ou falha pode terminar sem envio para validação; isso não indica execução pendente. Cancelamento anterior à execução informa que não há execução a encerrar.
+
+## Comparar revisões congeladas
+
+No detalhe, **Comparar revisões** permite escolher duas revisões da mesma mudança, inclusive anteriores à página atual. As duas últimas são selecionadas inicialmente; mesma revisão e ordem inversa também são válidas. O quadro mostra valores e situação por campo: igual, alterado ou comparação indisponível. Use a rolagem horizontal da tabela no celular.
+
+Textos e nomes vêm do registro histórico, sem reconstrução pelo cadastro atual. Datas equivalentes representam o mesmo instante. Campo ausente/inválido não é uma diferença comprovada; chaves desconhecidas não aparecem. PRBs respeitam acesso atual; ativos preservam rótulo histórico, com link somente quando autorizado. Nenhuma consulta grava plano, evento, decisão ou versão. Com menos de duas revisões, a tela explica que ainda não há par disponível.
 
 ## Situações e acesso
 
@@ -61,11 +73,11 @@ Uma tela antiga recebe conflito 409 e conserva o preenchimento para revisão. Re
 
 ## Atualizar e recuperar
 
-**Instalação local confirmada em 06/12/2026:** v1.21.1 no Windows/Docker Desktop com PostgreSQL, `.env` e volumes existentes reutilizados. Backup verificado, mesmas 54 tabelas/53 sequências e um arquivo privado preservados após atualização e testes. Foram aprovados 749 testes sem ignorados e 39 cenários Chromium, incluindo cadastro/detalhe, fila e atribuição posterior sem executor inicial. O [registro da atualização](relatorios/v1.21.1-windows-2026-12-06.md) identifica commit, fontes e limites; o [registro da v1.21.0](relatorios/v1.21.0-windows-2026-12-04.md) permanece histórico.
+**Instalação local confirmada em 07/12/2026:** v1.22.0 no Windows/Docker Desktop com PostgreSQL, `.env` e volumes existentes reutilizados. Backup verificado antes da troca de código; mesmas 54 tabelas/53 sequências e um arquivo privado preservados após atualização e testes. Aprovados 774 testes sem ignorados e 43 cenários Chromium, com rascunho sem executor e preparação/revisão confirmados. O [registro da atualização](relatorios/v1.22.0-windows-2026-12-07.md) identifica commit, fontes e limites; o [registro anterior da v1.21.1](relatorios/v1.21.1-windows-2026-12-06.md) permanece histórico.
 
 A migração `0033_gestao_mudancas` é aditiva e não infere mudanças a partir de dados antigos. Faça backup de banco e arquivos compatíveis antes da atualização. Use o inicializador do seu perfil, confira as migrações e execute `-ValidarCompleto` e `-HomologarNavegador` no ambiente PostgreSQL de testes.
 
-O orquestrador executa 21 casos de atendimento/inventário, oito de PRBs e 14 de mudanças em três processos e massas independentes: 43 cenários. Exige relatórios novos com a mesma versão/revisão/backend, recuperação verificada e limpeza das origens/cópias temporárias. Consulte os resultados reais no relatório da entrega; a existência do roteiro não comprova sua aprovação.
+O orquestrador executa 21 casos de atendimento/inventário, oito de PRBs e 18 de mudanças em três processos e massas independentes: 47 cenários. Exige relatórios novos com a mesma versão/revisão/backend, os quatro indicadores novos, recuperação verificada e limpeza das origens/cópias temporárias. Consulte os resultados reais no relatório da entrega; a existência do roteiro não comprova sua aprovação.
 
 Reverter a migração apaga os novos registros de mudanças. Para recuperar uma instalação, use código, banco e arquivos compatíveis, em destino novo conforme os [procedimentos de backup](backup-postgresql.md). A restauração é validada sem alterar a origem.
 
@@ -73,4 +85,9 @@ Reverter a migração apaga os novos registros de mudanças. Para recuperar uma 
 
 Eventos **Plano atualizado** apresentam os nomes dos campos efetivamente marcados, com autor/data. Chaves internas e valores antigos não são expostos; quando os marcadores não permitem identificar os campos, o histórico explica a limitação. Eventos legados são consultados sem regravação; salvar um plano idêntico continua sem criar evento/versão. Acesso, referências e paginação conservam suas regras.
 
-O [plano aprovado no PR #89](planejamento-gestao-mudancas-v1.22.0.md) é atendido por esta implementação em revisão. Comparação integral de valores/revisões permanece fora do escopo. Código v1.22.0 não implica publicação ou atualização da instalação: o Docker do operador continua na v1.21.1, com evidências próprias.
+O [plano aprovado no PR #89](planejamento-gestao-mudancas-v1.22.0.md) foi implementado no [PR #90](https://github.com/sonmook/portal-chamados/pull/90), publicado na [Release v1.22.0](https://github.com/sonmook/portal-chamados/releases/tag/v1.22.0) e [instalado no Docker local em 07/12/2026](relatorios/v1.22.0-windows-2026-12-07.md). Comparação integral de valores/revisões permanece fora do escopo. Implementação/CI e atualização local mantêm relatórios próprios.
+## Exploração do ciclo e propostas posteriores
+
+Em 10/12/2026, o assistente percorreu o ciclo completo com sete contas fictícias independentes, em banco e arquivos próprios. Cinco mudanças terminaram Concluída, Revertida, Falhou e duas Canceladas; seis revisões e 38 eventos foram conferidos. A passagem preservou participantes e relato; quem iniciou a reversão ficou impedido de aceitá-la. Instalação original e dados relacionados preservados. [Relatório e limites](relatorios/v1.22.0-exploracao-mudancas-2026-12-10.md).
+
+O [planejamento da v1.23.0](planejamento-gestao-mudancas-v1.23.0.md), integrado no PR #92 à branch documental, orienta esta implementação de MEL-M05–08. Os [resultados da entrega](relatorios/v1.23.0-2026-12-11.md) distinguem testes locais, CI e ensaio de atualização. Sem migração/dependência/configuração nova ou backfill. Publicação e atualização do Docker local permanecem etapas próprias; a instalação preservada continua na v1.22.0.

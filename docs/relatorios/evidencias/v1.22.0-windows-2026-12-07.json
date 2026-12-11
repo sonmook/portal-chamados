@@ -1,0 +1,168 @@
+{
+    "formato":  1,
+    "data":  "2026-12-07",
+    "data_registro_documental":  "2026-12-10",
+    "fuso":  "America/Sao_Paulo",
+    "status":  "aprovado",
+    "versao":  "1.22.0",
+    "versao_anterior":  "1.21.1",
+    "commit_instalado":  "6100a2f378b0b2fbf9acc232d2529b9d312d3945",
+    "commit_anterior":  "9e8dd46f6daf5eebe79e151cd310ded479ba7fb3",
+    "execucao":  "assistente_no_windows",
+    "conferencia":  "assistente_arquivos_locais",
+    "identificador_execucao":  "validacao-v1.22.0-20261207-164111-f3b2c9ec",
+    "configuracao_original_reutilizada":  true,
+    "origem_configuracao":  "env_existente_mantido_e_hash_comparado_pelo_atualizador",
+    "dados_preservados":  true,
+    "volumes_confirmados":  [
+                                "nexaltri-postgres-teste_banco_teste",
+                                "nexaltri-postgres-teste_arquivos_teste"
+                            ],
+    "imagem_anterior_preservada":  "nexaltri-postgres-teste-app:antes-v1.22.0-20261207-164111-f3b2c9ec",
+    "backup":  {
+                   "app_version":  "1.21.1",
+                   "criado_em":  "2026-12-07T19:41:25.536844+00:00",
+                   "arquivos_listados_no_manifesto":  2,
+                   "integridade_copia_local_verificada":  true,
+                   "conferido_em_utc":  "2026-12-11T02:19:18.3442329Z"
+               },
+    "preservacao":  {
+                        "status":  "aprovado",
+                        "conferido_em_utc":  "2026-12-11T02:19:18.3442329Z",
+                        "tabelas_anteriores":  54,
+                        "tabelas_atuais":  54,
+                        "tabelas_com_registros_identicos":  54,
+                        "sequencias_anteriores_identicas":  53,
+                        "arquivos_privados_preservados":  1,
+                        "metadados_django_identicos":  true,
+                        "comparacao_apos_atualizacao":  true,
+                        "comparacao_apos_validacoes":  true,
+                        "origem":  "inventarios_de_07_12_reconferidos_no_registro_documental"
+                    },
+    "regressao":  {
+                      "status":  "aprovado",
+                      "escopo":  "regressao_django_completa",
+                      "backend_padrao":  "postgresql",
+                      "banco_temporario":  "test_nexaltri_test",
+                      "versao":  "1.22.0",
+                      "commit":  "6100a2f378b0b2fbf9acc232d2529b9d312d3945",
+                      "inicio_utc":  "2026-12-07T19:41:53.201496+00:00",
+                      "testes":  774,
+                      "falhas":  [
+
+                                 ],
+                      "erros":  [
+
+                                ],
+                      "ignorados":  [
+
+                                    ],
+                      "falhas_esperadas":  [
+
+                                           ],
+                      "sucessos_inesperados":  [
+
+                                               ],
+                      "duracao_segundos":  222.445
+                  },
+    "navegador":  {
+                      "status":  "aprovado",
+                      "backend":  "postgresql",
+                      "versao":  "1.22.0",
+                      "roteiros":  [
+                                       {
+                                           "nome":  "atendimento",
+                                           "relatorio":  "resultados.json",
+                                           "status":  "aprovado",
+                                           "cenarios":  21
+                                       },
+                                       {
+                                           "nome":  "problemas",
+                                           "relatorio":  "prbs/resultados.json",
+                                           "status":  "aprovado",
+                                           "cenarios":  8
+                                       },
+                                       {
+                                           "nome":  "mudancas",
+                                           "relatorio":  "mudancas/resultados.json",
+                                           "status":  "aprovado",
+                                           "cenarios":  14
+                                       }
+                                   ],
+                      "total_cenarios":  43,
+                      "executado_em":  "2026-12-07T16:47:36.779202-03:00",
+                      "commit":  "6100a2f378b0b2fbf9acc232d2529b9d312d3945"
+                  },
+    "rascunho_sem_executor":  {
+                                  "cadastro_e_detalhe":  true,
+                                  "fila":  true,
+                                  "atribuicao_posterior":  true
+                              },
+    "preparacao_revisao":  {
+                               "checklist":  true,
+                               "preenchimento":  true,
+                               "independencia":  true,
+                               "historico":  true
+                           },
+    "recuperacao_por_roteiro":  [
+                                    {
+                                        "relatorio":  "resultados.json",
+                                        "status":  "aprovado",
+                                        "versao":  "1.22.0",
+                                        "commit":  "6100a2f378b0b2fbf9acc232d2529b9d312d3945",
+                                        "backend":  "postgresql",
+                                        "cenarios":  21,
+                                        "recuperacao_verificada":  true,
+                                        "bancos_temporarios_criados":  2,
+                                        "bancos_temporarios_removidos":  2
+                                    },
+                                    {
+                                        "relatorio":  "prbs/resultados.json",
+                                        "status":  "aprovado",
+                                        "versao":  "1.22.0",
+                                        "commit":  "6100a2f378b0b2fbf9acc232d2529b9d312d3945",
+                                        "backend":  "postgresql",
+                                        "cenarios":  8,
+                                        "recuperacao_verificada":  true,
+                                        "bancos_temporarios_criados":  2,
+                                        "bancos_temporarios_removidos":  2
+                                    },
+                                    {
+                                        "relatorio":  "mudancas/resultados.json",
+                                        "status":  "aprovado",
+                                        "versao":  "1.22.0",
+                                        "commit":  "6100a2f378b0b2fbf9acc232d2529b9d312d3945",
+                                        "backend":  "postgresql",
+                                        "cenarios":  14,
+                                        "recuperacao_verificada":  true,
+                                        "bancos_temporarios_criados":  2,
+                                        "bancos_temporarios_removidos":  2
+                                    }
+                                ],
+    "portal":  {
+                   "caminho":  "/contas/login/",
+                   "http":  200,
+                   "versao":  "1.22.0",
+                   "conferido_em_utc":  "2026-12-07T19:50:55.6073910Z",
+                   "origem":  "conferencia_final_da_atualizacao_em_07_12"
+               },
+    "transcricao":  {
+                        "inicio_local":  "2026-12-07T16:41:11-03:00",
+                        "fim_local":  "2026-12-07T16:49:01-03:00",
+                        "conteudo":  "marcos_do_atualizador_sem_saida_completa_dos_processos_filhos"
+                    },
+    "fontes_sha256":  {
+                          "execucao.txt":  "e808d3ed0c9e7b13f5bac40c34ac752b32f9e6638e20f00f9a2c36eb30cac27f",
+                          "resultado.json":  "73f725a59f807824b4c2eb55fbe010a01a894ce3f2a7f6c339d11324b6feed85",
+                          "conferencia-final.json":  "938b22bf60d91dab0e1e1ddc0caa7781b3f5f6398c4249d4b58b747019ecdcc9",
+                          "preservacao-dados.json":  "70bea3f60169328c592a7fa35340afb37a7308950609d0ed43d3d421fa5099a5",
+                          "preservacao-dados-final.json":  "70bea3f60169328c592a7fa35340afb37a7308950609d0ed43d3d421fa5099a5",
+                          "regressao.json":  "3329e2f56c4c756133967c343e4b0c8910eadc8e973d4fe7c74f2a16fcc7b9a5",
+                          "navegador.json":  "36fce2b8a9c8f995a9a43826ecdeb6875c71d5f4bd7723805200abaab397fd2b",
+                          "backup/manifest.json":  "20d098786bf3134e386cccc3336f9084ea9fa3e7c51a0d4970cd69448192c85a",
+                          "atualizar-nexaltri-v1.22.0.ps1":  "183bc98d518ec0d9b1c37cec01e6feb3f067b2d9531489d4f192087f5f430f37",
+                          "navegador/resultados.json":  "564fa132f212e2e4a4231a62f613760cae829fee94aaeceb01fe2445dbd91413",
+                          "navegador/prbs/resultados.json":  "12c888e4245bb8a64644f4009c37d488eb2529a68fc580cbdd9924a4680209d1",
+                          "navegador/mudancas/resultados.json":  "d34a5a32993a384493d54db777c9c3efa465018e7f489d4a42808fb8416bca89"
+                      }
+}

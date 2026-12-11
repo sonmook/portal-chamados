@@ -22,6 +22,7 @@ urlpatterns = [
     path('mudancas/nova/', views_mudancas.editar, name='criar_mudanca'),
     path('mudancas/exportar.csv', views_mudancas.exportar, name='exportar_mudancas'),
     path('mudancas/<int:mudanca_id>/', views_mudancas.detalhe, name='detalhe_mudanca'),
+    path('mudancas/<int:mudanca_id>/comparar/', views_mudancas.comparar, name='comparar_revisoes_mudanca'),
     path('mudancas/<int:mudanca_id>/editar/', views_mudancas.editar, name='editar_mudanca'),
     path('mudancas/<int:mudanca_id>/distribuir/', views_mudancas.distribuir, name='distribuir_mudanca'),
     path('mudancas/<int:mudanca_id>/acao/', views_mudancas.agir, {'acao': 'transicao'}, name='acao_mudanca'),

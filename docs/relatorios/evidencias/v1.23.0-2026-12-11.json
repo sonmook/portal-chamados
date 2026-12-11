@@ -1,0 +1,477 @@
+{
+  "formato": 1,
+  "data_registro": "2026-12-11",
+  "versao": "1.23.0",
+  "base": "403e4f67455b853e57d1b5d5e9f225dca3b5ef1b",
+  "revisao_funcional": "a8b5778afa4037b1d7350780ab66751fae3c4c31",
+  "locais": {
+    "postgresql": {
+      "arquivo_local": "postgresql-completo.log",
+      "sha256": "541f54a3286f9c277c82d3bc4fe59c1b1d626157bb6e555fc1e1a47810ec5b05",
+      "total": 805,
+      "segundos": 251.578,
+      "ignorados": 0,
+      "erros": 0,
+      "aprovado": true
+    },
+    "sqlite_linux": {
+      "arquivo_local": "sqlite-completo.log",
+      "sha256": "19f9936b24e954df80621455118346759c063c4a282bc899b8adac7e3ca01342",
+      "total": 805,
+      "segundos": 183.82,
+      "ignorados": 26,
+      "erros": 0,
+      "aprovado": true
+    },
+    "sqlite_windows": {
+      "arquivo_local": "sqlite-windows-completo.log",
+      "sha256": "0afcb827e6d3b053e994c8db0422928f01646a4c9d1c43e11895e141bb29242c",
+      "total": 805,
+      "segundos": 186.346,
+      "ignorados": 27,
+      "erros": 14,
+      "aprovado": false
+    },
+    "publicacao_windows_isolada": {
+      "arquivo_local": "publicacao-windows-isolada.log",
+      "sha256": "64c30579f167f19ea8e600b9b07c8aa56af11e0f38bd5363984810d7583d2d3b",
+      "total": 14,
+      "segundos": 14.205,
+      "ignorados": 0,
+      "erros": 0,
+      "aprovado": true
+    },
+    "proveniencia": "PostgreSQL/SQLite Linux rodaram na cópia de trabalho antes do commit funcional; Windows e navegador SQLite iniciaram após o commit funcional. O SHA da base nos relatórios anteriores não contém a funcionalidade. A rodada isolada de publicação não aprova a suíte Windows completa local."
+  },
+  "navegador": {
+    "postgresql": {
+      "resumo": {
+        "status": "aprovado",
+        "backend": "postgresql",
+        "versao": "1.23.0",
+        "roteiros": [
+          {
+            "nome": "atendimento",
+            "relatorio": "resultados.json",
+            "status": "aprovado",
+            "cenarios": 21
+          },
+          {
+            "nome": "problemas",
+            "relatorio": "prbs/resultados.json",
+            "status": "aprovado",
+            "cenarios": 8
+          },
+          {
+            "nome": "mudancas",
+            "relatorio": "mudancas/resultados.json",
+            "status": "aprovado",
+            "cenarios": 18
+          }
+        ],
+        "total_cenarios": 47,
+        "executado_em": "2026-12-11T01:07:57.662383-03:00",
+        "commit": "403e4f67455b853e57d1b5d5e9f225dca3b5ef1b"
+      },
+      "ambiente_mud": {
+        "backend": "postgresql",
+        "recuperacao_verificada": true,
+        "bancos_temporarios_criados": 2,
+        "bancos_temporarios_removidos": 2,
+        "tabelas_recuperadas": 54,
+        "arquivos_recuperados": 1
+      },
+      "resultados_mud": [
+        {
+          "codigo": "MUD-01",
+          "cenario": "Rascunho gradual, acesso por equipe e layouts desktop/celular",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-02",
+          "cenario": "Plano completo, recusa incompleta e vínculos restritos sem duplicação",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-03",
+          "cenario": "Submissão congelada, autoaprovação recusada e decisão independente",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-04",
+          "cenario": "Replanejamento invalida decisão; reprovação e retirada preservam revisões",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-05",
+          "cenario": "Fronteiras da janela, aprovador revogado e conflito conservam autorização",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-06",
+          "cenario": "Validação real e aceite independente preservam os registros relacionados",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-07",
+          "cenario": "Reversão aceita e falha separada com impacto residual e encaminhamento",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-08",
+          "cenario": "Passagem de executor preserva participantes; transferência revoga acesso e redige PRBs",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-09",
+          "cenario": "Filtros e CSV real conciliados, fórmulas protegidas e Admin somente consulta",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-11",
+          "cenario": "Checklist agregado do plano salvo, correções e consultas sem escrita",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-12",
+          "cenario": "Equipe preserva cadastro e motivo de distribuição sem JavaScript ou gravação",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-13",
+          "cenario": "Independência explicada e revalidação após perder elegibilidade",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-14",
+          "cenario": "Histórico legível e legado, ausência de alteração e paginação sem escrita",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-15",
+          "cenario": "Condições de início, atualização sem JavaScript e revalidação da janela",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-16",
+          "cenario": "Preparar e trocar ação preserva valores; requisitos agregados e registro sem JavaScript",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-17",
+          "cenario": "Finais e cancelamento exibem marcos registrados sem preencher datas antigas",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-18",
+          "cenario": "Comparação de revisões antigas, legados, escape e acesso atual das referências",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-10",
+          "cenario": "Recuperação de todas as tabelas, revisões e anexos com edição isolada e hashes",
+          "resultado": "aprovado"
+        }
+      ],
+      "execucao_revisoes": {
+        "inicio": true,
+        "acoes": true,
+        "encerramento": true,
+        "comparacao": true
+      },
+      "preparacao_revisao": {
+        "checklist": true,
+        "preenchimento": true,
+        "independencia": true,
+        "historico": true
+      },
+      "rascunho_sem_executor": {
+        "cadastro_e_detalhe": true,
+        "fila": true,
+        "atribuicao_posterior": true
+      },
+      "sha256_resumo": "b937c5cec6de20cac11dfb6f8b7252d17d21205525d3251df50c6463a4a961c7",
+      "sha256_mud": "bb1a6a6bba7d18bc1e0df73472f04a870e55e65c745e0ca406c1ddaec684943a",
+      "bancos_temporarios_removidos_no_conjunto": 6
+    },
+    "sqlite": {
+      "resumo": {
+        "status": "aprovado",
+        "backend": "sqlite",
+        "versao": "1.23.0",
+        "roteiros": [
+          {
+            "nome": "atendimento",
+            "relatorio": "resultados.json",
+            "status": "aprovado",
+            "cenarios": 21
+          },
+          {
+            "nome": "problemas",
+            "relatorio": "prbs/resultados.json",
+            "status": "aprovado",
+            "cenarios": 8
+          },
+          {
+            "nome": "mudancas",
+            "relatorio": "mudancas/resultados.json",
+            "status": "aprovado",
+            "cenarios": 18
+          }
+        ],
+        "total_cenarios": 47,
+        "executado_em": "2026-12-11T01:14:41.943815-03:00",
+        "commit": "a8b5778afa4037b1d7350780ab66751fae3c4c31"
+      },
+      "ambiente_mud": {
+        "backend": "sqlite",
+        "recuperacao_verificada": true
+      },
+      "resultados_mud": [
+        {
+          "codigo": "MUD-01",
+          "cenario": "Rascunho gradual, acesso por equipe e layouts desktop/celular",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-02",
+          "cenario": "Plano completo, recusa incompleta e vínculos restritos sem duplicação",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-03",
+          "cenario": "Submissão congelada, autoaprovação recusada e decisão independente",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-04",
+          "cenario": "Replanejamento invalida decisão; reprovação e retirada preservam revisões",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-05",
+          "cenario": "Fronteiras da janela, aprovador revogado e conflito conservam autorização",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-06",
+          "cenario": "Validação real e aceite independente preservam os registros relacionados",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-07",
+          "cenario": "Reversão aceita e falha separada com impacto residual e encaminhamento",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-08",
+          "cenario": "Passagem de executor preserva participantes; transferência revoga acesso e redige PRBs",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-09",
+          "cenario": "Filtros e CSV real conciliados, fórmulas protegidas e Admin somente consulta",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-11",
+          "cenario": "Checklist agregado do plano salvo, correções e consultas sem escrita",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-12",
+          "cenario": "Equipe preserva cadastro e motivo de distribuição sem JavaScript ou gravação",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-13",
+          "cenario": "Independência explicada e revalidação após perder elegibilidade",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-14",
+          "cenario": "Histórico legível e legado, ausência de alteração e paginação sem escrita",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-15",
+          "cenario": "Condições de início, atualização sem JavaScript e revalidação da janela",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-16",
+          "cenario": "Preparar e trocar ação preserva valores; requisitos agregados e registro sem JavaScript",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-17",
+          "cenario": "Finais e cancelamento exibem marcos registrados sem preencher datas antigas",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-18",
+          "cenario": "Comparação de revisões antigas, legados, escape e acesso atual das referências",
+          "resultado": "aprovado"
+        },
+        {
+          "codigo": "MUD-10",
+          "cenario": "Recuperação de todas as tabelas, revisões e anexos com edição isolada e hashes",
+          "resultado": "aprovado"
+        }
+      ],
+      "execucao_revisoes": {
+        "inicio": true,
+        "acoes": true,
+        "encerramento": true,
+        "comparacao": true
+      },
+      "preparacao_revisao": {
+        "checklist": true,
+        "preenchimento": true,
+        "independencia": true,
+        "historico": true
+      },
+      "rascunho_sem_executor": {
+        "cadastro_e_detalhe": true,
+        "fila": true,
+        "atribuicao_posterior": true
+      },
+      "sha256_resumo": "7fcbafdf1b2dd3ec72b92aab2c1f0a84424c7be787673f71192289b4888cc288",
+      "sha256_mud": "afd0d470f4dda83df2b4ebac31ba7b7ae63caad69bef73008b614e17748e44af"
+    }
+  },
+  "preservacao_ensaio": {
+    "status": "aprovado",
+    "versao": "1.23.0",
+    "origem": "Massa fictícia criada com a imagem v1.22.0",
+    "tabelas": 54,
+    "sequencias": 53,
+    "arquivos": 1,
+    "igualdade_integral": true,
+    "metadados_preservados": true,
+    "consultas_sem_escrita": 10,
+    "backup_anterior_verificado": true,
+    "migracoes_novas": false
+  },
+  "preservacao_original": {
+    "status": "aprovado",
+    "versao_instalada": "1.22.0",
+    "tabelas": 54,
+    "sequencias": 53,
+    "arquivos": 1,
+    "igualdade_integral": true,
+    "env_preservado": true,
+    "http": 200
+  },
+  "capturas": {
+    "origem": "Chromium/SQLite Linux com massa fictícia própria",
+    "commit": "a8b5778afa4037b1d7350780ab66751fae3c4c31",
+    "roteiro_executado_em": "2026-12-11T01:16:36.913204-03:00",
+    "arquivos": [
+      {
+        "arquivo": "docs/imagens/v1.23.0/11b-inicio-celular.png",
+        "sha256": "a49e12983f535ddc604b48189fe911f796b5a6cb502649490d3d0a9f9af62017"
+      },
+      {
+        "arquivo": "docs/imagens/v1.23.0/12b-pendencias-agregadas.png",
+        "sha256": "cc54ec5bdd9fe04496b9c1da8a32a7ec72e167f77662231b6ca8bc50202dfa91"
+      },
+      {
+        "arquivo": "docs/imagens/v1.23.0/13-encerramento-e-marcos.png",
+        "sha256": "ecc909d8ed07fe9bbe20ccc389e34f7aa982f169e7a0092145c3fb75567e29da"
+      },
+      {
+        "arquivo": "docs/imagens/v1.23.0/14-comparacao-revisoes-antigas.png",
+        "sha256": "3be9c90992a5675598324c12e0ff669774b4e95b2f7e5bf6e49ae26c26de003e"
+      },
+      {
+        "arquivo": "docs/imagens/v1.23.0/14b-comparacao-celular.png",
+        "sha256": "edd318f040ade5777701de23b17e3b2b93bbc5ea621925b96e7c3fe11be7e3bf"
+      }
+    ]
+  },
+  "ci": {
+    "revisao_funcional": "a8b5778afa4037b1d7350780ab66751fae3c4c31",
+    "merge_de_teste": "49fe1d1348436b9f6ddcb540a5c520fdcd6828c2",
+    "runs": [
+      48711687900,
+      48711687791
+    ],
+    "checks": [
+      {
+        "id": 149736287814,
+        "nome": "excel",
+        "status": "completed",
+        "conclusao": "success"
+      },
+      {
+        "id": 149736288137,
+        "nome": "homologacao",
+        "status": "completed",
+        "conclusao": "success"
+      },
+      {
+        "id": 149736288171,
+        "nome": "visual",
+        "status": "completed",
+        "conclusao": "success"
+      },
+      {
+        "id": 149736288184,
+        "nome": "dependencies",
+        "status": "completed",
+        "conclusao": "success"
+      },
+      {
+        "id": 149736288200,
+        "nome": "tests",
+        "status": "completed",
+        "conclusao": "success"
+      },
+      {
+        "id": 149736288302,
+        "nome": "windows",
+        "status": "completed",
+        "conclusao": "success"
+      },
+      {
+        "id": 149736287368,
+        "nome": "compose",
+        "status": "completed",
+        "conclusao": "success"
+      }
+    ],
+    "sqlite_linux": {
+      "total": 805,
+      "segundos": 134.809,
+      "ignorados": 26
+    },
+    "sqlite_windows": {
+      "total": 805,
+      "segundos": 245.133,
+      "ignorados": 26
+    },
+    "visual": {
+      "verificacoes": 45,
+      "cenarios": 47,
+      "excel_openxml_arquivos": 2,
+      "excel_openxml_erros": 0
+    },
+    "limite": "Checks da revisão funcional e de seu merge de teste; commits posteriores apenas de documentação têm execuções próprias.",
+    "postgresql": {
+      "total": 805,
+      "segundos": 265.39,
+      "ignorados": 0,
+      "cenarios": 47,
+      "bancos_temporarios_removidos": 6,
+      "excel_openxml_arquivos": 2,
+      "excel_openxml_erros": 0
+    },
+    "excel": {
+      "modelo_e_relatorio": 2,
+      "erros_openxml": 0,
+      "controles_negativos": 2
+    },
+    "validado_em": "2026-12-11T01:23:46-03:00"
+  }
+}
