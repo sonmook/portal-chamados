@@ -1,13 +1,12 @@
 """Interface privada de planejamento, autorização e resultado de mudanças."""
 import csv
-from datetime import datetime
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.core.exceptions import PermissionDenied, ValidationError
 from django.core.paginator import Paginator
 from django.db.models import Count, Q
-from django.http import HttpResponse
+from django.http import HttpResponse, Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils import timezone
@@ -18,17 +17,18 @@ from .ativos import ativos_acessiveis
 from .estados_mudancas import PLANEJAMENTO, APROVACAO, APROVADA, REPROVADA, EM_EXECUCAO, FINAIS
 from .forms_mudancas import (PlanoMudancaForm, AcaoMudancaForm, NotaMudancaForm,
     MotivoMudancaForm, DistribuicaoMudancaForm, VinculoMudancaForm, FiltrosMudancas, acoes_disponiveis,
-    validar_carregamento, recusar_intencao)
+    validar_carregamento, recusar_intencao, preparar_acao, recusar_intencao_acao, ComparacaoMudancasForm)
 from .forms_problemas import _id
 from .indicadores import celula_csv
 from .inventario import erros_form, exigir_ti
 from .models import Mudanca, ExecucaoMudanca, VinculoMudancaProblema, VinculoMudancaAtivo
 from .mudancas import (PLANO, ACOES, ConflitoMudanca, administrador, mudancas_acessiveis,
-    permissoes, avaliar_prontidao, autorizacao_vigente, referencias,
+    permissoes, avaliar_prontidao, avaliar_inicio, autorizacao_vigente, referencias,
     criar_mudanca, editar_mudanca, distribuir_mudanca, transicionar_mudanca,
     registrar_nota_mudanca, vincular_mudanca)
 from .problemas import problemas_acessiveis
 from .views_problemas import _pagina
+from .revisao_mudancas import comparar_revisoes, campos_plano_revisao
 
 
 def visivel(u, pk):
@@ -84,27 +84,33 @@ def referencias_visiveis(u, refs):
             'url': reverse('detalhe_ativo', args=[a['ativo_id']]) if a['ativo_id'] in acessiveis else ''} for a in bens]}
 
 
+def referencias_comparacao(u, refs):
+    """Mesmo sigilo do detalhe, sem comparar identificadores de referências ocultas."""
+    if not isinstance(refs, dict):
+        return dict(problemas=[], ativos=[], indisponiveis=True)
+    ids, bens = refs.get('problemas', []), refs.get('ativos', [])
+    prbs = [pk for pk in ids if type(pk) is int and pk > 0] if isinstance(ids, list) else []
+    ativos = [a for a in bens if isinstance(a, dict) and type(a.get('ativo_id')) is int
+        and a['ativo_id'] > 0 and isinstance(a.get('patrimonio'), str) and isinstance(a.get('nome'), str)
+        and len(a['patrimonio']) <= 80 and len(a['nome']) <= 150] if isinstance(bens, list) else []
+    resultado = referencias_visiveis(u, dict(problemas=prbs, ativos=ativos))
+    resultado['indisponiveis'] = (not isinstance(ids, list) or not isinstance(bens, list)
+        or len(prbs) != len(ids) or len(ativos) != len(bens))
+    return resultado
+
+
 def campos_plano(valores):
-    linhas = []
-    for c in PLANO:
-        valor = valores.get(c)
-        if c in ('janela_inicio', 'janela_fim') and valor:
-            if isinstance(valor, str):
-                valor = datetime.fromisoformat(valor)
-            valor = timezone.localtime(valor).strftime('%d/%m/%Y %H:%M:%S %z')
-        if c == 'risco' and valor:
-            valor = dict(Mudanca._meta.get_field('risco').choices).get(valor, valor)
-        linhas.append((Mudanca._meta.get_field(c).verbose_name.capitalize(), valor or 'Não informado'))
-    return linhas
+    return campos_plano_revisao(valores)
 
 
 def contexto(request, m):
     u = request.user
+    agora = timezone.now()
     p = permissoes(u, m)
     revisoes = _pagina(request, m.revisoes.select_related('submetido_por', 'decisao__autor'), 'revisoes_page')
     for r in revisoes:
         r.campos_plano = campos_plano(r.plano)
-        r.referencias_visiveis = referencias_visiveis(u, r.referencias)
+        r.referencias_visiveis = referencias_comparacao(u, r.referencias)
     eventos = _pagina(request, m.eventos.select_related('autor'), 'eventos_page')
     for e in eventos:
         e.acao_legivel = ACOES.get(e.acao, e.acao)
@@ -123,16 +129,17 @@ def contexto(request, m):
         'remover_form': MotivoMudancaForm(m, nome=f'remover_ativo_{v.pk}')} for v, r in zip(vinculos_ativos, refs)]
     e = ExecucaoMudanca.objects.filter(mudanca=m).select_related('iniciado_por', 'finalizado_por').first()
     avisos = []
-    if m.janela_expirada and m.estado not in FINAIS:
+    if m.janela_fim and agora >= m.janela_fim and m.estado not in FINAIS:
         avisos.append('A janela planejada terminou. Replaneje antes de iniciar; se a execução já começou, registre os fatos e o desfecho normalmente.')
-    if m.estado == APROVADA and not autorizacao_vigente(m):
+    if m.estado == APROVADA and not autorizacao_vigente(m, agora):
         avisos.append('A aprovação histórica não autoriza novo início neste momento. Revise a elegibilidade, a janela e o plano.')
     atuais = referencias(m)
     from .models import Problema, Ativo
     if Problema.objects.filter(pk__in=atuais['problemas']).exclude(equipe_id=m.equipe_id).exists() or Ativo.objects.filter(
             pk__in=[a['ativo_id'] for a in atuais['ativos']]).filter(~Q(equipe_id=m.equipe_id) | Q(status='baixado')).exists():
         avisos.append('Uma referência mudou de equipe ou disponibilidade. Antes de iniciar, replaneje os vínculos; após o início, registre o desfecho sem ampliar o acesso ao alvo.')
-    prontidao = avaliar_prontidao(m) if m.estado == PLANEJAMENTO else None
+    prontidao = avaliar_prontidao(m, agora=agora) if m.estado == PLANEJAMENTO else None
+    inicio = avaliar_inicio(m, agora=agora) if m.estado == APROVADA else None
     if prontidao:
         for item in prontidao['pendencias']:
             item['url'] = ''
@@ -146,7 +153,8 @@ def contexto(request, m):
         'revisoes_mud': revisoes, 'eventos_mud': eventos, 'notas_mud': _pagina(request, m.notas.select_related('autor'), 'notas_page'),
         'problemas_mud': vinculos_prb, 'ativos_mud': vinculos_ativos, 'execucao_mud': e,
         'participantes_mud': e.participantes.select_related('usuario') if e else [], 'avisos_mud': avisos,
-        'prontidao_mud': prontidao, 'acao_form': AcaoMudancaForm(u, m, prontidao=prontidao), 'tem_acoes': bool(acoes_disponiveis(u, m)),
+        'prontidao_mud': prontidao, 'inicio_mud': inicio,
+        'acao_form': AcaoMudancaForm(u, m, prontidao=prontidao, inicio=inicio), 'tem_acoes': bool(acoes_disponiveis(u, m)),
         'nota_form': NotaMudancaForm(m, nome='nota'), 'remover_form': MotivoMudancaForm(m, nome='remover'),
         'problema_form': VinculoMudancaForm(u, m, 'problema') if p['vincular'] else None,
         'ativo_form': VinculoMudancaForm(u, m, 'ativo') if p['vincular'] else None}
@@ -166,6 +174,32 @@ def campos_evento(evento):
 @never_cache
 def detalhe(request, mudanca_id):
     return render(request, 'helpdesk/mudancas/detalhe.html', contexto(request, visivel(request.user, mudanca_id)))
+
+
+@login_required
+@require_GET
+@never_cache
+def comparar(request, mudanca_id):
+    m = visivel(request.user, mudanca_id)
+    numeros = list(m.revisoes.order_by('-numero').values_list('numero', flat=True))
+    selecionado = 'revisao_a' in request.GET or 'revisao_b' in request.GET
+    dados = request.GET if selecionado else (dict(revisao_a=numeros[1], revisao_b=numeros[0]) if len(numeros) >= 2 else None)
+    form = ComparacaoMudancasForm(numeros, dados)
+    ctx = dict(mudanca=m, form=form, tem_par=len(numeros) >= 2)
+    status = 200
+    if ctx['tem_par']:
+        if not form.is_valid():
+            status = 400
+        else:
+            a, b = form.cleaned_data['revisao_a'], form.cleaned_data['revisao_b']
+            revisoes = {r.numero: r for r in m.revisoes.filter(numero__in=[a, b]).select_related('submetido_por', 'decisao__autor')}
+            if a not in revisoes or b not in revisoes:
+                raise Http404
+            ra, rb = revisoes[a], revisoes[b]
+            ctx.update(revisao_a=ra, revisao_b=rb, comparacao=comparar_revisoes(ra, rb),
+                referencias_a=referencias_comparacao(request.user, ra.referencias),
+                referencias_b=referencias_comparacao(request.user, rb.referencias))
+    return render(request, 'helpdesk/mudancas/comparacao.html', ctx, status=status)
 
 
 def _erro(form, erro):
@@ -270,7 +304,17 @@ def agir(request, mudanca_id, acao):
         if not acoes_disponiveis(request.user, m):
             raise PermissionDenied
         form = AcaoMudancaForm(request.user, m, request.POST)
-    valido, status = _validar(form, m)
+    if acao != 'nota' and request.POST.get('intencao') != 'registrar_acao':
+        if request.POST.get('intencao') == 'preparar_acao':
+            preparar_acao(form)
+        else:
+            recusar_intencao_acao(form)
+        status = 400 if form.errors else 200
+        if form.cleaned_data.get('versao_atual') is not None and form.cleaned_data['versao_atual'] != m.versao:
+            status = _erro(form, ConflitoMudanca())
+        valido = False
+    else:
+        valido, status = _validar(form, m)
     if valido:
         try:
             if acao == 'nota':

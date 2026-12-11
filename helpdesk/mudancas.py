@@ -54,7 +54,13 @@ def executor_elegivel(u, equipe):
 
 def independente(u, m, revisao=None):
     r = revisao or m.revisao_atual
-    return bool(r and u.pk not in {m.criado_por_id, r.plano.get('responsavel_id'), *r.autores})
+    if not r or not isinstance(r.plano, dict) or not isinstance(r.autores, list) or not all(
+            type(pk) is int and pk > 0 for pk in r.autores):
+        return False
+    responsavel = r.plano.get('responsavel_id')
+    if responsavel is not None and type(responsavel) is not int:
+        return False
+    return u.pk not in {m.criado_por_id, responsavel, *r.autores}
 
 
 def participou(u, m):
@@ -262,7 +268,7 @@ def avaliar_prontidao(m, *, agora=None, usuarios=None, prbs=None, ativos=None):
 def autorizacao_vigente(m, agora=None):
     agora = agora or timezone.now()
     r = m.revisao_atual
-    if m.estado != APROVADA or not r or r.situacao != 'aprovada':
+    if m.estado != APROVADA or not r or r.situacao != 'aprovada' or not isinstance(r.plano, dict):
         return False
     plano_atual = {c: getattr(m, c).isoformat() if c in ('janela_inicio', 'janela_fim') and getattr(m, c) else getattr(m, c) for c in PLANO}
     if any(r.plano.get(c) != v for c, v in plano_atual.items()) or r.plano.get('equipe_id') != m.equipe_id or r.plano.get('responsavel_id') != m.responsavel_id or r.referencias != referencias(m):
@@ -270,6 +276,95 @@ def autorizacao_vigente(m, agora=None):
     d = DecisaoMudanca.objects.filter(revisao=r, resultado='aprovada').select_related('autor').first()
     return bool(d and independente(d.autor, m, r) and (administrador(d.autor) or coordenador(d.autor, m))
         and m.janela_fim and agora < m.janela_fim and m.equipe.ativa)
+
+
+def avaliar_inicio(m, *, agora=None, usuarios=None, prbs=None, ativos=None):
+    """Condições da mudança; a permissão do leitor é conferida separadamente."""
+    agora = agora if agora is not None else timezone.now()
+    itens = []
+
+    def incluir(codigo, rotulo, pronto, mensagem):
+        itens.append(dict(codigo=codigo, rotulo=rotulo, pronto=bool(pronto), mensagem=mensagem))
+
+    janela = 'indisponivel'
+    if m.janela_inicio and m.janela_fim:
+        janela = 'futura' if agora < m.janela_inicio else ('aberta' if agora < m.janela_fim else 'encerrada')
+    incluir('estado', 'Situação aprovada', m.estado == APROVADA, 'A mudança precisa estar Aprovada.')
+    incluir('autorizacao', 'Autorização vigente', autorizacao_vigente(m, agora),
+        'A autorização não está vigente. Revalide o aprovador e retorne ao planejamento.')
+    incluir('janela', 'Janela de execução', janela == 'aberta', 'Inicie somente dentro da janela aprovada.')
+    incluir('equipe', 'Equipe ativa', m.equipe.ativa, 'A equipe precisa estar ativa para iniciar.')
+    executor = usuarios.get(m.responsavel_id) if usuarios is not None else m.responsavel
+    incluir('executor', 'Executor elegível', executor_elegivel(executor, m.equipe),
+        'O executor precisa estar ativo e elegível na equipe.')
+    refs = referencias(m)
+    if prbs is None:
+        prbs = {p.pk: p for p in Problema.objects.filter(pk__in=refs['problemas'])}
+    if ativos is None:
+        ativos = {a.pk: a for a in Ativo.objects.filter(pk__in=[v['ativo_id'] for v in refs['ativos']])}
+    try:
+        _validar_referencias(m, prbs, ativos)
+        validas = True
+    except ValidationError:
+        validas = False
+    incluir('referencias', 'PRBs e ativos relacionados', validas,
+        'Referências mudaram de equipe ou disponibilidade. Replaneje e revise os vínculos.')
+    pendencias = [i for i in itens if not i['pronto']]
+    return dict(versao=m.versao, avaliado_em=agora, janela=janela, itens=itens,
+        pendencias=pendencias, pronto=not pendencias)
+
+
+def requisitos_acao(m, acao):
+    """Uma única matriz para orientar o formulário e validar os dados efetivos."""
+    campos = ['motivo']
+    if acao == 'aprovar' and m.irreversibilidade:
+        campos.append('ciencia_irreversibilidade')
+    if acao in ('validar', 'concluir', 'falhou'):
+        campos.append('relato_execucao')
+    if acao in ('concluir', 'revertida', 'falhou'):
+        campos.append('validacao')
+    if acao in ('concluir', 'revertida'):
+        campos.append('resultado_confirmado')
+    if acao == 'revertida' or (acao == 'falhou' and m.estado == REVERSAO):
+        campos.append('relato_reversao')
+    if acao == 'falhou':
+        campos.extend(('impacto_residual', 'encaminhamento'))
+    return campos
+
+
+def avaliar_dados_acao(m, acao, dados, *, execucao=None):
+    """Não grava nem modifica a execução recebida, inclusive ao reunir erros."""
+    erros = {}
+    motivo = ''
+    try:
+        motivo = _texto(dados.get('motivo'), 2000)
+    except ValidationError as erro:
+        erros.update(erro.message_dict)
+    valores = {c: getattr(execucao, c, '') or '' for c in RELATOS}
+    if m.estado in EM_EXECUCAO:
+        for c in RELATOS:
+            if c in dados and dados[c] not in (None, ''):
+                try:
+                    valores[c] = _texto(dados[c], 4000 if c in ('impacto_residual', 'encaminhamento') else 10000, c)
+                except ValidationError as erro:
+                    erros.update(erro.message_dict)
+    mensagens = {
+        'relato_execucao': 'Registre o que foi executado.',
+        'validacao': 'Registre a validação efetivamente realizada e seu resultado.',
+        'relato_reversao': 'Descreva a reversão realizada.',
+        'impacto_residual': 'Registre o impacto residual.',
+        'encaminhamento': 'Registre o encaminhamento.',
+        'resultado_confirmado': 'Confirme o resultado verificado, sem copiar apenas o plano.',
+        'ciencia_irreversibilidade': 'Confirme a ciência da irreversibilidade e da contingência.',
+    }
+    for campo in requisitos_acao(m, acao):
+        if campo == 'motivo' or campo in erros:
+            continue
+        valor = valores[campo].strip() if campo in RELATOS else dados.get(campo)
+        if not valor:
+            erros[campo] = [mensagens[campo]]
+    return dict(motivo=motivo, relatos=valores, erros=erros,
+        mudou_relato=any(valores[c] != (getattr(execucao, c, '') or '') for c in RELATOS))
 
 
 def _invalidar(m):
@@ -292,7 +387,11 @@ def transicionar_mudanca(pk, ator, dados):
     if operacao not in permissoes(u, m):
         raise ValidationError({'acao': 'Escolha uma ação disponível.'})
     _exigir(u, m, operacao)
-    motivo = _texto(dados.get('motivo'), 2000)
+    e = ExecucaoMudanca.objects.get(mudanca=m) if m.estado in EM_EXECUCAO else None
+    avaliacao = avaliar_dados_acao(m, acao, dados, execucao=e)
+    if avaliacao['erros']:
+        raise ValidationError(avaliacao['erros'])
+    motivo = avaliacao['motivo']
     agora = timezone.now()
     if acao == 'submeter':
         prontidao = avaliar_prontidao(m, agora=agora, usuarios=usuarios, prbs=prbs, ativos=ativos)
@@ -331,34 +430,16 @@ def transicionar_mudanca(pk, ator, dados):
     if acao == 'assumir':
         return _registrar(m, u, acao, {'responsavel_id': u.pk, 'autores_plano': _autores(m, u)}, motivo)
     if acao == 'iniciar':
-        if not autorizacao_vigente(m, agora):
-            raise ValidationError('A autorização não está vigente. Revalide o aprovador e retorne ao planejamento.')
-        if not (m.janela_inicio <= agora < m.janela_fim):
-            raise ValidationError('Inicie somente dentro da janela aprovada.')
-        _validar_referencias(m, prbs, ativos)
+        inicio = avaliar_inicio(m, agora=agora, usuarios=usuarios, prbs=prbs, ativos=ativos)
+        if not inicio['pronto']:
+            raise ValidationError([i['mensagem'] for i in inicio['pendencias']])
         e = ExecucaoMudanca.objects.create(mudanca=m, revisao=m.revisao_atual, iniciado_por=u, iniciado_em=agora)
         _participar(e, u)
         return _registrar(m, u, acao, {'estado': EXECUCAO}, motivo)
-    e = ExecucaoMudanca.objects.get(mudanca=m)
-    mudou_relato = False
-    for c in RELATOS:
-        if c in dados and dados[c] not in (None, ''):
-            valor = _texto(dados[c], 4000 if c in ('impacto_residual', 'encaminhamento') else 10000, c)
-            mudou_relato |= getattr(e, c) != valor
-            setattr(e, c, valor)
-    if acao == 'relato' and not mudou_relato:
+    if acao == 'relato' and not avaliacao['mudou_relato']:
         return m
-    if acao in ('validar', 'concluir', 'falhou') and not e.relato_execucao.strip():
-        raise ValidationError({'relato_execucao': 'Registre o que foi executado.'})
-    if acao in ('concluir', 'revertida', 'falhou') and not e.validacao.strip():
-        raise ValidationError({'validacao': 'Registre a validação efetivamente realizada e seu resultado.'})
-    if acao in ('concluir', 'revertida') and not dados.get('resultado_confirmado'):
-        raise ValidationError({'resultado_confirmado': 'Confirme o resultado verificado, sem copiar apenas o plano.'})
-    if acao == 'revertida' and not e.relato_reversao.strip():
-        raise ValidationError({'relato_reversao': 'Descreva a reversão realizada.'})
-    if acao == 'falhou' and (not e.impacto_residual.strip() or not e.encaminhamento.strip() or
-            (m.estado == REVERSAO and not e.relato_reversao.strip())):
-        raise ValidationError('Registre impacto residual, encaminhamento e, quando aplicável, a reversão tentada.')
+    for c, valor in avaliacao['relatos'].items():
+        setattr(e, c, valor)
     destinos = {'validar': VALIDACAO, 'concluir': CONCLUIDA, 'reverter': REVERSAO,
         'revertida': REVERTIDA, 'falhou': FALHOU}
     if acao == 'validar':

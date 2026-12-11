@@ -1,5 +1,13 @@
 # Histórico de atualizações
 
+## v1.23.0 — execução, encerramento e comparação de mudanças (11/12/2026)
+
+- Condições para iniciar com versão, horário São Paulo, janela e pendências; consulta e transação compartilham regras, com revalidação após bloqueios.
+- Preparar ação e Registrar ação são intenções explícitas. Preparação conserva todos os valores e a versão sem gravar; campos principais e pendências agregadas seguem os requisitos atuais de cada ação.
+- Resumo apresenta resultado, encerramento e finalizador independente, distinguindo envio para validação e início de reversão, sem preencher datas antigas.
+- Comparação autorizada de revisões congeladas, incluindo revisões antigas, mesma revisão e ordem inversa; campos permitidos, legados, escape e referências com acesso atual, sem gravação ou reconstrução de nomes.
+- Testes de domínio, HTTP, formulários, concorrência e orquestrador; MUD-15–18 ampliam a homologação a 18 MUD/47 no conjunto. Sem migração/dependência/configuração nova. [Validações e preservação](docs/relatorios/v1.23.0-2026-12-11.md); instalação original mantida na v1.22.0.
+
 ## Planejamento — execução, encerramento e comparação de mudanças v1.23.0 (11/12/2026)
 
 - Proposta inclui MEL-M05–08: condições para iniciar com horário do servidor e revalidação transacional; preparar/registrar ação sem perder valores/versão e sem novas exigências de negócio; marcos finais por leitura; comparação autorizada de dois snapshots existentes.

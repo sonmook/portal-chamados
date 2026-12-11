@@ -1,0 +1,13 @@
+{% if inicio_mud %}
+<section class="card card-body mb-4" aria-labelledby="inicio-mud">
+  <h2 class="h5" id="inicio-mud">Condições para iniciar</h2>
+  <p class="small text-muted">Registro {{ inicio_mud.versao }} · Avaliação em {{ inicio_mud.avaliado_em|date:'d/m/Y H:i:s' }} (São Paulo). A consulta não inicia nem reserva a execução.</p>
+  <p id="orientacao-inicio-mud" role="status"><strong>{% if inicio_mud.janela == 'futura' %}A janela ainda não abriu.{% elif inicio_mud.janela == 'aberta' %}A janela está aberta.{% elif inicio_mud.janela == 'encerrada' %}A janela terminou.{% else %}A janela não está disponível.{% endif %}</strong>
+  {% if inicio_mud.pronto %}As condições da mudança permitem iniciar.{% else %}O início está indisponível; confira as pendências.{% endif %}
+  {% if not permissoes_mud.iniciar %}Somente o executor atual autorizado pode iniciar.{% endif %}</p>
+  <p>Janela aprovada: {{ mudanca.janela_inicio|date:'d/m/Y H:i:s O'|default:'Não registrada' }} até {{ mudanca.janela_fim|date:'d/m/Y H:i:s O'|default:'Não registrada' }} (São Paulo).</p>
+  <ul class="list-unstyled">{% for item in inicio_mud.itens %}<li class="border-top py-2" data-inicio="{{ item.codigo }}"><strong>{% if item.pronto %}Conferido{% else %}Pendente{% endif %}: {{ item.rotulo }}</strong>{% if not item.pronto %}<p class="mb-0">{{ item.mensagem }}</p>{% endif %}</li>{% endfor %}</ul>
+  <form method="get" action="{% url 'detalhe_mudanca' mudanca.pk %}#inicio-mud"><button type="submit" class="btn btn-outline-primary">Atualizar avaliação de início</button></form>
+  {% if permissoes_mud.replanejar %}<p class="mb-0 mt-2"><a href="#acao-mud">Rever autorização ou retornar ao planejamento</a></p>{% endif %}
+</section>
+{% endif %}

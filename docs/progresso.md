@@ -2,7 +2,7 @@
 
 **Atualizado em:** 11/12/2026. Instalação validada em 07/12, exploração em 10/12 e planejamento em 11/12; resultados identificados por sua origem.
 
-**Versão do código:** 1.22.0, integrada no [PR #90](https://github.com/sonmook/portal-chamados/pull/90), com prontidão do plano salvo, carregamento de executores sem perder valores, orientação de aprovação independente e campos alterados no histórico. [Notas](releases/v1.22.0.md) · [Validações da implementação](relatorios/v1.22.0-2026-12-07.md).
+**Versão do código:** 1.23.0 em revisão, com condições para iniciar, preparação de ações sem gravação, marcos finais e comparação autorizada de revisões. Implementa MEL-M05–08 do plano integrado no PR #92 à branch documental. [Notas](releases/v1.23.0.md) · [Testes, preservação e limites](relatorios/v1.23.0-2026-12-11.md). Publicação e atualização da instalação são etapas posteriores.
 
 **Versão publicada e instalada localmente:** 1.22.0, [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.22.0) e confirmada no Windows/Docker Desktop em 07/12/2026. Commit instalado: `6100a2f378b0b2fbf9acc232d2529b9d312d3945`. O assistente executou a atualização com `.env` e volumes existentes, backup verificado e preservação integral dos dados. [Atualização Docker/Windows e limites](relatorios/v1.22.0-windows-2026-12-07.md).
 
@@ -12,7 +12,7 @@
 
 **Continuidade em 06/12/2026:** o operador executou a atualização da v1.21.0 para a v1.21.1. O assistente conferiu os arquivos locais e o portal: `.env` original reutilizado, volumes existentes confirmados, backup íntegro e mesmas 54 tabelas/53 sequências/um arquivo privado preservados após atualização e testes. Aprovados 749 testes PostgreSQL sem falhas/erros/ignorados e 39 cenários Chromium, com os três indicadores do rascunho sem executor, recuperação isolada e seis bancos temporários removidos. HTTP 200 e versão 1.21.1 confirmados. [Evidências e origem](relatorios/v1.21.1-windows-2026-12-06.md).
 
-**Planejamento em 11/12/2026:** [v1.23.0 proposta para revisão](planejamento-gestao-mudancas-v1.23.0.md), incluindo MEL-M05–08: condições para iniciar, orientação por ação, encerramento/marcos claros e comparação de revisões. Vinte e oito critérios, testes previstos e MUD-15–18, com previsão de 47 cenários no conjunto. Sem implementação, nova Release ou atualização da instalação nesta revisão.
+**Implementação em 11/12/2026:** [v1.23.0 conforme o planejamento](planejamento-gestao-mudancas-v1.23.0.md), incluindo MEL-M05–08 e MUD-15–18. O [registro da entrega](relatorios/v1.23.0-2026-12-11.md) identifica critérios, testes reais e ensaio isolado de atualização, preservando resultados históricos. Sem migração ou nova configuração; instalação original mantida na v1.22.0.
 
 **Exploração em 10/12/2026:** ciclo de mudanças percorrido pelo assistente com sete contas fictícias independentes, banco/arquivos separados e relógio real. Dezoito pontos conferidos; cinco mudanças finais, seis revisões e 38 eventos, com aprovação/aceite independentes, passagem de executor e desfechos Concluída, Revertida, Falhou e Cancelada. Dados relacionados da massa e instalação original preservados. MEL-M05–08 propõem prontidão de início, ações orientadas, marcos finais claros e comparação de revisões. [Achados e limites](relatorios/v1.22.0-exploracao-mudancas-2026-12-10.md).
 

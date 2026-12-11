@@ -2,10 +2,11 @@
 
 [Voltar à documentação](../README.md) · [Releases no GitHub](https://github.com/sonmook/portal-chamados/releases) · [Versionamento e publicação](../versionamento.md)
 
-A versão do código é **1.22.0**, definida em [VERSION](../../VERSION), integrada no [PR #90](https://github.com/sonmook/portal-chamados/pull/90), [publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.22.0) e [instalada no Docker/Windows em 07/12/2026](../relatorios/v1.22.0-windows-2026-12-07.md). As notas abaixo descrevem o comportamento e a atualização de cada versão; não são instruções para instalar uma versão antiga sobre dados atuais. As notas publicadas preservam o estado da revisão da tag; a atualização local posterior tem registro próprio.
+A versão do código é **1.23.0**, definida em [VERSION](../../VERSION), em revisão funcional. A última versão publicada e instalada continua sendo [v1.22.0](https://github.com/sonmook/portal-chamados/releases/tag/v1.22.0), integrada no [PR #90](https://github.com/sonmook/portal-chamados/pull/90) e [instalada no Docker/Windows em 07/12/2026](../relatorios/v1.22.0-windows-2026-12-07.md). As notas abaixo descrevem o comportamento e a atualização de cada versão; não são instruções para instalar uma versão antiga sobre dados atuais. Notas publicadas preservam o estado da tag; atualizações locais posteriores têm registro próprio.
 
 | Versão | Principais atualizações |
 | --- | --- |
+| [v1.23.0](v1.23.0.md) | Implementação em revisão: condições para iniciar, preparação por ação, encerramento claro e comparação autorizada de revisões; sem migração. [Validações](../relatorios/v1.23.0-2026-12-11.md). Publicação/instalação posteriores. |
 | [v1.22.0](v1.22.0.md) | Prontidão do plano salvo, preenchimento preservado, orientação de aprovação e campos alterados legíveis; integrada no PR #90, publicada e [instalada no Docker/Windows](../relatorios/v1.22.0-windows-2026-12-07.md), com dados preservados, 774 testes/43 cenários aprovados. |
 | [v1.21.1](v1.21.1.md) | Rascunho sem executor corrigido, integrado no PR #87, publicado e [instalado no Docker/Windows](../relatorios/v1.21.1-windows-2026-12-06.md), com dados preservados, 749 testes/39 cenários aprovados. |
 | [v1.21.0](v1.21.0.md) | Gestão de Mudanças com revisões, aprovação independente, execução e recuperação; integrada no PR #84 e [publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.21.0). [Docker/Windows validado](../relatorios/v1.21.0-windows-2026-12-04.md): dados preservados, 745 testes e 39 cenários aprovados. |

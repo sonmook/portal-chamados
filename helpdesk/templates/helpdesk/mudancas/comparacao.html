@@ -1,0 +1,18 @@
+{% extends 'helpdesk/equipes/base.html' %}
+{% block titulo %}Comparar revisões · MUD #{{ mudanca.pk }}{% endblock %}
+{% block conteudo %}
+<a href="{% url 'detalhe_mudanca' mudanca.pk %}" class="d-inline-block mb-3">← Voltar à mudança</a>
+<h1 class="h3">Comparar revisões · MUD #{{ mudanca.pk }}</h1><p class="text-break">{{ mudanca.titulo }}</p>
+<p>Compare valores registrados em duas revisões desta mudança. A consulta não altera o plano, as decisões ou o histórico.</p>
+{% if not tem_par %}<p role="status">Ainda não há duas revisões registradas para comparar.</p>
+{% else %}<form method="get" aria-label="Selecionar revisões" class="card card-body mb-4">{% include 'helpdesk/mudancas/campos.html' %}<button class="btn btn-primary align-self-start" type="submit">Comparar revisões</button></form>{% endif %}
+{% if comparacao %}
+<p role="status">{% if comparacao.mesma_revisao %}A mesma revisão foi selecionada nas duas colunas. {% endif %}{{ comparacao.alterados }} campos alterados · {{ comparacao.iguais }} iguais · {{ comparacao.indisponiveis }} com comparação indisponível.</p>
+<p class="small text-muted">Em telas estreitas, role a tabela na horizontal para consultar as quatro colunas.</p>
+<div class="table-responsive mb-4" role="region" aria-label="Valores das revisões, com rolagem horizontal" tabindex="0"><table class="table table-bordered align-top mud-revisoes"><caption>Valores históricos das revisões selecionadas; campos ausentes não são diferenças comprovadas.</caption><thead><tr><th scope="col">Campo</th><th scope="col">Revisão A: {{ revisao_a.numero }}</th><th scope="col">Revisão B: {{ revisao_b.numero }}</th><th scope="col">Comparação</th></tr></thead><tbody>
+{% for linha in comparacao.linhas %}<tr data-campo="{{ linha.campo }}"><th scope="row">{{ linha.rotulo }}</th><td class="text-break">{{ linha.a|linebreaksbr }}</td><td class="text-break">{{ linha.b|linebreaksbr }}</td><td>{% if linha.situacao == 'alterado' %}<strong>Alterado</strong>{% elif linha.situacao == 'igual' %}Igual{% else %}Comparação indisponível{% endif %}</td></tr>{% endfor %}
+</tbody></table></div>
+<div class="row g-3"><section class="col-md-6" aria-label="Referências da revisão A"><h2 class="h5">Referências da revisão {{ revisao_a.numero }}</h2>{% include 'helpdesk/mudancas/referencias.html' with referencias=referencias_a %}{% if referencias_a.indisponiveis %}<p>Há referências não disponíveis neste registro.</p>{% endif %}</section><section class="col-md-6" aria-label="Referências da revisão B"><h2 class="h5">Referências da revisão {{ revisao_b.numero }}</h2>{% include 'helpdesk/mudancas/referencias.html' with referencias=referencias_b %}{% if referencias_b.indisponiveis %}<p>Há referências não disponíveis neste registro.</p>{% endif %}</section></div>
+<p class="small text-muted mt-3">Referências respeitam o acesso atual. Não são calculadas diferenças entre identificadores de referências indisponíveis. Nomes históricos não são reconstruídos pelo cadastro atual.</p>
+{% endif %}
+{% endblock %}
