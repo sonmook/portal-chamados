@@ -1,8 +1,8 @@
 # Planejamento da v1.22.0 — preparação e revisão de mudanças
 
-**Data:** 06/12/2026. **Situação:** proposta para revisão, sem implementação. Código, Release e instalação local continuam na **v1.21.1**. Este plano não publica versão nem atualiza o Docker.
+**Data do plano original:** 06/12/2026. **Situação naquela data:** proposta para revisão, sem implementação; código, Release e instalação local na v1.21.1. A proposta original abaixo permanece histórica e não executa a atualização do Docker.
 
-**Continuidade em 07/12/2026:** planejamento integrado no [PR #89](https://github.com/sonmook/portal-chamados/pull/89); implementação v1.22.0 em revisão própria, com [notas](releases/v1.22.0.md) e [validações](relatorios/v1.22.0-2026-12-07.md). A proposta original abaixo permanece histórica; Release e instalação confirmadas continuam na v1.21.1.
+**Continuidade registrada em 10/12/2026:** planejamento integrado no [PR #89](https://github.com/sonmook/portal-chamados/pull/89), implementado no [PR #90](https://github.com/sonmook/portal-chamados/pull/90) e [publicado na v1.22.0](https://github.com/sonmook/portal-chamados/releases/tag/v1.22.0) em 07/12. A instalação Docker foi atualizada no mesmo dia, com `.env`/volumes reutilizados, backup e dados preservados, 774 testes PostgreSQL e 43 cenários aprovados. [Implementação e CI](relatorios/v1.22.0-2026-12-07.md) · [Atualização local e limites](relatorios/v1.22.0-windows-2026-12-07.md).
 
 [Documentação](README.md) · [Progresso](progresso.md) · [Guia atual](gestao-mudancas.md) · [Exploração de origem](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md) · [Instalação v1.21.1](relatorios/v1.21.1-windows-2026-12-06.md)
 

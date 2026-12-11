@@ -6,7 +6,7 @@ Esta preparação corresponde à etapa 0 do plano de evolução. O perfil `core.
 
 ## Recomendação para o Windows
 
-**Instalação local confirmada em 06/12/2026:** v1.21.1 atualizada a partir da v1.21.0, com `.env` e volumes existentes reutilizados, backup íntegro e 54 tabelas/53 sequências/um arquivo privado preservados. Aprovados 749 testes PostgreSQL sem ignorados e 39 cenários Chromium, incluindo rascunho sem executor e recuperação isolada. [Registro, origem e limites](relatorios/v1.21.1-windows-2026-12-06.md). O [registro da v1.21.0 em 04/12](relatorios/v1.21.0-windows-2026-12-04.md) permanece como histórico anterior.
+**Instalação local confirmada em 07/12/2026:** v1.22.0 atualizada a partir da v1.21.1, com `.env` existente mantido, mesmos volumes, backup íntegro e 54 tabelas/53 sequências/um arquivo privado preservados. Aprovados 774 testes PostgreSQL sem ignorados e 43 cenários Chromium, incluindo preparação/revisão de mudanças e recuperação isolada. [Registro, origem e limites](relatorios/v1.22.0-windows-2026-12-07.md). O [registro da v1.21.1 em 06/12](relatorios/v1.21.1-windows-2026-12-06.md) permanece histórico.
 
 Use **Docker Desktop com WSL 2 e contêineres Linux**. O Compose inicia PostgreSQL 18.7 e o Nexaltri com Python 3.12; não é necessário instalar PostgreSQL ou as dependências Python diretamente no Windows para este caminho.
 
@@ -125,7 +125,7 @@ Os perfis SQLite existentes não passam a usar PostgreSQL com esta preparação.
 
 ## Validação no GitHub
 
-O workflow **Ambiente PostgreSQL de testes** constrói o mesmo Compose, aguarda banco e portal, confere as migrações e executa toda a suíte Django uma vez. Os ensaios de migração e backup fazem parte dessa execução e mantêm seus relatórios próprios, sem repetir os três grupos separadamente. O resumo da regressão é publicado como `nexaltri-regressao-postgresql`, com retenção de 14 dias. O mesmo workflow também executa os 29 cenários Chromium com PostgreSQL (21 de atendimento/inventário e oito de PRBs) e valida os dois downloads Excel com Open XML SDK; publica as evidências como `nexaltri-navegador-postgresql`. A CI normal continua validando o produto atual com SQLite. O workflow de PostgreSQL só remove os volumes efêmeros criados pelo seu próprio job; o inicializador Windows não remove volumes.
+O workflow **Ambiente PostgreSQL de testes** constrói o mesmo Compose, aguarda banco e portal, confere as migrações e executa toda a suíte Django uma vez. Os ensaios de migração e backup fazem parte dessa execução e mantêm seus relatórios próprios, sem repetir os três grupos separadamente. O resumo da regressão é publicado como `nexaltri-regressao-postgresql`, com retenção de 14 dias. O mesmo workflow também executa os 43 cenários Chromium com PostgreSQL (21 de atendimento/inventário, oito de PRBs e 14 de mudanças) e valida os dois downloads Excel com Open XML SDK; publica as evidências como `nexaltri-navegador-postgresql`. A CI normal continua validando o produto atual com SQLite. O workflow de PostgreSQL só remove os volumes efêmeros criados pelo seu próprio job; o inicializador Windows não remove volumes.
 
 Antes do build, a CI converte deliberadamente o script de início para CRLF, como pode ocorrer no clone Windows. Confere a normalização para LF dentro da imagem e executa as suítes nesse ambiente iniciado; assim o teste cobre a inicialização real após essa conversão.
 
@@ -135,7 +135,7 @@ O parser PowerShell verifica a sintaxe do inicializador na CI. A instalação re
 
 O ambiente, o ensaio fictício e a [recuperação automatizada com arquivos](backup-postgresql.md) estão integrados. A suíte de backup também foi aprovada no Docker Desktop do operador. Consulte as evidências no [progresso](progresso.md).
 
-O [roteiro funcional PostgreSQL foi aprovado no Windows do operador](relatorios/homologacao-postgresql-windows-2026-12-02.md). Em 02/12/2026, o operador confirmou que continuará testando sozinho no próprio computador. A próxima evolução funcional local é o [fechamento estruturado](planejamento-fechamento-estruturado.md), ainda planejado. A entrada de outros testadores, a instalação operacional, a recuperação externa e uma eventual janela de troca serão preparadas em uma etapa futura. O ensaio não importa a base já digitada pelo operador.
+O [roteiro funcional PostgreSQL foi aprovado no Windows do operador](relatorios/homologacao-postgresql-windows-2026-12-02.md). Em 02/12/2026, o operador confirmou que continuará testando sozinho no próprio computador. Fechamento estruturado, inventário, PRBs e mudanças estão implementados; a instalação local foi atualizada até a [v1.22.0](relatorios/v1.22.0-windows-2026-12-07.md). A entrada de outros testadores, a instalação operacional, a recuperação externa e uma eventual janela de troca serão preparadas em uma etapa futura. O ensaio não importa a base já digitada pelo operador.
 
 ## Ensaio de migração com dados fictícios
 

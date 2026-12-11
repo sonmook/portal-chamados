@@ -1,5 +1,12 @@
 # Histórico de atualizações
 
+## Documentação — atualização Docker/Windows da v1.22.0 (10/12/2026)
+
+- Registrados o merge do PR #90, a publicação e a atualização local executada pelo assistente em 07/12/2026, no commit `6100a2f378b0b2fbf9acc232d2529b9d312d3945`.
+- `.env` existente mantido e conferido por hash; mesmos volumes, backup da v1.21.1 verificado/copiado antes da troca de código e imagem anterior preservada. Mesmas 54 tabelas, 53 sequências e um arquivo privado após atualização e testes, incluindo metadados Django.
+- PostgreSQL: 774 testes em 222,445 s no relatório, zero falhas/erros/ignorados. Chromium: 43 cenários aprovados (21 + 8 + 14), três indicadores do rascunho e quatro de preparação/revisão, recuperação isolada e seis bancos temporários removidos. HTTP 200/versão 1.22.0 ao término da atualização.
+- [Relatório permanente e resumo sanitizado](docs/relatorios/v1.22.0-windows-2026-12-07.md), com hashes de 12 fontes locais. README, progresso, guias, plano e índices alinhados; apenas documentação, sem alterar VERSION, notas publicadas, evidências anteriores, configuração ou dados. A transcrição contém marcos do atualizador, sem saída completa dos processos filhos; resultados conferidos nos JSONs.
+
 ## v1.22.0 — Preparação e revisão de mudanças
 
 - Avaliação de prontidão reúne pendências do plano salvo, janela, equipe, executor, referências e aprovador independente, com versão/horário e correções autorizadas. A submissão reutiliza as regras sob transação e bloqueios, recusando POST direto ou diagnóstico antigo sem efeitos parciais.

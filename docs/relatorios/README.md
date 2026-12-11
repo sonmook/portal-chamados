@@ -4,6 +4,7 @@
 
 | Registro | Escopo e origem da evidência |
 | --- | --- |
+| [v1.22.0 no Docker/Windows — 07/12/2026](v1.22.0-windows-2026-12-07.md) | Atualização executada pelo assistente; `.env` e volumes reutilizados, backup íntegro, 54 tabelas/53 sequências e um arquivo preservados; 774 testes/43 cenários, preparação/revisão e recuperação isolada aprovados; registro documental de 10/12 |
 | [v1.22.0 — preparação e revisão — 07/12/2026](v1.22.0-2026-12-07.md) | Implementação de MEL-M01–04, testes e cenários MUD-11–14; resultados locais e CI com revisões/fontes distintas, preservação e limites identificados |
 | [v1.21.1 no Docker/Windows — 06/12/2026](v1.21.1-windows-2026-12-06.md) | Atualização executada pelo operador e arquivos/HTTP conferidos pelo assistente; `.env` e volumes reutilizados, backup íntegro, 54 tabelas/53 sequências e um arquivo preservados; 749 testes/39 cenários, incluindo rascunho sem executor |
 | [v1.21.1 — rascunho sem executor — 04/12/2026](v1.21.1-2026-12-04.md) | PR #87: reprodução antes/depois no detalhe/fila, quatro regressões, cenário Chromium ampliado e preservação dos dados por correção de apresentação; fontes e limites identificados |

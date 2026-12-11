@@ -61,7 +61,7 @@ Uma tela antiga recebe conflito 409 e conserva o preenchimento para revisão. Re
 
 ## Atualizar e recuperar
 
-**Instalação local confirmada em 06/12/2026:** v1.21.1 no Windows/Docker Desktop com PostgreSQL, `.env` e volumes existentes reutilizados. Backup verificado, mesmas 54 tabelas/53 sequências e um arquivo privado preservados após atualização e testes. Foram aprovados 749 testes sem ignorados e 39 cenários Chromium, incluindo cadastro/detalhe, fila e atribuição posterior sem executor inicial. O [registro da atualização](relatorios/v1.21.1-windows-2026-12-06.md) identifica commit, fontes e limites; o [registro da v1.21.0](relatorios/v1.21.0-windows-2026-12-04.md) permanece histórico.
+**Instalação local confirmada em 07/12/2026:** v1.22.0 no Windows/Docker Desktop com PostgreSQL, `.env` e volumes existentes reutilizados. Backup verificado antes da troca de código; mesmas 54 tabelas/53 sequências e um arquivo privado preservados após atualização e testes. Aprovados 774 testes sem ignorados e 43 cenários Chromium, com rascunho sem executor e preparação/revisão confirmados. O [registro da atualização](relatorios/v1.22.0-windows-2026-12-07.md) identifica commit, fontes e limites; o [registro anterior da v1.21.1](relatorios/v1.21.1-windows-2026-12-06.md) permanece histórico.
 
 A migração `0033_gestao_mudancas` é aditiva e não infere mudanças a partir de dados antigos. Faça backup de banco e arquivos compatíveis antes da atualização. Use o inicializador do seu perfil, confira as migrações e execute `-ValidarCompleto` e `-HomologarNavegador` no ambiente PostgreSQL de testes.
 
@@ -73,4 +73,4 @@ Reverter a migração apaga os novos registros de mudanças. Para recuperar uma 
 
 Eventos **Plano atualizado** apresentam os nomes dos campos efetivamente marcados, com autor/data. Chaves internas e valores antigos não são expostos; quando os marcadores não permitem identificar os campos, o histórico explica a limitação. Eventos legados são consultados sem regravação; salvar um plano idêntico continua sem criar evento/versão. Acesso, referências e paginação conservam suas regras.
 
-O [plano aprovado no PR #89](planejamento-gestao-mudancas-v1.22.0.md) é atendido por esta implementação em revisão. Comparação integral de valores/revisões permanece fora do escopo. Código v1.22.0 não implica publicação ou atualização da instalação: o Docker do operador continua na v1.21.1, com evidências próprias.
+O [plano aprovado no PR #89](planejamento-gestao-mudancas-v1.22.0.md) foi implementado no [PR #90](https://github.com/sonmook/portal-chamados/pull/90), publicado na [Release v1.22.0](https://github.com/sonmook/portal-chamados/releases/tag/v1.22.0) e [instalado no Docker local em 07/12/2026](relatorios/v1.22.0-windows-2026-12-07.md). Comparação integral de valores/revisões permanece fora do escopo. Implementação/CI e atualização local mantêm relatórios próprios.
