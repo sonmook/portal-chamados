@@ -163,6 +163,10 @@ class AcaoMudancaForm(MotivoMudancaForm):
         acao = self.data.get('acao') if self.is_bound else ''
         self.acao_selecionada = acao if acao and acao in dict(self.fields['acao'].choices) else ''
         self.requisitos = requisitos_acao(m, self.acao_selecionada) if self.acao_selecionada else []
+        if self.acao_selecionada == 'relato':
+            for nome in RELATOS:
+                if nome in self.fields:
+                    self.fields[nome].help_text = 'Opcional nesta ação. Deixar vazio conserva o relato já salvo.'
         for nome in self.requisitos:
             if nome in self.fields and nome not in ('motivo', 'acao'):
                 self.fields[nome].help_text = ('Exigido nesta ação. Relatos já salvos também são considerados.'
@@ -171,7 +175,12 @@ class AcaoMudancaForm(MotivoMudancaForm):
 
     @property
     def campos_principais(self):
-        return [self[c] for c in dict.fromkeys(('motivo', 'acao', *self.requisitos)) if c in self.fields]
+        relatos = RELATOS if self.acao_selecionada == 'relato' else ()
+        return [self[c] for c in dict.fromkeys(('motivo', 'acao', *self.requisitos, *relatos)) if c in self.fields]
+
+    @property
+    def campos_exigidos(self):
+        return [self[c] for c in self.requisitos if c in self.fields]
 
     @property
     def campos_complementares(self):

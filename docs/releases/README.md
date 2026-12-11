@@ -2,10 +2,11 @@
 
 [Voltar à documentação](../README.md) · [Releases no GitHub](https://github.com/sonmook/portal-chamados/releases) · [Versionamento e publicação](../versionamento.md)
 
-A versão do código é **1.23.0**, definida em [VERSION](../../VERSION), implementada no [PR #93](https://github.com/sonmook/portal-chamados/pull/93) e levada à main pelo [PR #91](https://github.com/sonmook/portal-chamados/pull/91). A [Release oficial](https://github.com/sonmook/portal-chamados/releases/tag/v1.23.0) foi publicada e a instalação Docker/Windows atualizada em 11/12/2026, com [dados preservados e validações registradas](../relatorios/v1.23.0-windows-2026-12-11.md). As notas publicadas preservam o estado da tag; instalação e verificações posteriores têm registro próprio. As versões históricas não são instruções para substituir dados atuais.
+A versão do código é **1.24.0**, definida em [VERSION](../../VERSION), com implementação em revisão conforme o [plano integrado no PR #95](../planejamento-gestao-mudancas-v1.24.0.md). Publicação e atualização local terão etapas próprias. A última [Release publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.23.0) e a instalação Docker/Windows continuam na v1.23.0, com [dados preservados e validações registradas](../relatorios/v1.23.0-windows-2026-12-11.md). As notas históricas conservam a origem de seus resultados e não são instruções para substituir dados atuais.
 
 | Versão | Principais atualizações |
 | --- | --- |
+| [v1.24.0](v1.24.0.md) | Relatos com confirmação fiel, retomada acessível, contexto de revisões e condição da janela na fila; implementação em revisão, publicação/instalação posteriores. |
 | [v1.23.0](v1.23.0.md) | Condições para iniciar, ações orientadas, encerramento claro e comparação de revisões; integrada nos PRs #93/#91, publicada e [instalada no Docker/Windows em 11/12](../relatorios/v1.23.0-windows-2026-12-11.md), com dados preservados, 805 testes/47 cenários aprovados. |
 | [v1.22.0](v1.22.0.md) | Prontidão do plano salvo, preenchimento preservado, orientação de aprovação e campos alterados legíveis; integrada no PR #90, publicada e [instalada no Docker/Windows](../relatorios/v1.22.0-windows-2026-12-07.md), com dados preservados, 774 testes/43 cenários aprovados. |
 | [v1.21.1](v1.21.1.md) | Rascunho sem executor corrigido, integrado no PR #87, publicado e [instalado no Docker/Windows](../relatorios/v1.21.1-windows-2026-12-06.md), com dados preservados, 749 testes/39 cenários aprovados. |

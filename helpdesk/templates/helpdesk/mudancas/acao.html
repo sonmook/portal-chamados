@@ -1,9 +1,18 @@
-<form method="post" action="{% url 'acao_mudanca' mudanca.pk %}" aria-label="Ação da mudança">
-  {% csrf_token %}{{ acao_form.non_field_errors }}
-  {% for hidden in acao_form.hidden_fields %}{{ hidden }}{{ hidden.errors }}{% endfor %}
+{% load static %}
+<form method="post" action="{% url 'acao_mudanca' mudanca.pk %}#retorno-acao-mud" aria-label="Ação da mudança" class="mud-acao">
+  {% csrf_token %}{% for hidden in acao_form.hidden_fields %}{{ hidden }}{% endfor %}
   <p class="small text-muted">Escolha uma ação e prepare os requisitos antes de registrar. Preparar não grava e mantém seu preenchimento. Deixar um relato vazio não apaga o relato já salvo.</p>
-  <div class="border rounded p-3 mb-3" aria-label="Orientação da ação" role="region">
-    {% if acao_form.acao_selecionada %}<p class="fw-semibold mb-2">Requisitos da ação escolhida</p><ul class="mb-0">{% for field in acao_form.campos_principais %}{% if field.name != 'acao' %}<li>{{ field.label }}</li>{% endif %}{% endfor %}</ul>
+  {% if acao_form.errors %}
+  <div id="retorno-acao-mud" class="alert alert-danger mud-retomada" role="region" aria-labelledby="erros-acao-mud" tabindex="-1"{% if retomar_acao %} data-retomar-acao{% endif %}>
+    <h3 class="h6" id="erros-acao-mud">Revise a ação antes de continuar</h3>
+    <ul class="mb-0">
+      {% for erro in acao_form.non_field_errors %}<li>{{ erro }}</li>{% endfor %}
+      {% for field in acao_form %}{% for erro in field.errors %}<li>{% if field.is_hidden %}{{ field.label }}: {{ erro }}{% else %}<a href="#{{ field.id_for_label }}">{{ field.label }}: {{ erro }}</a>{% endif %}</li>{% endfor %}{% endfor %}
+    </ul>
+  </div>
+  {% endif %}
+  <div class="border rounded p-3 mb-3 mud-retomada" aria-label="Orientação da ação" role="region"{% if not acao_form.errors %} id="retorno-acao-mud" tabindex="-1"{% if retomar_acao %} data-retomar-acao{% endif %}{% endif %}>
+    {% if acao_form.acao_selecionada %}<p class="fw-semibold mb-2">Requisitos da ação escolhida</p><ul class="mb-0">{% for field in acao_form.campos_exigidos %}<li>{{ field.label }}</li>{% endfor %}</ul>
     {% else %}<p class="mb-0">Selecione uma ação e use Preparar ação para conferir os requisitos. Nenhuma ação vem selecionada.</p>{% endif %}
     <p class="small text-muted mt-2 mb-0">As permissões, a versão e as condições da mudança são conferidas novamente ao registrar.</p>
   </div>
@@ -12,3 +21,4 @@
   {% if acao_form.campos_complementares %}<details class="mb-3"{% if acao_form.errors %} open{% endif %}><summary>Outros registros e confirmações (não exigidos nesta ação)</summary><div class="pt-3">{% for field in acao_form.campos_complementares %}{% include 'helpdesk/mudancas/campo.html' %}{% endfor %}</div></details>{% endif %}
   <button class="btn btn-primary" type="submit" name="intencao" value="registrar_acao">Registrar ação</button>
 </form>
+{% if retomar_acao %}<script src="{% static 'helpdesk/js/mudancas-acao.js' %}" defer></script>{% endif %}

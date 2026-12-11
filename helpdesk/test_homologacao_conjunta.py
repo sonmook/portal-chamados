@@ -96,7 +96,7 @@ class HomologacaoConjuntaTests(SimpleTestCase):
             with self.assertRaisesRegex(ValueError, 'Revisão Git'):
                 conjunto.conferir_relatorio(caminho, self.codigos, 'postgresql', time.time(), '1.20.0')
 
-    def test_conjunto_exige_18_mudancas_e_totaliza_47_cenarios(self):
+    def test_conjunto_exige_22_mudancas_e_totaliza_51_cenarios(self):
         with TemporaryDirectory() as tmp:
             raiz = Path(tmp); (raiz/'VERSION').write_text('1.23.0\n')
             pasta = raiz/'artifacts/homologacao-funcional'
@@ -106,6 +106,7 @@ class HomologacaoConjuntaTests(SimpleTestCase):
                 _, _, arquivo, codigos = conjunto.ROTEIROS[indice]
                 r = self.relatorio('sqlite'); r['versao'] = '1.23.0'
                 r['execucao_revisoes'] = dict(inicio=True, acoes=True, encerramento=True, comparacao=True)
+                r['consulta_relatos'] = dict(relatos=True, retomada=True, contexto=True, janela=True)
                 r['resultados'] = [{'codigo': c, 'resultado': 'aprovado'} for c in sorted(codigos)]
                 alvo = pasta/arquivo; alvo.parent.mkdir(parents=True, exist_ok=True)
                 alvo.write_text(json.dumps(r))
@@ -114,8 +115,8 @@ class HomologacaoConjuntaTests(SimpleTestCase):
                     patch.object(conjunto.subprocess, 'run', side_effect=executar):
                 conjunto.main()
             resumo = json.loads((pasta/'resumo.json').read_text())
-            self.assertEqual((resumo['status'], resumo['total_cenarios']), ('aprovado', 47))
-            self.assertEqual([r['cenarios'] for r in resumo['roteiros']], [21, 8, 18])
+            self.assertEqual((resumo['status'], resumo['total_cenarios']), ('aprovado', 51))
+            self.assertEqual([r['cenarios'] for r in resumo['roteiros']], [21, 8, 22])
             mud = pasta/'mudancas/resultados.json'
             r = json.loads(mud.read_text()); r['resultados'].pop()
             mud.write_text(json.dumps(r))
@@ -132,3 +133,17 @@ class HomologacaoConjuntaTests(SimpleTestCase):
                 caminho.write_text(json.dumps(r))
                 with self.assertRaisesRegex(ValueError, 'quatro melhorias'):
                     conjunto.conferir_relatorio(caminho, conjunto.ROTEIROS[2][3], 'sqlite', time.time(), '1.20.0')
+
+    def test_indicadores_de_consulta_ausentes_incompletos_ou_falsos_nao_aprovam(self):
+        with TemporaryDirectory() as tmp:
+            caminho=Path(tmp)/'resultados.json'
+            completo=dict(relatos=True,retomada=True,contexto=True,janela=True)
+            for flags in (None,{}, {k:v for k,v in completo.items() if k!='janela'},
+                    *[{**completo,c:False} for c in completo]):
+                r=self.relatorio('sqlite')
+                r['resultados']=[dict(codigo=c,resultado='aprovado') for c in conjunto.ROTEIROS[2][3]]
+                r['execucao_revisoes']=dict(inicio=True,acoes=True,encerramento=True,comparacao=True)
+                r['consulta_relatos']=flags
+                caminho.write_text(json.dumps(r))
+                with self.assertRaisesRegex(ValueError,'relatos e consulta'):
+                    conjunto.conferir_relatorio(caminho,conjunto.ROTEIROS[2][3],'sqlite',time.time(),'1.20.0')

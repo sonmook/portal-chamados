@@ -1,5 +1,13 @@
 # Histórico de atualizações
 
+## v1.24.0 — relatos, navegação, revisões e janela (11/12/2026)
+
+- Salvar relato apresenta os cinco relatos opcionais e informa se houve gravação efetiva, sem criar evento/versão quando nada mudou. Resultado decidido pelo serviço sob os bloqueios e verificações existentes; retorno anterior dos chamadores preservado.
+- Preparação e recusas retomam a ação com âncora, resumo navegável de erros e foco progressivo; preenchimento e conflito 409 preservados, com alternativa sem JavaScript.
+- Comparação apresenta submissão, situação da revisão e decisão preservada separadamente; identidades atuais explicitadas, ausência de metadados tratada e singular/plural corrigido, sem reconstruir snapshots.
+- Fila apresenta condição temporal das linhas Aprovadas, com instante único do servidor e classificação compartilhada com o detalhe, sem N+1 ou promessa de prontidão. CSV mantém seus filtros e dez colunas.
+- MUD-19–22 e indicadores consumidos pelo orquestrador levam o conjunto a 22 mudanças/51 cenários; testes de domínio/HTTP/concorrência e preservação. Sem migração/dependência/configuração nova. [Validações e limites](docs/relatorios/v1.24.0-2026-12-11.md). Implementação em revisão; publicação e atualização local terão etapas próprias.
+
 ## Planejamento — relatos, navegação, revisões e janela v1.24.0 (11/12/2026)
 
 - Proposta MEL-M09–12: campos opcionais visíveis e confirmação conforme a gravação efetiva; posição/foco após preparar/recusar; contexto de submissão/decisão sem reconstruir nomes históricos; janela futura/aberta/encerrada na fila sem confundir com prontidão.

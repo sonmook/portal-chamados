@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ROTEIROS = [('atendimento', 'validar_fluxo_atendimento.py', 'resultados.json',
     {f'HF-{n:02}' for n in range(1, 16)} | {f'IN-{n:02}' for n in range(1, 7)}),
     ('problemas', 'validar_fluxo_problemas.py', 'prbs/resultados.json', {f'PRB-{n:02}' for n in range(1, 9)}),
-    ('mudancas', 'validar_fluxo_mudancas.py', 'mudancas/resultados.json', {f'MUD-{n:02}' for n in range(1, 19)})]
+    ('mudancas', 'validar_fluxo_mudancas.py', 'mudancas/resultados.json', {f'MUD-{n:02}' for n in range(1, 23)})]
 
 
 def conferir_relatorio(caminho, codigos, backend, inicio, versao):
@@ -36,6 +36,9 @@ def conferir_relatorio(caminho, codigos, backend, inicio, versao):
     if 'MUD-18' in codigos and r.get('execucao_revisoes') != dict(
             inicio=True, acoes=True, encerramento=True, comparacao=True):
         raise ValueError('As quatro melhorias de execução e revisões não foram confirmadas.')
+    if 'MUD-22' in codigos and r.get('consulta_relatos') != dict(
+            relatos=True, retomada=True, contexto=True, janela=True):
+        raise ValueError('As quatro melhorias de relatos e consulta não foram confirmadas.')
     return r
 
 
@@ -66,7 +69,7 @@ def main():
         resumo['status'] = 'aprovado'
     finally:
         (saida/'resumo.json').write_text(json.dumps(resumo, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    print('PASS: 47 cenários no Chromium: 21 de atendimento/inventário, 8 de PRBs e 18 de mudanças; origens e cópias temporárias independentes.', flush=True)
+    print('PASS: 51 cenários no Chromium: 21 de atendimento/inventário, 8 de PRBs e 22 de mudanças; origens e cópias temporárias independentes.', flush=True)
 
 
 if __name__ == '__main__':

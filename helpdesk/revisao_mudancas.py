@@ -3,10 +3,40 @@ from datetime import datetime, timezone as dt_timezone
 from zoneinfo import ZoneInfo
 
 from .estados_mudancas import RISCOS
-from .models import Mudanca
+from .models import Mudanca, RevisaoMudanca
 from .mudancas import PLANO
 
 FUSO = ZoneInfo('America/Sao_Paulo')
+
+
+def contexto_revisao(revisao):
+    """Metadados existentes, separados dos snapshots e da autorização vigente."""
+    def data(valor):
+        if not isinstance(valor, datetime) or valor.utcoffset() is None:
+            return 'Data não disponível neste registro.'
+        try:
+            return valor.astimezone(FUSO).strftime('%d/%m/%Y %H:%M:%S %z')
+        except (ValueError, OverflowError):
+            return 'Data não disponível neste registro.'
+
+    def autor(usuario):
+        if usuario is None:
+            return 'Autor não disponível neste registro.'
+        return usuario.get_full_name() or usuario.username
+
+    decisao = getattr(revisao, 'decisao', None)
+    contexto = dict(numero=revisao.numero,
+        situacao=dict(RevisaoMudanca.SITUACOES).get(revisao.situacao, 'Situação não disponível neste registro.'),
+        submetido_em=data(getattr(revisao, 'submetido_em', None)),
+        submetido_por=autor(getattr(revisao, 'submetido_por', None)), decisao=None)
+    if decisao:
+        ciencia = getattr(decisao, 'ciencia_irreversibilidade', None)
+        contexto['decisao'] = dict(
+            resultado={'aprovada': 'Aprovada', 'reprovada': 'Reprovada'}.get(getattr(decisao, 'resultado', None), 'Resultado não disponível neste registro.'),
+            autor=autor(getattr(decisao, 'autor', None)), criado_em=data(getattr(decisao, 'criado_em', None)),
+            parecer=getattr(decisao, 'parecer', None) if isinstance(getattr(decisao, 'parecer', None), str) and decisao.parecer else 'Parecer não disponível neste registro.',
+            ciencia='Registrada' if ciencia is True else ('Não registrada' if ciencia is False else 'Não disponível neste registro.'))
+    return contexto
 
 
 def _valor(plano, campo):
