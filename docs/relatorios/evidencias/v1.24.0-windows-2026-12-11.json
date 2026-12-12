@@ -1,0 +1,266 @@
+{
+  "formato": 1,
+  "data_registro": "2026-12-11",
+  "versao": "1.24.0",
+  "commit_instalado": "ce5a70fcc5c3f38a175c79f812ea5da4ddd10dd3",
+  "status": "aprovado",
+  "origem": {
+    "versao": "1.23.0",
+    "commit": "8c25e1f5ebdc29f056e1b822dd3d528478d1cf9e"
+  },
+  "publicacao": {
+    "tag": "v1.24.0",
+    "pull_request": 96,
+    "publicada_em": "2026-12-11T16:53:09-03:00",
+    "workflow": 48862187056,
+    "validacoes_aprovadas": 6
+  },
+  "execucao": {
+    "identificador": "validacao-v1.24.0-20261211-165522-3e4b1b14",
+    "fuso": "America/Sao_Paulo",
+    "inicio": "2026-12-11T16:55:22-03:00",
+    "fim_transcricao": "2026-12-11T17:03:22-03:00",
+    "backup_criado": "2026-12-11T16:55:35.671933-03:00",
+    "regressao_inicio": "2026-12-11T16:56:01.229502-03:00",
+    "navegador_executado_em": "2026-12-11T17:01:33.813529-03:00",
+    "conferencia_final": "2026-12-11T17:04:38.997596-03:00",
+    "atualizador_powershell": "5.1.26100.10248",
+    "inicializador": "powershell.exe iniciar-postgres-teste.ps1"
+  },
+  "configuracao": {
+    "env_reutilizado_sem_regravacao": true,
+    "hash_env_publicado": false,
+    "contexto": "desktop-linux",
+    "projeto": "nexaltri-postgres-teste",
+    "perfil": "core.settings_postgres_test",
+    "volumes": [
+      "nexaltri-postgres-teste_banco_teste",
+      "nexaltri-postgres-teste_arquivos_teste"
+    ]
+  },
+  "backup": {
+    "verificado": true,
+    "antes_de_trocar_codigo": true,
+    "app_version": "1.23.0",
+    "arquivos_listados": 2,
+    "arquivos_privados": 1,
+    "copia_local": true,
+    "imagem_anterior_preservada": true,
+    "imagem_anterior_tag": "nexaltri-postgres-teste-app:antes-v1.24.0-20261211-165522-3e4b1b14",
+    "copia_externa_comprovada": false,
+    "restauracao_sobre_origem": false
+  },
+  "preservacao": {
+    "tabelas": 54,
+    "sequencias": 53,
+    "arquivos_privados": 1,
+    "metadados_django_incluidos": true,
+    "apos_reconstrucao": true,
+    "apos_regressao_e_navegador": true,
+    "conferencia_documental": true
+  },
+  "regressao": {
+    "status": "aprovado",
+    "backend": "postgresql",
+    "testes": 826,
+    "duracao_segundos": 225.469,
+    "falhas": 0,
+    "erros": 0,
+    "ignorados": 0,
+    "falhas_esperadas": 0,
+    "sucessos_inesperados": 0
+  },
+  "navegador": {
+    "status": "aprovado",
+    "backend": "postgresql",
+    "total_cenarios": 51,
+    "roteiros": {
+      "atendimento_inventario": {
+        "cenarios": 21,
+        "codigos": [
+          "HF-01",
+          "HF-02",
+          "HF-03",
+          "HF-04",
+          "HF-05",
+          "HF-06",
+          "HF-07",
+          "HF-08",
+          "HF-09",
+          "HF-10",
+          "HF-11",
+          "HF-12",
+          "HF-13",
+          "HF-14",
+          "HF-15",
+          "IN-01",
+          "IN-02",
+          "IN-03",
+          "IN-04",
+          "IN-05",
+          "IN-06"
+        ],
+        "recuperacao": true,
+        "bancos_temporarios_criados": 2,
+        "bancos_temporarios_removidos": 2
+      },
+      "prbs": {
+        "cenarios": 8,
+        "codigos": [
+          "PRB-01",
+          "PRB-02",
+          "PRB-03",
+          "PRB-04",
+          "PRB-05",
+          "PRB-06",
+          "PRB-07",
+          "PRB-08"
+        ],
+        "recuperacao": true,
+        "bancos_temporarios_criados": 2,
+        "bancos_temporarios_removidos": 2
+      },
+      "mudancas": {
+        "cenarios": 22,
+        "codigos": [
+          "MUD-01",
+          "MUD-02",
+          "MUD-03",
+          "MUD-04",
+          "MUD-05",
+          "MUD-06",
+          "MUD-07",
+          "MUD-08",
+          "MUD-09",
+          "MUD-10",
+          "MUD-11",
+          "MUD-12",
+          "MUD-13",
+          "MUD-14",
+          "MUD-15",
+          "MUD-16",
+          "MUD-17",
+          "MUD-18",
+          "MUD-19",
+          "MUD-20",
+          "MUD-21",
+          "MUD-22"
+        ],
+        "recuperacao": true,
+        "bancos_temporarios_criados": 2,
+        "bancos_temporarios_removidos": 2,
+        "rascunho_sem_executor": {
+          "cadastro_e_detalhe": true,
+          "fila": true,
+          "atribuicao_posterior": true
+        },
+        "preparacao_revisao": {
+          "checklist": true,
+          "preenchimento": true,
+          "independencia": true,
+          "historico": true
+        },
+        "execucao_revisoes": {
+          "inicio": true,
+          "acoes": true,
+          "encerramento": true,
+          "comparacao": true
+        },
+        "consulta_relatos": {
+          "relatos": true,
+          "retomada": true,
+          "contexto": true,
+          "janela": true
+        }
+      }
+    },
+    "bancos_temporarios_criados": 6,
+    "bancos_temporarios_removidos": 6
+  },
+  "controles_atualizador": {
+    "casos": 20,
+    "dados": "somente ficticios",
+    "docker_utilizado": false
+  },
+  "portal_no_encerramento": {
+    "http": 200,
+    "versao": "1.24.0",
+    "aplicacao_saudavel": true,
+    "banco_saudavel": true,
+    "fonte_saude": "Conferencia final registrada no resumo local da atualizacao.",
+    "banco_regressao_pendente": false,
+    "bancos_navegador_pendentes": 0
+  },
+  "fontes": [
+    {
+      "id": "transcricao-marcos",
+      "sha256": "95e44c82683b1ee0f3d912ee6ad8286022f8a5752cba371492b1f30dfd32040e"
+    },
+    {
+      "id": "resultado-atualizacao",
+      "sha256": "af4025410cfe599f12e9b8840754e73719acd5089093fe8df5aea88589a033d2"
+    },
+    {
+      "id": "conferencia-final",
+      "sha256": "9b403e0b84ddbafba33c00a3758f738d8a762878f6bd2a89f5de39d8f2f0b786"
+    },
+    {
+      "id": "inventario-apos-reconstrucao",
+      "sha256": "70bea3f60169328c592a7fa35340afb37a7308950609d0ed43d3d421fa5099a5"
+    },
+    {
+      "id": "inventario-apos-validacoes",
+      "sha256": "70bea3f60169328c592a7fa35340afb37a7308950609d0ed43d3d421fa5099a5"
+    },
+    {
+      "id": "regressao",
+      "sha256": "0da851c5724cc1044ade734ab6c8b6cb3eb65fdcf1185703af92261888b5a5ce"
+    },
+    {
+      "id": "resumo-navegador",
+      "sha256": "98689f94f8583ab6622e9851062e94e254e7c6166c24778a99692e7d9bf5918c"
+    },
+    {
+      "id": "atendimento-inventario",
+      "sha256": "afa09b51deed2ac56633062d95cf2635aafb51423971f5cf09af087627d44755"
+    },
+    {
+      "id": "prbs",
+      "sha256": "ee953333ef5905407e1cd45bc248ae7a6c2fbb37eee8e1a563f08eef75185ee7"
+    },
+    {
+      "id": "mudancas",
+      "sha256": "19f7f0d37621b735d337981d590dd8cfb86399ad9235fecde6e8b96970a04f2f"
+    },
+    {
+      "id": "manifesto-backup",
+      "sha256": "11e1de1db5f7837aaed943653e747c1255c4ea686cd03453e505d6ccefc16699"
+    },
+    {
+      "id": "atualizador",
+      "sha256": "b10d80797dc8ddc73b241918f9660cc08272ac6931f5304046375fdce58b1910"
+    },
+    {
+      "id": "controles-atualizador",
+      "sha256": "579d2e933632df363a8e3574f207cca5fc70e1dc2ab5f46a507aec536e875f2c"
+    },
+    {
+      "id": "publicacao-oficial",
+      "sha256": "731a64d9616a560fe539b0be1c7154c895fdf73fb4a1cbe7f28b523f348c5376"
+    },
+    {
+      "id": "indice-hashes-locais",
+      "sha256": "5b169d20dd8f891971cbfda2231220f02003d33b080858700342ef26c4505d04"
+    },
+    {
+      "id": "verificador-atualizador",
+      "sha256": "ed2072eadb7faed2fe9db5b330adf0ce8a8369b44a9cf7f4691528a7124b9aba"
+    }
+  ],
+  "limites": [
+    "Conferencia documental dos arquivos historicos; nao repete a atualizacao ou os testes.",
+    "Recuperacoes dos roteiros usam destinos ficticios separados, sem alterar a origem.",
+    "Sem comprovacao de copia externa, carga, SMTP/OAuth reais ou implantacao externa.",
+    "Dump, inventarios completos, transcricao, caminhos pessoais, nomes privados e .env permanecem locais."
+  ]
+}

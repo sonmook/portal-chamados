@@ -4,6 +4,7 @@
 
 | Registro | Escopo e origem da evidência |
 | --- | --- |
+| [v1.24.0 no Docker/Windows — 11/12/2026](v1.24.0-windows-2026-12-11.md) | Atualização executada pelo assistente; `.env`/volumes reutilizados, backup anterior verificado, 54 tabelas/53 sequências/um arquivo preservados; 826 testes, 51 cenários e seis bancos temporários removidos; 16 fontes locais conferidas |
 | [v1.24.0 — relatos e consultas — 11/12/2026](v1.24.0-2026-12-11.md) | MEL-M09–12; 826 testes PostgreSQL sem ignorados, 826 SQLite/Linux com 29 exclusivos PostgreSQL ignorados, 51 cenários por backend; ensaio v1.23.0/recuperação e dados originais preservados; cinco capturas reais |
 | [Exploração da v1.23.0 para planejar a v1.24.0 — 11/12/2026](v1.23.0-exploracao-mudancas-2026-12-11.md) | Sete contas fictícias em ambiente separado, seis finais, sete revisões, seis decisões e 47 eventos; sigilo, conflito entre abas e dados preservados; seis capturas e propostas MEL-M09–12 |
 | [v1.23.0 no Docker/Windows — 11/12/2026](v1.23.0-windows-2026-12-11.md) | Atualização executada pelo assistente; `.env`/volumes reutilizados, backup anterior verificado, 54 tabelas/53 sequências/um arquivo preservados; 805 testes, 47 cenários e seis bancos temporários removidos; 13 fontes locais conferidas |

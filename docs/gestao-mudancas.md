@@ -2,7 +2,7 @@
 
 [Documentação](README.md) · [Plano v1.24.0](planejamento-gestao-mudancas-v1.24.0.md) · [Notas v1.24.0](releases/v1.24.0.md) · [Validações e limites](relatorios/v1.24.0-2026-12-11.md)
 
-Este guia descreve o código v1.24.0 para revisão. A instalação local permanece na v1.23.0; publicação e atualização terão etapas próprias.
+Este guia descreve a v1.24.0, integrada no PR #96, publicada e [instalada no Docker/Windows](relatorios/v1.24.0-windows-2026-12-11.md).
 
 O módulo registra intervenções normais planejadas por uma equipe. O portal conserva plano, autorização, fatos e aceite; a equipe realiza a intervenção nos equipamentos. Não há execução automática, agendamento de comandos, aprovação emergencial, anexos próprios ou aprovação por vários revisores neste MVP.
 
@@ -81,7 +81,7 @@ Uma tela antiga recebe conflito 409 e conserva o preenchimento para revisão. Re
 
 ## Atualizar e recuperar
 
-**Instalação local confirmada em 11/12/2026:** v1.23.0 no Docker/Windows com PostgreSQL, `.env` e volumes existentes reutilizados. Backup verificado com a imagem anterior antes da troca do código; mesmas 54 tabelas, 53 sequências e um arquivo privado após atualização e testes. Aprovados 805 testes sem ignorados e 47 cenários Chromium, incluindo MUD-15–18. [Registro, hashes e limites](relatorios/v1.23.0-windows-2026-12-11.md). A [atualização anterior da v1.22.0](relatorios/v1.22.0-windows-2026-12-07.md) permanece histórica.
+**Instalação local confirmada em 11/12/2026:** v1.24.0 no Docker/Windows com PostgreSQL, `.env` e volumes existentes reutilizados. Backup verificado com a imagem v1.23.0 antes da troca do código; mesmas 54 tabelas, 53 sequências e um arquivo privado após atualização e testes. Aprovados 826 testes sem ignorados e 51 cenários Chromium, incluindo MUD-19–22. [Registro, hashes e limites](relatorios/v1.24.0-windows-2026-12-11.md). A [atualização anterior da v1.23.0](relatorios/v1.23.0-windows-2026-12-11.md) permanece histórica.
 
 A migração `0033_gestao_mudancas` é aditiva e não infere mudanças a partir de dados antigos. Faça backup de banco e arquivos compatíveis antes da atualização. Use o inicializador do seu perfil, confira as migrações e execute `-ValidarCompleto` e `-HomologarNavegador` no ambiente PostgreSQL de testes.
 
@@ -98,7 +98,7 @@ O [plano aprovado no PR #89](planejamento-gestao-mudancas-v1.22.0.md) foi implem
 
 Em 11/12/2026, a v1.23.0 foi explorada com sete contas fictícias em ambiente separado: seis mudanças finais, sete revisões, seis decisões e 47 eventos conferidos. A instalação original e os relacionados permaneceram preservados. O registro originou MEL-M09–12: confirmação fiel ao salvar relato, posição/foco do formulário, contexto das revisões e condição da janela na fila. Ao salvar relato inalterado, foi reproduzida mensagem de inclusão no histórico sem evento novo. [Relatório, capturas e limites](relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md). O registro conserva os achados anteriores à implementação descrita a seguir.
 
-O [planejamento da v1.24.0](planejamento-gestao-mudancas-v1.24.0.md), integrado no PR #95, foi implementado para revisão com 32 critérios, MUD-19–22 e [validações próprias](relatorios/v1.24.0-2026-12-11.md). Publicação e atualização local ainda são etapas posteriores; a instalação permanece na v1.23.0.
+O [planejamento da v1.24.0](planejamento-gestao-mudancas-v1.24.0.md), integrado no PR #95, foi implementado no PR #96 com 32 critérios, MUD-19–22 e [validações próprias](relatorios/v1.24.0-2026-12-11.md). A versão foi publicada e [instalada localmente com preservação dos dados](relatorios/v1.24.0-windows-2026-12-11.md).
 
 Em 10/12/2026, o assistente percorreu o ciclo completo com sete contas fictícias independentes, em banco e arquivos próprios. Cinco mudanças terminaram Concluída, Revertida, Falhou e duas Canceladas; seis revisões e 38 eventos foram conferidos. A passagem preservou participantes e relato; quem iniciou a reversão ficou impedido de aceitá-la. Instalação original e dados relacionados preservados. [Relatório e limites](relatorios/v1.22.0-exploracao-mudancas-2026-12-10.md).
 

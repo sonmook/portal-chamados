@@ -1,8 +1,8 @@
 # Planejamento da v1.24.0 — relatos, navegação, revisões e janela de mudanças
 
-**Evolução:** planejamento integrado no PR #95 e [implementado para revisão com validações próprias](relatorios/v1.24.0-2026-12-11.md). O texto abaixo preserva a proposta e a conferência documental de origem; publicação/instalação são posteriores.
+**Evolução:** planejamento integrado no PR #95, implementado no PR #96 com [validações próprias](relatorios/v1.24.0-2026-12-11.md), publicado e [instalado no Docker/Windows](relatorios/v1.24.0-windows-2026-12-11.md), com backup anterior e dados preservados. O texto abaixo preserva a proposta e a conferência documental de origem.
 
-**Data:** 11/12/2026. **Situação:** proposta para revisão, sem implementação. Código, Release e instalação continuam na **v1.23.0**. Este PR incorpora a exploração já concluída e planeja MEL-M09–12; não atualiza o Docker nem publica uma versão funcional.
+**Data da proposta:** 11/12/2026. **Situação na origem:** proposta para revisão, sem implementação. Código, Release e instalação continuavam na **v1.23.0**. Este PR incorpora a exploração já concluída e planeja MEL-M09–12; não atualiza o Docker nem publica uma versão funcional.
 
 [Documentação](README.md) · [Progresso](progresso.md) · [Guia atual](gestao-mudancas.md) · [Exploração de origem](relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md) · [Evidências](relatorios/evidencias/v1.23.0-exploracao-mudancas-2026-12-11.json) · [Capturas reais](imagens/v1.23.0-exploracao-2026-12-11/README.md)
 
