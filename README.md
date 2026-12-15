@@ -27,7 +27,7 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 | PostgreSQL | Ambiente isolado de testes na porta 8001; banco, migração fictícia e recuperação automatizada validados |
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
 | Instalação local | v1.24.0 confirmada em 11/12/2026; `.env` e volumes reutilizados, backup verificado, 54 tabelas/53 sequências e um arquivo privado preservados. [Registro e limites](docs/relatorios/v1.24.0-windows-2026-12-11.md) |
-| Exploração de Mudanças | Ciclo da v1.23.0 percorrido em 11/12/2026 com sete contas fictícias e seis finais; sete revisões, seis decisões e 47 eventos conferidos; dados originais preservados e MEL-M09–12 propostas para a v1.24.0. [Achados, capturas e limites](docs/relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md) |
+| Exploração de Mudanças | Ciclo da v1.24.0 percorrido em 15/12/2026 com sete contas fictícias: seis finais, oito revisões, seis decisões e 50 eventos; instalação preservada e quatro propostas MEL-M13–16 para planejar a v1.25.0. [Achados e limites](docs/relatorios/v1.24.0-exploracao-mudancas-2026-12-15.md) |
 | Entrega atual | [v1.24.0](docs/releases/v1.24.0.md) integrada no PR #96, publicada e instalada; [implementação/CI](docs/relatorios/v1.24.0-2026-12-11.md) e [atualização Docker](docs/relatorios/v1.24.0-windows-2026-12-11.md) com registros próprios |
 | Plano da entrega | [Planejamento v1.24.0](docs/planejamento-gestao-mudancas-v1.24.0.md), integrado no PR #95: MEL-M09–12 e 32 critérios, com MUD-19–22 implementados e histórico/dados preservados |
 | Validação da implementação | 826 testes PostgreSQL sem ignorados; 826 SQLite/Linux com 29 exclusivos PostgreSQL ignorados; 51 cenários Chromium por backend. [Revisões, ensaio e limites](docs/relatorios/v1.24.0-2026-12-11.md) |
@@ -36,6 +36,10 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O uso atual é individual e local, com dados fictícios. A instalação PostgreSQL foi atualizada da v1.23.0 para a v1.24.0 em 11/12/2026, reutilizando `.env` e volumes, com backup verificado pela imagem anterior antes da troca do código e comparação integral após atualização/testes. Aprovados 826 testes sem ignorados e 51 cenários Chromium. [Registro local e limites](docs/relatorios/v1.24.0-windows-2026-12-11.md). A abertura a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
+
+### 15/12/2026 — Exploração da v1.24.0 para planejar a v1.25.0
+
+Seis mudanças percorridas com sete contas independentes em banco/arquivos separados: Concluída, Revertida, Falhou e três Canceladas. Oito revisões, seis decisões, três execuções e 50 eventos conferidos por leitura. Mesmas 54 tabelas, 53 sequências, arquivo privado e `.env` da instalação antes/depois; somente serviços fictícios parados. Propostas MEL-M13–16: recuperar conflitos do planejamento, explicar causas de autorização/janela, localizar diferenças entre revisões e orientar o aceite independente. [Relatório e evidências](docs/relatorios/v1.24.0-exploracao-mudancas-2026-12-15.md). VERSION, Release e Docker permanecem na v1.24.0; planejamento ainda próprio.
 
 ### 11/12/2026 — Atualização da v1.24.0 no Docker/Windows
 

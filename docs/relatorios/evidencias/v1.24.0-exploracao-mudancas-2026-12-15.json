@@ -1,0 +1,320 @@
+{
+  "formato": 1,
+  "status": "aprovado",
+  "data": "2026-12-15",
+  "fuso": "America/Sao_Paulo",
+  "versao": "1.24.0",
+  "commit_instalado": "ce5a70fcc5c3f38a175c79f812ea5da4ddd10dd3",
+  "base_documental": "ff9f2196c9722c9ff740033be215bc687045fa7a",
+  "imagem": "sha256:ac367b4cabe9dbb157baf6899904bf70335504f1e39d6018c78906050869f779",
+  "ambiente": {
+    "projeto": "nexaltri-exploracao-mudancas-v125-20261215",
+    "porta": 8004,
+    "backend": "postgresql",
+    "env_proprio": true,
+    "segredos_originais_copiados": false,
+    "relogio_simulado": false,
+    "estados_gravados_pela_interface": true
+  },
+  "contas": {
+    "admin": "qa25.admin",
+    "autor": "qa25.autor",
+    "executor": "qa25.executor",
+    "revisor": "qa25.revisor",
+    "sucessor": "qa25.sucessor",
+    "externo": "qa25.externo",
+    "cliente": "qa25.cliente"
+  },
+  "caminhos": [
+    {
+      "id": 1,
+      "titulo": "V125 — Rede com aprovação e sucessão",
+      "estado": "concluida",
+      "registro": 17,
+      "revisoes": 2
+    },
+    {
+      "id": 2,
+      "titulo": "V125 — Restauração com aceite independente",
+      "estado": "revertida",
+      "registro": 6,
+      "revisoes": 1
+    },
+    {
+      "id": 3,
+      "titulo": "V125 — Falha e encaminhamento residual",
+      "estado": "falhou",
+      "registro": 7,
+      "revisoes": 1
+    },
+    {
+      "id": 4,
+      "titulo": "V125 — Irreversibilidade e janela encerrada",
+      "estado": "cancelada",
+      "registro": 7,
+      "revisoes": 2
+    },
+    {
+      "id": 5,
+      "titulo": "V125 — Título novo da segunda aba",
+      "estado": "cancelada",
+      "registro": 3,
+      "revisoes": 0
+    },
+    {
+      "id": 6,
+      "titulo": "V125 — Transferência com sigilo das revisões",
+      "estado": "cancelada",
+      "registro": 10,
+      "revisoes": 2
+    }
+  ],
+  "revisoes": 8,
+  "decisoes": 6,
+  "execucoes": 3,
+  "eventos": 50,
+  "observacoes": 15,
+  "execucoes_conferidas": [
+    {
+      "mudanca": 1,
+      "resultado": "concluida",
+      "iniciado_por": 3,
+      "iniciado_em": "2026-12-15T14:37:34.834Z",
+      "fim_execucao": "2026-12-15T14:38:13.734Z",
+      "reversao_iniciada_em": null,
+      "concluido_em": "2026-12-15T14:38:31.167Z",
+      "finalizado_por": 4,
+      "participantes": [
+        3,
+        5
+      ],
+      "relatos_preenchidos": {
+        "relato_execucao": true,
+        "validacao": true,
+        "relato_reversao": false,
+        "impacto_residual": false,
+        "encaminhamento": false
+      }
+    },
+    {
+      "mudanca": 2,
+      "resultado": "revertida",
+      "iniciado_por": 3,
+      "iniciado_em": "2026-12-15T14:38:41.354Z",
+      "fim_execucao": null,
+      "reversao_iniciada_em": "2026-12-15T14:38:41.865Z",
+      "concluido_em": "2026-12-15T14:39:12.729Z",
+      "finalizado_por": 1,
+      "participantes": [
+        3,
+        4
+      ],
+      "relatos_preenchidos": {
+        "relato_execucao": false,
+        "validacao": true,
+        "relato_reversao": true,
+        "impacto_residual": false,
+        "encaminhamento": false
+      }
+    },
+    {
+      "mudanca": 3,
+      "resultado": "falhou",
+      "iniciado_por": 3,
+      "iniciado_em": "2026-12-15T14:39:26.042Z",
+      "fim_execucao": null,
+      "reversao_iniciada_em": "2026-12-15T14:39:26.979Z",
+      "concluido_em": "2026-12-15T14:39:36.315Z",
+      "finalizado_por": 4,
+      "participantes": [
+        3
+      ],
+      "relatos_preenchidos": {
+        "relato_execucao": true,
+        "validacao": true,
+        "relato_reversao": true,
+        "impacto_residual": true,
+        "encaminhamento": true
+      }
+    }
+  ],
+  "decisoes_e_aceites_independentes": true,
+  "eventos_sem_lacunas": true,
+  "inicio_na_janela_real": true,
+  "relacionados_ficticios_preservados": [
+    "helpdesk_ativo",
+    "helpdesk_chamado",
+    "helpdesk_cicloatendimento",
+    "helpdesk_notificacao",
+    "helpdesk_problema"
+  ],
+  "midia_ficticia_preservada": true,
+  "preservacao": {
+    "tabelas": 54,
+    "sequencias": 53,
+    "arquivos_privados": 1,
+    "comparacoes_integrais": 2,
+    "metadados_django_incluidos": true,
+    "env_inalterado": true,
+    "codigo_instalado_inalterado": true
+  },
+  "portal_ao_termino": {
+    "http": 200,
+    "versao": "1.24.0",
+    "app_saudavel": true,
+    "banco_saudavel": true
+  },
+  "encerramento": {
+    "servicos_ficticios_parados": true,
+    "volumes_ficticios_preservados": true
+  },
+  "csv": {
+    "linhas": 1,
+    "colunas": 10,
+    "delimitador": ";",
+    "bom_utf8": true,
+    "mudancas": [
+      4
+    ],
+    "autorizacao": "Não",
+    "download_concluido": "2026-12-15T11:40:14-03:00",
+    "observacao": "Download posterior ao fim da janela; não reutiliza o instante da página anterior."
+  },
+  "melhorias": [
+    {
+      "id": "MEL-M13",
+      "prioridade_sugerida": "P2",
+      "titulo": "Recuperação orientada do conflito no planejamento",
+      "observacoes": [
+        "EXP25-05"
+      ],
+      "evidencia": "Preenchimento conservado, mas foco BODY/scroll 0 e mensagem pede reabrir sem comparação da versão atual.",
+      "direcao": "Resumo acessível e caminho explícito para consultar a versão atual e recuperar o rascunho, sem mesclar automaticamente nem aceitar versão antiga."
+    },
+    {
+      "id": "MEL-M14",
+      "prioridade_sugerida": "P2",
+      "titulo": "Diagnóstico específico de autorização e janela",
+      "observacoes": [
+        "EXP25-12",
+        "EXP25-13"
+      ],
+      "evidencia": "Fim da janela dispara mensagem genérica para revalidar aprovador sem alteração cadastral da conta.",
+      "direcao": "Explicar as causas constatadas com o mesmo instante da avaliação, mantendo bloqueios, sigilo e revalidação transacional."
+    },
+    {
+      "id": "MEL-M15",
+      "prioridade_sugerida": "P3",
+      "titulo": "Localizar somente diferenças entre revisões",
+      "observacoes": [
+        "EXP25-03"
+      ],
+      "evidencia": "Uma alteração e 13 iguais; campo alterado na décima linha, a 1860 px do topo em tela de 720 px.",
+      "direcao": "Oferecer atalho ou opção de somente alterações, mantendo contexto, ausências/legados, ordem inversa e referências autorizadas."
+    },
+    {
+      "id": "MEL-M16",
+      "prioridade_sugerida": "P3",
+      "titulo": "Explicar o impedimento de aceite independente",
+      "observacoes": [
+        "EXP25-10"
+      ],
+      "evidencia": "Coordenador inicia reversão e perde o formulário, sem explicação contextual; outra conta independente mantém o aceite.",
+      "direcao": "Orientação de leitura para participação/inelegibilidade e próximo passo, sem revelar contas inacessíveis ou alterar as regras de independência."
+    }
+  ],
+  "observacoes_secundarias": [
+    "EXP25-02: orientar retomada após reprovação.",
+    "EXP25-11: considerar filtro de condição temporal da janela."
+  ],
+  "fontes": [
+    {
+      "id": "compose.yml",
+      "sha256": "ee4712c76432e86eb772d62e0c3201e5310dd282e467b9f0e11ebf1992979593"
+    },
+    {
+      "id": "conferir-preservacao.ps1",
+      "sha256": "04d37cbc4aee6da11f41ccc8b1e9303a59183091c8def1e1d0c5a6268f59d420"
+    },
+    {
+      "id": "conferir-resultados.py",
+      "sha256": "ee43a6938f282da09dfd98847944b690dddf9faa4dc0a6f91e3c53648559f8cd"
+    },
+    {
+      "id": "encerramento",
+      "sha256": "10b63d036adffbe80490915e2d1e54c3e234af7a727824e770649ddeb437d740"
+    },
+    {
+      "id": "massa",
+      "sha256": "c24d00b49e113bba1be7d597bd6cf29b3857923763aeffdb6f4294a4e65b1902"
+    },
+    {
+      "id": "mudancas-aprovadas.csv",
+      "sha256": "abca25e78c1b2dd927d0011ab970068d7778362cb27c4341deb0c41297929ffc"
+    },
+    {
+      "id": "observacoes-interface",
+      "sha256": "a4cdf2bf2bec706225cdb8d2d80d10127ec450b0980b21af0a1353d1272d5f69"
+    },
+    {
+      "id": "original-antes",
+      "sha256": "8bc29eb48963948fd6cb0eeb2f7dfe0f7b660b4a995e34913f93d6e688b3eee0"
+    },
+    {
+      "id": "original-apos-exploracao",
+      "sha256": "8bc29eb48963948fd6cb0eeb2f7dfe0f7b660b4a995e34913f93d6e688b3eee0"
+    },
+    {
+      "id": "original-apos-parada",
+      "sha256": "8bc29eb48963948fd6cb0eeb2f7dfe0f7b660b4a995e34913f93d6e688b3eee0"
+    },
+    {
+      "id": "preparar-massa.py",
+      "sha256": "20a21b078483b7e22b74fdc38ad61fbf2a504d214ed040fdc11275eba5cccd43"
+    },
+    {
+      "id": "preservacao-apos-exploracao",
+      "sha256": "1031d45242311694171abdf4a74a536f919cd0272ab95882dbb6467475ba7132"
+    },
+    {
+      "id": "preservacao-apos-parada",
+      "sha256": "d670848267ac949b8c0d7aaf2478f95279442a80a6698faa798515be35098625"
+    },
+    {
+      "id": "resultado-exploracao",
+      "sha256": "841e299ba8cbe770be5e45f63376f3d31de1edaa468ca4dc3d92b37d7dd4016c"
+    },
+    {
+      "id": "servir.py",
+      "sha256": "6e4186d80aa1ba50833c2024cb9d4c0df5bd65f8afd8eed9d233e9a620c57389"
+    }
+  ],
+  "arquivos_codigo_sha256": {
+    "VERSION": "1d5b3e6f57d3cdda5a4b3f00c62a33e9b693bc1a58a429676e0c44feef8d41e2",
+    "helpdesk/mudancas.py": "2e03c62ce4eb1a487e922cbb937f290c7e17c9510b5d50e5288ed43afc0c094c",
+    "helpdesk/forms_mudancas.py": "0a043cab4a32bc7e9de3318db8df0d788557c5e828b1f3ddb1fc7f26f31cfd00",
+    "helpdesk/views_mudancas.py": "d46ef090cb0c24878828d98109b11065cb0f26feb6885106550851107bea74a8",
+    "helpdesk/models_mudancas.py": "dd36d6b5ab111869b09a39b1a70db31513014ce1ed9a658d858b53104548be6e",
+    "helpdesk/revisao_mudancas.py": "fef62b6d0d0a9d1437263f4bfb2cebaad2f8bf0f1cbc22574cceb45fcc79bef1",
+    "helpdesk/urls.py": "c33fe84c62ee08d168a1e560e0ed508d5efc730cc3462c20c4f46af05c7a95e1",
+    "helpdesk/templates/helpdesk/mudancas/detalhe.html": "5311dca4da297be289b68212e6898563ab89a1f6118db440f57aea866865cfb4",
+    "helpdesk/templates/helpdesk/mudancas/acao.html": "96946c768465a191254622cfbf89b409570a6e2bd48f48de6bcc6dc38fcb7e60",
+    "helpdesk/templates/helpdesk/mudancas/inicio.html": "91ff8beeea9fef4e06fa77078dcd61702b0209ed7f9edd064f610a82585c9474",
+    "helpdesk/templates/helpdesk/mudancas/execucao.html": "a4d420216f61a25ecec1a16cc3776a13e6cad70de937ee546e8f8544d1f8fdef",
+    "helpdesk/templates/helpdesk/mudancas/comparacao.html": "756d7a29b1e7eb0cdca3b1d85193d55fc1c0d1ccfdf826e12e6353514e3d4901",
+    "helpdesk/templates/helpdesk/mudancas/campo.html": "d906d0f1101ac3e4be97e255b271e7ef9382ce851e693e05910d92b51947a66a",
+    "helpdesk/static/helpdesk/css/portal.css": "8e71a0aca01d205bed1afd2a3b2bdf0fa52935679682bbb589b2433836c8a8a3",
+    "helpdesk/static/helpdesk/js/mudancas-acao.js": "a8fab28ede77890b8101e878c5596dc06e0ceab6bbbda4a986ca5e364bf34ad9",
+    "helpdesk/templates/helpdesk/mudancas/lista.html": "e7fe65abe2457727bfe01fa0aef71edb55e1a540a50132a5c872c875ef77e747",
+    "helpdesk/templates/helpdesk/mudancas/contexto-revisao.html": "00bf47c359a8de069b2a6d959315137c43255bc6a5f749a955ba0b1a0d5f4f80",
+    "helpdesk/templates/helpdesk/mudancas/formulario.html": "322b5d89ccf4021f62a48e39c9800e4c14aaca5b04e9235b4553fe6a3d532729"
+  },
+  "limites": [
+    "Exploração de uso, não execução das suítes anteriores de 826 testes e 51 cenários.",
+    "Conflito sequencial entre abas; sem disputa simultânea PostgreSQL, carga, SMTP/OAuth ou intervenção física.",
+    "Sem viewport móvel, JavaScript desativado, paginação acima de 20 itens ou snapshots legados nesta exploração.",
+    "403/404 observados no perfil local de testes, com DEBUG; não comprovam apresentação da instalação de produção.",
+    "Configuração, seu hash, inventários originais completos, senhas e caminhos pessoais permanecem locais.",
+    "Sem implementação, nova Release, planejamento fechado ou PR nesta etapa."
+  ]
+}

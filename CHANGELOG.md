@@ -1,5 +1,11 @@
 # Histórico de atualizações
 
+## Documentação — exploração da v1.24.0 e propostas para a v1.25.0 (15/12/2026)
+
+- Fluxo completo com sete contas fictícias em ambiente separado: seis finais, oito revisões, seis decisões, três execuções e 50 eventos conferidos; decisões/aceites independentes e relacionados preservados.
+- MEL-M13–16 propõem recuperação orientada de conflitos, diagnóstico específico de autorização/janela, localização das diferenças e orientação de aceite impedido. Prioridades P2/P3 sugeridas; planejamento e implementação terão etapas próprias.
+- [Relatório e resumo sanitizado](docs/relatorios/v1.24.0-exploracao-mudancas-2026-12-15.md), com 15 fontes locais e 18 arquivos de código conferidos. Instalação original: 54 tabelas, 53 sequências, arquivo privado e `.env` iguais antes/depois; serviços fictícios parados mantendo seus volumes. Suítes de 826 testes/51 cenários não repetidas; VERSION, código e notas publicadas preservados.
+
 ## Documentação — atualização Docker/Windows da v1.24.0 (11/12/2026)
 
 - Atualização da v1.23.0 para a tag oficial v1.24.0 após o merge do PR #96, com `.env` e volumes originais reutilizados. Backup criado/verificado com a imagem anterior antes da troca do código, com cópia local e imagem preservada.
