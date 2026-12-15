@@ -1,0 +1,74 @@
+{
+  "data": "2026-12-15",
+  "pr": 98,
+  "base_documental": "afd96622a989ea1bafdc71c5e0763621950434bd",
+  "alteracao_dependencias": {
+    "django": {
+      "antes": "6.0.9",
+      "depois": "6.0.11"
+    }
+  },
+  "demais_versoes_lockfile_preservadas": true,
+  "complemento_postgresql_inalterado": true,
+  "ferramentas": {
+    "python": "3.12",
+    "pip_tools": "7.6.2",
+    "pip_audit": "2.10.1"
+  },
+  "auditoria": {
+    "status": "aprovado",
+    "servico": "PyPI",
+    "dependencias": 17,
+    "vulnerabilidades_conhecidas": 0,
+    "ignoradas": 0
+  },
+  "regressao": {
+    "status": "aprovado",
+    "backend": "sqlite",
+    "sistema": "Linux",
+    "testes_descobertos": 826,
+    "falhas": 0,
+    "erros": 0,
+    "ignorados": 29,
+    "segundos": 175.633
+  },
+  "regressao_windows_local": {
+    "status": "limite_local",
+    "testes_descobertos": 826,
+    "erros": 14,
+    "ignorados": 30,
+    "causa_observada": "git init falhou na criação dos repositórios temporários de 14 testes de publicação",
+    "repeticao_isolada_dos_14_testes": "aprovado; não substitui regressão completa"
+  },
+  "verificacoes": [
+    "metadados",
+    "pip check",
+    "Django sem warnings",
+    "makemigrations --check --dry-run",
+    "regressao completa"
+  ],
+  "requisitos_sha256": {
+    "requirements.in": "b10c4d31dedbc2f20c9a7877ae78cbcf70c7d74b5135e034fed8ed65919f1f3e",
+    "requirements.txt": "4388bb7e2bacdbfb7b08054a0f069b7bf4f4576caa543c642fe29743ca645459",
+    "requirements-postgres-test.txt": "e6e7446e96cde86e6fadadbcc53fef0c736100f0847a56b57b7345ffa93344a1"
+  },
+  "fontes_locais_sha256": {
+    "auditoria.json": "6f9f5a05867067b7056f77edffddccc72fbc71322a6c89b5d9d8833cc81cf3f0",
+    "auditoria.log": "4e4757ff226a44b5c448b1c4624619419c22d5272463dc19510b4754871a72f9",
+    "compilar-lockfile.log": "2cc91713e098bdb95628a2e96a9678e4866a49b2c3ecae523f780781fa84025e",
+    "regressao-windows.log": "180c35a122bf15fa15efd19342b7d4c0c5de376f352aaa5cf634048d04729489",
+    "regressao-sqlite-linux.log": "5008bef06525971b930ad4d88a963f0af81ae797b15b34dc8137954413151727",
+    "diagnostico-testes-git.log": "fdb857a0d471815dbd2779a67e44939a574d5b45c5e12001936ac9231ac3d740",
+    "instalacao-aplicacao.log": "3fc3081eea68a4f2c623d94e3a04305aeb5bbeb7d9cd32247a6ad4d1847d2b81"
+  },
+  "instalacao": {
+    "atualizada": false,
+    "env_inalterado": true,
+    "checkout_limpo": true,
+    "commit": "ce5a70fcc5c3f38a175c79f812ea5da4ddd10dd3",
+    "versao": "1.24.0"
+  },
+  "versao_produto_inalterada": true,
+  "funcionalidades_v125_implementadas": false,
+  "ci": "Conferir os checks da revisão final no PR #98; resultados locais não substituem os checks remotos."
+}

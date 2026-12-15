@@ -6,7 +6,9 @@
 
 **Versão publicada e instalada localmente:** 1.24.0, [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.24.0) e confirmada no Docker/Windows em 11/12/2026. Commit instalado: `ce5a70fcc5c3f38a175c79f812ea5da4ddd10dd3`. `.env`/volumes reutilizados, backup criado/verificado com a imagem v1.23.0 antes da troca do código, 54 tabelas/53 sequências/um arquivo preservados, 826 testes sem ignorados e 51 cenários aprovados. [Registro, evidências e limites](relatorios/v1.24.0-windows-2026-12-11.md).
 
-**Planejamento v1.25.0 em 15/12/2026:** proposta das quatro melhorias MEL-M13–16, com 32 critérios de aceite, testes de domínio/HTTP/concorrência/acessibilidade, MUD-23–26 e preservação integral. Projeção 26 MUD/55 no conjunto. [Plano e decisões de escopo](planejamento-gestao-mudancas-v1.25.0.md). Este PR é documental e incorpora a exploração; não implementa nem instala a versão futura.
+**Planejamento v1.25.0 em 15/12/2026:** proposta das quatro melhorias MEL-M13–16, com 32 critérios de aceite, testes de domínio/HTTP/concorrência/acessibilidade, MUD-23–26 e preservação integral. Projeção 26 MUD/55 no conjunto. [Plano e decisões de escopo](planejamento-gestao-mudancas-v1.25.0.md). O PR incorpora a exploração e o plano; não implementa nem instala a versão futura. Também corrige o bloqueio da auditoria com a manutenção do Django descrita abaixo.
+
+**Correção dos checks do PR #98 em 15/12/2026:** Django 6.0.9 → 6.0.11 no checkout separado, com hashes regenerados, demais versões preservadas e zero vulnerabilidades conhecidas em 17 dependências consultadas. Instalação nova e regressão Linux/SQLite aprovadas; checks da revisão final devem ser conferidos no PR. Preparação técnica sem alterar VERSION, Release ou instalação Docker. [Evidências, comandos e limites locais Windows](relatorios/correcao-dependencias-pr98-2026-12-15.md).
 
 **Histórico da instalação anterior:** v1.23.0, [instalada em 11/12/2026](relatorios/v1.23.0-windows-2026-12-11.md); seus 805 testes/47 cenários permanecem separados da instalação v1.24.0 e dos resultados da implementação.
 

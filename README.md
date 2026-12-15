@@ -38,6 +38,10 @@ O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL 
 
 ## Atualizações do projeto
 
+### 15/12/2026 — Correção da auditoria do PR #98
+
+Django atualizado de 6.0.9 para **6.0.11** no checkout do PR, com hashes regenerados e demais versões preservadas. Auditoria: 17 dependências e zero vulnerabilidades conhecidas. Instalação nova com hashes e regressão Linux/SQLite aprovadas; situação da CI na revisão final do PR. [Resultados e limites locais Windows](docs/relatorios/correcao-dependencias-pr98-2026-12-15.md). Preparação técnica junto ao planejamento, sem nova Release ou atualização do Docker instalado e de seus dados.
+
 ### 15/12/2026 — Planejamento da v1.25.0
 
 Proposta para as quatro melhorias da exploração: recuperar conflitos do planejamento, distinguir causas de autorização/janela, localizar diferenças e explicar impedimento de aceite independente. O [plano](docs/planejamento-gestao-mudancas-v1.25.0.md) define 32 critérios de aceite, testes de domínio/HTTP/acessibilidade/concorrência e MUD-23–26, com previsão de 26 cenários de mudanças/55 no conjunto. Preserva versões, transações, independência, dados e CSV de dez colunas; ensaio em cópia v1.24.0 e backup anterior são exigidos para a futura entrega. A exploração e seu JSON sanitizado são incorporados ao PR. Código, Release e Docker permanecem na v1.24.0.

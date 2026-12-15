@@ -10,6 +10,10 @@ Para atualizar o lockfile principal, use um ambiente de ferramentas com pip-tool
 
 Os registros abaixo são históricos. Contagens de pacotes/testes e resultados de vulnerabilidades correspondem à data e revisão indicadas. A CI repete a consulta de dependências e as verificações de instalação Linux/Windows; isso não representa uma varredura de toda a infraestrutura ou das bibliotecas de CDN.
 
+## Correção da auditoria do PR #98 — 15/12/2026
+
+Django 6.0.9 → **6.0.11**, mantendo a série 6.0 e todas as outras versões fixadas. Piso de `requirements.in` e hashes de `requirements.txt` regenerados por pip-tools 7.6.2 com atualização dirigida (`--upgrade-package Django==6.0.11`); complemento PostgreSQL inalterado. Auditoria pip-audit 2.10.1/PyPI: 17 dependências e zero vulnerabilidades conhecidas, sem exceções. [Resultados, comandos e limites](relatorios/correcao-dependencias-pr98-2026-12-15.md). Preparação técnica no PR, sem instalação ou nova Release; a v1.24.0 do Docker permanece inalterada.
+
 ## Auditoria de dependências — 01/11/2026
 
 Ferramenta: pip-audit 2.10.1, serviço PyPI. Escopo: dependências Python de execução,

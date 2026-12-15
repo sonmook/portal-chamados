@@ -1,10 +1,16 @@
 # Histórico de atualizações
 
+## Manutenção — correção da auditoria do PR #98 (15/12/2026)
+
+- Django 6.0.9 → 6.0.11 e hashes regenerados; piso seguro na série 6.0, com demais dependências e complemento PostgreSQL preservados. Corrige o bloqueio de nove vulnerabilidades conhecidas sem desativar a auditoria.
+- Instalação com hashes, auditoria sem vulnerabilidades conhecidas e regressão Linux/SQLite aprovadas. [Comandos, evidências, contagens e limites locais Windows](docs/relatorios/correcao-dependencias-pr98-2026-12-15.md); checks da revisão final registrados no PR.
+- Preparação técnica junto ao planejamento, sem implementação da v1.25.0, mudança de VERSION/Release ou atualização da instalação Docker. `.env`, checkout instalado e volumes preservados.
+
 ## Planejamento — conflitos, diagnósticos e leitura de mudanças v1.25.0 (15/12/2026)
 
 - MEL-M13/M14 (P2) planejam recuperação orientada de conflito no planejamento e diagnóstico causal de autorização/janela; MEL-M15/M16 (P3) planejam recorte das diferenças e orientação de aceite independente.
 - [Plano](docs/planejamento-gestao-mudancas-v1.25.0.md) com 32 critérios de aceite, testes de domínio/HTTP/formulários/acessibilidade/concorrência e MUD-23–26 previstos. Projeção de 26 MUD/55 cenários; funcionalidades e testes futuros ainda não executados.
-- PR incorpora a exploração da v1.24.0 com relatório e JSON sanitizado; README, progresso, guias e índices alinhados. Preserva VERSION 1.24.0, código, notas publicadas, `.env`, volumes e dados existentes. Filtro temporal da fila e replanejamento por atalho ficam fora do escopo.
+- PR incorpora a exploração da v1.24.0 com relatório e JSON sanitizado; README, progresso, guias e índices alinhados. Preserva VERSION 1.24.0, código funcional de mudanças, notas publicadas, `.env`, volumes e dados existentes. O PR também inclui a manutenção do Django descrita acima. Filtro temporal da fila e replanejamento por atalho ficam fora do escopo.
 
 ## Documentação — exploração da v1.24.0 e propostas para a v1.25.0 (15/12/2026)
 
