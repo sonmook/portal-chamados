@@ -1,12 +1,18 @@
 # Progresso da evolução do Nexaltri
 
-**Atualizado em:** 11/12/2026. Código v1.24.0 integrado no PR #96, publicado e instalado no Docker/Windows. Resultados históricos conservam sua origem.
+**Atualizado em:** 15/12/2026. Código v1.24.0 integrado no PR #96, publicado e instalado no Docker/Windows. Resultados históricos conservam sua origem.
 
 **Versão do código:** 1.24.0, implementada conforme o planejamento integrado no PR #95. Entrega MEL-M09–12: relatos com confirmação fiel, retomada acessível, contexto das revisões e condição da janela na fila. [Notas](releases/v1.24.0.md) · [Validações, revisões e preservação](relatorios/v1.24.0-2026-12-11.md). A [atualização Docker/Windows](relatorios/v1.24.0-windows-2026-12-11.md) tem execução e evidências próprias.
 
 **Versão publicada e instalada localmente:** 1.24.0, [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.24.0) e confirmada no Docker/Windows em 11/12/2026. Commit instalado: `ce5a70fcc5c3f38a175c79f812ea5da4ddd10dd3`. `.env`/volumes reutilizados, backup criado/verificado com a imagem v1.23.0 antes da troca do código, 54 tabelas/53 sequências/um arquivo preservados, 826 testes sem ignorados e 51 cenários aprovados. [Registro, evidências e limites](relatorios/v1.24.0-windows-2026-12-11.md).
 
+**Planejamento v1.25.0 em 15/12/2026:** proposta das quatro melhorias MEL-M13–16, com 32 critérios de aceite, testes de domínio/HTTP/concorrência/acessibilidade, MUD-23–26 e preservação integral. Projeção 26 MUD/55 no conjunto. [Plano e decisões de escopo](planejamento-gestao-mudancas-v1.25.0.md). O PR incorpora a exploração e o plano; não implementa nem instala a versão futura. Também corrige o bloqueio da auditoria com a manutenção do Django descrita abaixo.
+
+**Correção dos checks do PR #98 em 15/12/2026:** Django 6.0.9 → 6.0.11 no checkout separado, com hashes regenerados, demais versões preservadas e zero vulnerabilidades conhecidas em 17 dependências consultadas. Instalação nova e regressão Linux/SQLite aprovadas; checks da revisão final devem ser conferidos no PR. Preparação técnica sem alterar VERSION, Release ou instalação Docker. [Evidências, comandos e limites locais Windows](relatorios/correcao-dependencias-pr98-2026-12-15.md).
+
 **Histórico da instalação anterior:** v1.23.0, [instalada em 11/12/2026](relatorios/v1.23.0-windows-2026-12-11.md); seus 805 testes/47 cenários permanecem separados da instalação v1.24.0 e dos resultados da implementação.
+
+**Exploração em 15/12/2026:** v1.24.0 percorrida com sete contas fictícias em ambiente separado; seis finais, oito revisões, seis decisões, três execuções e 50 eventos conferidos. Duas comparações integrais confirmaram 54 tabelas, 53 sequências, arquivo privado e `.env` da instalação inalterados. MEL-M13–16 propõem conflitos recuperáveis, diagnóstico específico, diferenças localizáveis e orientação de aceite independente. [Relatório, evidências e limites](relatorios/v1.24.0-exploracao-mudancas-2026-12-15.md). O [planejamento da v1.25.0](planejamento-gestao-mudancas-v1.25.0.md) está proposto para revisão, com critérios e testes futuros.
 
 **Exploração em 11/12/2026:** após o merge confirmado do PR #94, sete contas fictícias percorreram seis mudanças em ambiente separado. Sete revisões, seis decisões, três execuções e 47 eventos conferidos; todos os registros finais e instalação original preservada. MEL-M09–12 propõem relato com confirmação fiel, foco/posição após preparar ou recusar, contexto da comparação e condição da janela na fila. [Relatório, capturas e limites](relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md). Os achados fundamentaram o planejamento integrado no PR #95, implementado no PR #96; a instalação posterior tem registro próprio.
 
@@ -83,7 +89,7 @@ O PR #72 acrescentou o roteiro Chromium com PostgreSQL, bancos temporários pró
 
 ## Validação e registros
 
-Exploração direta mais recente: **ciclo da v1.23.0 em 11/12/2026**, com sete contas fictícias independentes, seis finais, sete revisões, seis decisões e 47 eventos. Mensagem enganosa de relato inalterado e três melhorias de orientação/consulta registradas para a v1.24.0; instalação original preservada. [Origem, capturas e limites](relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md). As explorações de [Mudanças em 04/12](relatorios/v1.21.0-exploracao-mudancas-2026-12-04.md), [Mudanças em 10/12](relatorios/v1.22.0-exploracao-mudancas-2026-12-10.md) e [PRBs em 03/12](relatorios/v1.20.0-exploracao-prbs-2026-12-03.md) permanecem históricas.
+Exploração direta mais recente: **ciclo da v1.24.0 em 15/12/2026**, com sete sessões independentes e banco/arquivos novos. Seis estados finais, oito revisões, seis decisões e 50 eventos; instalação e relacionados preservados. Quatro propostas MEL-M13–16 para planejar a v1.25.0. [Origem e limites](relatorios/v1.24.0-exploracao-mudancas-2026-12-15.md). As explorações anteriores permanecem históricas.
 
 Última regressão completa local da implementação: **826 testes PostgreSQL sem ignorados e 826 SQLite/Linux com 29 exclusivos PostgreSQL ignorados**, revisão funcional `5631eac4cdd7006a9681e4e3ddf71ff5d2821ba8`, seguida de **51 cenários Chromium por backend**. [Comandos, fontes, ensaio e preservação](relatorios/v1.24.0-2026-12-11.md). A instalação na tag oficial `ce5a70f` aprovou outros **826 testes PostgreSQL em 225,469 s e 51 cenários**, com seis bancos temporários removidos; [registro Docker próprio](relatorios/v1.24.0-windows-2026-12-11.md). Os 805 testes/47 cenários da v1.23.0 permanecem históricos.
 
@@ -115,11 +121,9 @@ Os relatórios permanentes de [migração fictícia](relatorios/ensaio-postgresq
 
 ## Próxima etapa
 
-Revisar/integrar o registro documental da **atualização v1.24.0**, com [backup, preservação e validações](relatorios/v1.24.0-windows-2026-12-11.md). O planejamento do PR #95 e a implementação do PR #96 estão integrados; publicação e atualização local foram concluídas.
+Revisar/integrar o [planejamento da **v1.25.0**](planejamento-gestao-mudancas-v1.25.0.md), com 32 critérios de aceite e testes previstos para MEL-M13–16, junto da [exploração incorporada](relatorios/v1.24.0-exploracao-mudancas-2026-12-15.md). Após aprovação, implementar em PR funcional próprio, com ensaio em cópia fictícia da v1.24.0, verificações integrais, revisão/backend e contagens reais. Nenhuma melhoria futura foi implementada por este plano.
 
-Código, Release e Docker estão na **v1.24.0**. Implementação, CI, publicação e instalação conservam resultados e confirmações próprios.
-
-A próxima evolução poderá partir de nova exploração do ciclo completo com contas fictícias independentes, a definir com o operador. Atualizações futuras mantêm backup anterior e comparação integral dos dados; preparação operacional, recuperação externa e entrada de outros testadores têm planejamento próprio.
+Código, Release e instalação continuam na **v1.24.0**. Os 826 testes/51 cenários da atualização de 11/12 conservam sua execução própria, sem repetição nesta exploração. Preparação operacional, recuperação externa e entrada de outros testadores têm planejamento próprio.
 
 ## Padrão de acompanhamento
 

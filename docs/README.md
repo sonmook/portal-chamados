@@ -36,6 +36,7 @@
 | --- | --- |
 | [Arquitetura](arquitetura.md) | Componentes, módulos, dados e contratos de integração |
 | [Contribuição](../CONTRIBUTING.md) | Branches, PRs, validação e documentação |
+| [v1.25.0 — conflitos, diagnósticos e leitura de mudanças](planejamento-gestao-mudancas-v1.25.0.md) | Proposta MEL-M13–16 com 32 critérios, testes previstos e preservação; quatro casos novos, projeção 26 MUD/55 no conjunto; código/Release/Docker ainda v1.24.0 |
 | [v1.24.0 — relatos, navegação, revisões e janela](planejamento-gestao-mudancas-v1.24.0.md) | Plano do PR #95 implementado no PR #96, publicado e instalado; [implementação/CI](relatorios/v1.24.0-2026-12-11.md) e [atualização Docker/Windows](relatorios/v1.24.0-windows-2026-12-11.md), com dados preservados, 826 testes e 51 cenários aprovados |
 | [v1.23.0 — execução, encerramento e comparação](planejamento-gestao-mudancas-v1.23.0.md) | MEL-M05–08 integradas e publicadas; [implementação/CI](relatorios/v1.23.0-2026-12-11.md) e [atualização Docker/Windows](relatorios/v1.23.0-windows-2026-12-11.md), com dados preservados, 805 testes e 47 cenários aprovados |
 | [v1.22.0 — preparação e revisão de mudanças](planejamento-gestao-mudancas-v1.22.0.md) | Plano do PR #89 implementado no PR #90, publicado e [instalado no Docker/Windows em 07/12](relatorios/v1.22.0-windows-2026-12-07.md), com dados preservados, 774 testes e 43 cenários aprovados |
@@ -58,6 +59,8 @@
 | [Configuração](configuracao.md) | Comparação dos perfis e variáveis de infraestrutura |
 
 ## Evidências, versões e identidade
+
+- [Exploração da v1.24.0 para planejar a v1.25.0](relatorios/v1.24.0-exploracao-mudancas-2026-12-15.md): sete contas fictícias, seis finais, oito revisões, seis decisões, 50 eventos e propostas MEL-M13–16; preservação conferida em 15/12/2026.
 
 - [Atualização v1.24.0 no Docker/Windows](relatorios/v1.24.0-windows-2026-12-11.md): instalação local em 11/12/2026, `.env`/volumes reutilizados, backup anterior íntegro, dados preservados e 826 testes/51 cenários aprovados.
 
