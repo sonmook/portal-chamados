@@ -1,5 +1,11 @@
 # Histórico de atualizações
 
+## Planejamento — conflitos, diagnósticos e leitura de mudanças v1.25.0 (15/12/2026)
+
+- MEL-M13/M14 (P2) planejam recuperação orientada de conflito no planejamento e diagnóstico causal de autorização/janela; MEL-M15/M16 (P3) planejam recorte das diferenças e orientação de aceite independente.
+- [Plano](docs/planejamento-gestao-mudancas-v1.25.0.md) com 32 critérios de aceite, testes de domínio/HTTP/formulários/acessibilidade/concorrência e MUD-23–26 previstos. Projeção de 26 MUD/55 cenários; funcionalidades e testes futuros ainda não executados.
+- PR incorpora a exploração da v1.24.0 com relatório e JSON sanitizado; README, progresso, guias e índices alinhados. Preserva VERSION 1.24.0, código, notas publicadas, `.env`, volumes e dados existentes. Filtro temporal da fila e replanejamento por atalho ficam fora do escopo.
+
 ## Documentação — exploração da v1.24.0 e propostas para a v1.25.0 (15/12/2026)
 
 - Fluxo completo com sete contas fictícias em ambiente separado: seis finais, oito revisões, seis decisões, três execuções e 50 eventos conferidos; decisões/aceites independentes e relacionados preservados.

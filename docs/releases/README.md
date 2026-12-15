@@ -2,7 +2,7 @@
 
 [Voltar à documentação](../README.md) · [Releases no GitHub](https://github.com/sonmook/portal-chamados/releases) · [Versionamento e publicação](../versionamento.md)
 
-A versão do código é **1.24.0**, definida em [VERSION](../../VERSION), implementada no PR #96 conforme o [plano integrado no PR #95](../planejamento-gestao-mudancas-v1.24.0.md). A [Release v1.24.0 está publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.24.0) e a instalação Docker/Windows foi atualizada em 11/12/2026, com [backup anterior, dados preservados e validações registradas](../relatorios/v1.24.0-windows-2026-12-11.md). As notas históricas conservam a origem de seus resultados e não são instruções para substituir dados atuais.
+A versão do código é **1.24.0**, definida em [VERSION](../../VERSION), implementada no PR #96 conforme o [plano integrado no PR #95](../planejamento-gestao-mudancas-v1.24.0.md). A [Release v1.24.0 está publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.24.0) e a instalação Docker/Windows foi atualizada em 11/12/2026, com [backup anterior, dados preservados e validações registradas](../relatorios/v1.24.0-windows-2026-12-11.md). O [planejamento da v1.25.0](../planejamento-gestao-mudancas-v1.25.0.md) está proposto para revisão, com 32 critérios e testes previstos; não é uma Release nem altera VERSION. As notas históricas conservam a origem de seus resultados e não são instruções para substituir dados atuais.
 
 | Versão | Principais atualizações |
 | --- | --- |

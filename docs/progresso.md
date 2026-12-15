@@ -6,9 +6,11 @@
 
 **Versão publicada e instalada localmente:** 1.24.0, [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.24.0) e confirmada no Docker/Windows em 11/12/2026. Commit instalado: `ce5a70fcc5c3f38a175c79f812ea5da4ddd10dd3`. `.env`/volumes reutilizados, backup criado/verificado com a imagem v1.23.0 antes da troca do código, 54 tabelas/53 sequências/um arquivo preservados, 826 testes sem ignorados e 51 cenários aprovados. [Registro, evidências e limites](relatorios/v1.24.0-windows-2026-12-11.md).
 
+**Planejamento v1.25.0 em 15/12/2026:** proposta das quatro melhorias MEL-M13–16, com 32 critérios de aceite, testes de domínio/HTTP/concorrência/acessibilidade, MUD-23–26 e preservação integral. Projeção 26 MUD/55 no conjunto. [Plano e decisões de escopo](planejamento-gestao-mudancas-v1.25.0.md). Este PR é documental e incorpora a exploração; não implementa nem instala a versão futura.
+
 **Histórico da instalação anterior:** v1.23.0, [instalada em 11/12/2026](relatorios/v1.23.0-windows-2026-12-11.md); seus 805 testes/47 cenários permanecem separados da instalação v1.24.0 e dos resultados da implementação.
 
-**Exploração em 15/12/2026:** v1.24.0 percorrida com sete contas fictícias em ambiente separado; seis finais, oito revisões, seis decisões, três execuções e 50 eventos conferidos. Duas comparações integrais confirmaram 54 tabelas, 53 sequências, arquivo privado e `.env` da instalação inalterados. MEL-M13–16 propõem conflitos recuperáveis, diagnóstico específico, diferenças localizáveis e orientação de aceite independente. [Relatório, evidências e limites](relatorios/v1.24.0-exploracao-mudancas-2026-12-15.md). Planejamento da v1.25.0 ainda não elaborado.
+**Exploração em 15/12/2026:** v1.24.0 percorrida com sete contas fictícias em ambiente separado; seis finais, oito revisões, seis decisões, três execuções e 50 eventos conferidos. Duas comparações integrais confirmaram 54 tabelas, 53 sequências, arquivo privado e `.env` da instalação inalterados. MEL-M13–16 propõem conflitos recuperáveis, diagnóstico específico, diferenças localizáveis e orientação de aceite independente. [Relatório, evidências e limites](relatorios/v1.24.0-exploracao-mudancas-2026-12-15.md). O [planejamento da v1.25.0](planejamento-gestao-mudancas-v1.25.0.md) está proposto para revisão, com critérios e testes futuros.
 
 **Exploração em 11/12/2026:** após o merge confirmado do PR #94, sete contas fictícias percorreram seis mudanças em ambiente separado. Sete revisões, seis decisões, três execuções e 47 eventos conferidos; todos os registros finais e instalação original preservada. MEL-M09–12 propõem relato com confirmação fiel, foco/posição após preparar ou recusar, contexto da comparação e condição da janela na fila. [Relatório, capturas e limites](relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md). Os achados fundamentaram o planejamento integrado no PR #95, implementado no PR #96; a instalação posterior tem registro próprio.
 
@@ -117,7 +119,7 @@ Os relatórios permanentes de [migração fictícia](relatorios/ensaio-postgresq
 
 ## Próxima etapa
 
-Formalizar o planejamento da **v1.25.0** a partir das quatro propostas MEL-M13–16, com critérios de aceite, testes previstos e preservação integral dos dados. [Evidências da exploração](relatorios/v1.24.0-exploracao-mudancas-2026-12-15.md). Priorização e escopo ainda dependem dessa revisão; nenhuma melhoria foi implementada neste registro.
+Revisar/integrar o [planejamento da **v1.25.0**](planejamento-gestao-mudancas-v1.25.0.md), com 32 critérios de aceite e testes previstos para MEL-M13–16, junto da [exploração incorporada](relatorios/v1.24.0-exploracao-mudancas-2026-12-15.md). Após aprovação, implementar em PR funcional próprio, com ensaio em cópia fictícia da v1.24.0, verificações integrais, revisão/backend e contagens reais. Nenhuma melhoria futura foi implementada por este plano.
 
 Código, Release e instalação continuam na **v1.24.0**. Os 826 testes/51 cenários da atualização de 11/12 conservam sua execução própria, sem repetição nesta exploração. Preparação operacional, recuperação externa e entrada de outros testadores têm planejamento próprio.
 

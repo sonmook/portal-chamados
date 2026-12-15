@@ -2,7 +2,7 @@
 
 [Documentação](README.md) · [Plano v1.24.0](planejamento-gestao-mudancas-v1.24.0.md) · [Notas v1.24.0](releases/v1.24.0.md) · [Validações e limites](relatorios/v1.24.0-2026-12-11.md)
 
-Este guia descreve a v1.24.0, integrada no PR #96, publicada e [instalada no Docker/Windows](relatorios/v1.24.0-windows-2026-12-11.md). A [exploração de 15/12/2026](relatorios/v1.24.0-exploracao-mudancas-2026-12-15.md) registrou propostas MEL-M13–16 para planejar a v1.25.0, sem alterar o comportamento descrito neste guia.
+Este guia descreve a v1.24.0, integrada no PR #96, publicada e [instalada no Docker/Windows](relatorios/v1.24.0-windows-2026-12-11.md). A [exploração de 15/12/2026](relatorios/v1.24.0-exploracao-mudancas-2026-12-15.md) fundamenta o [planejamento da v1.25.0](planejamento-gestao-mudancas-v1.25.0.md), proposto com 32 critérios e testes futuros para MEL-M13–16. O comportamento descrito neste guia continua sendo o implementado na v1.24.0.
 
 O módulo registra intervenções normais planejadas por uma equipe. O portal conserva plano, autorização, fatos e aceite; a equipe realiza a intervenção nos equipamentos. Não há execução automática, agendamento de comandos, aprovação emergencial, anexos próprios ou aprovação por vários revisores neste MVP.
 
