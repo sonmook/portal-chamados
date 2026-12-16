@@ -33,7 +33,7 @@
   {% if distribuicao %}{% include 'helpdesk/mudancas/campos.html' with carregar_executores=equipes_selecao %}
   {% else %}{% include 'helpdesk/mudancas/campos.html' with carregar_executores=equipes_selecao resumo_planejamento=True %}{% endif %}
   <div class="d-flex flex-wrap gap-2">
-    <button class="btn btn-primary" type="submit" name="intencao" value="salvar">{% if distribuicao %}Salvar responsabilidade{% else %}Salvar planejamento{% endif %}</button>
+    {% if not plano_salvo or plano_salvo.pode_editar %}<button class="btn btn-primary" type="submit" name="intencao" value="salvar">{% if distribuicao %}Salvar responsabilidade{% else %}Salvar planejamento{% endif %}</button>{% endif %}
     <a class="btn btn-outline-secondary" href="{% if mudanca.pk %}{% url 'detalhe_mudanca' mudanca.pk %}{% else %}{% url 'listar_mudancas' %}{% endif %}">Cancelar</a>
   </div>
 </form>

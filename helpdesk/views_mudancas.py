@@ -200,7 +200,7 @@ def comparar(request, mudanca_id):
     form = ComparacaoMudancasForm(numeros, dados)
     ctx = dict(mudanca=m, form=form, tem_par=len(numeros) >= 2)
     status = 200
-    if not ctx['tem_par'] and request.GET.get('modo', '') not in ('', 'todos', 'diferencas'):
+    if not ctx['tem_par'] and 'modo' in request.GET and request.GET['modo'] not in ('todos', 'diferencas'):
         form.is_valid()
         status = 400
     if ctx['tem_par']:

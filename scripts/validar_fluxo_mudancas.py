@@ -1009,7 +1009,7 @@ def main():
                         capturar(coord,'23-aceite-coordenador-participante',inteira=False)
                         coord.set_viewport_size({'width':1440,'height':1000})
                         antes = retrato(banco)
-                        assert post_acao(coord,base,aceite,'revertida',resultado_confirmado=True).status==400
+                        assert post_acao(coord,base,aceite,'revertida',resultado_confirmado=True).status==403
                         assert retrato(banco)==antes
                         acao(admin,base,aceite,'revertida',status=302,resultado_confirmado=True,
                             relato_reversao='Configuração fictícia restaurada',validacao='Restauração verificada')

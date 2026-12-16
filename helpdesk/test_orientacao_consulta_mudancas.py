@@ -122,6 +122,7 @@ class OrientacaoConsultaTests(TestCase):
         r = self.client.post(url, dados)
         self.assertContains(r, 'não permite editar o planejamento', status_code=409)
         self.assertNotContains(r, 'Abrir formulário novo para reaplicar', status_code=409)
+        self.assertNotContains(r, 'value="salvar"', status_code=409)
         self.assertEqual(r.context['form']['titulo'].value(), dados['titulo'])
         self.assertEqual(self.client.get(url).status_code, 403)
         self.assertEqual(self.retrato(), antes)
@@ -242,7 +243,9 @@ class OrientacaoConsultaTests(TestCase):
 
     def test_modo_de_comparacao_invalido_e_recusado(self):
         self.duas_revisoes()
-        self.assertEqual(self.comparacao(modo='forjado').status_code, 400)
+        for modo in ('forjado',''):
+            with self.subTest(modo=modo):
+                self.assertEqual(self.comparacao(modo=modo).status_code, 400)
 
     def test_recorte_uma_diferenca_totais_contexto_e_inversao(self):
         self.duas_revisoes()
