@@ -905,6 +905,7 @@ def main():
                         assert 'aprovador' not in item.inner_text().lower()
                         assert len(avaliar_autorizacao(diagnostico,diagnostico.janela_fim)['causas'])==1
                         assert not autorizacao_vigente(diagnostico,diagnostico.janela_fim)
+                        executor.locator('#inicio-mud').evaluate("el => el.scrollIntoView({block: 'start'})")
                         capturar(executor,'21-diagnostico-expiracao',inteira=False)
                         assert retrato(banco)==antes
                         with patch('helpdesk.views_mudancas.timezone.now',return_value=diagnostico.janela_inicio-timedelta(microseconds=1)):
@@ -968,6 +969,7 @@ def main():
                         expect(autor.locator('tr[data-campo="escopo"]')).to_contain_text('Comparação indisponível')
                         autor.set_viewport_size({'width':390,'height':844})
                         assert autor.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                        autor.locator('#resumo-recorte').evaluate("el => el.scrollIntoView({block: 'start'})")
                         capturar(autor,'22-recorte-diferencas-celular',inteira=False)
                         autor.set_viewport_size({'width':1440,'height':1000})
                         sem_js_ctx=browser.new_context(storage_state=autor_ctx.storage_state(),java_script_enabled=False)
