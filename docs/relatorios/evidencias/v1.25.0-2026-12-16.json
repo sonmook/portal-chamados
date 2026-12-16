@@ -1,0 +1,255 @@
+{
+  "versao": "1.25.0",
+  "data": "2026-12-16",
+  "base": "de4a601bcefe22d1dcda738d7aa22ec5169f20bb",
+  "revisao_funcional": "1d8dd84bb025037f7efa41546081715ee43669b3",
+  "estado": "implementada em branch; sem Release ou instalação",
+  "criterios": [
+    "AC25-01",
+    "AC25-02",
+    "AC25-03",
+    "AC25-04",
+    "AC25-05",
+    "AC25-06",
+    "AC25-07",
+    "AC25-08",
+    "AC25-09",
+    "AC25-10",
+    "AC25-11",
+    "AC25-12",
+    "AC25-13",
+    "AC25-14",
+    "AC25-15",
+    "AC25-16",
+    "AC25-17",
+    "AC25-18",
+    "AC25-19",
+    "AC25-20",
+    "AC25-21",
+    "AC25-22",
+    "AC25-23",
+    "AC25-24",
+    "AC25-25",
+    "AC25-26",
+    "AC25-27",
+    "AC25-28",
+    "AC25-29",
+    "AC25-30",
+    "AC25-31",
+    "AC25-32"
+  ],
+  "testes_novos": {
+    "orientacao_http_dominio_consultas": 23,
+    "concorrencia_postgresql": 5,
+    "contrato_orquestrador": 1,
+    "total": 29
+  },
+  "regressao": {
+    "postgresql": {
+      "testes": 855,
+      "falhas": 0,
+      "erros": 0,
+      "ignorados": 0
+    },
+    "sqlite_linux": {
+      "testes": 855,
+      "falhas": 0,
+      "erros": 0,
+      "ignorados": 34,
+      "segundos": 181.439
+    }
+  },
+  "navegador": {
+    "sqlite": {
+      "status": "aprovado",
+      "total": 55,
+      "mudancas": 26,
+      "orientacao_consulta": {
+        "conflito": true,
+        "diagnostico": true,
+        "diferencas": true,
+        "aceite": true
+      },
+      "recuperacao_verificada": true,
+      "bancos_temporarios_criados": 0,
+      "bancos_temporarios_removidos": 0
+    },
+    "postgresql": {
+      "status": "aprovado",
+      "total": 55,
+      "mudancas": 26,
+      "orientacao_consulta": {
+        "conflito": true,
+        "diagnostico": true,
+        "diferencas": true,
+        "aceite": true
+      },
+      "recuperacao_verificada": true,
+      "bancos_temporarios_criados": 6,
+      "bancos_temporarios_removidos": 6
+    }
+  },
+  "auditoria": {
+    "ferramenta": "pip-audit 2.10.1",
+    "dependencias": 17,
+    "vulnerabilidades_conhecidas": 0,
+    "ignoradas": 0
+  },
+  "ensaio": {
+    "origem": {
+      "status": "aprovado",
+      "origem_ficticia": "v1.24.0",
+      "codigo": "1.25.0",
+      "destino": "origem",
+      "tabelas": 54,
+      "sequencias": 53,
+      "arquivos": 1,
+      "mudancas": 8,
+      "revisoes": 8,
+      "decisoes": 7,
+      "eventos": 43,
+      "execucoes": 4,
+      "igualdade_integral_tabelas_metadados_sequencias_arquivos": true,
+      "consultas_e_relato_identico_sem_efeitos": true,
+      "backup_previo_verificado": true,
+      "recuperacao_versao_compativel_em_destino_novo": true
+    },
+    "restaurado": {
+      "status": "aprovado",
+      "origem_ficticia": "v1.24.0",
+      "codigo": "1.25.0",
+      "destino": "restaurado",
+      "tabelas": 54,
+      "sequencias": 53,
+      "arquivos": 1,
+      "mudancas": 8,
+      "revisoes": 8,
+      "decisoes": 7,
+      "eventos": 43,
+      "execucoes": 4,
+      "igualdade_integral_tabelas_metadados_sequencias_arquivos": true,
+      "consultas_e_relato_identico_sem_efeitos": true,
+      "backup_previo_verificado": true,
+      "recuperacao_versao_compativel_em_destino_novo": true
+    }
+  },
+  "preservacao_instalacao": {
+    "versao": "1.24.0",
+    "commit": "ce5a70fcc5c3f38a175c79f812ea5da4ddd10dd3",
+    "atualizada": false,
+    "env_inalterado": true,
+    "checkout_limpo": true,
+    "parada": true,
+    "volumes": 2,
+    "arquivos_por_volume": [
+      16,
+      1667
+    ],
+    "igualdade_bytes_arquivos": true
+  },
+  "qa": {
+    "parado": true,
+    "volumes_retidos": true,
+    "bancos_ficticios_retidos": 2,
+    "bancos_browser_temporarios_removidos": 6
+  },
+  "estrutura": {
+    "novas_migracoes": false,
+    "novas_dependencias": false,
+    "nova_configuracao": false,
+    "funcoes_transacionais_preservadas": [
+      "_bloquear",
+      "transicionar_mudanca",
+      "editar_mudanca",
+      "distribuir_mudanca"
+    ]
+  },
+  "capturas": [
+    {
+      "arquivo": "19-conflito-planejamento-desktop.png",
+      "titulo": "Conflito no desktop",
+      "sha256": "29411a2188a3595ab8efc59826aaac1793b6302bf8ed99c0238426c257da7fd6",
+      "origem": "Chromium/SQLite",
+      "inspecao_visual": "conferida"
+    },
+    {
+      "arquivo": "20-conflito-planejamento-celular.png",
+      "titulo": "Conflito no celular",
+      "sha256": "d9434f30aa324ee2a44eaa82819589606325fe78e9cee479edc544c11c092053",
+      "origem": "Chromium/SQLite",
+      "inspecao_visual": "conferida"
+    },
+    {
+      "arquivo": "21-diagnostico-expiracao.png",
+      "titulo": "Expiração temporal isolada",
+      "sha256": "af03d4cfd6938f58dbd5ce6eed3c39f8a661e59e94f78a006da090708ab8f29a",
+      "origem": "Chromium/SQLite",
+      "inspecao_visual": "conferida"
+    },
+    {
+      "arquivo": "22-recorte-diferencas-celular.png",
+      "titulo": "Recorte no celular",
+      "sha256": "8d36f2d2360b5fee6db6be414124cba559e897545eb2a906c662fd5c1bec6954",
+      "origem": "Chromium/SQLite",
+      "inspecao_visual": "conferida"
+    },
+    {
+      "arquivo": "23-aceite-coordenador-participante.png",
+      "titulo": "Coordenador participante",
+      "sha256": "25fc8c7907245b40fca3bebc2ea46c8ac56aa71c38788339086dd9811bfa64d1",
+      "origem": "Chromium/SQLite",
+      "inspecao_visual": "conferida"
+    }
+  ],
+  "arquivos_codigo_sha256": {
+    ".github/workflows/postgres-test.yml": "2eb9319fb44a3c54a4eab82158b1b75a5f016a18a92cd24a774c3e28c71778ab",
+    "VERSION": "7f29ba4ee115c78858754f1c536fb787472d44673d36f5ae81bf88d3b0e7f2af",
+    "helpdesk/forms_mudancas.py": "cb56480fd44936accaa3e5998ffdc451d8d314d733ab3eabcb920484f99dc923",
+    "helpdesk/mudancas.py": "bbdca1c037a8beb1244d2164449c0a30d1dd10b3bd8ad413a9750e435226e062",
+    "helpdesk/static/helpdesk/js/mudancas-planejamento.js": "41eb7145286e42d15effc0e7ee96c587a620a55d220f391a39059bb53c0e0859",
+    "helpdesk/templates/helpdesk/mudancas/campos.html": "cd44cec4c1b3c2c9b916cf9c2f8c8fd8f4fa84e7c2af6269f727a54a41c0d5b2",
+    "helpdesk/templates/helpdesk/mudancas/comparacao.html": "c15bce50c8a8b966be7ff75699eed4fcd5ef310fc346aa2264c6b8240b5efef4",
+    "helpdesk/templates/helpdesk/mudancas/execucao.html": "967ab7f77a33b4611d38d582f17b41be0f012f41f6ef6d175fd6ad3dab17dfb1",
+    "helpdesk/templates/helpdesk/mudancas/formulario.html": "ecde3b690df52867a2453e01e2f68420962ce89229070a0c7f66797c425f788a",
+    "helpdesk/templates/helpdesk/mudancas/inicio.html": "95e2a9be9bfb12977d56e6eaac83cfe72097fd796d62b14c87a4475011228b2a",
+    "helpdesk/test_execucao_mudancas_concorrencia.py": "71282cb25d2428857d3e45ec59203f98b13f0ec5b7c0730de91df7bb9f42c7f1",
+    "helpdesk/test_homologacao_conjunta.py": "0cea5b3ad90a535bbbc38ad04b014010208ccd108a3ed501c6fc2ed5f4f054ca",
+    "helpdesk/test_mudancas.py": "645390c5bac5a631e91e4cd3fcdf5a39d5a148f00fb162f5d486a2fbb20c6214",
+    "helpdesk/test_orientacao_consulta_mudancas.py": "e7b31c8c8f93acdeeccbb2ab10be80dc7721a51ab44eb0d04efeb77a58447beb",
+    "helpdesk/views_mudancas.py": "6ce856809c1a299f0afbf2c9a6b9fdc95f153685256535abb8e607b9f7311619",
+    "scripts/homologar_navegador.py": "1617302391004bd7167782ca814f1644ebead28bd54f41842ed16b9556844bd8",
+    "scripts/validar_fluxo_mudancas.py": "7241e87d2e2e8a80d43622d07660aaa626b6675da5b90ff0e2f707cf6dfed547"
+  },
+  "fontes_locais_sha256": {
+    "reproducao-antes.log": "d148e23276b3d7fefc90415f66b6f5d2660c05957d26a7dc47572adab32cc190",
+    "testes-dominio-concorrencia-final.log": "56aef909a97b4ef8b59c9d0cd3d0789b3aa4b87549fd869af566e0597870c808",
+    "regressao-postgresql.log": "0764607cd3d7e91f198b3284ba3bd14f1d2c6ecf3cd105645aebbce62e63d538",
+    "regressao-sqlite-linux.log": "2b4890abf3981b9cefc6164c3aa5ecdbc55b3c0006f9ad284ac1dd35ba21fb68",
+    "navegador-sqlite.log": "a2ccd2024a54fb27783849017a44d2d21fda24ebf65b9e8edcf620ecc0c8cd53",
+    "navegador-postgresql.log": "6edb355fa26e54c7798fb958870e256470c3a547914f3029ee668831c868e252",
+    "auditoria.json": "6f9f5a05867067b7056f77edffddccc72fbc71322a6c89b5d9d8833cc81cf3f0",
+    "ensaio-upgrade-origem.json": "dd9b8efc7740c11dcbd788b782cf45203f6f15cbdc2be1decfed16fddec428ab",
+    "ensaio-upgrade-restaurado.json": "255ce0a8ae52fd6c742daf98da542c513ada66085e45fb92919a70077c7ec341",
+    "preservacao-volumes-antes.json": "532234dec3c0c208a66b42228cedd8ac3b46ac7c685758bd8374c3fb5267c458",
+    "preservacao-volumes-apos-testes.json": "ec7e4a1a1b30692a5b7f7b29f5805b98338a9f77a9a5dc470dbf3dfa331a9356",
+    "preparar-legado.py": "597744bc0496ed9332bcff304b7a4553c05066fce8452a794ff88a1967e464dc",
+    "conferir-upgrade.py": "bcce66878c66fdd394ae853bb2879bec39b853ca10423216be0b9ef67c219570",
+    "volume-original.py": "8db471e46a02fde6579b21c41ee6663bf1d89f53b8100daef2da81896a873ae9",
+    "validar-pg.py": "6b14cf347d2a44afc7ee734ee20df1043da9d409051850ea9599fa5dec893766",
+    "artifacts/homologacao-funcional/resumo.json": "b93ba552d1f517d850602e91a5c0954e3bff2a84a58c6d73c72bbd1a01881b0a",
+    "artifacts/homologacao-funcional/resultados.json": "b2cf98007e337dcb655a972b27db4c60ff7a4af7a299accca9ec5559f11bcaac",
+    "artifacts/homologacao-funcional/prbs/resultados.json": "1f19766c2ab28c0ca191ae863720e31bfe287d09e1489ba39c1ff2558ca4bc40",
+    "artifacts/homologacao-funcional/mudancas/resultados.json": "33d41861e08e361e9eeb80a343d5629399f50525af4e899021f4118d3e86bb6f",
+    "artifacts/homologacao-postgresql/resumo.json": "f6c6607372e1baa0bdc27fc2424fbb31c3adfcb3648e2c9489da5b4f95c50a40",
+    "artifacts/homologacao-postgresql/resultados.json": "33805bd4a5e90f3586c8662951056a87971973ef2598e346212cb00cfd9c960c",
+    "artifacts/homologacao-postgresql/prbs/resultados.json": "933cbb2e8a0081c28195f8ccfc0b00525b79d226dc9be1fd378336c85efdef30",
+    "artifacts/homologacao-postgresql/mudancas/resultados.json": "b137b323ce4ddb6d464fb96458d46e34d33622847c1d3a8efebcaff50dbc81ec",
+    "artifacts/postgresql-completo/relatorio.json": "69ee75b34011c415676f76862cd0185776df3032b279727604ad0d84c05e6128"
+  },
+  "limites": [
+    "Windows completo, Docker/HTTPS, visual e Open XML têm verificação própria na CI da revisão final.",
+    "Primeira rodada de navegador teve divergência de preenchimento no MUD-11, de causa não isolada; adicionadas verificações de controle/POST/gravação e repetições completas SQLite/PostgreSQL aprovadas.",
+    "MUD-26 esperava 400 onde a recusa existente é 403; expectativa corrigida sem flexibilizar autorização.",
+    "Relógio controlado somente na massa fictícia; nenhuma intervenção física em infraestrutura."
+  ]
+}

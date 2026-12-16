@@ -4,6 +4,7 @@
 
 | Registro | Escopo e origem da evidência |
 | --- | --- |
+| [v1.25.0 — conflitos, diagnóstico e consultas — 16/12/2026](v1.25.0-2026-12-16.md) | 32 critérios, 855 testes PostgreSQL sem ignorados, 855 SQLite/Linux com 34 exclusivos PostgreSQL ignorados e 55 cenários por backend; ensaio v1.24/recuperação, dois volumes originais idênticos e cinco capturas; implementação em branch |
 | [Correção da auditoria do PR #98 — 15/12/2026](correcao-dependencias-pr98-2026-12-15.md) | Django 6.0.11 com hashes regenerados; auditoria de 17 dependências sem vulnerabilidades conhecidas e regressão Linux/SQLite aprovadas; limites locais Windows registrados, instalação Docker preservada, CI final no PR |
 | [Exploração da v1.24.0 para planejar a v1.25.0 — 15/12/2026](v1.24.0-exploracao-mudancas-2026-12-15.md) | Sete sessões fictícias independentes, seis finais, oito revisões, seis decisões e 50 eventos; conflitos, janela encerrada, sigilo e dados preservados; propostas MEL-M13–16, 15 fontes locais e 18 arquivos de código conferidos; [planejamento v1.25.0](../planejamento-gestao-mudancas-v1.25.0.md) proposto para revisão |
 | [v1.24.0 no Docker/Windows — 11/12/2026](v1.24.0-windows-2026-12-11.md) | Atualização executada pelo assistente; `.env`/volumes reutilizados, backup anterior verificado, 54 tabelas/53 sequências/um arquivo preservados; 826 testes, 51 cenários e seis bancos temporários removidos; 16 fontes locais conferidas |

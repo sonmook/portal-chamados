@@ -3,7 +3,7 @@
 ## v1.25.0 — Conflitos, diagnósticos e leitura de mudanças (16/12/2026)
 
 - MEL-M13–16 implementadas conforme o plano integrado no PR #98: resumo acessível e versão salva no conflito, diagnóstico causal da autorização, recorte das comparações e orientação de aceite independente.
-- MUD-23–26 e indicadores `orientacao_consulta` consumidos no orquestrador e CI; regressões de domínio, HTTP, consultas e concorrência. Validação em andamento, sem declarar resultados futuros. [Notas](docs/releases/v1.25.0.md).
+- MUD-23–26 e indicadores `orientacao_consulta` consumidos no orquestrador e CI; regressões de domínio, HTTP, consultas e concorrência. 855 testes PostgreSQL sem ignorados, 855 SQLite/Linux com 34 exclusivos PostgreSQL ignorados e 55 cenários Chromium por backend. [Relatório, critérios, preservação e limites](docs/relatorios/v1.25.0-2026-12-16.md) · [Notas](docs/releases/v1.25.0.md).
 - Sem migração, dependência ou configuração nova; instalação, `.env` e volumes existentes preservados em ambiente separado. A manutenção Django 6.0.11 do PR #98 continua aplicada.
 
 

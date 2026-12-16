@@ -28,20 +28,19 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
 | Instalação local | v1.24.0 confirmada em 11/12/2026; `.env` e volumes reutilizados, backup verificado, 54 tabelas/53 sequências e um arquivo privado preservados. [Registro e limites](docs/relatorios/v1.24.0-windows-2026-12-11.md) |
 | Exploração de Mudanças | Ciclo da v1.24.0 percorrido em 15/12/2026 com sete contas fictícias: seis finais, oito revisões, seis decisões e 50 eventos; instalação preservada e quatro propostas MEL-M13–16 para planejar a v1.25.0. [Achados e limites](docs/relatorios/v1.24.0-exploracao-mudancas-2026-12-15.md) |
-| Entrega atual | [v1.24.0](docs/releases/v1.24.0.md) integrada no PR #96, publicada e instalada; [implementação/CI](docs/relatorios/v1.24.0-2026-12-11.md) e [atualização Docker](docs/relatorios/v1.24.0-windows-2026-12-11.md) com registros próprios |
-| Planejamento atual | [v1.25.0](docs/planejamento-gestao-mudancas-v1.25.0.md) proposto para revisão: MEL-M13–16, 32 critérios de aceite, MUD-23–26 e previsão de 26 mudanças/55 cenários; implementação posterior, dados preservados |
+| Entrega atual | v1.25.0 implementada em branch conforme o [plano do PR #98](docs/planejamento-gestao-mudancas-v1.25.0.md); [validações e preservação](docs/relatorios/v1.25.0-2026-12-16.md), sem publicação/instalação nesta etapa |
+| Planejamento atual | [v1.25.0](docs/planejamento-gestao-mudancas-v1.25.0.md) integrado no PR #98; 32 critérios implementados, MUD-23–26 e 26 mudanças/55 cenários conferidos na branch |
 | Plano da entrega | [Planejamento v1.24.0](docs/planejamento-gestao-mudancas-v1.24.0.md), integrado no PR #95: MEL-M09–12 e 32 critérios, com MUD-19–22 implementados e histórico/dados preservados |
-| Validação da implementação | 826 testes PostgreSQL sem ignorados; 826 SQLite/Linux com 29 exclusivos PostgreSQL ignorados; 51 cenários Chromium por backend. [Revisões, ensaio e limites](docs/relatorios/v1.24.0-2026-12-11.md) |
+| Validação da implementação | v1.25.0: 855 testes PostgreSQL sem ignorados; 855 SQLite/Linux com 34 exclusivos PostgreSQL ignorados; 55 cenários por backend. [Revisão, critérios e limites](docs/relatorios/v1.25.0-2026-12-16.md) |
 | Validação da instalação | v1.24.0: 826 testes PostgreSQL sem ignorados e 51 cenários, com recuperação isolada e seis bancos temporários removidos. [Registro Windows](docs/relatorios/v1.24.0-windows-2026-12-11.md) |
 
 O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O uso atual é individual e local, com dados fictícios. A instalação PostgreSQL foi atualizada da v1.23.0 para a v1.24.0 em 11/12/2026, reutilizando `.env` e volumes, com backup verificado pela imagem anterior antes da troca do código e comparação integral após atualização/testes. Aprovados 826 testes sem ignorados e 51 cenários Chromium. [Registro local e limites](docs/relatorios/v1.24.0-windows-2026-12-11.md). A abertura a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
 
-### 16/12/2026 — Implementação da v1.25.0 em validação
+### 16/12/2026 — Implementação da v1.25.0
 
-Conflitos de planejamento com rascunho e versão preservados, consulta independente da versão salva e reaplicação manual; causas específicas de autorização/janela; recorte de diferenças e campos indisponíveis; orientação de aceite por participação, papel e situação. Segue os 32 critérios do [plano integrado no PR #98](docs/planejamento-gestao-mudancas-v1.25.0.md), com MUD-23–26 e consumo dos indicadores de orientação pelo orquestrador. [Notas e situação das validações](docs/releases/v1.25.0.md). Implementação em branch, sem Release ou atualização da instalação v1.24.0.
-
+MEL-M13–16 entregam conflito recuperável com versão salva independente, diagnóstico causal de autorização/janela, recorte de diferenças e orientação de aceite. **855 testes PostgreSQL sem ignorados, 855 SQLite/Linux com 34 exclusivos PostgreSQL ignorados e 55 cenários Chromium por backend**. Ensaio v1.24.0/recuperação e volumes originais preservados; instalação permanece na versão publicada. [Relatório, critérios e limites](docs/relatorios/v1.25.0-2026-12-16.md) · [Cinco capturas reais](docs/imagens/v1.25.0/README.md). Implementação em branch; merge, Release e atualização Docker têm etapas próprias.
 
 ### 15/12/2026 — Correção da auditoria do PR #98
 
