@@ -88,6 +88,15 @@ class OrientacaoConsultaTests(TestCase):
             gravar.assert_not_called()
         self.assertEqual(self.retrato(), antes)
 
+    def test_edicao_valida_conserva_campos_preenchidos_apos_corrigir_pendencias(self):
+        self.m,_=editar_mudanca(self.m.pk,self.criador,self.dados(objetivo='',impacto=''))
+        self.client.force_login(self.criador)
+        dados=self.plano_post(objetivo='Objetivo corrigido',impacto='Impacto corrigido')
+        r=self.client.post(reverse('editar_mudanca',args=[self.m.pk]),dados)
+        self.assertEqual(r.status_code,302)
+        self.m.refresh_from_db()
+        self.assertEqual((self.m.objetivo,self.m.impacto),('Objetivo corrigido','Impacto corrigido'))
+
     def test_conflito_apos_validacao_consulta_valores_realmente_persistidos(self):
         self.client.force_login(self.criador)
         dados = self.plano_post(titulo='Texto perdedor')

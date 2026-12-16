@@ -411,7 +411,12 @@ def main():
                         expect(autor.locator('#id_objetivo')).to_be_visible()
                         autor.locator('#id_objetivo').fill('Plano fictício pronto para revisão')
                         autor.locator('#id_impacto').fill('Impacto restrito ao laboratório')
-                        autor.get_by_role('button', name='Salvar planejamento', exact=True).click()
+                        expect(autor.locator('#id_impacto')).to_have_value('Impacto restrito ao laboratório')
+                        with autor.expect_response(lambda r:r.request.method=='POST' and r.url.endswith('/editar/')) as resposta_plano:
+                            autor.get_by_role('button', name='Salvar planejamento', exact=True).click()
+                        assert resposta_plano.value.status==302
+                        diagnostico.refresh_from_db()
+                        assert diagnostico.impacto=='Impacto restrito ao laboratório', 'O impacto preenchido precisa ser conservado ao salvar.'
                         expect(autor.get_by_text('Pronto para submeter.', exact=True)).to_be_visible()
                         expect(autor.locator('#id_mud_transicao_acao option[value="submeter"]')).to_be_enabled()
                         diagnostico.refresh_from_db()
