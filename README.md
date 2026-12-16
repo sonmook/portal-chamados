@@ -2,7 +2,7 @@
 
 ![Marca Nexaltri](helpdesk/static/helpdesk/brand/logo.svg)
 
-**Versão do código: 1.24.0** · [Notas da versão](docs/releases/v1.24.0.md) · [Releases oficiais](https://github.com/sonmook/portal-chamados/releases) · [Documentação](docs/README.md) · [Progresso](docs/progresso.md)
+**Versão do código: 1.25.0** · [Notas da versão](docs/releases/v1.25.0.md) · [Releases oficiais](https://github.com/sonmook/portal-chamados/releases) · [Documentação](docs/README.md) · [Progresso](docs/progresso.md)
 
 Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, equipes, inventário, investigação de problemas, gestão de mudanças, prazos de SLA, conversas, notas internas, indicadores e auditoria em uma aplicação web em português.
 
@@ -37,6 +37,11 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O uso atual é individual e local, com dados fictícios. A instalação PostgreSQL foi atualizada da v1.23.0 para a v1.24.0 em 11/12/2026, reutilizando `.env` e volumes, com backup verificado pela imagem anterior antes da troca do código e comparação integral após atualização/testes. Aprovados 826 testes sem ignorados e 51 cenários Chromium. [Registro local e limites](docs/relatorios/v1.24.0-windows-2026-12-11.md). A abertura a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
+
+### 16/12/2026 — Implementação da v1.25.0 em validação
+
+Conflitos de planejamento com rascunho e versão preservados, consulta independente da versão salva e reaplicação manual; causas específicas de autorização/janela; recorte de diferenças e campos indisponíveis; orientação de aceite por participação, papel e situação. Segue os 32 critérios do [plano integrado no PR #98](docs/planejamento-gestao-mudancas-v1.25.0.md), com MUD-23–26 e consumo dos indicadores de orientação pelo orquestrador. [Notas e situação das validações](docs/releases/v1.25.0.md). Implementação em branch, sem Release ou atualização da instalação v1.24.0.
+
 
 ### 15/12/2026 — Correção da auditoria do PR #98
 

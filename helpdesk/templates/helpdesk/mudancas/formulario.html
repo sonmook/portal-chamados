@@ -1,4 +1,5 @@
 {% extends 'helpdesk/equipes/base.html' %}
+{% load static %}
 {% block titulo %}{% if distribuicao %}Responsabilidade da mudança{% elif mudanca.pk %}Editar planejamento{% else %}Nova mudança{% endif %}{% endblock %}
 {% block conteudo %}
 <a class="d-inline-block mb-3" href="{% if mudanca.pk %}{% url 'detalhe_mudanca' mudanca.pk %}{% else %}{% url 'listar_mudancas' %}{% endif %}">← Voltar às mudanças</a>
@@ -6,12 +7,35 @@
 <p class="text-muted">{% if distribuicao %}Trocar equipe ou executor antes de iniciar exige novo planejamento e aprovação. Durante a execução, a passagem mantém a equipe e preserva todos os participantes.{% else %}Prepare o plano gradualmente. Submeter exige os planos completos, janela futura e um aprovador independente. O portal registra a intervenção; não executa comandos nos equipamentos.{% endif %}</p>
 {% if mudanca.pk %}<p>MUD #{{ mudanca.pk }} · {{ mudanca.titulo }}</p>{% endif %}
 {% if aviso_carregamento %}<div class="alert alert-warning" role="status">{{ aviso_carregamento }}</div>{% endif %}
-<form method="post" class="card card-body" aria-label="{% if distribuicao %}Distribuir mudança{% else %}Planejar mudança{% endif %}">
+{% if not distribuicao and form.errors %}
+<div id="erros-planejamento-mud" class="alert alert-danger mud-retomada" role="region" aria-labelledby="titulo-erros-planejamento" tabindex="-1"{% if retomar_planejamento %} data-retomar-planejamento{% endif %}>
+  <h2 class="h5" id="titulo-erros-planejamento">Revise o planejamento antes de continuar</h2>
+  <ul class="mb-0">{% for erro in form.non_field_errors %}<li>{{ erro }}</li>{% endfor %}
+  {% for field in form %}{% for erro in field.errors %}<li><a href="#{% if field.is_hidden %}erro-planejamento-{{ field.name }}{% else %}{{ field.id_for_label }}{% endif %}">{{ field.label }}: {{ erro }}</a></li>{% endfor %}{% endfor %}</ul>
+</div>
+{% endif %}
+{% if plano_salvo %}
+<section class="card card-body mb-4" aria-label="Recuperar o planejamento em conflito">
+  <h2 class="h5">Conserve seu rascunho enviado</h2>
+  <p>O formulário abaixo mantém os valores e a versão que você enviou. Copie os trechos úteis antes de sair desta página. Consultar a versão salva não reserva nem renova a versão do rascunho e não salva alterações.</p>
+  <details id="versao-salva-planejamento"><summary>Versão atual salva</summary><div class="pt-3">
+    <p>MUD #{{ plano_salvo.mudanca.pk }} · Registro {{ plano_salvo.mudanca.versao }} · {{ plano_salvo.mudanca.get_estado_display }} · Consulta em {{ plano_salvo.avaliado_em|date:'d/m/Y H:i:s' }} (São Paulo).</p>
+    {% include 'helpdesk/mudancas/plano.html' with campos=plano_salvo.campos %}
+    <p class="mt-3"><a href="{% url 'detalhe_mudanca' mudanca.pk %}" target="_blank" rel="noopener">Consultar a mudança atual (abre em outra aba)</a></p>
+    {% if plano_salvo.pode_editar %}<p>Revise a versão atual e reaplique manualmente apenas o que ainda fizer sentido. Uma nova disputa continuará sendo recusada.</p><a href="{% url 'editar_mudanca' mudanca.pk %}" target="_blank" rel="noopener">Abrir formulário novo para reaplicar (abre em outra aba)</a>
+    {% else %}<p>A situação ou a permissão atual não permite editar o planejamento. Conserve seu rascunho e use somente a consulta autorizada da mudança atual.</p>{% endif %}
+  </div></details>
+</section>
+<h2 class="h5">Rascunho enviado — versão preservada</h2>
+{% endif %}
+<form method="post"{% if not distribuicao %} action="{% if mudanca.pk %}{% url 'editar_mudanca' mudanca.pk %}{% else %}{% url 'criar_mudanca' %}{% endif %}#erros-planejamento-mud"{% endif %} class="card card-body" aria-label="{% if distribuicao %}Distribuir mudança{% else %}Planejar mudança{% endif %}">
   {% csrf_token %}
-  {% include 'helpdesk/mudancas/campos.html' with carregar_executores=equipes_selecao %}
+  {% if distribuicao %}{% include 'helpdesk/mudancas/campos.html' with carregar_executores=equipes_selecao %}
+  {% else %}{% include 'helpdesk/mudancas/campos.html' with carregar_executores=equipes_selecao resumo_planejamento=True %}{% endif %}
   <div class="d-flex flex-wrap gap-2">
     <button class="btn btn-primary" type="submit" name="intencao" value="salvar">{% if distribuicao %}Salvar responsabilidade{% else %}Salvar planejamento{% endif %}</button>
     <a class="btn btn-outline-secondary" href="{% if mudanca.pk %}{% url 'detalhe_mudanca' mudanca.pk %}{% else %}{% url 'listar_mudancas' %}{% endif %}">Cancelar</a>
   </div>
 </form>
+{% if retomar_planejamento %}<script src="{% static 'helpdesk/js/mudancas-planejamento.js' %}" defer></script>{% endif %}
 {% endblock %}

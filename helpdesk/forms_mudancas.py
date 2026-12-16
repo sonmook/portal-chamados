@@ -216,12 +216,17 @@ def recusar_intencao_acao(form):
 class ComparacaoMudancasForm(forms.Form):
     revisao_a = forms.IntegerField(min_value=1, label='Revisão A', widget=forms.Select)
     revisao_b = forms.IntegerField(min_value=1, label='Revisão B', widget=forms.Select)
+    modo = forms.ChoiceField(label='Campos mostrados', required=False, initial='todos', choices=(
+        ('todos', 'Todos os campos'), ('diferencas', 'Diferenças e campos indisponíveis')))
 
     def __init__(self, numeros, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        for campo in self.fields.values():
-            campo.widget.choices = [(n, f'Revisão {n}') for n in numeros]
+        for nome in ('revisao_a', 'revisao_b'):
+            self.fields[nome].widget.choices = [(n, f'Revisão {n}') for n in numeros]
         estilizar(self)
+
+    def clean_modo(self):
+        return self.cleaned_data['modo'] or 'todos'
 
 
 class NotaMudancaForm(VersaoMudancaForm):

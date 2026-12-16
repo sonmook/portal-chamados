@@ -2,10 +2,11 @@
 
 [Voltar à documentação](../README.md) · [Releases no GitHub](https://github.com/sonmook/portal-chamados/releases) · [Versionamento e publicação](../versionamento.md)
 
-A versão do código é **1.24.0**, definida em [VERSION](../../VERSION), implementada no PR #96 conforme o [plano integrado no PR #95](../planejamento-gestao-mudancas-v1.24.0.md). A [Release v1.24.0 está publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.24.0) e a instalação Docker/Windows foi atualizada em 11/12/2026, com [backup anterior, dados preservados e validações registradas](../relatorios/v1.24.0-windows-2026-12-11.md). O [planejamento da v1.25.0](../planejamento-gestao-mudancas-v1.25.0.md) está proposto para revisão, com 32 critérios e testes previstos; não é uma Release nem altera VERSION. As notas históricas conservam a origem de seus resultados e não são instruções para substituir dados atuais.
+A versão do código em branch é **1.25.0**, definida em [VERSION](../../VERSION), implementada conforme o [plano integrado no PR #98](../planejamento-gestao-mudancas-v1.25.0.md) e em validação. A versão publicada e instalada permanece v1.24.0, com [registro próprio](../relatorios/v1.24.0-windows-2026-12-11.md). Implementação, merge, Release e instalação são etapas distintas; as notas históricas conservam seus resultados.
 
 | Versão | Principais atualizações |
 | --- | --- |
+| [v1.25.0](v1.25.0.md) | Conflito recuperável, diagnóstico causal, recorte de diferenças e orientação de aceite; implementação em branch, em validação, sem instalação nesta etapa. |
 | [v1.24.0](v1.24.0.md) | Relatos com confirmação fiel, retomada acessível, contexto de revisões e condição da janela na fila; integrada no PR #96, publicada e [instalada no Docker/Windows em 11/12](../relatorios/v1.24.0-windows-2026-12-11.md), com dados preservados, 826 testes/51 cenários aprovados. |
 | [v1.23.0](v1.23.0.md) | Condições para iniciar, ações orientadas, encerramento claro e comparação de revisões; integrada nos PRs #93/#91, publicada e [instalada no Docker/Windows em 11/12](../relatorios/v1.23.0-windows-2026-12-11.md), com dados preservados, 805 testes/47 cenários aprovados. |
 | [v1.22.0](v1.22.0.md) | Prontidão do plano salvo, preenchimento preservado, orientação de aprovação e campos alterados legíveis; integrada no PR #90, publicada e [instalada no Docker/Windows](../relatorios/v1.22.0-windows-2026-12-07.md), com dados preservados, 774 testes/43 cenários aprovados. |

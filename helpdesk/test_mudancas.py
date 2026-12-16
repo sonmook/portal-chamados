@@ -87,7 +87,7 @@ class MudancasTests(TestCase):
                         'titulo': titulo, 'equipe': self.equipe.pk, 'versao_atual': 0, 'intencao': 'salvar',
                     }, follow=True)
                     rascunho = Mudanca.objects.get(titulo=titulo)
-                    self.assertRedirects(resposta, reverse('detalhe_mudanca', args=[rascunho.pk]))
+                    self.assertRedirects(resposta, reverse('detalhe_mudanca', args=[rascunho.pk])+'#conteudo-principal')
                     self.assertContains(resposta, 'Executor: A definir')
                     self.assertEqual(rascunho.estado, 'planejamento')
                     self.assertIsNone(rascunho.responsavel_id)
