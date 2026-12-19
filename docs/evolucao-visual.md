@@ -4,6 +4,10 @@ O projeto começou como **Portal de TI** e passou a usar a identidade **Nexaltri
 
 As datas abaixo são registros de integração no Git, no fuso **America/Sao_Paulo**; não representam necessariamente a hora em que uma imagem foi capturada. Capturas de desenvolvimento e experimentos não significam que todas as telas estavam na Release final. A página de [Releases oficiais](https://github.com/sonmook/portal-chamados/releases), o [CHANGELOG](../CHANGELOG.md) e as notas de cada versão registram a publicação e o comportamento.
 
+## v1.25.0 — Conflitos, diagnósticos e consultas em branch
+
+[Cinco capturas reais](imagens/v1.25.0/README.md) de desktop/celular: resumo de conflito, versão salva, expiração isolada, recorte e aceite do participante. Fonte Chromium/SQLite de 16/12/2026, com foco/teclado e caminhos sem JavaScript conferidos. [Revisão, manifesto e limites](relatorios/v1.25.0-2026-12-16.md). Implementação em branch, sem inferir publicação/instalação.
+
 ## v1.21.1 — Rascunho sem executor em revisão
 
 [Detalhe e fila da correção](imagens/v1.21.1/README.md), fonte Chromium/SQLite do [PR #87](https://github.com/sonmook/portal-chamados/pull/87). O roteiro cria o rascunho sem executor e confere as duas telas antes de atribuir o responsável. Manifesto e [relatório da revisão](relatorios/v1.21.1-2026-12-04.md) identificam a execução de origem. A publicação e a instalação local da correção dependem de confirmação posterior; as capturas históricas permanecem preservadas.

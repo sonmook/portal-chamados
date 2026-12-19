@@ -1,5 +1,6 @@
 """Interface privada de planejamento, autorização e resultado de mudanças."""
 import csv
+from urllib.parse import urlencode
 
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
@@ -23,7 +24,7 @@ from .indicadores import celula_csv
 from .inventario import erros_form, exigir_ti
 from .models import Mudanca, ExecucaoMudanca, VinculoMudancaProblema, VinculoMudancaAtivo
 from .mudancas import (PLANO, ACOES, ConflitoMudanca, administrador, mudancas_acessiveis,
-    permissoes, avaliar_prontidao, avaliar_inicio, classificar_janela, autorizacao_vigente, referencias,
+    permissoes, avaliar_prontidao, avaliar_inicio, classificar_janela, autorizacao_vigente, orientar_aceite, referencias,
     criar_mudanca, editar_mudanca, distribuir_mudanca, transicionar_mudanca,
     registrar_nota_mudanca, vincular_mudanca)
 from .problemas import problemas_acessiveis
@@ -142,8 +143,6 @@ def contexto(request, m):
     avisos = []
     if m.janela_fim and agora >= m.janela_fim and m.estado not in FINAIS:
         avisos.append('A janela planejada terminou. Replaneje antes de iniciar; se a execução já começou, registre os fatos e o desfecho normalmente.')
-    if m.estado == APROVADA and not autorizacao_vigente(m, agora):
-        avisos.append('A aprovação histórica não autoriza novo início neste momento. Revise a elegibilidade, a janela e o plano.')
     atuais = referencias(m)
     from .models import Problema, Ativo
     if Problema.objects.filter(pk__in=atuais['problemas']).exclude(equipe_id=m.equipe_id).exists() or Ativo.objects.filter(
@@ -164,6 +163,7 @@ def contexto(request, m):
         'revisoes_mud': revisoes, 'eventos_mud': eventos, 'notas_mud': _pagina(request, m.notas.select_related('autor'), 'notas_page'),
         'problemas_mud': vinculos_prb, 'ativos_mud': vinculos_ativos, 'execucao_mud': e,
         'participantes_mud': e.participantes.select_related('usuario') if e else [], 'avisos_mud': avisos,
+        'orientacao_aceite': orientar_aceite(u, m, p, e),
         'prontidao_mud': prontidao, 'inicio_mud': inicio,
         'acao_form': AcaoMudancaForm(u, m, prontidao=prontidao, inicio=inicio), 'tem_acoes': bool(acoes_disponiveis(u, m)),
         'nota_form': NotaMudancaForm(m, nome='nota'), 'remover_form': MotivoMudancaForm(m, nome='remover'),
@@ -193,11 +193,16 @@ def detalhe(request, mudanca_id):
 def comparar(request, mudanca_id):
     m = visivel(request.user, mudanca_id)
     numeros = list(m.revisoes.order_by('-numero').values_list('numero', flat=True))
-    selecionado = 'revisao_a' in request.GET or 'revisao_b' in request.GET
-    dados = request.GET if selecionado else (dict(revisao_a=numeros[1], revisao_b=numeros[0]) if len(numeros) >= 2 else None)
+    dados = request.GET.copy()
+    if 'revisao_a' not in dados and 'revisao_b' not in dados and len(numeros) >= 2:
+        dados.update(revisao_a=numeros[1], revisao_b=numeros[0])
+    dados = dados or None
     form = ComparacaoMudancasForm(numeros, dados)
     ctx = dict(mudanca=m, form=form, tem_par=len(numeros) >= 2)
     status = 200
+    if not ctx['tem_par'] and 'modo' in request.GET and request.GET['modo'] not in ('todos', 'diferencas'):
+        form.is_valid()
+        status = 400
     if ctx['tem_par']:
         if not form.is_valid():
             status = 400
@@ -207,7 +212,13 @@ def comparar(request, mudanca_id):
             if a not in revisoes or b not in revisoes:
                 raise Http404
             ra, rb = revisoes[a], revisoes[b]
-            ctx.update(revisao_a=ra, revisao_b=rb, comparacao=comparar_revisoes(ra, rb),
+            comparacao = comparar_revisoes(ra, rb)
+            modo = form.cleaned_data['modo']
+            linhas = [l for l in comparacao['linhas'] if modo == 'todos' or l['situacao'] != 'igual']
+            ctx.update(revisao_a=ra, revisao_b=rb, comparacao=comparacao,
+                linhas_comparacao=linhas, quantidade_exibida=len(linhas), modo_comparacao=modo,
+                url_comparacao_completa=reverse('comparar_revisoes_mudanca', args=[m.pk])+'?'+urlencode(
+                    dict(revisao_a=a, revisao_b=b, modo='todos')),
                 contexto_a=contexto_revisao(ra), contexto_b=contexto_revisao(rb),
                 referencias_a=referencias_comparacao(request.user, ra.referencias),
                 referencias_b=referencias_comparacao(request.user, rb.referencias))
@@ -216,7 +227,8 @@ def comparar(request, mudanca_id):
 
 def _erro(form, erro):
     if isinstance(erro, ConflitoMudanca):
-        form.add_error(None, 'A mudança foi alterada. Seu preenchimento foi preservado; reabra a página para revisar a versão atual.')
+        form.add_error(None, ('A mudança foi alterada. Seu preenchimento foi preservado; consulte a versão salva abaixo e reaplique conscientemente em um formulário novo.'
+            if isinstance(form, PlanoMudancaForm) else 'A mudança foi alterada. Seu preenchimento foi preservado; reabra a página para revisar a versão atual.'))
         return 409
     erros_form(form, erro)
     return 400
@@ -236,14 +248,21 @@ def _validar(form, m):
 def editar(request, mudanca_id=None):
     exigir_ti(request.user)
     m = visivel(request.user, mudanca_id) if mudanca_id else Mudanca()
+    conflito_situacao = False
     if m.pk and not permissoes(request.user, m)['editar']:
-        raise PermissionDenied
+        versao = _id(request.POST.get('versao_atual')) if request.method == 'POST' else None
+        conflito_situacao = bool(m.estado != PLANEJAMENTO and versao and versao != m.versao)
+        if not conflito_situacao:
+            raise PermissionDenied
     form = PlanoMudancaForm(request.user, request.POST if request.method == 'POST' else None,
         instance=m, equipe_inicial=request.GET.get('equipe'))
     status = 200
     aviso = ''
     if request.method == 'POST':
-        if request.POST.get('intencao') == 'carregar_executores' and 'equipe' in form.fields:
+        if conflito_situacao:
+            form.is_valid()
+            valido, status = False, _erro(form, ConflitoMudanca())
+        elif request.POST.get('intencao') == 'carregar_executores' and 'equipe' in form.fields:
             aviso = validar_carregamento(form)
             status = 400 if form.errors else 200
             if form.cleaned_data.get('versao_atual') is not None and form.cleaned_data['versao_atual'] != (m.versao if m.pk else 0):
@@ -261,8 +280,16 @@ def editar(request, mudanca_id=None):
                 status = _erro(form, erro)
             else:
                 messages.success(request, 'Plano registrado com histórico.' if mudou else 'Nenhuma alteração necessária.')
-                return redirect('detalhe_mudanca', mudanca_id=salvo.pk)
+                return redirect(reverse('detalhe_mudanca', args=[salvo.pk])+'#conteudo-principal')
+    plano_salvo = None
+    if status == 409 and m.pk:
+        # Nunca usar a instância do ModelForm: _post_clean pode conter o POST antigo.
+        atual = visivel(request.user, m.pk)
+        plano_salvo = dict(mudanca=atual, campos=campos_plano({c: getattr(atual, c) for c in PLANO}),
+            avaliado_em=timezone.now(), pode_editar=permissoes(request.user, atual)['editar'])
+        m = atual
     return render(request, 'helpdesk/mudancas/formulario.html', {'form': form, 'mudanca': m,
+        'plano_salvo': plano_salvo, 'retomar_planejamento': status in (400, 409),
         'equipes_selecao': form.fields['equipe'].queryset if 'equipe' in form.fields else None,
         'equipe_selecionada': form['equipe'].value() if 'equipe' in form.fields else None,
         'aviso_carregamento': aviso, 'distribuicao': False}, status=status)

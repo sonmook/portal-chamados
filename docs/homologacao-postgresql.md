@@ -1,5 +1,7 @@
 # Homologação no Chromium com PostgreSQL
 
+**v1.25.0 em branch:** 855 testes PostgreSQL sem ignorados e 55 cenários Chromium, com MUD-23–26, recuperação e seis bancos temporários criados/removidos. Os quatro indicadores de orientação são consumidos pelo orquestrador e pela CI. [Revisão, critérios e preservação](relatorios/v1.25.0-2026-12-16.md). A instalação publicada v1.24.0 tem registro independente.
+
 Na **v1.23.0**, `scripts/homologar_navegador.py --postgresql` exige 47 cenários: 21 de atendimento/inventário, oito de PRBs e 18 de mudanças. MUD-15–18 cobrem condições de início, ações orientadas sem JavaScript, encerramento e comparação de revisões. O orquestrador exige quatro indicadores novos verdadeiros, além de versão/revisão/backend e recuperação. Continuam sendo seis bancos temporários independentes, criados e removidos. [Resultados e limites da entrega](relatorios/v1.23.0-2026-12-11.md). Os registros a seguir são históricos.
 
 A [atualização Docker/Windows de 11/12/2026](relatorios/v1.23.0-windows-2026-12-11.md) aprovou 805 testes PostgreSQL e 47 cenários no ambiente instalado, com dados existentes preservados. Esse registro é separado da implementação e dos resultados históricos abaixo.

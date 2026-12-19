@@ -1,4 +1,4 @@
-"""Dezoito cenários Chromium de mudanças em processo, massa e recuperação próprios."""
+"""Vinte e seis cenários Chromium de mudanças em processo, massa e recuperação próprios."""
 from contextlib import contextmanager
 from datetime import datetime, timedelta
 import argparse
@@ -41,6 +41,7 @@ def main():
     preparacao_revisao = dict(checklist=False, preenchimento=False, independencia=False, historico=False)
     execucao_revisoes = dict(inicio=False, acoes=False, encerramento=False, comparacao=False)
     consulta_relatos = dict(relatos=False, retomada=False, contexto=False, janela=False)
+    orientacao_consulta = dict(conflito=False, diagnostico=False, diferencas=False, aceite=False)
     concluido, dados = False, None
     commit = os.environ.get('NEXALTRI_VALIDACAO_COMMIT')
     if not commit:
@@ -89,7 +90,8 @@ def main():
             from helpdesk.backups import digest
             from helpdesk.models import (Equipe, IntegranteEquipe, LocalAtivo, Ativo, Chamado, Problema,
                 Mudanca, DecisaoMudanca, ExecucaoMudanca, EventoMudanca, RevisaoMudanca)
-            from helpdesk.mudancas import criar_mudanca, editar_mudanca, transicionar_mudanca
+            from helpdesk.mudancas import (PLANO, criar_mudanca, editar_mudanca, transicionar_mudanca,
+                distribuir_mudanca, vincular_mudanca, avaliar_autorizacao, autorizacao_vigente)
             from PIL import Image
             call_command('migrate', interactive=False, verbosity=0)
             senha = secrets.token_urlsafe(24)
@@ -409,7 +411,12 @@ def main():
                         expect(autor.locator('#id_objetivo')).to_be_visible()
                         autor.locator('#id_objetivo').fill('Plano fictício pronto para revisão')
                         autor.locator('#id_impacto').fill('Impacto restrito ao laboratório')
-                        autor.get_by_role('button', name='Salvar planejamento', exact=True).click()
+                        expect(autor.locator('#id_impacto')).to_have_value('Impacto restrito ao laboratório')
+                        with autor.expect_response(lambda r:r.request.method=='POST' and r.url.endswith('/editar/')) as resposta_plano:
+                            autor.get_by_role('button', name='Salvar planejamento', exact=True).click()
+                        assert resposta_plano.value.status==302
+                        diagnostico.refresh_from_db()
+                        assert diagnostico.impacto=='Impacto restrito ao laboratório', 'O impacto preenchido precisa ser conservado ao salvar.'
                         expect(autor.get_by_text('Pronto para submeter.', exact=True)).to_be_visible()
                         expect(autor.locator('#id_mud_transicao_acao option[value="submeter"]')).to_be_enabled()
                         diagnostico.refresh_from_db()
@@ -803,6 +810,221 @@ def main():
                         assert linhas[0][-1]=='Autorização vigente' and retrato(banco)==antes
                         consulta_relatos['janela'] = True
                         assert not erros_js, erros_js
+                    with etapa('MUD-23', 'Conflito preservado, resumo/foco, consulta separada e reaplicação manual com e sem JavaScript'):
+                        conflito = nova('V125: planejamento em duas abas')
+                        editar_url = base+reverse('editar_mudanca',args=[conflito.pk])
+                        autor.goto(editar_url)
+                        expect(autor.locator('[data-retomar-planejamento]')).to_have_count(0)
+                        versao_antiga = autor.locator('#id_versao_atual').input_value()
+                        rascunho = '<b>Rascunho longo fictício</b>\n'+('Texto para reaplicar conscientemente.\n'*25)
+                        autor.locator('#id_objetivo').fill(rascunho)
+                        autor.locator('#id_janela_inicio').evaluate("el => el.type = 'text'")
+                        autor.locator('#id_janela_inicio').fill('data-invalida')
+                        antes, assinatura = retrato(banco), dados.assinatura(banco)
+                        with autor.expect_response(lambda r:r.request.method=='POST' and r.url.endswith('/editar/')) as resposta:
+                            autor.get_by_role('button',name='Salvar planejamento',exact=True).click()
+                        assert resposta.value.status == 400
+                        expect(autor.locator('#erros-planejamento-mud')).to_be_focused()
+                        expect(autor.locator('#erros-planejamento-mud')).to_be_in_viewport()
+                        erro_data = autor.locator('#erros-planejamento-mud a[href="#id_janela_inicio"]')
+                        erro_data.focus(); erro_data.press('Enter')
+                        expect(autor.locator('#id_janela_inicio')).to_be_focused()
+                        assert retrato(banco)==antes and dados.assinatura(banco)==assinatura
+                        segunda = autor_ctx.new_page()
+                        segunda.goto(editar_url)
+                        segunda.locator('#id_titulo').fill('V125: versão salva por outra aba')
+                        segunda.get_by_role('button',name='Salvar planejamento',exact=True).click()
+                        expect(segunda.get_by_role('heading',name='Plano de trabalho',exact=True)).to_be_visible()
+                        conflito.refresh_from_db()
+                        antes, assinatura = retrato(banco), dados.assinatura(banco)
+                        with autor.expect_response(lambda r:r.request.method=='POST' and r.url.endswith('/editar/')) as resposta:
+                            autor.get_by_role('button',name='Salvar planejamento',exact=True).click()
+                        assert resposta.value.status == 409
+                        expect(autor.locator('#erros-planejamento-mud')).to_be_focused()
+                        expect(autor.locator('#id_objetivo')).to_have_value(rascunho)
+                        expect(autor.locator('#id_janela_inicio')).to_have_value('data-invalida')
+                        expect(autor.locator('#id_versao_atual')).to_have_value(versao_antiga)
+                        autor.locator('#versao-salva-planejamento summary').click()
+                        painel = autor.locator('#versao-salva-planejamento')
+                        expect(painel).to_contain_text('V125: versão salva por outra aba')
+                        assert rascunho not in painel.inner_text()
+                        assert retrato(banco)==antes and dados.assinatura(banco)==assinatura
+                        autor.set_viewport_size({'width':1366,'height':900})
+                        autor.locator('#erros-planejamento-mud').scroll_into_view_if_needed()
+                        capturar(autor,'19-conflito-planejamento-desktop',inteira=False)
+                        autor.set_viewport_size({'width':390,'height':844})
+                        assert autor.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                        capturar(autor,'20-conflito-planejamento-celular',inteira=False)
+                        autor.set_viewport_size({'width':1440,'height':1000})
+                        with autor.expect_popup() as aberto:
+                            painel.get_by_role('link',name='Abrir formulário novo para reaplicar (abre em outra aba)',exact=True).click()
+                        novo = aberto.value
+                        novo.wait_for_load_state()
+                        expect(novo.locator('#id_versao_atual')).to_have_value(str(conflito.versao))
+                        novo.locator('#id_titulo').fill('V125: reaplicação manual')
+                        conflito,_=editar_mudanca(conflito.pk,usuarios['autor'],dict(
+                            versao_atual=conflito.versao,impacto='Outra disputa legítima'))
+                        antes = retrato(banco)
+                        with novo.expect_response(lambda r:r.request.method=='POST' and r.url.endswith('/editar/')) as resposta:
+                            novo.get_by_role('button',name='Salvar planejamento',exact=True).click()
+                        assert resposta.value.status==409 and retrato(banco)==antes
+                        novo.goto(editar_url)
+                        novo.locator('#id_titulo').fill('V125: reaplicação manual')
+                        novo.get_by_role('button',name='Salvar planejamento',exact=True).click()
+                        expect(novo.get_by_role('heading',name='Plano de trabalho',exact=True)).to_be_visible()
+                        conflito.refresh_from_db()
+                        assert conflito.titulo=='V125: reaplicação manual'
+                        expect(autor.locator('#id_objetivo')).to_have_value(rascunho)
+                        expect(autor.locator('#id_versao_atual')).to_have_value(versao_antiga)
+                        sem_js_ctx = browser.new_context(storage_state=autor_ctx.storage_state(),java_script_enabled=False,
+                            viewport={'width':390,'height':844})
+                        sem_js_ctx.route('https://cdn.jsdelivr.net/**',recurso)
+                        sem_js = sem_js_ctx.new_page(); sem_js.goto(editar_url)
+                        conflito,_=editar_mudanca(conflito.pk,usuarios['autor'],dict(
+                            versao_atual=conflito.versao,titulo='V125: conflito sem JavaScript'))
+                        antes = retrato(banco)
+                        with sem_js.expect_response(lambda r:r.request.method=='POST' and r.url.endswith('/editar/')) as resposta:
+                            sem_js.get_by_role('button',name='Salvar planejamento',exact=True).click()
+                        assert resposta.value.status==409 and sem_js.url.endswith('#erros-planejamento-mud')
+                        expect(sem_js.locator('#erros-planejamento-mud')).to_be_in_viewport()
+                        sem_js.locator('#versao-salva-planejamento summary').click()
+                        expect(sem_js.locator('#versao-salva-planejamento')).to_contain_text('V125: conflito sem JavaScript')
+                        assert retrato(banco)==antes
+                        sem_js_ctx.close(); segunda.close(); novo.close()
+                        orientacao_consulta['conflito']=True
+                    with etapa('MUD-24', 'Expiração isolada, elegibilidade revogada e causas combinadas com revalidação do POST'):
+                        diagnostico=nova('V125: causas da autorização')
+                        for nome,ator in (('submeter','autor'),('aprovar','coord')):
+                            diagnostico=transicionar_mudanca(diagnostico.pk,usuarios[ator],dict(
+                                versao_atual=diagnostico.versao,acao=nome,motivo='Preparação do diagnóstico'))
+                        antes = retrato(banco)
+                        with patch('helpdesk.views_mudancas.timezone.now',return_value=diagnostico.janela_fim):
+                            ver(executor,base,diagnostico)
+                        item=executor.locator('[data-inicio="autorizacao"]')
+                        expect(item.locator('[data-causa="janela_encerrada"]')).to_be_visible()
+                        assert 'aprovador' not in item.inner_text().lower()
+                        assert len(avaliar_autorizacao(diagnostico,diagnostico.janela_fim)['causas'])==1
+                        assert not autorizacao_vigente(diagnostico,diagnostico.janela_fim)
+                        executor.locator('#inicio-mud').evaluate("el => el.scrollIntoView({block: 'start'})")
+                        capturar(executor,'21-diagnostico-expiracao',inteira=False)
+                        assert retrato(banco)==antes
+                        with patch('helpdesk.views_mudancas.timezone.now',return_value=diagnostico.janela_inicio-timedelta(microseconds=1)):
+                            ver(executor,base,diagnostico)
+                        expect(executor.get_by_text('A janela ainda não abriu.',exact=False).first).to_be_visible()
+                        expect(executor.locator('[data-inicio="autorizacao"] [data-causa]')).to_have_count(0)
+                        assert autorizacao_vigente(diagnostico,diagnostico.janela_inicio)
+                        IntegranteEquipe.objects.filter(equipe=origem,usuario=usuarios['coord']).update(coordenador=False)
+                        antes = retrato(banco)
+                        with patch('helpdesk.views_mudancas.timezone.now',return_value=diagnostico.janela_inicio):
+                            ver(executor,base,diagnostico)
+                        expect(executor.locator('[data-causa="aprovador_elegivel"]')).to_be_visible()
+                        expect(executor.locator('[data-causa="janela_encerrada"]')).to_have_count(0)
+                        with patch('helpdesk.views_mudancas.timezone.now',return_value=diagnostico.janela_fim):
+                            ver(executor,base,diagnostico)
+                        expect(executor.locator('[data-causa="aprovador_elegivel"]')).to_be_visible()
+                        expect(executor.locator('[data-causa="janela_encerrada"]')).to_be_visible()
+                        assert retrato(banco)==antes
+                        IntegranteEquipe.objects.filter(equipe=origem,usuario=usuarios['coord']).update(coordenador=True)
+                        with patch('helpdesk.views_mudancas.timezone.now',return_value=diagnostico.janela_inicio):
+                            ver(executor,base,diagnostico)
+                        antes = retrato(banco)
+                        with patch('helpdesk.mudancas.timezone.now',return_value=diagnostico.janela_fim):
+                            assert post_acao(executor,base,diagnostico,'iniciar').status==400
+                        assert retrato(banco)==antes and not ExecucaoMudanca.objects.filter(mudanca=diagnostico).exists()
+                        orientacao_consulta['diagnostico']=True
+                    with etapa('MUD-25', 'Recorte sem JavaScript, totais globais, mesma/inversa, indisponíveis e referências restritas'):
+                        recorte=nova('V125: diferenças de revisões')
+                        recorte,_=vincular_mudanca(recorte.pk,usuarios['autor'],dict(versao_atual=recorte.versao,
+                            motivo='Referência da comparação'),'problema',prb.pk)
+                        for nome,ator in (('submeter','autor'),('reprovar','coord'),('replanejar','autor')):
+                            recorte=transicionar_mudanca(recorte.pk,usuarios[ator],dict(versao_atual=recorte.versao,
+                                acao=nome,motivo='Revisão fictícia para comparar'))
+                        recorte,_=editar_mudanca(recorte.pk,usuarios['autor'],dict(versao_atual=recorte.versao,
+                            objetivo='Uma diferença entre catorze campos'))
+                        for nome,ator in (('submeter','autor'),('aprovar','coord'),('replanejar','autor')):
+                            recorte=transicionar_mudanca(recorte.pk,usuarios[ator],dict(versao_atual=recorte.versao,
+                                acao=nome,motivo='Segunda decisão preservada'))
+                        comparar_url=base+reverse('comparar_revisoes_mudanca',args=[recorte.pk])
+                        antes = retrato(banco)
+                        autor.goto(comparar_url)
+                        expect(autor.locator('tr[data-campo]')).to_have_count(14)
+                        autor.locator('#id_modo').select_option('diferencas')
+                        autor.get_by_role('button',name='Comparar revisões',exact=True).click()
+                        expect(autor.locator('tr[data-campo]')).to_have_count(1)
+                        expect(autor.locator('#resumo-recorte')).to_contain_text('1 campo mostrado de 14')
+                        expect(autor.get_by_role('region',name='Contexto da revisão B',exact=True)).to_contain_text('Decisão registrada: Aprovada')
+                        autor.locator('#id_revisao_a').select_option('2'); autor.locator('#id_revisao_b').select_option('1')
+                        autor.get_by_role('button',name='Comparar revisões',exact=True).click()
+                        expect(autor.locator('tr[data-campo]')).to_have_count(1)
+                        autor.locator('#id_revisao_b').select_option('2')
+                        autor.get_by_role('button',name='Comparar revisões',exact=True).click()
+                        expect(autor.get_by_text('Nenhuma diferença ou campo indisponível neste recorte.',exact=False)).to_be_visible()
+                        assert retrato(banco)==antes
+                        revisao=recorte.revisoes.get(numero=2)
+                        legado=dict(revisao.plano); legado.pop('escopo')
+                        RevisaoMudanca.objects.filter(pk=revisao.pk).update(plano=legado)
+                        antes = retrato(banco)
+                        autor.goto(comparar_url+'?revisao_a=1&revisao_b=2&modo=diferencas')
+                        expect(autor.locator('tr[data-campo]')).to_have_count(2)
+                        expect(autor.locator('tr[data-campo="escopo"]')).to_contain_text('Comparação indisponível')
+                        autor.set_viewport_size({'width':390,'height':844})
+                        assert autor.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                        autor.locator('#resumo-recorte').evaluate("el => el.scrollIntoView({block: 'start'})")
+                        capturar(autor,'22-recorte-diferencas-celular',inteira=False)
+                        autor.set_viewport_size({'width':1440,'height':1000})
+                        sem_js_ctx=browser.new_context(storage_state=autor_ctx.storage_state(),java_script_enabled=False)
+                        sem_js_ctx.route('https://cdn.jsdelivr.net/**',recurso)
+                        sem_js=sem_js_ctx.new_page(); sem_js.goto(comparar_url+'?revisao_a=1&revisao_b=2')
+                        sem_js.locator('#id_modo').select_option('diferencas')
+                        sem_js.get_by_role('button',name='Comparar revisões',exact=True).click()
+                        expect(sem_js.locator('tr[data-campo]')).to_have_count(2)
+                        assert sem_js_ctx.request.get(comparar_url+'?modo=forjado').status==400
+                        assert retrato(banco)==antes
+                        sem_js_ctx.close()
+                        recorte,_=distribuir_mudanca(recorte.pk,usuarios['admin'],dict(versao_atual=recorte.versao,
+                            equipe=destino,responsavel=usuarios['destino'],motivo='Conferir sigilo nos dois modos'))
+                        antes = retrato(banco)
+                        assert autor_ctx.request.get(comparar_url).status==404
+                        for modo in ('todos','diferencas'):
+                            destino_page.goto(comparar_url+'?revisao_a=1&revisao_b=2&modo='+modo)
+                            expect(destino_page.get_by_text('Referência indisponível').first).to_be_visible()
+                            assert prb.titulo not in destino_page.content()
+                        assert retrato(banco)==antes
+                        orientacao_consulta['diferencas']=True
+                    with etapa('MUD-26', 'Aceite explicado após passagem e reversão, inclusive sem formulário e para administrador participante'):
+                        aceite=preparada('V125: aceite após passagem e reversão')
+                        aceite,_=distribuir_mudanca(aceite.pk,usuarios['coord'],dict(versao_atual=aceite.versao,
+                            equipe=origem,responsavel=usuarios['membro'],motivo='Passagem fictícia do executor'))
+                        membro_ctx,membro_page=entrar(browser,base,'membro')
+                        antes = retrato(banco)
+                        ver(executor,base,aceite)
+                        expect(executor.locator('#aceite-mud').locator('..')).to_contain_text('Você participou desta execução e não pode dar aceite')
+                        expect(executor.locator('form[aria-label="Ação da mudança"]')).to_have_count(0)
+                        ver(membro_page,base,aceite)
+                        expect(membro_page.locator('#aceite-mud').locator('..')).to_contain_text('Você participou desta execução e não pode dar aceite')
+                        assert retrato(banco)==antes
+                        acao(coord,base,aceite,'reverter',status=302)
+                        expect(coord.locator('#aceite-mud').locator('..')).to_contain_text('Você participou desta execução e não pode dar aceite')
+                        expect(coord.get_by_role('link',name='Responsabilidade',exact=True)).to_be_visible()
+                        coord.set_viewport_size({'width':390,'height':844})
+                        coord.locator('#aceite-mud').scroll_into_view_if_needed()
+                        capturar(coord,'23-aceite-coordenador-participante',inteira=False)
+                        coord.set_viewport_size({'width':1440,'height':1000})
+                        antes = retrato(banco)
+                        assert post_acao(coord,base,aceite,'revertida',resultado_confirmado=True).status==403
+                        assert retrato(banco)==antes
+                        acao(admin,base,aceite,'revertida',status=302,resultado_confirmado=True,
+                            relato_reversao='Configuração fictícia restaurada',validacao='Restauração verificada')
+                        expect(admin.locator('#aceite-mud').locator('..')).to_contain_text('Esta mudança está encerrada')
+                        admin_part=preparada('V125: administrador participante')
+                        acao(admin,base,admin_part,'reverter',status=302)
+                        expect(admin.locator('#aceite-mud').locator('..')).to_contain_text('Você participou desta execução e não pode dar aceite')
+                        acao(coord,base,admin_part,'revertida',status=302,resultado_confirmado=True,
+                            relato_reversao='Contingência fictícia aplicada',validacao='Validação independente')
+                        expect(coord.locator('#aceite-mud').locator('..')).to_contain_text('Esta mudança está encerrada')
+                        membro_ctx.close()
+                        orientacao_consulta['aceite']=True
+                        assert not erros_js, erros_js
                 except Exception:
                     for i, ctx in enumerate(browser.contexts):
                         for j, page in enumerate(ctx.pages):
@@ -845,10 +1067,11 @@ def main():
         assert not Path(temp).exists()
         if args.postgresql:
             assert dados.informacoes['bancos_temporarios_criados'] == dados.informacoes['bancos_temporarios_removidos'] == 2
-        assert len(resultados) == 22 and {r['codigo'] for r in resultados} == {f'MUD-{n:02}' for n in range(1, 23)}
+        assert len(resultados) == 26 and {r['codigo'] for r in resultados} == {f'MUD-{n:02}' for n in range(1, 27)}
         assert all(preparacao_revisao.values())
         assert all(execucao_revisoes.values())
         assert all(consulta_relatos.values())
+        assert all(type(v) is bool and v for v in orientacao_consulta.values())
         assert all(r['resultado'] == 'aprovado' for r in resultados)
         concluido = True
     finally:
@@ -861,10 +1084,11 @@ def main():
             'preparacao_revisao': preparacao_revisao,
             'execucao_revisoes': execucao_revisoes,
             'consulta_relatos': consulta_relatos,
+            'orientacao_consulta': orientacao_consulta,
             'limites': ['Relatos textuais e relógio controlado; nenhuma intervenção física em infraestrutura.',
                 'Sem SMTP/OAuth externos, carga ou políticas de aprovação múltipla.']}
         (saida/'resultados.json').write_text(json.dumps(relatorio, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    print('PASS: 22 cenários de Gestão de Mudanças no Chromium, incluindo restauração isolada.', flush=True)
+    print('PASS: 26 cenários de Gestão de Mudanças no Chromium, incluindo restauração isolada.', flush=True)
 
 
 if __name__ == '__main__':

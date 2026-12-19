@@ -1,6 +1,6 @@
 # Planejamento da v1.25.0 — conflitos, diagnósticos e leitura de mudanças
 
-**Data:** 15/12/2026. **Situação:** proposta para revisão, sem implementação. Código, Release e instalação permanecem na **v1.24.0**. Este PR incorpora a exploração concluída e planeja MEL-M13–16; a entrega funcional e a atualização Docker terão etapas próprias. Também contém a [manutenção do Django 6.0.11](relatorios/correcao-dependencias-pr98-2026-12-15.md) necessária para corrigir a auditoria do PR #98, sem implementar estas melhorias.
+**Data do plano:** 15/12/2026. **Situação:** integrado no [PR #98](https://github.com/sonmook/portal-chamados/pull/98). A implementação v1.25.0 está em branch com [resultados próprios de 16/12](relatorios/v1.25.0-2026-12-16.md). Release e instalação permanecem v1.24.0. O PR #98 incorporou a exploração, planejou MEL-M13–16 e incluiu a manutenção do Django 6.0.11; sua conferência documental histórica não substitui as validações da implementação.
 
 [Documentação](README.md) · [Progresso](progresso.md) · [Guia atual](gestao-mudancas.md) · [Exploração de origem](relatorios/v1.24.0-exploracao-mudancas-2026-12-15.md) · [Evidências sanitizadas](relatorios/evidencias/v1.24.0-exploracao-mudancas-2026-12-15.json)
 
@@ -8,7 +8,7 @@
 
 Facilitar a recuperação consciente de um formulário em conflito, explicar por que o início não está autorizado, localizar diferenças entre revisões e orientar quem não pode dar aceite por ter participado da execução. A apresentação deve derivar das regras existentes, preservando autorização, controle de versão, independência, histórico e dados anteriores.
 
-A main consultada está em `ff9f2196c9722c9ff740033be215bc687045fa7a`, com o [PR #97](https://github.com/sonmook/portal-chamados/pull/97) integrado. A base funcional instalada é a [v1.24.0 publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.24.0), commit `ce5a70fcc5c3f38a175c79f812ea5da4ddd10dd3`. O registro local da exploração, commit `40b3a34e40b82f5a5161346de2fbdf264da71c8b`, é incluído neste PR com relatório e JSON sanitizado.
+Na elaboração do plano, a main consultada estava em `ff9f2196c9722c9ff740033be215bc687045fa7a`, com o [PR #97](https://github.com/sonmook/portal-chamados/pull/97) integrado. A base funcional instalada é a [v1.24.0 publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.24.0), commit `ce5a70fcc5c3f38a175c79f812ea5da4ddd10dd3`. O registro local da exploração, commit `40b3a34e40b82f5a5161346de2fbdf264da71c8b`, foi incluído no PR #98 com relatório e JSON sanitizado.
 
 Na exploração, sete contas independentes percorreram seis mudanças fictícias até Concluída, Revertida, Falhou e três Canceladas. Foram conferidos oito revisões, seis decisões, três execuções e 50 eventos, com decisões/aceites independentes. A instalação manteve 54 tabelas, 53 sequências, um arquivo privado e `.env` iguais antes/depois; essas contagens são daquela instalação, não metas universais. Os **826 testes/51 cenários** pertencem à atualização anterior; a exploração e este plano não os repetiram nem comprovam a futura v1.25.0.
 
@@ -71,7 +71,7 @@ O escopo não inclui recuperação de conflito em outros módulos/formulários, 
 
 Pontos de partida: [views e conflitos](../helpdesk/views_mudancas.py), [formulários](../helpdesk/forms_mudancas.py), [serviços/permissões/avaliação](../helpdesk/mudancas.py), [comparação](../helpdesk/revisao_mudancas.py), [planejamento](../helpdesk/templates/helpdesk/mudancas/formulario.html), [detalhe](../helpdesk/templates/helpdesk/mudancas/detalhe.html), [condições de início](../helpdesk/templates/helpdesk/mudancas/inicio.html), [comparação HTML](../helpdesk/templates/helpdesk/mudancas/comparacao.html), [execução](../helpdesk/templates/helpdesk/mudancas/execucao.html) e [retomada da ação atual](../helpdesk/static/helpdesk/js/mudancas-acao.js). Não são arquivos alterados por este plano.
 
-## Critérios de aceite propostos
+## Critérios de aceite do planejamento
 
 | ID | Melhoria | Critério verificável |
 | --- | --- | --- |

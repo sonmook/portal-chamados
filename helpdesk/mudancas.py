@@ -68,12 +68,24 @@ def participou(u, m):
     return ParticipanteExecucaoMudanca.objects.filter(execucao__mudanca=m, usuario=u).exists()
 
 
-def permissoes(u, m):
+def _papel_mudanca(u, m):
     acesso = bool(u.is_active and (administrador(u) or integrante_ativo(u, m.equipe_id)))
     coord = acesso and (administrador(u) or coordenador(u, m))
+    return acesso, coord
+
+
+def _condicoes_aceite(u, m, *, coord=None):
+    if coord is None:
+        _, coord = _papel_mudanca(u, m)
+    participante = participou(u, m) if coord or m.estado in EM_EXECUCAO else False
+    return dict(papel=coord, participou=participante, finalizador=coord and not participante)
+
+
+def permissoes(u, m):
+    acesso, coord = _papel_mudanca(u, m)
     editor = acesso and (coord or u.pk in (m.criado_por_id, m.responsavel_id))
     executor = acesso and m.responsavel_id == u.pk and executor_elegivel(u, m.equipe)
-    finalizador = coord and not participou(u, m)
+    finalizador = _condicoes_aceite(u, m, coord=coord)['finalizador']
     return {'consultar': acesso, 'editar': editor and m.estado == PLANEJAMENTO,
         'submeter': editor and m.estado == PLANEJAMENTO,
         'replanejar': editor and m.estado in (APROVACAO, APROVADA, REPROVADA),
@@ -90,6 +102,35 @@ def permissoes(u, m):
         'cancelar': editor and m.estado in ANTES_EXECUCAO,
         'nota': acesso and m.estado in PENDENTES,
         'vincular': editor and m.estado == PLANEJAMENTO}
+
+
+def orientar_aceite(u, m, p, execucao):
+    """Apresenta as mesmas condições de papel/participação usadas nas permissões."""
+    if m.estado in FINAIS:
+        return dict(mensagem='Esta mudança está encerrada. Não há novo aceite a registrar.', complemento='')
+    if m.estado not in EM_EXECUCAO:
+        return None
+    condicoes = _condicoes_aceite(u, m)
+    complemento = ('Aceitar e concluir exige situação Em validação; Aceitar restauração e encerrar exige '
+        'Em reversão. Encerrar como falha é permitido nas situações de execução, validação e reversão. '
+        'Cada ação exige seus relatos e confirmação do resultado; as condições são conferidas novamente ao registrar.')
+    if execucao is None:
+        mensagem = 'Os dados de execução e participação não estão disponíveis neste registro. Não é possível reconstruir um aceite ou seus participantes.'
+    elif condicoes['participou']:
+        mensagem = ('Você participou desta execução e não pode dar aceite, inclusive após passagem de executor '
+            'ou início da reversão. A restrição também vale para coordenadores e administradores participantes. '
+            'O aceite exige outra conta autorizada, com papel elegível e sem participação.')
+    elif not condicoes['papel']:
+        mensagem = ('Seu papel atual não permite dar aceite. É necessária uma conta autorizada de coordenação '
+            'da equipe ou administração, sem participação nesta execução. A ausência de participação, sozinha, não concede permissão.')
+    elif p['concluir']:
+        mensagem = 'Sua conta atende às condições de independência e papel para Aceitar e concluir nesta situação.'
+    elif p['revertida']:
+        mensagem = 'Sua conta atende às condições de independência e papel para Aceitar restauração e encerrar nesta situação.'
+    else:
+        mensagem = ('Sua conta atende às condições de independência e papel. Para Aceitar e concluir, '
+            'aguarde o envio para validação; Encerrar como falha exige registrar o resultado efetivo.')
+    return dict(mensagem=mensagem, complemento=complemento)
 
 
 def _exigir(u, m, operacao):
@@ -266,17 +307,54 @@ def avaliar_prontidao(m, *, agora=None, usuarios=None, prbs=None, ativos=None):
     return dict(versao=m.versao, avaliado_em=agora, itens=itens, pendencias=pendencias, pronto=not pendencias)
 
 
-def autorizacao_vigente(m, agora=None):
-    agora = agora or timezone.now()
+def avaliar_autorizacao(m, agora=None):
+    """Causas constatáveis da autorização, sem confundi-la com abertura da janela."""
+    agora = agora if agora is not None else timezone.now()
+    causas = []
+
+    def incluir(codigo, mensagem):
+        causas.append(dict(codigo=codigo, mensagem=mensagem))
+
+    if m.estado != APROVADA:
+        incluir('situacao', 'A situação atual não é Aprovada.')
     r = m.revisao_atual
-    if m.estado != APROVADA or not r or r.situacao != 'aprovada' or not isinstance(r.plano, dict):
-        return False
-    plano_atual = {c: getattr(m, c).isoformat() if c in ('janela_inicio', 'janela_fim') and getattr(m, c) else getattr(m, c) for c in PLANO}
-    if any(r.plano.get(c) != v for c, v in plano_atual.items()) or r.plano.get('equipe_id') != m.equipe_id or r.plano.get('responsavel_id') != m.responsavel_id or r.referencias != referencias(m):
-        return False
-    d = DecisaoMudanca.objects.filter(revisao=r, resultado='aprovada').select_related('autor').first()
-    return bool(d and independente(d.autor, m, r) and (administrador(d.autor) or coordenador(d.autor, m))
-        and m.janela_fim and agora < m.janela_fim and m.equipe.ativa)
+    if not r:
+        incluir('revisao_indisponivel', 'A revisão atual não está disponível neste registro.')
+    else:
+        if r.situacao != 'aprovada':
+            incluir('revisao_situacao', 'A revisão atual não tem situação Aprovada; consulte o histórico e retorne ao planejamento.')
+        metadados = (isinstance(r.plano, dict) and all(c in r.plano for c in (*PLANO, 'equipe_id', 'responsavel_id'))
+            and isinstance(r.autores, list) and all(type(pk) is int and pk > 0 for pk in r.autores)
+            and type(r.plano.get('equipe_id')) is int
+            and (r.plano.get('responsavel_id') is None or type(r.plano.get('responsavel_id')) is int)
+            and isinstance(r.referencias, dict))
+        if not metadados:
+            incluir('metadados', 'Há informações de autorização ausentes ou inválidas neste registro. Não é possível confirmar o plano e a independência históricos.')
+        else:
+            plano_atual = {c: getattr(m, c).isoformat() if isinstance(getattr(m, c), datetime) else getattr(m, c) for c in PLANO}
+            if (any(r.plano.get(c) != v for c, v in plano_atual.items()) or r.plano['equipe_id'] != m.equipe_id
+                    or r.plano['responsavel_id'] != m.responsavel_id or r.referencias != referencias(m)):
+                incluir('plano_divergente', 'O planejamento ou suas referências divergem da revisão aprovada. Retorne ao planejamento e submeta uma nova revisão.')
+        d = DecisaoMudanca.objects.filter(revisao=r, resultado='aprovada').select_related('autor').first()
+        if not d:
+            incluir('decisao_indisponivel', 'Não há decisão de aprovação disponível para a revisão atual.')
+        else:
+            if metadados and not independente(d.autor, m, r):
+                incluir('independencia', 'A decisão não atende à independência exigida para esta revisão. Retorne ao planejamento.')
+            if not (administrador(d.autor) or coordenador(d.autor, m)):
+                incluir('aprovador_elegivel', 'O aprovador não atende à elegibilidade atual de coordenação ou administração. Revalide a elegibilidade e retorne ao planejamento.')
+    janela = classificar_janela(m, agora)
+    if janela == 'indisponivel':
+        incluir('janela_indisponivel', 'As informações da janela estão ausentes ou inválidas. Revise o planejamento.')
+    elif janela == 'encerrada':
+        incluir('janela_encerrada', 'A janela aprovada terminou; a autorização expirou no tempo. Retorne ao planejamento para definir outra janela e submeter uma nova revisão.')
+    if not m.equipe.ativa:
+        incluir('equipe_inativa', 'A equipe está inativa. A autorização não permite novo início nesta condição.')
+    return dict(vigente=not causas, causas=causas, avaliado_em=agora)
+
+
+def autorizacao_vigente(m, agora=None):
+    return bool(avaliar_autorizacao(m, agora)['vigente'])
 
 
 def classificar_janela(m, agora):
@@ -297,8 +375,9 @@ def avaliar_inicio(m, *, agora=None, usuarios=None, prbs=None, ativos=None):
 
     janela = classificar_janela(m, agora)
     incluir('estado', 'Situação aprovada', m.estado == APROVADA, 'A mudança precisa estar Aprovada.')
-    incluir('autorizacao', 'Autorização vigente', autorizacao_vigente(m, agora),
-        'A autorização não está vigente. Revalide o aprovador e retorne ao planejamento.')
+    autorizacao = avaliar_autorizacao(m, agora)
+    incluir('autorizacao', 'Autorização vigente', autorizacao['vigente'],
+        ' '.join(c['mensagem'] for c in autorizacao['causas']))
     incluir('janela', 'Janela de execução', janela == 'aberta', 'Inicie somente dentro da janela aprovada.')
     incluir('equipe', 'Equipe ativa', m.equipe.ativa, 'A equipe precisa estar ativa para iniciar.')
     executor = usuarios.get(m.responsavel_id) if usuarios is not None else m.responsavel
@@ -317,7 +396,7 @@ def avaliar_inicio(m, *, agora=None, usuarios=None, prbs=None, ativos=None):
     incluir('referencias', 'PRBs e ativos relacionados', validas,
         'Referências mudaram de equipe ou disponibilidade. Replaneje e revise os vínculos.')
     pendencias = [i for i in itens if not i['pronto']]
-    return dict(versao=m.versao, avaliado_em=agora, janela=janela, itens=itens,
+    return dict(versao=m.versao, avaliado_em=agora, janela=janela, autorizacao=autorizacao, itens=itens,
         pendencias=pendencias, pronto=not pendencias)
 
 

@@ -1,3 +1,4 @@
+{% if orientacao_aceite %}<section class="card card-body mb-4" aria-labelledby="aceite-mud"><h2 class="h5" id="aceite-mud">Aceite independente e encerramento</h2><p role="status">{{ orientacao_aceite.mensagem }}</p>{% if orientacao_aceite.complemento %}<p class="small text-muted mb-0">{{ orientacao_aceite.complemento }}</p>{% endif %}</section>{% endif %}
 {% if execucao_mud %}
 <section class="card card-body mb-4" aria-labelledby="execucao-mud">
   <h2 class="h5" id="execucao-mud">Execução e resultado</h2>

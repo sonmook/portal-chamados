@@ -1,8 +1,8 @@
 # Gestão de Mudanças
 
-[Documentação](README.md) · [Plano v1.24.0](planejamento-gestao-mudancas-v1.24.0.md) · [Notas v1.24.0](releases/v1.24.0.md) · [Validações e limites](relatorios/v1.24.0-2026-12-11.md)
+[Documentação](README.md) · [Plano v1.25.0](planejamento-gestao-mudancas-v1.25.0.md) · [Notas v1.25.0](releases/v1.25.0.md) · [Validações e limites](relatorios/v1.25.0-2026-12-16.md)
 
-Este guia descreve a v1.24.0, integrada no PR #96, publicada e [instalada no Docker/Windows](relatorios/v1.24.0-windows-2026-12-11.md). A [exploração de 15/12/2026](relatorios/v1.24.0-exploracao-mudancas-2026-12-15.md) fundamenta o [planejamento da v1.25.0](planejamento-gestao-mudancas-v1.25.0.md), proposto com 32 critérios e testes futuros para MEL-M13–16. O comportamento descrito neste guia continua sendo o implementado na v1.24.0.
+Este guia descreve o código v1.25.0 implementado em branch conforme o plano do PR #98. A versão publicada e instalada continua v1.24.0, com [registro independente](relatorios/v1.24.0-windows-2026-12-11.md). Implementação, merge, publicação e atualização Docker são etapas diferentes.
 
 O módulo registra intervenções normais planejadas por uma equipe. O portal conserva plano, autorização, fatos e aceite; a equipe realiza a intervenção nos equipamentos. Não há execução automática, agendamento de comandos, aprovação emergencial, anexos próprios ou aprovação por vários revisores neste MVP.
 
@@ -21,6 +21,18 @@ Relacione PRBs e ativos da mesma equipe durante o planejamento. Ativos baixados 
 No detalhe em Planejamento, **Prontidão para submeter** reúne todas as pendências do plano salvo, com versão e horário da consulta. Campos, janela, equipe, executor, referências e aprovador independente são avaliados. Os links de correção aparecem somente para ações autorizadas. Salve alterações ainda abertas no formulário antes de conferir o checklist.
 
 Enquanto houver pendências, a opção de submissão fica indisponível com explicação; outras ações conservam suas permissões. Quando estiver pronto, selecione a submissão e informe o motivo. A existência de aprovador elegível é informada sem listar contas ou reservar a decisão. O servidor revalida as regras e a versão ao receber o envio, inclusive se a janela ou o acesso mudaram após a consulta. A recusa não cria revisão/evento parcial.
+
+## Recuperar um conflito no planejamento
+
+Se outra edição ocorrer antes de salvar, o portal recusa a gravação e conserva o texto e a versão enviados. O resumo de erros permite voltar aos campos; recebe foco com JavaScript e usa âncora/links sem JavaScript. **Versão atual salva** mostra os valores persistidos, o registro, a situação e o instante da consulta, separadamente do rascunho.
+
+Copie os trechos úteis antes de sair da página. Consulte a mudança atual em outra aba e, quando a situação e sua permissão permitirem, abra um formulário novo para reaplicar manualmente apenas o que fizer sentido. O GET novo recebe a versão atual; uma nova disputa continua sendo recusada. Consultar não salva, não reserva a versão e não renova o rascunho. Se a situação deixou de permitir edição, a página conserva o rascunho e oferece consulta sem Salvar. A perda de acesso é respeitada.
+
+## Entender o impedimento de início
+
+**Condições para iniciar** distingue problemas da revisão/decisão/plano, informações indisponíveis, elegibilidade atual do aprovador, equipe inativa e fim da janela. Quando a única causa é o tempo, a orientação é replanejar a janela; não corrigir a conta do aprovador. Mais de uma causa pode aparecer.
+
+Uma janela futura pode manter a autorização, mas ainda impede iniciar. A avaliação usa um instante do servidor, mostra São Paulo e não reserva a execução. Atualizar é somente leitura; registrar o início confere novamente versão, autorização, janela e referências.
 
 ## Aprovar uma revisão
 
@@ -48,9 +60,15 @@ Durante a execução, a coordenação/administração pode passar o trabalho a o
 
 O resumo separa início real, **Envio para validação**, início de reversão e encerramento, com resultado e finalizador. Datas não registradas permanecem ausentes. Uma mudança revertida ou falha pode terminar sem envio para validação; isso não indica execução pendente. Cancelamento anterior à execução informa que não há execução a encerrar.
 
+## Entender o aceite independente
+
+A orientação aparece mesmo quando não existe formulário de ação. Executor anterior, sucessor e quem iniciou reversão continuam participantes e não podem dar aceite, inclusive quando são coordenadores ou administradores. Uma conta sem participação também precisa ter papel autorizado de coordenação da equipe ou administração; não basta escolher qualquer outra pessoa.
+
+**Aceitar e concluir** exige Em validação; **Aceitar restauração e encerrar**, Em reversão; **Encerrar como falha** segue disponível nas situações já admitidas de execução, validação e reversão. Relatos e confirmação de resultado continuam obrigatórios. Outras ações legítimas permanecem disponíveis. Registros finais aparecem encerrados; dados ausentes de um legado são apresentados como indisponíveis, sem fabricar participantes ou aceite.
+
 ## Comparar revisões congeladas
 
-No detalhe, **Comparar revisões** permite escolher duas revisões da mesma mudança, inclusive anteriores à página atual. As duas últimas são selecionadas inicialmente; mesma revisão e ordem inversa também são válidas. O quadro mostra valores e situação por campo: igual, alterado ou comparação indisponível. Use a rolagem horizontal da tabela no celular.
+No detalhe, **Comparar revisões** permite escolher duas revisões da mesma mudança, inclusive anteriores à página atual. As duas últimas são selecionadas inicialmente; mesma revisão e ordem inversa também são válidas. O quadro mostra valores e situação por campo: igual, alterado ou comparação indisponível. Use a rolagem horizontal da tabela no celular. **Todos os campos** é o padrão. **Diferenças e campos indisponíveis** mostra somente linhas alteradas ou sem dados comparáveis, mantendo esses rótulos distintos. Os totais globais não mudam e a quantidade mostrada é explícita. Um recorte vazio informa isso e permite voltar ao completo; seleção A/B, contexto e referências permanecem disponíveis nos dois modos, inclusive sem JavaScript.
 
 Os valores do plano e os nomes de equipe/executor vêm do snapshot, sem reconstrução pelo cadastro atual. Cada coluna também apresenta submissão, situação da revisão e decisão preservada, com parecer e ciência disponíveis. Nomes de submetente/decisor são do cadastro atual e isso é explicitado; uma decisão Aprovada em revisão Invalidada não equivale à autorização vigente. Ausências de metadados são explicadas sem preenchimento artificial.
 
