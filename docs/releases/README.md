@@ -2,11 +2,11 @@
 
 [Voltar à documentação](../README.md) · [Releases no GitHub](https://github.com/sonmook/portal-chamados/releases) · [Versionamento e publicação](../versionamento.md)
 
-A versão do código em branch é **1.25.0**, definida em [VERSION](../../VERSION), implementada conforme o [plano integrado no PR #98](../planejamento-gestao-mudancas-v1.25.0.md) e validada localmente em branch, com [registro próprio](../relatorios/v1.25.0-2026-12-16.md). A versão publicada e instalada permanece v1.24.0, com [registro próprio](../relatorios/v1.24.0-windows-2026-12-11.md). Implementação, merge, Release e instalação são etapas distintas; as notas históricas conservam seus resultados.
+A versão do código é **1.25.0**, definida em [VERSION](../../VERSION), integrada no [PR #99](https://github.com/sonmook/portal-chamados/pull/99), [publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.25.0) e [instalada no Docker/Windows em 19/12/2026](../relatorios/v1.25.0-windows-2026-12-19.md). Os resultados da implementação e da instalação têm origens próprias; notas e evidências históricas permanecem preservadas.
 
 | Versão | Principais atualizações |
 | --- | --- |
-| [v1.25.0](v1.25.0.md) | Conflito recuperável, diagnóstico causal, recorte de diferenças e orientação de aceite; implementação em branch, 855 testes PostgreSQL sem ignorados e 55 cenários por backend, com [preservação e limites](../relatorios/v1.25.0-2026-12-16.md); sem Release/instalação nesta etapa. |
+| [v1.25.0](v1.25.0.md) | Conflito recuperável, diagnóstico causal, recorte e aceite orientado; integrada no PR #99, publicada e [instalada no Docker/Windows em 19/12](../relatorios/v1.25.0-windows-2026-12-19.md), com 855 testes/55 cenários e dados preservados. |
 | [v1.24.0](v1.24.0.md) | Relatos com confirmação fiel, retomada acessível, contexto de revisões e condição da janela na fila; integrada no PR #96, publicada e [instalada no Docker/Windows em 11/12](../relatorios/v1.24.0-windows-2026-12-11.md), com dados preservados, 826 testes/51 cenários aprovados. |
 | [v1.23.0](v1.23.0.md) | Condições para iniciar, ações orientadas, encerramento claro e comparação de revisões; integrada nos PRs #93/#91, publicada e [instalada no Docker/Windows em 11/12](../relatorios/v1.23.0-windows-2026-12-11.md), com dados preservados, 805 testes/47 cenários aprovados. |
 | [v1.22.0](v1.22.0.md) | Prontidão do plano salvo, preenchimento preservado, orientação de aprovação e campos alterados legíveis; integrada no PR #90, publicada e [instalada no Docker/Windows](../relatorios/v1.22.0-windows-2026-12-07.md), com dados preservados, 774 testes/43 cenários aprovados. |

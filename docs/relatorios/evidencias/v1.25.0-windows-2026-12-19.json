@@ -1,0 +1,131 @@
+{
+  "data": "2026-12-19",
+  "status": "aprovado",
+  "versao": "1.25.0",
+  "commit": "a673b633e13fbd09e1abaa5fb61ad7a70e4d9825",
+  "origem": {
+    "versao": "1.24.0",
+    "commit": "ce5a70fcc5c3f38a175c79f812ea5da4ddd10dd3"
+  },
+  "ambiente": {
+    "perfil": "core.settings_postgres_test",
+    "projeto": "nexaltri-postgres-teste",
+    "contexto": "desktop-linux",
+    "porta": 8001
+  },
+  "configuracao_original_reutilizada": true,
+  "volumes": [
+    "nexaltri-postgres-teste_banco_teste",
+    "nexaltri-postgres-teste_arquivos_teste"
+  ],
+  "backup": {
+    "verificado": true,
+    "versao": "1.24.0",
+    "feito_com_imagem_anterior_antes_da_troca": true,
+    "copia_local_verificada": true,
+    "imagem_anterior_preservada": true,
+    "arquivos_manifesto": 2
+  },
+  "preservacao": {
+    "tabelas": 54,
+    "sequencias": 53,
+    "arquivos": 1,
+    "igualdade_integral": true,
+    "metadados_django_incluidos": true,
+    "apos_atualizacao": true,
+    "apos_testes": true
+  },
+  "regressao": {
+    "testes": 855,
+    "backend": "postgresql",
+    "falhas": 0,
+    "erros": 0,
+    "ignorados": 0
+  },
+  "navegador": {
+    "total": 55,
+    "roteiros": {
+      "atendimento_inventario": {
+        "cenarios": 21,
+        "recuperacao": true,
+        "bancos_criados": 2,
+        "bancos_removidos": 2
+      },
+      "problemas": {
+        "cenarios": 8,
+        "recuperacao": true,
+        "bancos_criados": 2,
+        "bancos_removidos": 2
+      },
+      "mudancas": {
+        "cenarios": 26,
+        "recuperacao": true,
+        "bancos_criados": 2,
+        "bancos_removidos": 2
+      }
+    },
+    "indicadores": {
+      "rascunho_sem_executor": {
+        "cadastro_e_detalhe": true,
+        "fila": true,
+        "atribuicao_posterior": true
+      },
+      "preparacao_revisao": {
+        "checklist": true,
+        "preenchimento": true,
+        "independencia": true,
+        "historico": true
+      },
+      "execucao_revisoes": {
+        "inicio": true,
+        "acoes": true,
+        "encerramento": true,
+        "comparacao": true
+      },
+      "consulta_relatos": {
+        "relatos": true,
+        "retomada": true,
+        "contexto": true,
+        "janela": true
+      },
+      "orientacao_consulta": {
+        "conflito": true,
+        "diagnostico": true,
+        "diferencas": true,
+        "aceite": true
+      }
+    },
+    "bancos_temporarios_removidos": 6
+  },
+  "dependencias": {
+    "django_anterior": "6.0.9",
+    "django_instalado": "6.0.11",
+    "lockfiles_da_release": true
+  },
+  "final": {
+    "http": 200,
+    "versao_confirmada": true,
+    "app_saudavel": true,
+    "banco_saudavel": true,
+    "checkout_limpo": true
+  },
+  "fontes_sha256": {
+    "execucao.txt": "3b857641b426a60f86a895ca9afc5f006ad2b4330b303cc30d713ef9d85ad441",
+    "resultado.json": "b8e2897078ab8bafa94c2c85fd4974b33416c1db9af8b5ec9193e87ae21107b3",
+    "regressao.json": "2dda065cc9195cf428034a8e0caf17380bfb0eda1be2eb7c82f57ca44039e6bc",
+    "navegador.json": "6ef2d1d391953c91a051afe02085674a60829ab71cf58f246f808cd92e7b9547",
+    "preservacao-dados.json": "70bea3f60169328c592a7fa35340afb37a7308950609d0ed43d3d421fa5099a5",
+    "preservacao-dados-final.json": "70bea3f60169328c592a7fa35340afb37a7308950609d0ed43d3d421fa5099a5",
+    "navegador/resumo.json": "6ef2d1d391953c91a051afe02085674a60829ab71cf58f246f808cd92e7b9547",
+    "navegador/resultados.json": "856e77f4fd96658dcf68524074e574738c36bcdf065730a0e80ec513bbfdf8c4",
+    "navegador/prbs/resultados.json": "fa9932bdc4c818012151d1133e69134dbf2e056d4354bc09319f2e57b1cf2c0d",
+    "navegador/mudancas/resultados.json": "aa5c12b6b2b1356c76cbe3b1047d87ade2a553782e13d6af944a8615ea522bfa",
+    "manifesto_backup_privado": "b2dc88a9ea6f8e678cd79db12b861e4b1f5c638ca1ee7d4b67c195bbe5fa1d19",
+    "atualizador_v125": "1329b0f600d5e87e417f3793dc4b42b2858dbf6257acf88dc7562af679405a4a",
+    "verificacao_local": "ef24e05a507d0bf0049fddb714e077835138c8ab574849c6a92eb804c674f925"
+  },
+  "limites": [
+    "Recuperacoes dos roteiros usam massas ficticias e destinos separados; o backup da instalacao teve integridade verificada, sem restauracao sobre a origem.",
+    "Uso individual/local; sem carga, SMTP/OAuth externos ou intervencao fisica em infraestrutura."
+  ]
+}
