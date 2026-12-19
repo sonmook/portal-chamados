@@ -21,26 +21,31 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 
 | Área | Situação |
 | --- | --- |
-| Versão publicada | [v1.24.0](docs/releases/v1.24.0.md), integrada no [PR #96](https://github.com/sonmook/portal-chamados/pull/96), [publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.24.0) e [instalada no Docker em 11/12/2026](docs/relatorios/v1.24.0-windows-2026-12-11.md) |
-| Produto | Gestão de Mudanças com confirmação fiel de relatos, retomada acessível, contexto das revisões e janela na fila; v1.24.0 publicada e instalada localmente |
+| Versão publicada | [v1.25.0](docs/releases/v1.25.0.md), integrada no [PR #99](https://github.com/sonmook/portal-chamados/pull/99), [publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.25.0) e [instalada no Docker em 19/12/2026](docs/relatorios/v1.25.0-windows-2026-12-19.md) |
+| Produto | Gestão de Mudanças com conflito recuperável, diagnóstico de autorização/janela, recorte de diferenças e orientação de aceite; v1.25.0 publicada e instalada |
 | Desenvolvimento local | SQLite, perfil `core.settings`, porta 8000 |
 | PostgreSQL | Ambiente isolado de testes na porta 8001; banco, migração fictícia e recuperação automatizada validados |
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
 | Instalação local | v1.24.0 confirmada em 11/12/2026; `.env` e volumes reutilizados, backup verificado, 54 tabelas/53 sequências e um arquivo privado preservados. [Registro e limites](docs/relatorios/v1.24.0-windows-2026-12-11.md) |
 | Exploração de Mudanças | Ciclo da v1.24.0 percorrido em 15/12/2026 com sete contas fictícias: seis finais, oito revisões, seis decisões e 50 eventos; instalação preservada e quatro propostas MEL-M13–16 para planejar a v1.25.0. [Achados e limites](docs/relatorios/v1.24.0-exploracao-mudancas-2026-12-15.md) |
-| Entrega atual | v1.25.0 implementada em branch conforme o [plano do PR #98](docs/planejamento-gestao-mudancas-v1.25.0.md); [validações e preservação](docs/relatorios/v1.25.0-2026-12-16.md), sem publicação/instalação nesta etapa |
-| Planejamento atual | [v1.25.0](docs/planejamento-gestao-mudancas-v1.25.0.md) integrado no PR #98; 32 critérios implementados, MUD-23–26 e 26 mudanças/55 cenários conferidos na branch |
-| Plano da entrega | [Planejamento v1.24.0](docs/planejamento-gestao-mudancas-v1.24.0.md), integrado no PR #95: MEL-M09–12 e 32 critérios, com MUD-19–22 implementados e histórico/dados preservados |
+| Entrega atual | v1.25.0 integrada no PR #99, publicada e instalada; [implementação/CI](docs/relatorios/v1.25.0-2026-12-16.md) e [atualização Docker](docs/relatorios/v1.25.0-windows-2026-12-19.md) com registros independentes |
+| Planejamento atual | [v1.25.0](docs/planejamento-gestao-mudancas-v1.25.0.md) integrado no PR #98 e implementado no PR #99; 32 critérios e MUD-23–26 entregues |
+| Plano da entrega | [Planejamento v1.25.0](docs/planejamento-gestao-mudancas-v1.25.0.md), integrado no PR #98; MEL-M13–16 e 32 critérios implementados no PR #99, com histórico/dados preservados |
 | Validação da implementação | v1.25.0: 855 testes PostgreSQL sem ignorados; 855 SQLite/Linux com 34 exclusivos PostgreSQL ignorados; 55 cenários por backend. [Revisão, critérios e limites](docs/relatorios/v1.25.0-2026-12-16.md) |
-| Validação da instalação | v1.24.0: 826 testes PostgreSQL sem ignorados e 51 cenários, com recuperação isolada e seis bancos temporários removidos. [Registro Windows](docs/relatorios/v1.24.0-windows-2026-12-11.md) |
+| Validação da instalação | v1.25.0: 855 testes PostgreSQL sem ignorados, 55 cenários Chromium, recuperação isolada, seis bancos temporários removidos e dados preservados. [Registro Windows](docs/relatorios/v1.25.0-windows-2026-12-19.md) |
 
-O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O uso atual é individual e local, com dados fictícios. A instalação PostgreSQL foi atualizada da v1.23.0 para a v1.24.0 em 11/12/2026, reutilizando `.env` e volumes, com backup verificado pela imagem anterior antes da troca do código e comparação integral após atualização/testes. Aprovados 826 testes sem ignorados e 51 cenários Chromium. [Registro local e limites](docs/relatorios/v1.24.0-windows-2026-12-11.md). A abertura a outros testadores e a preparação operacional serão planejadas posteriormente.
+O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O uso atual é individual e local, com dados fictícios. A instalação PostgreSQL foi atualizada para a v1.25.0 em 19/12/2026, reutilizando `.env` e volumes, com backup anterior verificado e comparação integral após atualização/testes. Aprovados 855 testes sem ignorados e 55 cenários. [Registro local e limites](docs/relatorios/v1.25.0-windows-2026-12-19.md). A abertura a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
 
+### 19/12/2026 — Atualização da v1.25.0 no Docker/Windows
+
+Atualização para a tag oficial, reutilizando `.env` e os dois volumes existentes. Backup criado/verificado com a imagem v1.24.0 antes da troca do código, com cópia local e imagem anterior preservadas. Mesmas 54 tabelas, 53 sequências e um arquivo privado após atualização e novamente após **855 testes PostgreSQL sem ignorados e 55 cenários Chromium**. HTTP 200/versão 1.25.0 e app/banco saudáveis confirmados. [Registro e evidências](docs/relatorios/v1.25.0-windows-2026-12-19.md). Documentação em checkout separado, sem repetir a instalação.
+
+
 ### 16/12/2026 — Implementação da v1.25.0
 
-MEL-M13–16 entregam conflito recuperável com versão salva independente, diagnóstico causal de autorização/janela, recorte de diferenças e orientação de aceite. **855 testes PostgreSQL sem ignorados, 855 SQLite/Linux com 34 exclusivos PostgreSQL ignorados e 55 cenários Chromium por backend**. Ensaio v1.24.0/recuperação e volumes originais preservados; instalação permanece na versão publicada. [Relatório, critérios e limites](docs/relatorios/v1.25.0-2026-12-16.md) · [Cinco capturas reais](docs/imagens/v1.25.0/README.md). Implementação em branch; merge, Release e atualização Docker têm etapas próprias.
+MEL-M13–16 entregam conflito recuperável com versão salva independente, diagnóstico causal de autorização/janela, recorte de diferenças e orientação de aceite. **855 testes PostgreSQL sem ignorados, 855 SQLite/Linux com 34 exclusivos PostgreSQL ignorados e 55 cenários Chromium por backend**. Ensaio v1.24.0/recuperação e volumes originais preservados; instalação permanece na versão publicada. [Relatório, critérios e limites](docs/relatorios/v1.25.0-2026-12-16.md) · [Cinco capturas reais](docs/imagens/v1.25.0/README.md). Implementação integrada no PR #99 e publicada; a instalação posterior tem [registro próprio](docs/relatorios/v1.25.0-windows-2026-12-19.md).
 
 ### 15/12/2026 — Correção da auditoria do PR #98
 

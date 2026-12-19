@@ -1,5 +1,7 @@
 # Ambiente local de testes com PostgreSQL
 
+**Instalação local confirmada em 19/12/2026:** v1.25.0, com `.env`/volumes existentes, backup verificado pela imagem anterior antes da troca do código e igualdade integral de tabelas/metadados/sequências/arquivos. 855 testes PostgreSQL sem ignorados e 55 cenários Chromium aprovados. [Registro e evidências](relatorios/v1.25.0-windows-2026-12-19.md). Os resultados anteriores abaixo permanecem históricos.
+
 [Índice](README.md) · [Configuração](configuracao.md) · [Atualização e troca de pasta](atualizacao.md)
 
 Esta preparação corresponde à etapa 0 do plano de evolução. O perfil `core.settings_postgres_test` usa um banco novo chamado `nexaltri_test`, arquivos próprios e servidor local em **http://127.0.0.1:8001/**. O ensaio fictício de migração e a [recuperação PostgreSQL com arquivos privados](backup-postgresql.md) possuem validações próprias; a instalação operacional e a importação de uma base existente continuam como próximas etapas.

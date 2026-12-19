@@ -2,7 +2,7 @@
 
 [Documentação](README.md) · [Plano v1.25.0](planejamento-gestao-mudancas-v1.25.0.md) · [Notas v1.25.0](releases/v1.25.0.md) · [Validações e limites](relatorios/v1.25.0-2026-12-16.md)
 
-Este guia descreve o código v1.25.0 implementado em branch conforme o plano do PR #98. A versão publicada e instalada continua v1.24.0, com [registro independente](relatorios/v1.24.0-windows-2026-12-11.md). Implementação, merge, publicação e atualização Docker são etapas diferentes.
+Este guia descreve a v1.25.0, integrada no PR #99 conforme o plano do PR #98, publicada e [instalada no Docker/Windows em 19/12/2026](relatorios/v1.25.0-windows-2026-12-19.md). Implementação/CI e instalação têm registros independentes, com dados anteriores preservados.
 
 O módulo registra intervenções normais planejadas por uma equipe. O portal conserva plano, autorização, fatos e aceite; a equipe realiza a intervenção nos equipamentos. Não há execução automática, agendamento de comandos, aprovação emergencial, anexos próprios ou aprovação por vários revisores neste MVP.
 

@@ -1,18 +1,20 @@
 # Progresso da evolução do Nexaltri
 
-**Atualizado em:** 16/12/2026. v1.25.0 implementada e validada em branch, conforme o plano integrado no PR #98. Publicação/instalação permanecem na v1.24.0, com resultados históricos conservados.
+**Atualizado em:** 19/12/2026. v1.25.0 integrada no PR #99, publicada e instalada no Docker/Windows. Resultados históricos conservam sua origem.
 
-**Versão do código:** 1.25.0 em branch. MEL-M13–16: conflito recuperável, diagnóstico causal de autorização/janela, recorte das diferenças e orientação de aceite independente. **855 testes PostgreSQL sem ignorados, 855 SQLite/Linux com 34 exclusivos PostgreSQL ignorados e 55 cenários Chromium por backend**. [Notas](releases/v1.25.0.md) · [32 critérios, revisão e limites](relatorios/v1.25.0-2026-12-16.md) · [Capturas](imagens/v1.25.0/README.md).
+**Versão do código:** 1.25.0, conforme plano integrado no PR #98 e implementação no PR #99. MEL-M13–16 entregues e validações de implementação próprias. [Notas](releases/v1.25.0.md) · [32 critérios e limites](relatorios/v1.25.0-2026-12-16.md) · [Capturas](imagens/v1.25.0/README.md).
 
 **Preservação em 16/12:** origem fictícia v1.24.0 e cópia recuperada mantiveram integralmente tabelas/metadados/sequências/arquivo após atualização e suítes. Instalação original continuou parada, com `.env`/checkout preservados e dois volumes idênticos em comparação somente leitura. QA próprio parado mantendo volumes. Sem implantação da v1.25.0 nesta etapa.
 
-**Versão publicada e instalada localmente:** 1.24.0, [publicada em Releases](https://github.com/sonmook/portal-chamados/releases/tag/v1.24.0) e confirmada no Docker/Windows em 11/12/2026. Commit instalado: `ce5a70fcc5c3f38a175c79f812ea5da4ddd10dd3`. `.env`/volumes reutilizados, backup criado/verificado com a imagem v1.23.0 antes da troca do código, 54 tabelas/53 sequências/um arquivo preservados, 826 testes sem ignorados e 51 cenários aprovados. [Registro, evidências e limites](relatorios/v1.24.0-windows-2026-12-11.md).
+**Versão publicada e instalada localmente:** 1.25.0, [publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.25.0) e confirmada no Docker/Windows em 19/12/2026. Commit `a673b633e13fbd09e1abaa5fb61ad7a70e4d9825`. `.env`/volumes reutilizados, backup verificado pela imagem v1.24.0 antes da troca do código, mesmas 54 tabelas/53 sequências/1 arquivo preservados, 855 testes PostgreSQL sem ignorados e 55 cenários aprovados. HTTP 200 e app/banco saudáveis. [Registro, evidências e limites](relatorios/v1.25.0-windows-2026-12-19.md).
 
-**Planejamento v1.25.0 em 15/12/2026:** integrado no [PR #98](https://github.com/sonmook/portal-chamados/pull/98), incluindo as quatro melhorias MEL-M13–16, 32 critérios e preservação. A implementação em branch tem [validações próprias de 16/12](relatorios/v1.25.0-2026-12-16.md); o plano não é evidência antecipada dos testes. Django 6.0.11 da manutenção do PR #98 continua aplicado.
+**Planejamento v1.25.0 em 15/12/2026:** integrado no [PR #98](https://github.com/sonmook/portal-chamados/pull/98), incluindo as quatro melhorias MEL-M13–16, 32 critérios e preservação. A implementação integrada no PR #99 tem [validações próprias de 16/12](relatorios/v1.25.0-2026-12-16.md); o plano não é evidência antecipada dos testes. Django 6.0.11 da manutenção do PR #98 continua aplicado.
 
 **Correção dos checks do PR #98 em 15/12/2026:** Django 6.0.9 → 6.0.11 no checkout separado, com hashes regenerados, demais versões preservadas e zero vulnerabilidades conhecidas em 17 dependências consultadas. Instalação nova e regressão Linux/SQLite aprovadas; checks da revisão final devem ser conferidos no PR. Preparação técnica sem alterar VERSION, Release ou instalação Docker. [Evidências, comandos e limites locais Windows](relatorios/correcao-dependencias-pr98-2026-12-15.md).
 
-**Histórico da instalação anterior:** v1.23.0, [instalada em 11/12/2026](relatorios/v1.23.0-windows-2026-12-11.md); seus 805 testes/47 cenários permanecem separados da instalação v1.24.0 e dos resultados da implementação.
+**Instalação anterior:** v1.24.0, instalada em 11/12/2026, com 826 testes/51 cenários e [registro próprio](relatorios/v1.24.0-windows-2026-12-11.md).
+
+**Histórico da instalação v1.23.0:** v1.23.0, [instalada em 11/12/2026](relatorios/v1.23.0-windows-2026-12-11.md); seus 805 testes/47 cenários permanecem separados da instalação v1.24.0 e dos resultados da implementação.
 
 **Exploração em 15/12/2026:** v1.24.0 percorrida com sete contas fictícias em ambiente separado; seis finais, oito revisões, seis decisões, três execuções e 50 eventos conferidos. Duas comparações integrais confirmaram 54 tabelas, 53 sequências, arquivo privado e `.env` da instalação inalterados. MEL-M13–16 propõem conflitos recuperáveis, diagnóstico específico, diferenças localizáveis e orientação de aceite independente. [Relatório, evidências e limites](relatorios/v1.24.0-exploracao-mudancas-2026-12-15.md). O [planejamento da v1.25.0](planejamento-gestao-mudancas-v1.25.0.md) foi integrado no PR #98; a implementação posterior tem registro próprio.
 

@@ -1,6 +1,6 @@
 # Homologação funcional no navegador
 
-Na **v1.25.0 em branch**, o orquestrador exige **55 cenários**: 21 atendimento/inventário, oito PRBs e 26 mudanças, com MUD-23–26 e os quatro indicadores booleanos de `orientacao_consulta`. Confere revisão esperada, versão/backend, recuperação e contratos anteriores. [Resultados e limites](relatorios/v1.25.0-2026-12-16.md).
+Na **v1.25.0**, integrada no PR #99 e publicada, o orquestrador exige **55 cenários**: 21 atendimento/inventário, oito PRBs e 26 mudanças, com MUD-23–26 e os quatro indicadores booleanos de `orientacao_consulta`. Confere revisão esperada, versão/backend, recuperação e contratos anteriores. [Resultados e limites](relatorios/v1.25.0-2026-12-16.md).
 
 Na **v1.24.0**, `python scripts/homologar_navegador.py` exige 51 cenários SQLite: 21 de atendimento/inventário, oito de PRBs e 22 de mudanças. MUD-19–22 ampliam relatos, retomada acessível, contexto de revisões e janela na fila, com teclado e uso sem JavaScript. O resumo exige os quatro indicadores de `consulta_relatos`, além dos indicadores anteriores, e recuperação/limpeza de cada massa. [Resultados da implementação e limites](relatorios/v1.24.0-2026-12-11.md); registros abaixo preservam as versões anteriores.
 

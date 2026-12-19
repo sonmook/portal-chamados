@@ -1,5 +1,12 @@
 # Histórico de atualizações
 
+## Documentação — atualização Docker/Windows da v1.25.0 (19/12/2026)
+
+- Instalada a tag oficial, com `.env`/volumes reutilizados e backup criado/verificado pela imagem v1.24.0 antes da troca do código. Cópia local e imagem anterior preservadas.
+- Mesmas 54 tabelas/53 sequências/um arquivo após atualização e testes; 855 testes PostgreSQL sem ignorados, 55 cenários Chromium, recuperação isolada, seis bancos temporários removidos e HTTP 200/versão 1.25.0. [Registro e evidências](docs/relatorios/v1.25.0-windows-2026-12-19.md).
+- Documentação em checkout separado, sem nova implementação, atualização ou mudança de VERSION/notas publicadas.
+
+
 ## v1.25.0 — Conflitos, diagnósticos e leitura de mudanças (16/12/2026)
 
 - MEL-M13–16 implementadas conforme o plano integrado no PR #98: resumo acessível e versão salva no conflito, diagnóstico causal da autorização, recorte das comparações e orientação de aceite independente.
