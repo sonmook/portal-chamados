@@ -6,6 +6,8 @@
 
 ## Objetivo, base e evidências
 
+**Manutenção posterior no mesmo PR:** [exceção temporária controlada do Pillow](relatorios/triagem-pillow-pr101-2026-12-26.md), autorizada pelo mantenedor em 26/12/2026, com auditoria integral, guardas e prazo máximo 02/01/2027 00:00 UTC. Essa manutenção altera CI/ferramentas e tem validações próprias; a conferência documental original do planejamento, no commit `18923abfe9cc6ad8d2b43a2fab43457717a9202f`, conserva suas contagens e escopo históricos. As quatro melhorias funcionais continuam previstas.
+
 Dar um retorno claro após transferir uma mudança, orientar o retorno de um plano reprovado, localizar mudanças por condição temporal da janela e facilitar a leitura do rascunho em conflito. Manter as regras de acesso, revisão independente, execução, aceite e controle de versão já existentes.
 
 Main consultada: `7bd48293f3af4d687466c8ed1068e652fa6f6a4f`, com o [PR #100 integrado](https://github.com/sonmook/portal-chamados/pull/100). A base funcional é a [v1.25.0 publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.25.0), instalada no commit `a673b633e13fbd09e1abaa5fb61ad7a70e4d9825`. O registro da exploração, commit `94ff04be447d9a6df6a8d869b4ce1967b5e90d90`, é incorporado a esta branch documental, incluindo relatório, JSON sanitizado e oito capturas. As indicações de publicação no JSON conservam a etapa da exploração local; este PR é uma etapa posterior.

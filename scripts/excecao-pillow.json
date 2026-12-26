@@ -7,10 +7,10 @@
     "GHSA-rr9w-vmjp-9cg9"
   ],
   "versao_corrigida": "13.1.0",
-  "aprovacao": "pendente",
-  "aprovada_em_utc": null,
+  "aprovacao": "aprovada",
+  "aprovada_em_utc": "2026-12-26T16:01:32.802298+00:00",
   "expira_em_utc": "2027-01-02T00:00:00Z",
-  "justificativa": "Proposta de aceite temporário do alerta ImageMath: não foram encontradas chamadas a essa API no código revisado. Fluxo de perfil aceita JPEG/PNG e normaliza a imagem. Triagem limitada à revisão, dependências e arquivos identificados; não equivale a correção do Pillow ou garantia geral de ausência de vulnerabilidades.",
+  "justificativa": "Aceite temporário autorizado pelo mantenedor em 26/12/2026 do alerta ImageMath: não foram encontradas chamadas a essa API no código revisado. Fluxo de perfil aceita JPEG/PNG e normaliza a imagem. Triagem limitada à revisão, dependências e arquivos identificados; não equivale a correção do Pillow ou garantia geral de ausência de vulnerabilidades.",
   "referencias": [
     "https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9",
     "https://pypi.org/pypi/pillow/json",

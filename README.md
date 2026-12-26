@@ -38,9 +38,13 @@ O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL 
 
 ## Atualizações do projeto
 
+### 26/12/2026 — Exceção temporária controlada do Pillow no PR #101
+
+Ativação autorizada e datada para o único alerta CVE-2026-137940/GHSA-rr9w-vmjp-9cg9 em Pillow 13.0.0. Auditoria integral com hashes, alerta visível, aprovação/prazo e guardas para publicação da correção, mudança de fontes/dependências, novos alertas e falhas de consulta. Validade máxima: **02/01/2027 00:00 UTC**, ou antes conforme as condições. [Triagem, limites e validações](docs/relatorios/triagem-pillow-pr101-2026-12-26.md). Esta manutenção altera a CI e acrescenta testes; Pillow, VERSION 1.25.0, `.env` e instalação permanecem mantidos.
+
 ### 26/12/2026 — Planejamento da v1.26.0 e exploração da v1.25.0
 
-[Plano para revisão](docs/planejamento-gestao-mudancas-v1.26.0.md): retorno após transferência que retira acesso, retomada de reprovação, filtro temporal da fila/CSV e diferenças entre rascunho e versão salva. São 36 critérios e quatro cenários novos previstos, com projeção futura de 30 MUD/59 globais. Incorpora a [exploração com sete contas fictícias](docs/relatorios/v1.25.0-exploracao-mudancas-2026-12-26.md), 48 eventos e dados preservados. Somente documentação; VERSION, código, `.env`, volumes, notas publicadas e instalação mantidos.
+[Plano para revisão](docs/planejamento-gestao-mudancas-v1.26.0.md): retorno após transferência que retira acesso, retomada de reprovação, filtro temporal da fila/CSV e diferenças entre rascunho e versão salva. São 36 critérios e quatro cenários novos previstos, com projeção futura de 30 MUD/59 globais. Incorpora a [exploração com sete contas fictícias](docs/relatorios/v1.25.0-exploracao-mudancas-2026-12-26.md), 48 eventos e dados preservados. O planejamento original foi somente documental; o mesmo PR incorpora a manutenção de auditoria descrita acima. VERSION, código funcional, `.env`, volumes, notas publicadas e instalação permanecem mantidos.
 
 ### 19/12/2026 — Atualização da v1.25.0 no Docker/Windows
 

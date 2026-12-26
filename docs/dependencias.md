@@ -10,6 +10,12 @@ Para atualizar o lockfile principal, use um ambiente de ferramentas com pip-tool
 
 Os registros abaixo são históricos. Contagens de pacotes/testes e resultados de vulnerabilidades correspondem à data e revisão indicadas. A CI repete a consulta de dependências e as verificações de instalação Linux/Windows; isso não representa uma varredura de toda a infraestrutura ou das bibliotecas de CDN.
 
+## Exceção temporária do Pillow — PR #101, 26/12/2026
+
+Pillow continua em **13.0.0**, com o alerta **CVE-2026-137940/GHSA-rr9w-vmjp-9cg9** visível. O mantenedor autorizou uma exceção restrita e datada, no máximo até **02/01/2027 00:00 UTC**, encerrada antes se a correção 13.1.0 for publicada. A triagem do fluxo JPEG/PNG não encontrou uso de ImageMath nas fontes revisadas; é avaliação limitada ao código/dependências identificados, não prova formal de ausência de todos os caminhos indiretos.
+
+A CI executa `python scripts/auditar_dependencias.py`, que mantém a consulta integral do pip-audit com hashes, exige política/escopo/prazo válidos e bloqueia novos alertas, falhas ou mudanças nas condições. Guarda o relatório explícito como artefato; aprovação com exceção não significa zero vulnerabilidades. Uma vez disponível, atualizar a correção oficial e remover esta exceção após validar. [Fonte, condições e resultados](relatorios/triagem-pillow-pr101-2026-12-26.md).
+
 ## Correção da auditoria do PR #98 — 15/12/2026
 
 Django 6.0.9 → **6.0.11**, mantendo a série 6.0 e todas as outras versões fixadas. Piso de `requirements.in` e hashes de `requirements.txt` regenerados por pip-tools 7.6.2 com atualização dirigida (`--upgrade-package Django==6.0.11`); complemento PostgreSQL inalterado. Auditoria pip-audit 2.10.1/PyPI: 17 dependências e zero vulnerabilidades conhecidas, sem exceções. [Resultados, comandos e limites](relatorios/correcao-dependencias-pr98-2026-12-15.md). Preparação técnica no PR, sem instalação ou nova Release; a v1.24.0 do Docker permanece inalterada.

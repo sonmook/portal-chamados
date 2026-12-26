@@ -50,7 +50,7 @@ Exploração mais recente: [Gestão de Mudanças v1.25.0 para planejar v1.26.0 �
 | [Homologação funcional](homologacao-funcional.md) | Roteiro Chromium compartilhado, cobertura e evidências históricas SQLite |
 | [Chromium com PostgreSQL](homologacao-postgresql.md) | Execução Docker no Windows, bancos temporários e navegação após recuperação |
 | [Auditoria visual](auditoria-visual.md) | Verificação responsiva de desktop, tablet e celular |
-| [Dependências](dependencias.md) | Registros históricos de auditoria e manutenção dos lockfiles |
+| [Dependências](dependencias.md) | Auditorias, lockfiles e [exceção temporária controlada do Pillow](relatorios/triagem-pillow-pr101-2026-12-26.md), com prazo e condições explícitos |
 
 ## Operar e recuperar
 

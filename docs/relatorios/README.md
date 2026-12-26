@@ -4,6 +4,7 @@
 
 | Registro | Escopo e origem da evidência |
 | --- | --- |
+| [Exceção temporária do Pillow — PR #101, 26/12/2026](triagem-pillow-pr101-2026-12-26.md) | Ativação autorizada, alerta mantido, prazo/guardas e 27 testes de condições de segurança; validações de ativação e CI da revisão separadas da proposta original |
 | [Conferência do plano v1.26.0 — 26/12/2026](evidencias/planejamento-v1.26.0-2026-12-26.json) | Validação somente documental, 36 critérios e quatro cenários previstos; fontes/capturas da exploração reconferidas e instalação preservada. CI do código atual registrada separadamente no PR |
 | [Exploração da v1.25.0 para planejar a v1.26.0 — 26/12/2026](v1.25.0-exploracao-mudancas-2026-12-26.md) | Sete contas fictícias, seis finais, sete revisões, seis decisões e 48 eventos; melhorias v1.25 exercitadas, transferência com 404 registrada, dados preservados e propostas MEL-M17–20; incorporada ao [planejamento v1.26.0](../planejamento-gestao-mudancas-v1.26.0.md) |
 | [v1.25.0 no Docker/Windows — 19/12/2026](v1.25.0-windows-2026-12-19.md) | Tag oficial instalada pelo assistente; `.env`/volumes reutilizados, backup anterior verificado, 54 tabelas/53 sequências/um arquivo preservados, 855 testes e 55 cenários aprovados |

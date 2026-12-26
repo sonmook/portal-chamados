@@ -4,6 +4,8 @@
 
 **Planejamento v1.26.0 em 26/12/2026:** [proposto para revisão](planejamento-gestao-mudancas-v1.26.0.md), com MEL-M17–20 e 36 critérios. Retorno após transferência com perda de acesso, retomada de reprovação, filtro temporal da fila/CSV e resumo do rascunho em conflito. MUD-27–30 e 30 MUD/59 globais são previsões; a CI deste PR valida a v1.25.0 atual. Exploração, relatório/JSON e oito capturas incorporados; implementação e atualização Docker posteriores.
 
+**Auditoria do PR #101 em 26/12/2026:** exceção temporária do Pillow autorizada e datada, com prazo máximo 02/01/2027 00:00 UTC. Auditoria completa mantém o alerta explícito e bloqueia alterações fora da triagem; correção definitiva exige a distribuição oficial. [Regras, fontes e evidências](relatorios/triagem-pillow-pr101-2026-12-26.md). Mudança de CI/ferramentas; VERSION, `.env` e instalação mantidos.
+
 **Versão do código:** 1.25.0, conforme plano integrado no PR #98 e implementação no PR #99. MEL-M13–16 entregues e validações de implementação próprias. [Notas](releases/v1.25.0.md) · [32 critérios e limites](relatorios/v1.25.0-2026-12-16.md) · [Capturas](imagens/v1.25.0/README.md).
 
 **Preservação em 16/12:** origem fictícia v1.24.0 e cópia recuperada mantiveram integralmente tabelas/metadados/sequências/arquivo após atualização e suítes. Instalação original continuou parada, com `.env`/checkout preservados e dois volumes idênticos em comparação somente leitura. QA próprio parado mantendo volumes. Sem implantação da v1.25.0 nesta etapa.

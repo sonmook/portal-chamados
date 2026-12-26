@@ -1,0 +1,75 @@
+{
+  "formato": "nexaltri-triagem-auditoria-1",
+  "status": "aprovado_com_excecao_temporaria",
+  "validado_em_utc": "2026-12-26T16:04:27.955144+00:00",
+  "pr": 101,
+  "base_planejamento": "18923abfe9cc6ad8d2b43a2fab43457717a9202f",
+  "proposta_local": "e8c39491b0a0b2aa9c17eda24b143a74ebc3b530",
+  "aprovacao": "autorizacao explicita do mantenedor nesta conversa",
+  "aprovada_em_utc": "2026-12-26T16:01:32.802298+00:00",
+  "expira_em_utc": "2027-01-02T00:00:00Z",
+  "versao_codigo": "1.25.0",
+  "versao_pillow": "13.0.0",
+  "alerta_aceito": {
+    "pacote": "pillow",
+    "versao": "13.0.0",
+    "id": "CVE-2026-137940",
+    "aliases": [
+      "GHSA-rr9w-vmjp-9cg9"
+    ],
+    "versoes_corrigidas": []
+  },
+  "auditoria_real": {
+    "status": "aprovado_com_excecao_temporaria",
+    "avaliado_em_utc": "2026-12-26T16:02:00.780779+00:00",
+    "excecao_aplicada": true,
+    "alertas": [
+      {
+        "pacote": "pillow",
+        "versao": "13.0.0",
+        "id": "CVE-2026-137940",
+        "aliases": [
+          "GHSA-rr9w-vmjp-9cg9"
+        ],
+        "versoes_corrigidas": []
+      }
+    ],
+    "expira_em_utc": "2027-01-02T00:00:00+00:00",
+    "fontes_conferidas": 125,
+    "excecao_avaliada_em_utc": "2026-12-26T16:02:10.519796+00:00",
+    "aviso": "Há um alerta conhecido aceito temporariamente; não equivale a dependência corrigida."
+  },
+  "testes_condicoes": {
+    "status": "aprovado",
+    "testes": 27,
+    "falhas": 0,
+    "erros": 0,
+    "ignorados": 0,
+    "segundos": 0.103
+  },
+  "validacao_revisao": {
+    "arquivos": 27,
+    "links": 491,
+    "tabelas_markdown": 21,
+    "fontes_python": 125,
+    "politica_sha256_lf": "068b7804b8cf745112005bc432192c8d77fafa160f0b66a81ad7c7a672c3526c",
+    "codigo_auditoria_sha256_lf": "2e958d92bc8c063bf965a00ce3f179fb7f5a6713924741a6cc437effe9615563",
+    "testes_sha256_lf": "0810a3b672c39c07eff12dc078acb862632accfa86686cf1daacd563c916ef44",
+    "diff_check": "aprovado",
+    "check_release": "aprovado",
+    "historicos_planejamento_exploracao_preservados": true
+  },
+  "preservacao": {
+    "env_atual_inalterado": true,
+    "checkout_instalado_limpo": true,
+    "codigo_instalado": "a673b633e13fbd09e1abaa5fb61ad7a70e4d9825",
+    "dependencias_modelos_migracoes_deploy_inalterados": true,
+    "nenhuma_operacao_docker_banco": true
+  },
+  "limites": [
+    "Aceite temporário de um alerta conhecido; não significa pacote corrigido ou zero vulnerabilidades.",
+    "Triagem estática conservadora não é prova formal de todos os caminhos indiretos.",
+    "A CI da revisão publicada consulta novamente a auditoria e o PyPI; resultados registrados no PR.",
+    "Não houve execução local de suítes completas ou implementação/instalação da v1.26.0 nesta manutenção."
+  ]
+}
