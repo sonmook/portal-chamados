@@ -4,6 +4,9 @@
 
 | Registro | Escopo e origem da evidência |
 | --- | --- |
+| [Exceção temporária do Pillow — PR #101, 26/12/2026](triagem-pillow-pr101-2026-12-26.md) | Ativação autorizada, alerta mantido, prazo/guardas e 27 testes de condições de segurança; validações de ativação e CI da revisão separadas da proposta original |
+| [Conferência do plano v1.26.0 — 26/12/2026](evidencias/planejamento-v1.26.0-2026-12-26.json) | Validação somente documental, 36 critérios e quatro cenários previstos; fontes/capturas da exploração reconferidas e instalação preservada. CI do código atual registrada separadamente no PR |
+| [Exploração da v1.25.0 para planejar a v1.26.0 — 26/12/2026](v1.25.0-exploracao-mudancas-2026-12-26.md) | Sete contas fictícias, seis finais, sete revisões, seis decisões e 48 eventos; melhorias v1.25 exercitadas, transferência com 404 registrada, dados preservados e propostas MEL-M17–20; incorporada ao [planejamento v1.26.0](../planejamento-gestao-mudancas-v1.26.0.md) |
 | [v1.25.0 no Docker/Windows — 19/12/2026](v1.25.0-windows-2026-12-19.md) | Tag oficial instalada pelo assistente; `.env`/volumes reutilizados, backup anterior verificado, 54 tabelas/53 sequências/um arquivo preservados, 855 testes e 55 cenários aprovados |
 | [v1.25.0 — conflitos, diagnóstico e consultas — 16/12/2026](v1.25.0-2026-12-16.md) | 32 critérios, 855 testes PostgreSQL sem ignorados, 855 SQLite/Linux com 34 exclusivos PostgreSQL ignorados e 55 cenários por backend; ensaio v1.24/recuperação, dois volumes originais idênticos e cinco capturas; implementação integrada no PR #99; instalação posterior com registro próprio |
 | [Correção da auditoria do PR #98 — 15/12/2026](correcao-dependencias-pr98-2026-12-15.md) | Django 6.0.11 com hashes regenerados; auditoria de 17 dependências sem vulnerabilidades conhecidas e regressão Linux/SQLite aprovadas; limites locais Windows registrados, instalação Docker preservada, CI final no PR |

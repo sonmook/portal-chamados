@@ -1,5 +1,7 @@
 # Gestão de Mudanças
 
+**Próxima evolução proposta:** [planejamento da v1.26.0](planejamento-gestao-mudancas-v1.26.0.md), com MEL-M17–20 e preservação. O comportamento descrito neste guia continua sendo o da v1.25.0 instalada.
+
 [Documentação](README.md) · [Plano v1.25.0](planejamento-gestao-mudancas-v1.25.0.md) · [Notas v1.25.0](releases/v1.25.0.md) · [Validações e limites](relatorios/v1.25.0-2026-12-16.md)
 
 Este guia descreve a v1.25.0, integrada no PR #99 conforme o plano do PR #98, publicada e [instalada no Docker/Windows em 19/12/2026](relatorios/v1.25.0-windows-2026-12-19.md). Implementação/CI e instalação têm registros independentes, com dados anteriores preservados.
@@ -113,6 +115,8 @@ Eventos **Plano atualizado** apresentam os nomes dos campos efetivamente marcado
 
 O [plano aprovado no PR #89](planejamento-gestao-mudancas-v1.22.0.md) foi implementado no [PR #90](https://github.com/sonmook/portal-chamados/pull/90), publicado na [Release v1.22.0](https://github.com/sonmook/portal-chamados/releases/tag/v1.22.0) e [instalado no Docker local em 07/12/2026](relatorios/v1.22.0-windows-2026-12-07.md). Na v1.22.0, a comparação integral de valores/revisões permanecia fora do escopo. Implementação/CI e atualização local mantêm relatórios próprios.
 ## Exploração do ciclo e propostas posteriores
+
+Em 26/12/2026, a v1.25.0 foi explorada com sete contas fictícias em ambiente separado. Seis mudanças finais, sete revisões, seis decisões e 48 eventos; recuperação de conflito, diagnóstico temporal, recorte de diferenças e orientação de aceite observados. A transferência feita pela origem foi gravada e retirou seu acesso, mas redirecionou para detalhe restrito com 404. Dados existentes e relacionados preservados. MEL-M17–20 fundamentam a proposta do [planejamento da v1.26.0](planejamento-gestao-mudancas-v1.26.0.md). [Percursos, propostas, evidências e limites](relatorios/v1.25.0-exploracao-mudancas-2026-12-26.md).
 
 Em 11/12/2026, a v1.23.0 foi explorada com sete contas fictícias em ambiente separado: seis mudanças finais, sete revisões, seis decisões e 47 eventos conferidos. A instalação original e os relacionados permaneceram preservados. O registro originou MEL-M09–12: confirmação fiel ao salvar relato, posição/foco do formulário, contexto das revisões e condição da janela na fila. Ao salvar relato inalterado, foi reproduzida mensagem de inclusão no histórico sem evento novo. [Relatório, capturas e limites](relatorios/v1.23.0-exploracao-mudancas-2026-12-11.md). O registro conserva os achados anteriores à implementação descrita a seguir.
 

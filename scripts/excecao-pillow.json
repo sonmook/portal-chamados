@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "pacote": "pillow",
+  "versao": "13.0.0",
+  "ids": [
+    "CVE-2026-137940",
+    "GHSA-rr9w-vmjp-9cg9"
+  ],
+  "versao_corrigida": "13.1.0",
+  "aprovacao": "aprovada",
+  "aprovada_em_utc": "2026-12-26T16:01:32.802298+00:00",
+  "expira_em_utc": "2027-01-02T00:00:00Z",
+  "justificativa": "Aceite temporário autorizado pelo mantenedor em 26/12/2026 do alerta ImageMath: não foram encontradas chamadas a essa API no código revisado. Fluxo de perfil aceita JPEG/PNG e normaliza a imagem. Triagem limitada à revisão, dependências e arquivos identificados; não equivale a correção do Pillow ou garantia geral de ausência de vulnerabilidades.",
+  "referencias": [
+    "https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9",
+    "https://pypi.org/pypi/pillow/json",
+    "https://github.com/pypa/pip-audit#troubleshooting"
+  ],
+  "revisao_triagem": "18923abfe9cc6ad8d2b43a2fab43457717a9202f",
+  "requirements_sha256_lf": "95eeec7c6b583719304b96d6e592a05041520bac647f2731f02a239d269e2a3b",
+  "fontes_sha256_lf": {
+    "helpdesk/forms_perfil.py": "3f626e4f372c6cebbadcd7322012ff58961cc98f3f4fd99fd77d2e8d698252b5",
+    "helpdesk/perfis.py": "8733194ec40eaa3d024bc9064771d9046b73e85ab7e0253c2b01ad8ee8dda093"
+  }
+}

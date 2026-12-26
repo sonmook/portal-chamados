@@ -63,7 +63,18 @@ jobs:
         with:
           python-version-file: .python-version
       - run: python -m pip install pip-audit==2.10.1
-      - run: python -m pip_audit --require-hashes -r requirements.txt
+      - name: Testar condições da exceção temporária
+        run: python -m unittest helpdesk.test_auditoria_dependencias -v
+      - name: Auditar dependências com triagem explícita
+        run: python scripts/auditar_dependencias.py
+      - name: Preservar resultado da auditoria
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: auditoria-dependencias
+          path: artifacts/auditoria-dependencias.json
+          if-no-files-found: error
+          retention-days: 7
   homologacao:
     runs-on: ubuntu-latest
     timeout-minutes: 15

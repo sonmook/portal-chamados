@@ -1,5 +1,21 @@
 # Histórico de atualizações
 
+## Manutenção — exceção temporária controlada do Pillow no PR #101 (26/12/2026)
+
+- Ativação explicitamente autorizada para Pillow 13.0.0 / CVE-2026-137940, com alias GHSA-rr9w-vmjp-9cg9; alerta preservado no relatório, sem declarar dependência corrigida.
+- Auditoria completa com hashes e política datada, válida no máximo até 02/01/2027 00:00 UTC; publicação da correção, novo alerta, alteração de dependências/fontes, erro ou consulta inconclusiva bloqueiam a exceção.
+- 27 testes de condições de segurança aprovados na preparação; auditoria real da ativação e checks da revisão têm registros próprios no PR. [Triagem e limites](docs/relatorios/triagem-pillow-pr101-2026-12-26.md).
+- Manutenção na CI/ferramentas, sem implementação da v1.26.0, troca do Pillow/lockfiles, migração ou atualização Docker. `.env` atual mantido; registros anteriores conservam sua data/revisão.
+
+
+## Planejamento — navegação e recuperação em Mudanças v1.26.0 (26/12/2026)
+
+- MEL-M17–20: confirmar transferência que retira acesso, orientar retomada após reprovação, filtrar fila/CSV pela condição temporal e destacar diferenças no rascunho em conflito.
+- [Plano](docs/planejamento-gestao-mudancas-v1.26.0.md) com 36 critérios, testes de domínio/HTTP/CSV/consultas/acessibilidade/concorrência e MUD-27–30 previstos; projeção futura de 30 MUD/59 globais. Não são funcionalidades ou testes já executados.
+- Incorpora a [exploração da v1.25.0](docs/relatorios/v1.25.0-exploracao-mudancas-2026-12-26.md): sete contas fictícias independentes, seis finais, sete revisões, seis decisões e 48 eventos; oito capturas, 17 fontes locais e 19 arquivos da imagem conferidos. Achado de retorno 404 após transferência bem-sucedida registrado, com regras de acesso preservadas.
+- A revisão original do planejamento foi somente documental, com VERSION 1.25.0 e instalação preservados. A manutenção posterior da auditoria está registrada acima e não faz parte de suas contagens históricas. Implementação da v1.26.0, publicação e atualização Docker terão registros próprios.
+
+
 ## Documentação — atualização Docker/Windows da v1.25.0 (19/12/2026)
 
 - Instalada a tag oficial, com `.env`/volumes reutilizados e backup criado/verificado pela imagem v1.24.0 antes da troca do código. Cópia local e imagem anterior preservadas.

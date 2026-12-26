@@ -1,5 +1,7 @@
 # Versões e notas de Release
 
+**Em planejamento:** [v1.26.0 — navegação e recuperação de mudanças](../planejamento-gestao-mudancas-v1.26.0.md). Não é nova Release; a versão publicada e instalada permanece 1.25.0.
+
 [Voltar à documentação](../README.md) · [Releases no GitHub](https://github.com/sonmook/portal-chamados/releases) · [Versionamento e publicação](../versionamento.md)
 
 A versão do código é **1.25.0**, definida em [VERSION](../../VERSION), integrada no [PR #99](https://github.com/sonmook/portal-chamados/pull/99), [publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.25.0) e [instalada no Docker/Windows em 19/12/2026](../relatorios/v1.25.0-windows-2026-12-19.md). Os resultados da implementação e da instalação têm origens próprias; notas e evidências históricas permanecem preservadas.
