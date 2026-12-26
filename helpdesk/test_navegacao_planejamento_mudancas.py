@@ -14,7 +14,7 @@ from django.utils import timezone
 from . import test_orientacao_consulta_mudancas as casos
 from .models import Mudanca, RevisaoMudanca, DecisaoMudanca, IntegranteEquipe
 from .mudancas import (PLANO, editar_mudanca, transicionar_mudanca, criar_mudanca,
-    filtrar_janela, classificar_janela)
+    filtrar_janela, classificar_janela, autorizacao_vigente)
 from .views_mudancas import selecionar
 from .planejamento_mudancas import comparar_rascunho
 
@@ -268,8 +268,16 @@ class NavegacaoPlanejamentoTests(TestCase):
         self.assertEqual(len(linhas),24)
         self.assertTrue(all(len(l)==10 for l in linhas))
         self.assertTrue(all(l[1].startswith('\t=') for l in linhas[1:] if 'Filtro' in l[1]))
+        contagens_csv=[]
+        for params in ({},{'janela':'futura'}):
+            with CaptureQueriesContext(connection) as consultas:
+                self.client.get(reverse('exportar_mudancas'),params)
+            contagens_csv.append(len(consultas))
+        self.assertGreater(contagens_csv[0],0)
+        self.assertEqual(contagens_csv[0],contagens_csv[1])
         self.assertEqual(self.retrato(),antes)
         print(f'MEDICAO v126 fila: 1 item={len(pequenas)} consultas; 20/23 itens={len(grandes)} consultas.')
+        print(f'MEDICAO v126 CSV: {contagens_csv[0]} consultas sem filtro e {contagens_csv[1]} com filtro para os mesmos 23 resultados.')
 
     def test_filtro_respeita_acesso_combinacoes_e_csv_administrativo(self):
         self.aprovar()
@@ -296,6 +304,27 @@ class NavegacaoPlanejamentoTests(TestCase):
             r=self.client.get(reverse('exportar_mudancas'),{'janela':'aberta'})
             self.assertEqual(autorizacao.call_args.args[1],instante)
             self.assertIn(';Não',r.content.decode('utf-8'))
+
+    def test_csv_nao_muda_instante_ao_cruzar_fim_da_janela_entre_linhas(self):
+        self.aprovar()
+        n=criar_mudanca(self.criador,{**self.cadastro(),
+            'janela_inicio':self.m.janela_inicio,'janela_fim':self.m.janela_fim})
+        for acao,ator in (('submeter',self.criador),('aprovar',self.coord)):
+            n=transicionar_mudanca(n.pk,ator,dict(acao=acao,versao_atual=n.versao,motivo='Fronteira isolada'))
+        self.client.force_login(self.admin)
+        instante=self.m.janela_fim-timedelta(microseconds=1)
+        instantes=[]
+        with patch('helpdesk.views_mudancas.timezone.now',return_value=instante) as relogio:
+            def avaliar(m,agora):
+                instantes.append(agora)
+                relogio.return_value=self.m.janela_fim+timedelta(microseconds=1)
+                return autorizacao_vigente(m,agora)
+            with patch('helpdesk.views_mudancas.autorizacao_vigente',side_effect=avaliar):
+                r=self.client.get(reverse('exportar_mudancas'),{'janela':'aberta'})
+        linhas=list(csv.reader(io.StringIO(r.content.decode('utf-8-sig')),delimiter=';'))
+        self.assertEqual(instantes,[instante,instante])
+        self.assertEqual(len(linhas),3)
+        self.assertTrue(all(l[-1]=='Sim' for l in linhas[1:]))
 
     def conflito(self, **extras):
         dados=self.plano_post(**extras)
