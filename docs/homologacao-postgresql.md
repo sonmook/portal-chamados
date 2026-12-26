@@ -1,5 +1,7 @@
 # Homologação no Chromium com PostgreSQL
 
+**v1.26.0 em revisão:** o comando conjunto exige **59 cenários** (21 atendimento/inventário, oito PRBs e 30 Mudanças). MUD-27–30 e o grupo `navegacao_planejamento` exigem `transferencia`, `retomada`, `janela` e `rascunho` estritamente booleanos e verdadeiros, além dos contratos anteriores. Relatórios novos devem ter revisão/versão/backend efetivos, recuperação e, no PostgreSQL, seis bancos temporários criados/removidos. [Resultados locais e limites](relatorios/v1.26.0-2026-12-26.md). Os registros abaixo preservam suas versões históricas.
+
 **v1.25.0 integrada e publicada:** 855 testes PostgreSQL sem ignorados e 55 cenários Chromium, com MUD-23–26, recuperação e seis bancos temporários criados/removidos. Os quatro indicadores de orientação são consumidos pelo orquestrador e pela CI. [Revisão, critérios e preservação](relatorios/v1.25.0-2026-12-16.md). A [instalação v1.25.0 em 19/12](relatorios/v1.25.0-windows-2026-12-19.md) tem registro independente.
 
 Na **v1.23.0**, `scripts/homologar_navegador.py --postgresql` exige 47 cenários: 21 de atendimento/inventário, oito de PRBs e 18 de mudanças. MUD-15–18 cobrem condições de início, ações orientadas sem JavaScript, encerramento e comparação de revisões. O orquestrador exige quatro indicadores novos verdadeiros, além de versão/revisão/backend e recuperação. Continuam sendo seis bancos temporários independentes, criados e removidos. [Resultados e limites da entrega](relatorios/v1.23.0-2026-12-11.md). Os registros a seguir são históricos.

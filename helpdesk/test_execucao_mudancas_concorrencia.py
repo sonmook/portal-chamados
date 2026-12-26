@@ -215,6 +215,7 @@ class ConcorrenciaExecucaoTests(TransactionTestCase):
                 resultado.update(rascunho=r.context['form']['titulo'].value(),
                     versao_recebida=int(r.context['form']['versao_atual'].value()),
                     titulo_salvo=r.context['plano_salvo']['mudanca'].titulo,
+                    comparacao_titulo=next(l for l in r.context['plano_salvo']['comparacao']['linhas'] if l['campo']=='titulo'),
                     pode_editar=r.context['plano_salvo']['pode_editar'])
             else:
                 resultado['apresenta_versao_salva']='Versão atual salva' in r.content.decode('utf-8')
@@ -234,6 +235,9 @@ class ConcorrenciaExecucaoTests(TransactionTestCase):
         perdedor=next(r for r in resultados if r['status']==409)
         self.assertNotEqual(perdedor['rascunho'],self.m.titulo)
         self.assertEqual(perdedor['titulo_salvo'],self.m.titulo)
+        self.assertEqual(perdedor['comparacao_titulo']['situacao'],'diferente')
+        self.assertEqual(perdedor['comparacao_titulo']['salvo'],self.m.titulo)
+        self.assertEqual(perdedor['comparacao_titulo']['enviado'],perdedor['rascunho'])
         self.assertEqual(perdedor['versao_recebida'],versao)
         self.assertEqual((self.m.versao,self.m.eventos.count()),(versao+1,eventos+1))
 
@@ -324,3 +328,82 @@ class ConcorrenciaExecucaoTests(TransactionTestCase):
         self.assertEqual(self.m.estado,'concluida' if resultados['concluir'] else 'reversao')
         e=models.ExecucaoMudanca.objects.get(mudanca=self.m)
         self.assertEqual(e.participantes.filter(usuario=self.coord).exists(),resultados['reverter'])
+
+    def test_duas_retomadas_http_so_registram_um_retorno(self):
+        self.agir('submeter')
+        self.agir('reprovar',self.coord)
+        versao,eventos=self.m.versao,self.m.eventos.count()
+        revisao=self.m.revisao_atual_id
+        barreira=Barrier(2)
+
+        def retornar(pk):
+            connections.close_all()
+            try:
+                cliente=Client()
+                cliente.force_login(models.User.objects.get(pk=pk))
+                barreira.wait(timeout=8)
+                return cliente.post(reverse('acao_mudanca',args=[self.m.pk]),dict(
+                    acao='replanejar',motivo='Retorno concorrente',versao_atual=versao,intencao='registrar_acao')).status_code
+            finally:
+                connections.close_all()
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            futuros=[pool.submit(retornar,u.pk) for u in (self.criador,self.executor)]
+            self.assertEqual(sorted(f.result(timeout=20) for f in futuros),[302,409])
+        self.m.refresh_from_db()
+        self.assertEqual((self.m.estado,self.m.versao,self.m.eventos.count()),('planejamento',versao+1,eventos+1))
+        self.assertTrue(models.DecisaoMudanca.objects.filter(revisao_id=revisao,resultado='reprovada').exists())
+
+    def test_transferencias_http_concorrentes_nao_repetem_gravacao_ou_acesso(self):
+        versao,eventos=self.m.versao,self.m.eventos.count()
+        barreira=Barrier(2)
+
+        def transferir():
+            connections.close_all()
+            try:
+                cliente=Client()
+                cliente.force_login(models.User.objects.get(pk=self.coord.pk))
+                barreira.wait(timeout=8)
+                r=cliente.post(reverse('distribuir_mudanca',args=[self.m.pk]),dict(
+                    equipe=self.destino.pk,responsavel=self.outro.pk,motivo='Transferência concorrente',
+                    versao_atual=versao,intencao='salvar'))
+                return r.status_code,r.get('Location','')
+            finally:
+                connections.close_all()
+
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            futuros=[pool.submit(transferir) for _ in range(2)]
+            resultados=[f.result(timeout=20) for f in futuros]
+        self.assertEqual(sum(status==302 for status,_ in resultados),1)
+        self.assertTrue(all(status in (302,403,404,409) for status,_ in resultados))
+        self.assertEqual(next(url for status,url in resultados if status==302),reverse('listar_mudancas'))
+        self.m.refresh_from_db()
+        self.assertEqual((self.m.equipe_id,self.m.versao,self.m.eventos.count()),(self.destino.pk,versao+1,eventos+1))
+
+    def test_retomada_revalida_acesso_apos_aguardar_equipe(self):
+        self.agir('submeter')
+        self.agir('reprovar',self.coord)
+        versao,eventos=self.m.versao,self.m.eventos.count()
+        fila=Queue()
+
+        def retornar():
+            connections.close_all()
+            try:
+                cliente=Client()
+                cliente.force_login(models.User.objects.get(pk=self.criador.pk))
+                connections['default'].ensure_connection()
+                fila.put(connections['default'].connection.info.backend_pid)
+                return cliente.post(reverse('acao_mudanca',args=[self.m.pk]),dict(
+                    acao='replanejar',motivo='Retorno após espera',versao_atual=versao,intencao='registrar_acao')).status_code
+            finally:
+                connections.close_all()
+
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            with transaction.atomic():
+                models.Equipe.objects.select_for_update().get(pk=self.equipe.pk)
+                futuro=pool.submit(retornar)
+                self.aguardar_lock(fila.get(timeout=8))
+                models.IntegranteEquipe.objects.filter(equipe=self.equipe,usuario=self.criador).delete()
+            self.assertIn(futuro.result(timeout=20),(403,404))
+        self.m.refresh_from_db()
+        self.assertEqual((self.m.estado,self.m.versao,self.m.eventos.count()),('reprovada',versao,eventos))

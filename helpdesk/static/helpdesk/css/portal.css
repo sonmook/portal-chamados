@@ -566,3 +566,4 @@ form label { color: var(--portal-ink); }
 .mud-revisoes th:nth-child(4) { width: 20%; }
 .mud-retomada, .mud-acao :is(input, select, textarea) { scroll-margin-top: 1rem; }
 .mud-retomada:focus { outline: 3px solid #0f766e; outline-offset: 4px; }
+.mud-valor-bruto { white-space: pre-wrap; overflow-wrap: anywhere; }

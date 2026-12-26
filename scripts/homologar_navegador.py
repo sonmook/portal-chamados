@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ROTEIROS = [('atendimento', 'validar_fluxo_atendimento.py', 'resultados.json',
     {f'HF-{n:02}' for n in range(1, 16)} | {f'IN-{n:02}' for n in range(1, 7)}),
     ('problemas', 'validar_fluxo_problemas.py', 'prbs/resultados.json', {f'PRB-{n:02}' for n in range(1, 9)}),
-    ('mudancas', 'validar_fluxo_mudancas.py', 'mudancas/resultados.json', {f'MUD-{n:02}' for n in range(1, 27)})]
+    ('mudancas', 'validar_fluxo_mudancas.py', 'mudancas/resultados.json', {f'MUD-{n:02}' for n in range(1, 31)})]
 
 
 def conferir_relatorio(caminho, codigos, backend, inicio, versao, commit_esperado=None):
@@ -47,6 +47,11 @@ def conferir_relatorio(caminho, codigos, backend, inicio, versao, commit_esperad
         if (not isinstance(flags, dict) or set(flags) != {'conflito','diagnostico','diferencas','aceite'}
                 or not all(type(v) is bool and v for v in flags.values())):
             raise ValueError('As quatro melhorias de orientação e consulta não foram confirmadas.')
+    if 'MUD-30' in codigos:
+        flags = r.get('navegacao_planejamento')
+        if (not isinstance(flags, dict) or set(flags) != {'transferencia','retomada','janela','rascunho'}
+                or not all(type(v) is bool and v for v in flags.values())):
+            raise ValueError('As quatro melhorias de navegação e planejamento não foram confirmadas.')
     return r
 
 
@@ -91,7 +96,7 @@ def main():
         resumo['status'] = 'aprovado'
     finally:
         (saida/'resumo.json').write_text(json.dumps(resumo, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    print('PASS: 55 cenários no Chromium: 21 de atendimento/inventário, 8 de PRBs e 26 de mudanças; origens e cópias temporárias independentes.', flush=True)
+    print('PASS: 59 cenários no Chromium: 21 de atendimento/inventário, 8 de PRBs e 30 de mudanças; origens e cópias temporárias independentes.', flush=True)
 
 
 if __name__ == '__main__':

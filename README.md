@@ -2,7 +2,7 @@
 
 ![Marca Nexaltri](helpdesk/static/helpdesk/brand/logo.svg)
 
-**Versão do código: 1.25.0** · [Notas da versão](docs/releases/v1.25.0.md) · [Releases oficiais](https://github.com/sonmook/portal-chamados/releases) · [Documentação](docs/README.md) · [Progresso](docs/progresso.md)
+**Versão do código: 1.26.0** · [Notas da versão](docs/releases/v1.26.0.md) · [Releases oficiais](https://github.com/sonmook/portal-chamados/releases) · [Documentação](docs/README.md) · [Progresso](docs/progresso.md)
 
 Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, equipes, inventário, investigação de problemas, gestão de mudanças, prazos de SLA, conversas, notas internas, indicadores e auditoria em uma aplicação web em português.
 
@@ -22,21 +22,25 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 | Área | Situação |
 | --- | --- |
 | Versão publicada | [v1.25.0](docs/releases/v1.25.0.md), integrada no [PR #99](https://github.com/sonmook/portal-chamados/pull/99), [publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.25.0) e [instalada no Docker em 19/12/2026](docs/relatorios/v1.25.0-windows-2026-12-19.md) |
-| Produto | Gestão de Mudanças com conflito recuperável, diagnóstico de autorização/janela, recorte de diferenças e orientação de aceite; v1.25.0 publicada e instalada |
+| Produto | Gestão de Mudanças com retorno autorizado após transferência, retomada da reprovação, filtro temporal e comparação do rascunho em conflito; código v1.26.0 em revisão |
 | Desenvolvimento local | SQLite, perfil `core.settings`, porta 8000 |
 | PostgreSQL | Ambiente isolado de testes na porta 8001; banco, migração fictícia e recuperação automatizada validados |
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
 | Instalação local | v1.25.0 no Docker desde 19/12/2026; `.env`/volumes reutilizados, backup anterior verificado e preservação novamente conferida na exploração de 26/12. [Atualização](docs/relatorios/v1.25.0-windows-2026-12-19.md) · [Exploração](docs/relatorios/v1.25.0-exploracao-mudancas-2026-12-26.md) |
 | Exploração de Mudanças | v1.25.0 em 26/12/2026: sete contas fictícias, seis finais, sete revisões, seis decisões e 48 eventos; dados originais preservados e MEL-M17–20 registradas. [Relatório, capturas e limites](docs/relatorios/v1.25.0-exploracao-mudancas-2026-12-26.md) |
-| Entrega atual | v1.25.0 integrada no PR #99, publicada e instalada; [implementação/CI](docs/relatorios/v1.25.0-2026-12-16.md) e [atualização Docker](docs/relatorios/v1.25.0-windows-2026-12-19.md) com registros independentes |
-| Planejamento atual | [v1.26.0](docs/planejamento-gestao-mudancas-v1.26.0.md) proposto: MEL-M17–20, 36 critérios, MUD-27–30 previstos e preservação; implementação posterior. Código e instalação continuam 1.25.0 |
-| Plano da entrega | [Planejamento v1.25.0](docs/planejamento-gestao-mudancas-v1.25.0.md), integrado no PR #98; MEL-M13–16 e 32 critérios implementados no PR #99, com histórico/dados preservados |
-| Validação da implementação | v1.25.0: 855 testes PostgreSQL sem ignorados; 855 SQLite/Linux com 34 exclusivos PostgreSQL ignorados; 55 cenários por backend. [Revisão, critérios e limites](docs/relatorios/v1.25.0-2026-12-16.md) |
+| Entrega atual | v1.26.0 implementada e validada localmente; [36 critérios, testes e limites](docs/relatorios/v1.26.0-2026-12-26.md). CI final no PR; publicação/instalação têm etapas próprias |
+| Planejamento atual | [v1.26.0](docs/planejamento-gestao-mudancas-v1.26.0.md), integrado no PR #101 e implementado nesta entrega; MEL-M17–20 e MUD-27–30 |
+| Plano da entrega | [Planejamento v1.26.0](docs/planejamento-gestao-mudancas-v1.26.0.md), 36 critérios; [validação funcional](docs/relatorios/v1.26.0-2026-12-26.md) e preservação da instalação v1.25.0 |
+| Validação da implementação | v1.26.0: 911 testes PostgreSQL sem ignorados; 911 Linux/SQLite com 37 exclusivos PostgreSQL ignorados; 59 cenários por backend. [Revisões e limites](docs/relatorios/v1.26.0-2026-12-26.md) |
 | Validação da instalação | v1.25.0: 855 testes PostgreSQL sem ignorados, 55 cenários Chromium, recuperação isolada, seis bancos temporários removidos e dados preservados. [Registro Windows](docs/relatorios/v1.25.0-windows-2026-12-19.md) |
 
 O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O uso atual é individual e local, com dados fictícios. A instalação PostgreSQL foi atualizada para a v1.25.0 em 19/12/2026, reutilizando `.env` e volumes, com backup anterior verificado e comparação integral após atualização/testes. Aprovados 855 testes sem ignorados e 55 cenários. [Registro local e limites](docs/relatorios/v1.25.0-windows-2026-12-19.md). A abertura a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
+
+### 26/12/2026 — Implementação da v1.26.0
+
+Quatro melhorias MEL-M17–20 implementadas conforme o PR #101: transferência com confirmação em destino permitido, parecer/retomada de Reprovada, filtro de janela na fila/CSV e resumo entre rascunho enviado e versão salva. **911 testes PostgreSQL e Linux/SQLite; 59 cenários por backend**, com recuperação isolada. [36 critérios, comandos, medições e limites](docs/relatorios/v1.26.0-2026-12-26.md) · [Capturas](docs/imagens/v1.26.0/README.md). `.env` e instalação atual mantidos; a versão publicada/instalada continua 1.25.0. O alerta do Pillow permanece sob a exceção temporária já aprovada, com prazo original.
 
 ### 26/12/2026 — Exceção temporária controlada do Pillow no PR #101
 

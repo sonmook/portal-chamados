@@ -1,5 +1,7 @@
 # Ambiente local de testes com PostgreSQL
 
+**Implementação v1.26.0 em revisão:** 911 testes PostgreSQL sem ignorados e 59 cenários Chromium por backend em QA próprio, com ensaio fictício v1.25 → v1.26 e recuperação em destino novo. [Revisões, critérios e limites](relatorios/v1.26.0-2026-12-26.md). A instalação local permanece v1.25.0, com seu `.env` mantido.
+
 **Instalação local confirmada em 19/12/2026:** v1.25.0, com `.env`/volumes existentes, backup verificado pela imagem anterior antes da troca do código e igualdade integral de tabelas/metadados/sequências/arquivos. 855 testes PostgreSQL sem ignorados e 55 cenários Chromium aprovados. [Registro e evidências](relatorios/v1.25.0-windows-2026-12-19.md). Os resultados anteriores abaixo permanecem históricos.
 
 [Índice](README.md) · [Configuração](configuracao.md) · [Atualização e troca de pasta](atualizacao.md)

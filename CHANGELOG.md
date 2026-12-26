@@ -1,5 +1,11 @@
 # Histórico de atualizações
 
+## v1.26.0 — Navegação e recuperação em Gestão de Mudanças (26/12/2026)
+
+- MEL-M17–20: destino autorizado após transferência, parecer e retorno explícito do plano reprovado, filtro temporal na fila/CSV e resumo dos valores enviados no conflito.
+- MUD-27–30, indicadores estritamente booleanos `navegacao_planejamento`, testes de permissões, CSV, consultas e concorrência; 911 testes PostgreSQL sem ignorados, 911 Linux/SQLite com 37 exclusivos PostgreSQL ignorados e 59 cenários por backend. [Relatório e 36 critérios](docs/relatorios/v1.26.0-2026-12-26.md).
+- Sem migração, dependência ou configuração nova. `.env` e instalação atual preservados. [Notas](docs/releases/v1.26.0.md).
+
 ## Manutenção — exceção temporária controlada do Pillow no PR #101 (26/12/2026)
 
 - Ativação explicitamente autorizada para Pillow 13.0.0 / CVE-2026-137940, com alias GHSA-rr9w-vmjp-9cg9; alerta preservado no relatório, sem declarar dependência corrigida.
