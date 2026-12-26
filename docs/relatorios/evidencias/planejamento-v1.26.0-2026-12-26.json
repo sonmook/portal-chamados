@@ -1,0 +1,69 @@
+{
+  "formato": "nexaltri-planejamento-documental-1",
+  "status": "aprovado",
+  "tipo": "validacao_documental_planejamento",
+  "validado_em_utc": "2026-12-26T15:23:19.332589+00:00",
+  "base_main": "7bd48293f3af4d687466c8ed1068e652fa6f6a4f",
+  "exploracao_incorporada": "94ff04be447d9a6df6a8d869b4ce1967b5e90d90",
+  "versao_codigo": "1.25.0",
+  "versao_planejada": "1.26.0",
+  "arquivo_plano": "docs/planejamento-gestao-mudancas-v1.26.0.md",
+  "plano_sha256": "32b928239024d11948430061d855afb63bd01be9f580400ea07131e0a2270a8a",
+  "criterios": 36,
+  "criterios_por_grupo": {
+    "M17": 6,
+    "M18": 6,
+    "M19": 8,
+    "M20": 8,
+    "Geral": 8
+  },
+  "melhorias": [
+    "MEL-M17",
+    "MEL-M18",
+    "MEL-M19",
+    "MEL-M20"
+  ],
+  "cenarios_previstos": [
+    "MUD-27",
+    "MUD-28",
+    "MUD-29",
+    "MUD-30"
+  ],
+  "projecao_futura": {
+    "mudancas": 30,
+    "atendimento_inventario": 21,
+    "prbs": 8,
+    "total": 59
+  },
+  "validacao": {
+    "arquivos": 20,
+    "markdown": 10,
+    "json": 2,
+    "capturas": 8,
+    "links_relativos_e_ancoras": 477,
+    "tabelas_markdown": 21,
+    "fontes_exploracao": 17,
+    "arquivos_codigo_imagem_conferidos": 19,
+    "observacoes_exploracao": 29,
+    "metadados_versao": "aprovado",
+    "diff_check": "aprovado",
+    "links": "aprovado",
+    "tabelas": "aprovado",
+    "saneamento": "aprovado",
+    "rastreabilidade": "aprovado",
+    "somente_documentacao": true
+  },
+  "preservacao": {
+    "versao_e_notas_publicadas_inalteradas": true,
+    "codigo_migracoes_configuracao_workflows_inalterados": true,
+    "checkout_instalado_limpo": true,
+    "env_original_inalterado": true,
+    "nenhuma_operacao_em_docker_ou_banco_neste_planejamento": true
+  },
+  "limites": [
+    "Validação documental local; não executa os testes da implementação futura.",
+    "Resultados da exploração e da atualização anterior têm revisão e data próprias.",
+    "CI deste PR valida somente o código atual v1.25.0; resultados registrados separadamente no PR.",
+    "Sem atualização Docker, novo backup, restauração ou gravação na instalação nesta etapa."
+  ]
+}

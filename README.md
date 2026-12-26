@@ -26,10 +26,10 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 | Desenvolvimento local | SQLite, perfil `core.settings`, porta 8000 |
 | PostgreSQL | Ambiente isolado de testes na porta 8001; banco, migração fictícia e recuperação automatizada validados |
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
-| Instalação local | v1.24.0 confirmada em 11/12/2026; `.env` e volumes reutilizados, backup verificado, 54 tabelas/53 sequências e um arquivo privado preservados. [Registro e limites](docs/relatorios/v1.24.0-windows-2026-12-11.md) |
-| Exploração de Mudanças | Ciclo da v1.24.0 percorrido em 15/12/2026 com sete contas fictícias: seis finais, oito revisões, seis decisões e 50 eventos; instalação preservada e quatro propostas MEL-M13–16 para planejar a v1.25.0. [Achados e limites](docs/relatorios/v1.24.0-exploracao-mudancas-2026-12-15.md) |
+| Instalação local | v1.25.0 no Docker desde 19/12/2026; `.env`/volumes reutilizados, backup anterior verificado e preservação novamente conferida na exploração de 26/12. [Atualização](docs/relatorios/v1.25.0-windows-2026-12-19.md) · [Exploração](docs/relatorios/v1.25.0-exploracao-mudancas-2026-12-26.md) |
+| Exploração de Mudanças | v1.25.0 em 26/12/2026: sete contas fictícias, seis finais, sete revisões, seis decisões e 48 eventos; dados originais preservados e MEL-M17–20 registradas. [Relatório, capturas e limites](docs/relatorios/v1.25.0-exploracao-mudancas-2026-12-26.md) |
 | Entrega atual | v1.25.0 integrada no PR #99, publicada e instalada; [implementação/CI](docs/relatorios/v1.25.0-2026-12-16.md) e [atualização Docker](docs/relatorios/v1.25.0-windows-2026-12-19.md) com registros independentes |
-| Planejamento atual | [v1.25.0](docs/planejamento-gestao-mudancas-v1.25.0.md) integrado no PR #98 e implementado no PR #99; 32 critérios e MUD-23–26 entregues |
+| Planejamento atual | [v1.26.0](docs/planejamento-gestao-mudancas-v1.26.0.md) proposto: MEL-M17–20, 36 critérios, MUD-27–30 previstos e preservação; implementação posterior. Código e instalação continuam 1.25.0 |
 | Plano da entrega | [Planejamento v1.25.0](docs/planejamento-gestao-mudancas-v1.25.0.md), integrado no PR #98; MEL-M13–16 e 32 critérios implementados no PR #99, com histórico/dados preservados |
 | Validação da implementação | v1.25.0: 855 testes PostgreSQL sem ignorados; 855 SQLite/Linux com 34 exclusivos PostgreSQL ignorados; 55 cenários por backend. [Revisão, critérios e limites](docs/relatorios/v1.25.0-2026-12-16.md) |
 | Validação da instalação | v1.25.0: 855 testes PostgreSQL sem ignorados, 55 cenários Chromium, recuperação isolada, seis bancos temporários removidos e dados preservados. [Registro Windows](docs/relatorios/v1.25.0-windows-2026-12-19.md) |
@@ -37,6 +37,10 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O uso atual é individual e local, com dados fictícios. A instalação PostgreSQL foi atualizada para a v1.25.0 em 19/12/2026, reutilizando `.env` e volumes, com backup anterior verificado e comparação integral após atualização/testes. Aprovados 855 testes sem ignorados e 55 cenários. [Registro local e limites](docs/relatorios/v1.25.0-windows-2026-12-19.md). A abertura a outros testadores e a preparação operacional serão planejadas posteriormente.
 
 ## Atualizações do projeto
+
+### 26/12/2026 — Planejamento da v1.26.0 e exploração da v1.25.0
+
+[Plano para revisão](docs/planejamento-gestao-mudancas-v1.26.0.md): retorno após transferência que retira acesso, retomada de reprovação, filtro temporal da fila/CSV e diferenças entre rascunho e versão salva. São 36 critérios e quatro cenários novos previstos, com projeção futura de 30 MUD/59 globais. Incorpora a [exploração com sete contas fictícias](docs/relatorios/v1.25.0-exploracao-mudancas-2026-12-26.md), 48 eventos e dados preservados. Somente documentação; VERSION, código, `.env`, volumes, notas publicadas e instalação mantidos.
 
 ### 19/12/2026 — Atualização da v1.25.0 no Docker/Windows
 

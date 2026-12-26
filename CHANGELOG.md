@@ -1,5 +1,13 @@
 # Histórico de atualizações
 
+## Planejamento — navegação e recuperação em Mudanças v1.26.0 (26/12/2026)
+
+- MEL-M17–20: confirmar transferência que retira acesso, orientar retomada após reprovação, filtrar fila/CSV pela condição temporal e destacar diferenças no rascunho em conflito.
+- [Plano](docs/planejamento-gestao-mudancas-v1.26.0.md) com 36 critérios, testes de domínio/HTTP/CSV/consultas/acessibilidade/concorrência e MUD-27–30 previstos; projeção futura de 30 MUD/59 globais. Não são funcionalidades ou testes já executados.
+- Incorpora a [exploração da v1.25.0](docs/relatorios/v1.25.0-exploracao-mudancas-2026-12-26.md): sete contas fictícias independentes, seis finais, sete revisões, seis decisões e 48 eventos; oito capturas, 17 fontes locais e 19 arquivos da imagem conferidos. Achado de retorno 404 após transferência bem-sucedida registrado, com regras de acesso preservadas.
+- Somente documentação em checkout separado: VERSION 1.25.0, código, dependências, migrações, workflows, `.env`, volumes, notas publicadas e dados existentes preservados. Implementação, publicação e atualização Docker terão registros próprios.
+
+
 ## Documentação — atualização Docker/Windows da v1.25.0 (19/12/2026)
 
 - Instalada a tag oficial, com `.env`/volumes reutilizados e backup criado/verificado pela imagem v1.24.0 antes da troca do código. Cópia local e imagem anterior preservadas.
