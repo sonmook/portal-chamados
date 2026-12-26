@@ -1049,10 +1049,10 @@ def main():
                             assert (transferida.versao,transferida.eventos.count()) == (versao+1,quantidade+1)
                             antes = estado_mudancas()
                             if sem_javascript:
-                            pagina.get_by_text('Responsabilidade registrada.',exact=True).scroll_into_view_if_needed()
+                                pagina.get_by_text('Responsabilidade registrada.',exact=True).scroll_into_view_if_needed()
                                 capturar(pagina,'24-transferencia-confirmada-celular',inteira=False)
-                        pagina.reload()
-                        assert estado_mudancas() == antes
+                            pagina.reload()
+                            assert estado_mudancas() == antes
                             assert ver(pagina,base,transferida).status == 404
                             assert ver(destino_page,base,transferida).status == 200
                             assert prb.titulo not in destino_page.locator('main').inner_text()
