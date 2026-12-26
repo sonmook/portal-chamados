@@ -1,10 +1,22 @@
 # Gestão de Mudanças
 
-**Próxima evolução proposta:** [planejamento da v1.26.0](planejamento-gestao-mudancas-v1.26.0.md), com MEL-M17–20 e preservação. O comportamento descrito neste guia continua sendo o da v1.25.0 instalada.
+## Navegação e recuperação na v1.26.0
 
-[Documentação](README.md) · [Plano v1.25.0](planejamento-gestao-mudancas-v1.25.0.md) · [Notas v1.25.0](releases/v1.25.0.md) · [Validações e limites](relatorios/v1.25.0-2026-12-16.md)
+Ao transferir uma mudança para outra equipe, a confirmação aparece na fila quando sua conta deixa de ter acesso ao registro. Quem continua autorizado permanece no detalhe. A mensagem confirma a gravação sem revelar o conteúdo transferido.
 
-Este guia descreve a v1.25.0, integrada no PR #99 conforme o plano do PR #98, publicada e [instalada no Docker/Windows em 19/12/2026](relatorios/v1.25.0-windows-2026-12-19.md). Implementação/CI e instalação têm registros independentes, com dados anteriores preservados.
+Em **Reprovada**, confira o parecer da revisão atual no bloco **Retomar um plano reprovado**. Quem pode replanejar encontra o atalho para a ação. O atalho só navega: selecione **Retornar ao planejamento**, informe o motivo, prepare se necessário e confirme em **Registrar ação**. A seleção e o motivo já preenchidos são conservados. Sem essa permissão, o bloco orienta a consulta; dados históricos ausentes aparecem indisponíveis.
+
+Na fila, **Condição da janela** oferece Todas as condições, Futura, Aberta, Encerrada e Informação indisponível. As quatro condições filtram somente mudanças **Aprovadas**; outros filtros continuam valendo. Uma combinação como Falhou + Aberta fica vazia. Início é inclusivo e fim exclusivo. O horário avaliado é o do servidor, em São Paulo. A exportação administrativa aplica o mesmo recorte completo, em seu próprio instante, mantendo o formato de dez colunas; atravessar a fronteira entre requisições pode mudar o resultado. Janela aberta não significa autorização ou prontidão completa.
+
+No conflito de **Editar planejamento**, abra **Comparar rascunho e versão salva**. Os totais e os campos indicam Diferente, Igual ou Comparação indisponível. Os links levam aos campos do rascunho; valores inválidos continuam no formulário. Textos válidos são comparados com espaços e quebras recebidos, sem prever a normalização de um novo salvamento. Mesmo sem diferenças, a versão antiga continua recusada. Conserve os trechos úteis e reaplique manualmente em um formulário novo; consultar não salva nem renova a versão.
+
+[Capturas reais](imagens/v1.26.0/README.md) · [Testes, critérios e limites](relatorios/v1.26.0-2026-12-26.md)
+
+**Código em revisão: v1.26.0**, conforme o [planejamento integrado no PR #101](planejamento-gestao-mudancas-v1.26.0.md). MEL-M17–20 implementadas; a instalação local permanece v1.25.0 até sua atualização própria.
+
+[Documentação](README.md) · [Plano v1.26.0](planejamento-gestao-mudancas-v1.26.0.md) · [Notas v1.26.0](releases/v1.26.0.md) · [Validações e limites](relatorios/v1.26.0-2026-12-26.md)
+
+Este guia descreve o código v1.26.0 em revisão. A versão publicada e [instalada no Docker/Windows](relatorios/v1.25.0-windows-2026-12-19.md) continua v1.25.0; implementação/CI e instalação têm registros independentes.
 
 O módulo registra intervenções normais planejadas por uma equipe. O portal conserva plano, autorização, fatos e aceite; a equipe realiza a intervenção nos equipamentos. Não há execução automática, agendamento de comandos, aprovação emergencial, anexos próprios ou aprovação por vários revisores neste MVP.
 

@@ -1,5 +1,9 @@
 # Evolução visual e funcional da Nexaltri
 
+## v1.26.0 — navegação e recuperação
+
+[Cinco capturas reais](imagens/v1.26.0/README.md) registram confirmação em destino autorizado, parecer da revisão atual, filtro Condição da janela e resumo de conflito com estados e totais. Desktop, 390 px, teclado e caminhos sem JavaScript conferidos. [Revisões, testes e limites](relatorios/v1.26.0-2026-12-26.md).
+
 O projeto começou como **Portal de TI** e passou a usar a identidade **Nexaltri na v1.15.0**. Esta galeria preserva capturas reais e permite acompanhar a evolução. Todas as telas usam dados fictícios de demonstração.
 
 As datas abaixo são registros de integração no Git, no fuso **America/Sao_Paulo**; não representam necessariamente a hora em que uma imagem foi capturada. Capturas de desenvolvimento e experimentos não significam que todas as telas estavam na Release final. A página de [Releases oficiais](https://github.com/sonmook/portal-chamados/releases), o [CHANGELOG](../CHANGELOG.md) e as notas de cada versão registram a publicação e o comportamento.

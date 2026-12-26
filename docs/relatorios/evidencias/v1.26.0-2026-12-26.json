@@ -1,0 +1,468 @@
+{
+  "schema": 1,
+  "data": "2026-12-26",
+  "versao": "1.26.0",
+  "base": "0d7f9789c5939e2d53c95a6777b351e50e12c053",
+  "revisao_funcional": "3076dda4d93a7b84828467e474d37a4d44384c3c",
+  "etapa": "validacao_local_anterior_a_publicacao_do_PR",
+  "regressao_postgresql": {
+    "status": "aprovado",
+    "commit": "adb1c683294ceaf4602fd0ccd3c02000ca87b058",
+    "testes": 911,
+    "ignorados": 0,
+    "duracao_runner_segundos": 310.391,
+    "duracao_django_segundos": 303.819
+  },
+  "regressao_sqlite_linux": {
+    "status": "aprovado",
+    "commit": "476c41b800b30b1f388caffc572173efc0b4cd7b",
+    "testes": 911,
+    "ignorados": 37,
+    "duracao_django_segundos": 231.025
+  },
+  "windows_focados": {
+    "status": "aprovado",
+    "commit": "476c41b800b30b1f388caffc572173efc0b4cd7b",
+    "testes": 35
+  },
+  "novos_testes": {
+    "total": 29,
+    "http_dominio": 25,
+    "concorrencia_postgresql": 3,
+    "contrato": 1,
+    "base_PR101": 882,
+    "guarda_pillow_ja_na_base": 27
+  },
+  "navegacao": {
+    "sqlite": {
+      "status": "aprovado",
+      "commit": "3076dda4d93a7b84828467e474d37a4d44384c3c",
+      "versao": "1.26.0",
+      "total": 59,
+      "mudancas": 30,
+      "navegacao_planejamento": {
+        "transferencia": true,
+        "retomada": true,
+        "janela": true,
+        "rascunho": true
+      },
+      "recuperacao_verificada": true,
+      "bancos_temporarios_criados": 0,
+      "bancos_temporarios_removidos": 0
+    },
+    "postgresql": {
+      "status": "aprovado",
+      "commit": "3076dda4d93a7b84828467e474d37a4d44384c3c",
+      "versao": "1.26.0",
+      "total": 59,
+      "mudancas": 30,
+      "navegacao_planejamento": {
+        "transferencia": true,
+        "retomada": true,
+        "janela": true,
+        "rascunho": true
+      },
+      "recuperacao_verificada": true,
+      "bancos_temporarios_criados": 6,
+      "bancos_temporarios_removidos": 6
+    }
+  },
+  "auditoria": {
+    "status": "aprovado_com_excecao_temporaria",
+    "avaliado_em_utc": "2026-12-26T18:10:40.177503+00:00",
+    "excecao_aplicada": true,
+    "alertas": [
+      {
+        "pacote": "pillow",
+        "versao": "13.0.0",
+        "id": "CVE-2026-137940",
+        "aliases": [
+          "GHSA-rr9w-vmjp-9cg9"
+        ],
+        "versoes_corrigidas": []
+      }
+    ],
+    "expira_em_utc": "2027-01-02T00:00:00+00:00",
+    "fontes_conferidas": 126,
+    "excecao_avaliada_em_utc": "2026-12-26T18:11:04.473196+00:00",
+    "aviso": "Há um alerta conhecido aceito temporariamente; não equivale a dependência corrigida."
+  },
+  "ensaio_ficticio": {
+    "origem": {
+      "status": "aprovado",
+      "origem_ficticia": "v1.25.0",
+      "codigo": "1.26.0",
+      "destino": "origem",
+      "tabelas": 54,
+      "sequencias": 53,
+      "arquivos": 1,
+      "mudancas": 9,
+      "revisoes": 9,
+      "decisoes": 8,
+      "eventos": 46,
+      "execucoes": 4,
+      "igualdade_integral_tabelas_metadados_sequencias_arquivos": true,
+      "consultas_e_relato_identico_sem_efeitos": true,
+      "backup_previo_verificado": true,
+      "recuperacao_versao_compativel_em_destino_novo": true
+    },
+    "restaurado": {
+      "status": "aprovado",
+      "origem_ficticia": "v1.25.0",
+      "codigo": "1.26.0",
+      "destino": "restaurado",
+      "tabelas": 54,
+      "sequencias": 53,
+      "arquivos": 1,
+      "mudancas": 9,
+      "revisoes": 9,
+      "decisoes": 8,
+      "eventos": 46,
+      "execucoes": 4,
+      "igualdade_integral_tabelas_metadados_sequencias_arquivos": true,
+      "consultas_e_relato_identico_sem_efeitos": true,
+      "backup_previo_verificado": true,
+      "recuperacao_versao_compativel_em_destino_novo": true
+    }
+  },
+  "encerramento_qa": {
+    "conferido_em_utc": "2026-12-26T18:15:45.5308058Z",
+    "qa_parado": true,
+    "bancos_ficticios_mantidos": 2,
+    "outros_bancos_temporarios": 0,
+    "volumes_qa_mantidos": true,
+    "instalacao_original_saudavel": true,
+    "portal_instalado_http": 200,
+    "nenhuma_atualizacao_docker_instalacao": true
+  },
+  "preservacao_instalacao": {
+    "env_atual_inalterado": true,
+    "checkout_limpo": true,
+    "codigo": "a673b633e13fbd09e1abaa5fb61ad7a70e4d9825",
+    "versao": "1.25.0",
+    "volumes_originais_nao_montados_no_qa": true,
+    "atualizacao_docker_realizada": false,
+    "comparacao_integral_banco_original_realizada": false
+  },
+  "consultas": {
+    "fila_itens_1_e_23": [
+      9,
+      9
+    ],
+    "parecer_revisoes_1_e_22": [
+      25,
+      25
+    ],
+    "resumo_12_campos": 0,
+    "csv_mesmos_23_sem_e_com_filtro": [
+      118,
+      118
+    ]
+  },
+  "fontes_git_sha256": {
+    ".github/workflows/postgres-test.yml": "86d707b775f2295022a7fcad526a3296b16a9b00f3745e638550121648680b8f",
+    "VERSION": "acef448c3973160e815171b20f8788735d99b01e7bf551b3619bbde1ae1db7a8",
+    "helpdesk/forms_mudancas.py": "4c0b68b1dcb9f4deae547631f865d0fd52137704610debcc3fa39d71c7acb67b",
+    "helpdesk/mudancas.py": "56d73a561f44ea573d154e12eb89703cf7af6bee4c4a4b39671bfdfef39fbca6",
+    "helpdesk/planejamento_mudancas.py": "1cd0789c35d3cda151de2f8709d96d999296a50713f99b277596545a5cc96ffc",
+    "helpdesk/static/helpdesk/css/portal.css": "d6c0662049428bdea234a8c5f42cac01dc7d960ae28c2a26ee94370c1976f02f",
+    "helpdesk/templates/helpdesk/mudancas/detalhe.html": "42161c2111a5f508e19daaa99f8bd97f8f46428dcc321a841de59171369517c3",
+    "helpdesk/templates/helpdesk/mudancas/formulario.html": "0c93f4860bc8f7135cce2dbaffda1a0dd755b61b7a9f34ffd40d27e74997b1b9",
+    "helpdesk/templates/helpdesk/mudancas/lista.html": "ff86b522b6ae8d12a7f8acf0bfab43b4fcf119405eb742dc337ca7078f7a325c",
+    "helpdesk/templates/helpdesk/mudancas/rascunho.html": "18cb788d97facf6ba322f88b5867608f394ac66bafd3e408c4e50b61a73f9663",
+    "helpdesk/templates/helpdesk/mudancas/retomada.html": "b514d898668fb139d31fc0cc355876c4a12d96c8b7560d18f580d6e577f11a96",
+    "helpdesk/test_execucao_mudancas_concorrencia.py": "458bb1a34c90f2a404f26a932254d1e732c8a01912651e4172668c46897c270a",
+    "helpdesk/test_homologacao_conjunta.py": "cfe1aa2beb87c2bdce516e539613cd4ee004834ca1d94c26694e73c390999353",
+    "helpdesk/test_navegacao_planejamento_mudancas.py": "61784b0089f6dbe9c117f735cd02e1aebc6ba6dcf7a8ac745db72526db044065",
+    "helpdesk/views_mudancas.py": "a3b23f4b173480cc7b2c9f41a7b31e2ea9577bdca424c93e2769ceb3110d6cdc",
+    "scripts/homologar_navegador.py": "e7300a6cc8ee80dd1c25788e5db12bbd1d30dc7f6bd974b9588a61f200658567",
+    "scripts/validar_fluxo_mudancas.py": "4cd89b5601d7a12f959927f4c5d4c27b34ed203598158f7dee2af70cdd57f980"
+  },
+  "fontes_aplicacao_identicas_entre_regressoes_e_navegacao": [
+    "VERSION",
+    "helpdesk/forms_mudancas.py",
+    "helpdesk/mudancas.py",
+    "helpdesk/planejamento_mudancas.py",
+    "helpdesk/static/helpdesk/css/portal.css",
+    "helpdesk/templates/helpdesk/mudancas/detalhe.html",
+    "helpdesk/templates/helpdesk/mudancas/formulario.html",
+    "helpdesk/templates/helpdesk/mudancas/lista.html",
+    "helpdesk/templates/helpdesk/mudancas/rascunho.html",
+    "helpdesk/templates/helpdesk/mudancas/retomada.html",
+    "helpdesk/views_mudancas.py"
+  ],
+  "funcoes_dominio_anteriores_inalteradas": [
+    "_autores",
+    "_bloquear",
+    "_condicoes_aceite",
+    "_exigir",
+    "_invalidar",
+    "_papel_mudanca",
+    "_participar",
+    "_registrar",
+    "_texto",
+    "_usuarios",
+    "_validar_referencias",
+    "administrador",
+    "aprovadores_disponiveis",
+    "autorizacao_vigente",
+    "avaliar_autorizacao",
+    "avaliar_dados_acao",
+    "avaliar_inicio",
+    "avaliar_prontidao",
+    "classificar_janela",
+    "coordenador",
+    "criar_mudanca",
+    "distribuir_mudanca",
+    "editar_mudanca",
+    "executor_elegivel",
+    "independente",
+    "mudancas_acessiveis",
+    "orientar_aceite",
+    "participou",
+    "permissoes",
+    "referencias",
+    "registrar_nota_mudanca",
+    "requisitos_acao",
+    "transicionar_mudanca",
+    "vincular_mudanca"
+  ],
+  "capturas": [
+    {
+      "arquivo": "docs/imagens/v1.26.0/24-transferencia-confirmada-celular.png",
+      "titulo": "Confirmação após transferência no celular",
+      "sha256": "4be83bb00d6497bbba70f8b07f0669badf42fa8c6bbc87baad775773ba69870a",
+      "backend": "sqlite",
+      "commit": "3076dda4d93a7b84828467e474d37a4d44384c3c"
+    },
+    {
+      "arquivo": "docs/imagens/v1.26.0/25-retomada-sem-javascript-celular.png",
+      "titulo": "Parecer e retomada sem JavaScript",
+      "sha256": "24ae5c01c17a91f72bdc5192a5b14059585dd6e2d31a2ac68e9aa4fd85b7471b",
+      "backend": "sqlite",
+      "commit": "3076dda4d93a7b84828467e474d37a4d44384c3c"
+    },
+    {
+      "arquivo": "docs/imagens/v1.26.0/26-filtro-janela-celular.png",
+      "titulo": "Filtro temporal no celular",
+      "sha256": "9244537899219ee5d9e116dec2ebc07708bd402845b46b5d9adaa2eb62f41005",
+      "backend": "sqlite",
+      "commit": "3076dda4d93a7b84828467e474d37a4d44384c3c"
+    },
+    {
+      "arquivo": "docs/imagens/v1.26.0/27-comparacao-rascunho-desktop.png",
+      "titulo": "Comparação do rascunho no desktop",
+      "sha256": "c7f19231a6e260b1fe95280e7c4147d27b1184b1b187521b37aecc848d23cffe",
+      "backend": "sqlite",
+      "commit": "3076dda4d93a7b84828467e474d37a4d44384c3c"
+    },
+    {
+      "arquivo": "docs/imagens/v1.26.0/28-comparacao-rascunho-celular.png",
+      "titulo": "Comparação do rascunho no celular",
+      "sha256": "3a3c0bfda3dc89e2d805235636ae0cc08f9b7fe390412a96030979b3d0c8f22e",
+      "backend": "sqlite",
+      "commit": "3076dda4d93a7b84828467e474d37a4d44384c3c"
+    }
+  ],
+  "criterios": [
+    {
+      "id": "AC26-01",
+      "verificacao": "Transferência com perda de acesso",
+      "evidencia": "MUD-27; test_transferencia_confirma_na_fila_quando_coordenador_perde_acesso"
+    },
+    {
+      "id": "AC26-02",
+      "verificacao": "Detalhe mantido para acesso conservado",
+      "evidencia": "MUD-27; administrador e coordenador também no destino"
+    },
+    {
+      "id": "AC26-03",
+      "verificacao": "Recusa anterior e sigilo no destino",
+      "evidencia": "MUD-27; POST direto sem permissão e referências restritas"
+    },
+    {
+      "id": "AC26-04",
+      "verificacao": "Erro/conflito/preparação preservados",
+      "evidencia": "test_transferencia_conflito_erro_preparacao_e_destino_forjado"
+    },
+    {
+      "id": "AC26-05",
+      "verificacao": "Evento único e envio inalterado",
+      "evidencia": "test_transferencia_sem_alteracao_nao_cria_evento; concorrência HTTP"
+    },
+    {
+      "id": "AC26-06",
+      "verificacao": "Rotas internas e seleção atual",
+      "evidencia": "distribuir; MUD-27; destino externo forjado recusado"
+    },
+    {
+      "id": "AC26-07",
+      "verificacao": "Parecer da revisão atual",
+      "evidencia": "MUD-28; retomada_parecer_fora_da_pagina_e_apenas_revisao_atual"
+    },
+    {
+      "id": "AC26-08",
+      "verificacao": "Paginação e metadados ausentes",
+      "evidencia": "22 revisões; retomada_sem_decisao_ou_revisao_nao_inventa_parecer"
+    },
+    {
+      "id": "AC26-09",
+      "verificacao": "Orientação por permissão",
+      "evidencia": "MUD-28; leitor sem atalho; revisão alheia não exposta"
+    },
+    {
+      "id": "AC26-10",
+      "verificacao": "GET somente leitura e envio explícito",
+      "evidencia": "MUD-28; motivo/ação preservados ao navegar e preparar"
+    },
+    {
+      "id": "AC26-11",
+      "verificacao": "Versão revalidada e decisão preservada",
+      "evidencia": "retomada_preserva_preparacao_exige_motivo_e_revalida_versao; duas retomadas PG"
+    },
+    {
+      "id": "AC26-12",
+      "verificacao": "Teclado/noJS e situação correta",
+      "evidencia": "MUD-28; demais situações sem bloco"
+    },
+    {
+      "id": "AC26-13",
+      "verificacao": "Vazio compatível e somente Aprovadas",
+      "evidencia": "MUD-29; filtro_ausente_vazio_incompativel_invalido_e_ambiguo"
+    },
+    {
+      "id": "AC26-14",
+      "verificacao": "Predicado e classificação equivalentes",
+      "evidencia": "filtro_paridade_fronteiras_e_legados_sem_escrita"
+    },
+    {
+      "id": "AC26-15",
+      "verificacao": "Instante por requisição",
+      "evidencia": "instante_unico_na_selecao_rotulos_e_autorizacao_csv; fronteira entre linhas"
+    },
+    {
+      "id": "AC26-16",
+      "verificacao": "Contadores/paginação/filtros autorizados",
+      "evidencia": "MUD-29; massa de 23 aprovadas; filtros combinados e outra equipe"
+    },
+    {
+      "id": "AC26-17",
+      "verificacao": "Preservação/limpeza de filtros e 400",
+      "evidencia": "MUD-29; parâmetros inválidos/ambíguos, inclusive CSV"
+    },
+    {
+      "id": "AC26-18",
+      "verificacao": "CSV completo e contrato preservado",
+      "evidencia": "MUD-29; 22 linhas além do cabeçalho; dez colunas/BOM/;/TAB"
+    },
+    {
+      "id": "AC26-19",
+      "verificacao": "Autorização vigente conserva sentido",
+      "evidencia": "CSV fronteira entre linhas; instante fixo e diagnóstico existente"
+    },
+    {
+      "id": "AC26-20",
+      "verificacao": "Sem escrita, reserva ou N+1 novo",
+      "evidencia": "9/9 consultas na fila, 118/118 no CSV; regressões transacionais mantidas"
+    },
+    {
+      "id": "AC26-21",
+      "verificacao": "Resumo com estados e totais",
+      "evidencia": "MUD-30; resumo_conflito_distingue_rascunho_e_salvo"
+    },
+    {
+      "id": "AC26-22",
+      "verificacao": "Comparação permitida e semântica dos campos",
+      "evidencia": "MUD-30; literal Unicode/espaços, risco, instantes e vazios"
+    },
+    {
+      "id": "AC26-23",
+      "verificacao": "Inválido/ausente/fora do limite indisponível",
+      "evidencia": "comparacao_invalidos_ausentes_e_longo_nao_fabricam_diferenca"
+    },
+    {
+      "id": "AC26-24",
+      "verificacao": "Fonte persistida separada",
+      "evidencia": "comparacao_respeita_acesso_perdido_csrf_e_model_form_alterado; race HTTP PG"
+    },
+    {
+      "id": "AC26-25",
+      "verificacao": "POST/versão antigos e nova disputa",
+      "evidencia": "MUD-30; regressões existentes de reaplicação manual"
+    },
+    {
+      "id": "AC26-26",
+      "verificacao": "Zero diferenças e âncoras existentes",
+      "evidencia": "MUD-30; comparacao_instantes_equivalentes_zero_diferencas_e_versao_antiga"
+    },
+    {
+      "id": "AC26-27",
+      "verificacao": "Situação não editável e acesso perdido",
+      "evidencia": "resumo_sem_gravacao_sem_atribuicao_nem_renovacao_com_estado_alterado; race PG"
+    },
+    {
+      "id": "AC26-28",
+      "verificacao": "Dois lados sem mescla/exposição adicional",
+      "evidencia": "campos PLANO apenas; testes de escape, CSRF e chaves forjadas"
+    },
+    {
+      "id": "AC26-29",
+      "verificacao": "Acessibilidade e layouts",
+      "evidencia": "MUD-27–30: teclado, foco, sem JavaScript, 390 px e desktop; cinco capturas"
+    },
+    {
+      "id": "AC26-30",
+      "verificacao": "Regressão de papéis e POST direto",
+      "evidencia": "911 testes por backend; suíte de acesso e concorrência PG"
+    },
+    {
+      "id": "AC26-31",
+      "verificacao": "Compatibilidade e inventário integral",
+      "evidencia": "escopo Git; 54 tabelas/53 sequências/1 arquivo no ensaio fictício"
+    },
+    {
+      "id": "AC26-32",
+      "verificacao": "Histórico preservado e recuperação separada",
+      "evidencia": "origem v1.25 e destino recuperado idênticos após suítes; origem intacta"
+    },
+    {
+      "id": "AC26-33",
+      "verificacao": "Medições sem N+1 novo",
+      "evidencia": "fila 9/9; parecer 25/25; resumo zero; CSV 118/118"
+    },
+    {
+      "id": "AC26-34",
+      "verificacao": "Cenários e booleanos efetivamente consumidos",
+      "evidencia": "orquestrador, testes negativos de ausência/falso/tipo/chaves e guarda CI PG"
+    },
+    {
+      "id": "AC26-35",
+      "verificacao": "Revisões/backends/recuperação registrados",
+      "evidencia": "59 por backend, 30 MUD, três processos; seis bancos PG criados/removidos"
+    },
+    {
+      "id": "AC26-36",
+      "verificacao": "Registro da entrega e seus limites",
+      "evidencia": "este relatório, JSON, capturas e PR; CI final registrada no próprio PR"
+    }
+  ],
+  "limites": [
+    "CI completa Windows/HTTPS/visual/Open XML tem registro próprio no PR final.",
+    "Pillow mantém um alerta aceito temporariamente; não é biblioteca corrigida.",
+    "Regressões Django e navegador têm revisões próprias; somente testes/captura mudaram entre elas, aplicação idêntica por hashes Git.",
+    "CSV conserva sua avaliação de autorização por registro; o filtro não acrescenta consultas, sem alegar eliminar todo custo anterior.",
+    "Massas fictícias isoladas; sem SMTP/OAuth externos, carga, equipamento físico ou implantação operacional.",
+    "Banco original ativo não foi inventariado novamente; preservação desta etapa comprova isolamento de volumes e .env/código inalterados."
+  ],
+  "validacao_documental": {
+    "status": "aprovado",
+    "versao": "1.26.0",
+    "arquivos": 38,
+    "links_relativos_e_ancoras": 665,
+    "tabelas": 22,
+    "criterios": 36,
+    "fontes_codigo": 17,
+    "capturas": 5,
+    "historicos_preservados": true
+  }
+}

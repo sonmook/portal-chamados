@@ -1,5 +1,9 @@
 # Capturas do sistema
 
+## Navegação e recuperação da v1.26.0
+
+Cinco [capturas reais](v1.26.0/README.md) mostram a confirmação após transferência, parecer/retomada, filtro temporal e comparação do rascunho, com desktop/celular e massa fictícia própria. [Relatório e limites](../relatorios/v1.26.0-2026-12-26.md).
+
 ## Relatos e consultas da v1.24.0
 
 Cinco [capturas reais](v1.24.0/README.md), com massa fictícia da revisão funcional, mostram confirmação fiel, retomada/foco no celular e sem JavaScript, contexto das revisões e janela na fila. [Relatório e limites](../relatorios/v1.24.0-2026-12-11.md). Publicação e instalação são etapas próprias.
