@@ -32,6 +32,8 @@
 
 ## Desenvolver e validar
 
+Exploração mais recente: [Gestão de Mudanças v1.25.0 para planejar v1.26.0 — 26/12/2026](relatorios/v1.25.0-exploracao-mudancas-2026-12-26.md), com contas e dados fictícios independentes, preservação conferida e propostas MEL-M17–20. Registro local; a versão permanece 1.25.0.
+
 | Guia | Conteúdo |
 | --- | --- |
 | [Arquitetura](arquitetura.md) | Componentes, módulos, dados e contratos de integração |

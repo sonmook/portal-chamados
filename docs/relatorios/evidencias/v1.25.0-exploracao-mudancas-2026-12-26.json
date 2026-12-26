@@ -1,0 +1,926 @@
+{
+  "formato": "nexaltri-exploracao-mudancas-1",
+  "status": "concluido_com_melhorias_registradas",
+  "data": "2026-12-26",
+  "versao": "1.25.0",
+  "versao_a_planejar": "1.26.0",
+  "base_documental": "7bd48293f3af4d687466c8ed1068e652fa6f6a4f",
+  "codigo_instalado": "a673b633e13fbd09e1abaa5fb61ad7a70e4d9825",
+  "imagem": "sha256:4a5fddcdfab7b3ca232bae08c239ae257290a96503dcb2a9b68bb434f4439469",
+  "ambiente": {
+    "backend": "PostgreSQL 18.7",
+    "projeto": "nexaltri-exploracao-mudancas-v126-20261226",
+    "porta": 8004,
+    "banco_e_arquivos_novos": true,
+    "configuracao_ficticia_propria": true,
+    "contas_independentes": 7,
+    "relogio_real": true,
+    "origem_das_mudancas": "interface do produto; ORM apenas para conferência final",
+    "servicos_ficticios_parados": true,
+    "volumes_mantidos": true
+  },
+  "contas": [
+    {
+      "conta": "qa26.autor",
+      "papel": "autor"
+    },
+    {
+      "conta": "qa26.executor",
+      "papel": "executor"
+    },
+    {
+      "conta": "qa26.revisor",
+      "papel": "revisor"
+    },
+    {
+      "conta": "qa26.sucessor",
+      "papel": "sucessor"
+    },
+    {
+      "conta": "qa26.admin",
+      "papel": "admin"
+    },
+    {
+      "conta": "qa26.externo",
+      "papel": "externo"
+    },
+    {
+      "conta": "qa26.cliente",
+      "papel": "cliente"
+    }
+  ],
+  "caminhos": [
+    {
+      "id": 1,
+      "titulo": "V126 — Rede com revisão, sucessão e aceite",
+      "estado": "concluida",
+      "versao": 17,
+      "revisoes": 2,
+      "equipe": 7,
+      "executor": 5,
+      "criador": 2,
+      "janela_inicio": "2026-12-26T15:05:00Z",
+      "janela_fim": "2026-12-26T16:02:00Z",
+      "eventos": [
+        {
+          "versao": 1,
+          "acao": "criado",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T14:56:48.302Z"
+        },
+        {
+          "versao": 2,
+          "acao": "planejamento",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T14:57:30.031Z"
+        },
+        {
+          "versao": 3,
+          "acao": "responsabilidade",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T14:57:42.581Z"
+        },
+        {
+          "versao": 4,
+          "acao": "vinc_problema",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T14:57:57.612Z"
+        },
+        {
+          "versao": 5,
+          "acao": "vinc_ativo",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T14:58:15.863Z"
+        },
+        {
+          "versao": 6,
+          "acao": "submeter",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T14:58:23.069Z"
+        },
+        {
+          "versao": 7,
+          "acao": "reprovar",
+          "autor_id": 4,
+          "criado_em": "2026-12-26T14:58:33.171Z"
+        },
+        {
+          "versao": 8,
+          "acao": "replanejar",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T14:58:53.209Z"
+        },
+        {
+          "versao": 9,
+          "acao": "planejamento",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T14:58:59.328Z"
+        },
+        {
+          "versao": 10,
+          "acao": "submeter",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T14:59:04.682Z"
+        },
+        {
+          "versao": 11,
+          "acao": "aprovar",
+          "autor_id": 4,
+          "criado_em": "2026-12-26T14:59:09.116Z"
+        },
+        {
+          "versao": 12,
+          "acao": "iniciar",
+          "autor_id": 3,
+          "criado_em": "2026-12-26T15:06:08.147Z"
+        },
+        {
+          "versao": 13,
+          "acao": "relato",
+          "autor_id": 3,
+          "criado_em": "2026-12-26T15:06:36.306Z"
+        },
+        {
+          "versao": 14,
+          "acao": "nota",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T15:06:48.329Z"
+        },
+        {
+          "versao": 15,
+          "acao": "responsabilidade",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T15:07:00.535Z"
+        },
+        {
+          "versao": 16,
+          "acao": "validar",
+          "autor_id": 5,
+          "criado_em": "2026-12-26T15:07:11.690Z"
+        },
+        {
+          "versao": 17,
+          "acao": "concluir",
+          "autor_id": 4,
+          "criado_em": "2026-12-26T15:07:46.278Z"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "titulo": "V126 — Restauração com aceite independente",
+      "estado": "revertida",
+      "versao": 6,
+      "revisoes": 1,
+      "equipe": 7,
+      "executor": 3,
+      "criador": 2,
+      "janela_inicio": "2026-12-26T15:03:00Z",
+      "janela_fim": "2026-12-26T15:59:00Z",
+      "eventos": [
+        {
+          "versao": 1,
+          "acao": "criado",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T14:59:40.623Z"
+        },
+        {
+          "versao": 2,
+          "acao": "submeter",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T14:59:47.756Z"
+        },
+        {
+          "versao": 3,
+          "acao": "aprovar",
+          "autor_id": 4,
+          "criado_em": "2026-12-26T14:59:55.309Z"
+        },
+        {
+          "versao": 4,
+          "acao": "iniciar",
+          "autor_id": 3,
+          "criado_em": "2026-12-26T15:03:37.973Z"
+        },
+        {
+          "versao": 5,
+          "acao": "reverter",
+          "autor_id": 4,
+          "criado_em": "2026-12-26T15:04:04.669Z"
+        },
+        {
+          "versao": 6,
+          "acao": "revertida",
+          "autor_id": 1,
+          "criado_em": "2026-12-26T15:04:28.235Z"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "titulo": "V126 — Falha com impacto residual",
+      "estado": "falhou",
+      "versao": 7,
+      "revisoes": 1,
+      "equipe": 7,
+      "executor": 3,
+      "criador": 2,
+      "janela_inicio": "2026-12-26T15:03:00Z",
+      "janela_fim": "2026-12-26T15:59:00Z",
+      "eventos": [
+        {
+          "versao": 1,
+          "acao": "criado",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T14:59:55.755Z"
+        },
+        {
+          "versao": 2,
+          "acao": "submeter",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T15:00:04.550Z"
+        },
+        {
+          "versao": 3,
+          "acao": "aprovar",
+          "autor_id": 4,
+          "criado_em": "2026-12-26T15:00:13.867Z"
+        },
+        {
+          "versao": 4,
+          "acao": "iniciar",
+          "autor_id": 3,
+          "criado_em": "2026-12-26T15:04:28.932Z"
+        },
+        {
+          "versao": 5,
+          "acao": "relato",
+          "autor_id": 3,
+          "criado_em": "2026-12-26T15:04:43.600Z"
+        },
+        {
+          "versao": 6,
+          "acao": "reverter",
+          "autor_id": 3,
+          "criado_em": "2026-12-26T15:04:51.370Z"
+        },
+        {
+          "versao": 7,
+          "acao": "falhou",
+          "autor_id": 4,
+          "criado_em": "2026-12-26T15:06:07.741Z"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "titulo": "V126 — Irreversibilidade e janela encerrada",
+      "estado": "cancelada",
+      "versao": 4,
+      "revisoes": 1,
+      "equipe": 7,
+      "executor": 3,
+      "criador": 2,
+      "janela_inicio": "2026-12-26T15:02:00Z",
+      "janela_fim": "2026-12-26T15:03:00Z",
+      "eventos": [
+        {
+          "versao": 1,
+          "acao": "criado",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T15:00:18.181Z"
+        },
+        {
+          "versao": 2,
+          "acao": "submeter",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T15:00:24.819Z"
+        },
+        {
+          "versao": 3,
+          "acao": "aprovar",
+          "autor_id": 4,
+          "criado_em": "2026-12-26T15:00:44.981Z"
+        },
+        {
+          "versao": 4,
+          "acao": "cancelar",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T15:07:40.554Z"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "titulo": "V126 — Título atualizado na segunda aba",
+      "estado": "cancelada",
+      "versao": 4,
+      "revisoes": 0,
+      "equipe": 7,
+      "executor": null,
+      "criador": 2,
+      "janela_inicio": null,
+      "janela_fim": null,
+      "eventos": [
+        {
+          "versao": 1,
+          "acao": "criado",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T15:00:45.807Z"
+        },
+        {
+          "versao": 2,
+          "acao": "planejamento",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T15:00:58.769Z"
+        },
+        {
+          "versao": 3,
+          "acao": "planejamento",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T15:01:35.714Z"
+        },
+        {
+          "versao": 4,
+          "acao": "cancelar",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T15:07:30.690Z"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "titulo": "V126 — Transferência entre equipes e sigilo",
+      "estado": "cancelada",
+      "versao": 10,
+      "revisoes": 2,
+      "equipe": 8,
+      "executor": 6,
+      "criador": 2,
+      "janela_inicio": "2026-12-26T15:21:00Z",
+      "janela_fim": "2026-12-26T16:31:00Z",
+      "eventos": [
+        {
+          "versao": 1,
+          "acao": "criado",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T15:01:50.226Z"
+        },
+        {
+          "versao": 2,
+          "acao": "vinc_problema",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T15:01:58.433Z"
+        },
+        {
+          "versao": 3,
+          "acao": "submeter",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T15:02:20.879Z"
+        },
+        {
+          "versao": 4,
+          "acao": "aprovar",
+          "autor_id": 4,
+          "criado_em": "2026-12-26T15:02:32.917Z"
+        },
+        {
+          "versao": 5,
+          "acao": "replanejar",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T15:02:44.284Z"
+        },
+        {
+          "versao": 6,
+          "acao": "planejamento",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T15:02:53.454Z"
+        },
+        {
+          "versao": 7,
+          "acao": "submeter",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T15:03:04.731Z"
+        },
+        {
+          "versao": 8,
+          "acao": "replanejar",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T15:03:12.776Z"
+        },
+        {
+          "versao": 9,
+          "acao": "responsabilidade",
+          "autor_id": 2,
+          "criado_em": "2026-12-26T15:03:46.605Z"
+        },
+        {
+          "versao": 10,
+          "acao": "cancelar",
+          "autor_id": 6,
+          "criado_em": "2026-12-26T15:06:48.872Z"
+        }
+      ]
+    }
+  ],
+  "revisoes": 7,
+  "decisoes": 6,
+  "execucoes": [
+    {
+      "mudanca": 1,
+      "resultado": "concluida",
+      "iniciado_por": 3,
+      "iniciado_em": "2026-12-26T15:06:08.122Z",
+      "fim_execucao": "2026-12-26T15:07:11.670Z",
+      "reversao_iniciada_em": null,
+      "concluido_em": "2026-12-26T15:07:46.262Z",
+      "finalizado_por": 4,
+      "participantes": [
+        3,
+        5
+      ],
+      "relatos_preenchidos": {
+        "relato_execucao": true,
+        "validacao": true,
+        "relato_reversao": false,
+        "impacto_residual": false,
+        "encaminhamento": false
+      }
+    },
+    {
+      "mudanca": 2,
+      "resultado": "revertida",
+      "iniciado_por": 3,
+      "iniciado_em": "2026-12-26T15:03:37.944Z",
+      "fim_execucao": null,
+      "reversao_iniciada_em": "2026-12-26T15:04:04.646Z",
+      "concluido_em": "2026-12-26T15:04:28.218Z",
+      "finalizado_por": 1,
+      "participantes": [
+        3,
+        4
+      ],
+      "relatos_preenchidos": {
+        "relato_execucao": false,
+        "validacao": true,
+        "relato_reversao": true,
+        "impacto_residual": false,
+        "encaminhamento": false
+      }
+    },
+    {
+      "mudanca": 3,
+      "resultado": "falhou",
+      "iniciado_por": 3,
+      "iniciado_em": "2026-12-26T15:04:28.909Z",
+      "fim_execucao": null,
+      "reversao_iniciada_em": "2026-12-26T15:04:51.348Z",
+      "concluido_em": "2026-12-26T15:06:07.714Z",
+      "finalizado_por": 4,
+      "participantes": [
+        3
+      ],
+      "relatos_preenchidos": {
+        "relato_execucao": true,
+        "validacao": true,
+        "relato_reversao": true,
+        "impacto_residual": true,
+        "encaminhamento": true
+      }
+    }
+  ],
+  "eventos": 48,
+  "notas": 1,
+  "vinculos_prb": 2,
+  "vinculos_ativo": 1,
+  "verificacoes": {
+    "decisoes_e_aceites_independentes": true,
+    "eventos_sem_lacunas": true,
+    "inicios_na_janela_real": true,
+    "relacionados_ficticios_preservados": 5,
+    "arquivo_ficticio_preservado": true,
+    "envios_sem_alteracao_sem_evento": true,
+    "conflito_com_recuperacao_manual": true,
+    "melhorias_v125_exercitadas": [
+      "conflito",
+      "diagnostico",
+      "diferencas",
+      "aceite"
+    ],
+    "csv": {
+      "download_real": true,
+      "bom_utf8": true,
+      "separador": ";",
+      "colunas": 10,
+      "linhas": 2,
+      "autorizacao_por_mudanca": {
+        "4": false,
+        "1": true
+      }
+    }
+  },
+  "preservacao": {
+    "tabelas": 54,
+    "sequencias": 53,
+    "arquivos_privados": 1,
+    "comparacao_integral_em_duas_etapas": true,
+    "env_inalterado": true,
+    "volumes_originais_inalterados": true,
+    "nenhum_dado_original_importado": true,
+    "conteudo_e_referencias_incluidos": true
+  },
+  "portal_ao_termino": {
+    "http": 200,
+    "versao": "1.25.0",
+    "app": "healthy",
+    "banco": "healthy",
+    "checkout_limpo": true
+  },
+  "observacoes": [
+    {
+      "id": "EXP26-01",
+      "observado_em": "2026-12-26T14:58:46.568Z",
+      "nota": "Reprovada: parecer aparece no histórico; cabeçalho sem orientação específica de retomada ou link Editar. Retornar ao planejamento está no seletor geral."
+    },
+    {
+      "id": "EXP26-02",
+      "observado_em": "2026-12-26T14:59:13.865Z",
+      "nota": "Revisão 2 aprovada; janela futura bloqueia início e autorização continua conferida. Decisões e histórico da reprovação preservados."
+    },
+    {
+      "id": "EXP26-03",
+      "observado_em": "2026-12-26T14:59:22.717Z",
+      "nota": "Recorte de diferenças mostra somente Plano de validação (1 de 14); totais globais 1 alterado/13 iguais, decisões, pareceres e referências preservados."
+    },
+    {
+      "id": "EXP26-04",
+      "observado_em": "2026-12-26T15:00:38.692Z",
+      "nota": "Aprovação sem ciência foi recusada com resumo focado, motivo preservado e sem decisão no histórico."
+    },
+    {
+      "id": "EXP26-05",
+      "observado_em": "2026-12-26T15:01:13.903Z",
+      "nota": "Conflito: foco no resumo, rascunho antigo preservado, versão salva registro 2 separada com título atual; objetivo salvo permanece vazio e links abrem nova aba."
+    },
+    {
+      "id": "EXP26-06",
+      "observado_em": "2026-12-26T15:01:36.221Z",
+      "nota": "Reaplicação manual em formulário novo salvou objetivo preservado, mantendo título concorrente atualizado; envio antigo não foi aceito."
+    },
+    {
+      "id": "EXP26-07",
+      "observado_em": "2026-12-26T15:02:52.889Z",
+      "nota": "Antes da transferência, conta de outra equipe recebe Page not found (404) no detalhe #6; solicitante recebe 403 Forbidden na fila. Perfil local DEBUG; apresentação de produção não foi avaliada."
+    },
+    {
+      "id": "EXP26-08",
+      "observado_em": "2026-12-26T15:03:04.477Z",
+      "nota": "MUD4: janela realmente aberta às 12:02:56, condições completas permitem iniciar, mas nenhuma execução foi registrada."
+    },
+    {
+      "id": "EXP26-09",
+      "observado_em": "2026-12-26T15:03:20.330Z",
+      "nota": "MUD4: janela encerrada no relógio real; diagnóstico específico de fim da janela e replanejamento, sem culpar o cadastro do aprovador."
+    },
+    {
+      "id": "EXP26-10",
+      "observado_em": "2026-12-26T15:03:36.790Z",
+      "nota": "Carregar executores preserva motivo, limpa só o executor inelegível e oferece conta da nova equipe, sem gravar a transferência."
+    },
+    {
+      "id": "EXP26-11",
+      "observado_em": "2026-12-26T15:03:48.367Z",
+      "nota": "Após transferência, destinatário consulta #6; PRB restrito redigido no detalhe/histórico e revisão invalidada conserva decisão aprovada, revisão2 retirada conserva ausência de decisão."
+    },
+    {
+      "id": "EXP26-12",
+      "observado_em": "2026-12-26T15:04:04.127Z",
+      "nota": "Transferência feita pelo próprio coordenador da origem: grava corretamente e revoga acesso, porém redireciona para /mudancas/6/ e termina em 404, sem confirmação útil. Destinatário vê registro 9 e nova equipe, comprovando gravação."
+    },
+    {
+      "id": "EXP26-13",
+      "observado_em": "2026-12-26T15:04:04.941Z",
+      "nota": "Coordenador que iniciou reversão torna-se participante. Orientação de aceite independente aparece mesmo sem formulário, explicando impedimento e necessidade de outra conta elegível."
+    },
+    {
+      "id": "EXP26-14",
+      "observado_em": "2026-12-26T15:04:10.782Z",
+      "nota": "Comparação na equipe destinatária mantém contexto Invalidada com decisão Aprovada e Retirada sem decisão; PRB indisponível em ambas as referências sem expor título."
+    },
+    {
+      "id": "EXP26-15",
+      "observado_em": "2026-12-26T15:04:28.694Z",
+      "nota": "MUD2 revertida com aceite da administração independente, validação, reversão e confirmação expressa; participantes executor/revisor não aceitaram."
+    },
+    {
+      "id": "EXP26-16",
+      "observado_em": "2026-12-26T15:04:53.562Z",
+      "nota": "Fila Aprovada reúne janela futura (#1) e encerrada (#4), com avaliação temporal e links de condições. Não há filtro de condição temporal entre os controles."
+    },
+    {
+      "id": "EXP26-17",
+      "observado_em": "2026-12-26T15:05:00.571Z",
+      "nota": "Encerrar falha com somente execução salva foi recusado: resumo agrega validação, reversão, impacto residual e encaminhamento; motivo preservado."
+    },
+    {
+      "id": "EXP26-18",
+      "observado_em": "2026-12-26T15:06:07.978Z",
+      "nota": "MUD3 terminou Falhou com execução, validação, reversão, impacto e encaminhamento preservados; sem confirmar sucesso ou restauração."
+    },
+    {
+      "id": "EXP26-19",
+      "observado_em": "2026-12-26T15:06:20.191Z",
+      "nota": "MUD1: relato vazio sem alteração informa Nenhuma alteração necessária nos relatos, sem novo evento. Preparar mostrou cinco relatos opcionais."
+    },
+    {
+      "id": "EXP26-20",
+      "observado_em": "2026-12-26T15:06:49.073Z",
+      "nota": "MUD6 cancelada pelo destinatário, sem execução; referências restritas continuam redigidas e revisões preservadas."
+    },
+    {
+      "id": "EXP26-21",
+      "observado_em": "2026-12-26T15:07:04.341Z",
+      "nota": "Passagem para sucessor preservou plano, revisão autorizada, relato e ambos participantes. Sucessor é orientado de que não pode aceitar seu trabalho."
+    },
+    {
+      "id": "EXP26-22",
+      "observado_em": "2026-12-26T15:07:04.740Z",
+      "nota": "Salvar planejamento idêntico informa Nenhuma alteração necessária; objetivo recuperado e título atual preservados, sem evento adicional."
+    },
+    {
+      "id": "EXP26-23",
+      "observado_em": "2026-12-26T15:07:12.462Z",
+      "nota": "Executor anterior continua participante após passagem e envio para validação, sem poder aceitar. Texto explica impedimento."
+    },
+    {
+      "id": "EXP26-24",
+      "observado_em": "2026-12-26T15:07:30.567Z",
+      "nota": "MUD1: concluir sem validação e confirmação foi recusado com resumo focado; relato salvo e participantes preservados."
+    },
+    {
+      "id": "EXP26-25",
+      "observado_em": "2026-12-26T15:07:40.690Z",
+      "nota": "MUD4 cancelada após expiração, com decisão e ciência preservadas e sem execução."
+    },
+    {
+      "id": "EXP26-26",
+      "observado_em": "2026-12-26T15:07:46.438Z",
+      "nota": "MUD1 concluída por revisor sem participação, com validação e confirmação expressa."
+    },
+    {
+      "id": "EXP26-27",
+      "observado_em": "2026-12-26T15:07:56.819Z",
+      "nota": "Comparação invertida A2/B1 no recorte mantém 1 campo alterado/13 iguais, valores e contextos invertidos corretamente."
+    },
+    {
+      "id": "EXP26-28",
+      "observado_em": "2026-12-26T15:07:59.606Z",
+      "nota": "Fila final da administração: seis registros finais, uma Concluída, uma Revertida, uma Falhou e três Canceladas."
+    },
+    {
+      "id": "EXP26-29",
+      "observado_em": "2026-12-26T15:08:12.916Z",
+      "nota": "Comparar revisão 2 com ela mesma em Diferenças produz 0 alterados/14 iguais/0 indisponíveis, recorte vazio explicado e link para todos os campos."
+    }
+  ],
+  "melhorias": [
+    {
+      "id": "MEL-M17",
+      "prioridade_sugerida": "P2",
+      "titulo": "Confirmar transferência quando o autor perde acesso",
+      "evidencias": [
+        "EXP26-10",
+        "EXP26-11",
+        "EXP26-12",
+        "EXP26-14"
+      ],
+      "achado": "Coordenador de origem transfere a mudança e perde acesso corretamente, mas o redirecionamento ao detalhe termina em 404 após a gravação bem-sucedida.",
+      "direcao": "Escolher destino permitido após a transferência e mostrar confirmação sem dados restritos. Quem mantém acesso pode continuar no detalhe.",
+      "testes_futuros": [
+        "origem perde acesso e retorna à fila permitida",
+        "administrador mantém acesso ao detalhe",
+        "destinatário consulta registro e referências redigidas",
+        "nenhum GET regrava ou repete transferência",
+        "conflito e erro não mostram sucesso"
+      ]
+    },
+    {
+      "id": "MEL-M18",
+      "prioridade_sugerida": "P3",
+      "titulo": "Orientar retomada após reprovação",
+      "evidencias": [
+        "EXP26-01",
+        "EXP26-02"
+      ],
+      "achado": "Na situação Reprovada não há Editar planejamento nem orientação específica no cabeçalho; Retornar ao planejamento está no seletor geral e o parecer fica no histórico.",
+      "direcao": "Explicar o próximo passo autorizado e facilitar acesso ao parecer e à preparação do retorno, mantendo motivo e transição explícitos.",
+      "testes_futuros": [
+        "editor autorizado e leitor sem permissão",
+        "retorno exige motivo e versão atuais",
+        "parecer e revisão reprovada preservados",
+        "teclado e ausência de JavaScript",
+        "sem transição ou submissão automática"
+      ],
+      "origem": "Reconfirma e detalha observação secundária EXP25-02 da exploração anterior."
+    },
+    {
+      "id": "MEL-M19",
+      "prioridade_sugerida": "P3",
+      "titulo": "Filtrar a fila pela condição temporal da janela",
+      "evidencias": [
+        "EXP26-08",
+        "EXP26-09",
+        "EXP26-16"
+      ],
+      "achado": "O recorte Aprovada reúne janelas futuras e encerradas; a condição é visível nas linhas, mas não há controle para filtrar por ela.",
+      "direcao": "Avaliar filtro temporal com um instante coerente, sem confundir janela aberta com autorização ou prontidão. Definir expressamente o efeito no CSV antes de implementar.",
+      "testes_futuros": [
+        "fronteiras início inclusive e fim exclusivo",
+        "combinação com busca/equipe/executor/risco",
+        "contadores, paginação e links",
+        "janela ausente ou inválida",
+        "sem gravação por consulta e sem relaxar o POST",
+        "contrato do CSV e instante de avaliação"
+      ],
+      "origem": "Reconfirma e detalha observação secundária EXP25-11 da exploração anterior."
+    },
+    {
+      "id": "MEL-M20",
+      "prioridade_sugerida": "P3",
+      "titulo": "Facilitar comparação entre rascunho em conflito e versão salva",
+      "evidencias": [
+        "EXP26-05",
+        "EXP26-06",
+        "EXP26-22"
+      ],
+      "achado": "A recuperação da v1.25.0 funcionou; para localizar diferenças, ainda é preciso confrontar visualmente a lista completa da versão salva e o formulário enviado.",
+      "direcao": "Avaliar um resumo dos campos cujos valores diferem, com acesso aos dois lados autorizados, sem inferir quem alterou cada campo nem mesclar automaticamente.",
+      "testes_futuros": [
+        "título salvo diferente e objetivo só no rascunho",
+        "texto bruto inválido e campos vazios",
+        "conflito novamente durante reaplicação",
+        "estado deixa de ser editável ou acesso revogado",
+        "dados antigos/indisponíveis e referências restritas",
+        "nenhuma renovação silenciosa da versão ou gravação por consulta"
+      ],
+      "origem": "Refinamento de usabilidade da recuperação entregue em MEL-M13; não é falha de preservação do rascunho."
+    }
+  ],
+  "capturas": [
+    {
+      "arquivo": "../imagens/v1.25.0-exploracao-mudancas-2026-12-26/01-reprovada-retomada.jpg",
+      "sha256": "630d9638dabc636dd73ac9768e368047df667090670f1dc97577cdbedc855dd4"
+    },
+    {
+      "arquivo": "../imagens/v1.25.0-exploracao-mudancas-2026-12-26/02-comparacao-diferencas.jpg",
+      "sha256": "4d1fbe6fe22d0346f3c0105748a2fd2382592eb916a6599b9f992962d00c9430"
+    },
+    {
+      "arquivo": "../imagens/v1.25.0-exploracao-mudancas-2026-12-26/03-conflito-rascunho.jpg",
+      "sha256": "d95f28d4b473165cd056010ba5aad98233729bb58a62925e2ccb827cf0553e11"
+    },
+    {
+      "arquivo": "../imagens/v1.25.0-exploracao-mudancas-2026-12-26/04-janela-encerrada.jpg",
+      "sha256": "3b45b1976cc965db396278f023dde1c553a972b46c0398d9c9a994cfebaf1513"
+    },
+    {
+      "arquivo": "../imagens/v1.25.0-exploracao-mudancas-2026-12-26/05-transferencia-redireciona-404.jpg",
+      "sha256": "bbbcc925fab29702cf74c8f7d78ad088c9b22511e3d202e5b71da58575476f47"
+    },
+    {
+      "arquivo": "../imagens/v1.25.0-exploracao-mudancas-2026-12-26/06-fila-condicao-temporal.jpg",
+      "sha256": "f288a8314af6b21f28b941d3820ed74b112c23a10bb65f346a3cc3b626e5c63a"
+    },
+    {
+      "arquivo": "../imagens/v1.25.0-exploracao-mudancas-2026-12-26/07-fila-final.jpg",
+      "sha256": "489c1b47c75bcc45b2fd5b44b245b1b6f2feb219a9ed51537274efd9520208db"
+    },
+    {
+      "arquivo": "../imagens/v1.25.0-exploracao-mudancas-2026-12-26/fila-final-viewport.jpg",
+      "sha256": "52e44413e71bb5d706364e9c053b69b8b5e0a033abebcc007a742548c6bbf6d7"
+    }
+  ],
+  "arquivos_codigo_sha256": {
+    "VERSION": "7f29ba4ee115c78858754f1c536fb787472d44673d36f5ae81bf88d3b0e7f2af",
+    "helpdesk/mudancas.py": "bbdca1c037a8beb1244d2164449c0a30d1dd10b3bd8ad413a9750e435226e062",
+    "helpdesk/forms_mudancas.py": "cb56480fd44936accaa3e5998ffdc451d8d314d733ab3eabcb920484f99dc923",
+    "helpdesk/views_mudancas.py": "6ce856809c1a299f0afbf2c9a6b9fdc95f153685256535abb8e607b9f7311619",
+    "helpdesk/models_mudancas.py": "dd36d6b5ab111869b09a39b1a70db31513014ce1ed9a658d858b53104548be6e",
+    "helpdesk/revisao_mudancas.py": "fef62b6d0d0a9d1437263f4bfb2cebaad2f8bf0f1cbc22574cceb45fcc79bef1",
+    "helpdesk/urls.py": "c33fe84c62ee08d168a1e560e0ed508d5efc730cc3462c20c4f46af05c7a95e1",
+    "helpdesk/templates/helpdesk/mudancas/detalhe.html": "5311dca4da297be289b68212e6898563ab89a1f6118db440f57aea866865cfb4",
+    "helpdesk/templates/helpdesk/mudancas/acao.html": "96946c768465a191254622cfbf89b409570a6e2bd48f48de6bcc6dc38fcb7e60",
+    "helpdesk/templates/helpdesk/mudancas/inicio.html": "95e2a9be9bfb12977d56e6eaac83cfe72097fd796d62b14c87a4475011228b2a",
+    "helpdesk/templates/helpdesk/mudancas/execucao.html": "967ab7f77a33b4611d38d582f17b41be0f012f41f6ef6d175fd6ad3dab17dfb1",
+    "helpdesk/templates/helpdesk/mudancas/comparacao.html": "c15bce50c8a8b966be7ff75699eed4fcd5ef310fc346aa2264c6b8240b5efef4",
+    "helpdesk/templates/helpdesk/mudancas/campo.html": "d906d0f1101ac3e4be97e255b271e7ef9382ce851e693e05910d92b51947a66a",
+    "helpdesk/static/helpdesk/css/portal.css": "8e71a0aca01d205bed1afd2a3b2bdf0fa52935679682bbb589b2433836c8a8a3",
+    "helpdesk/static/helpdesk/js/mudancas-acao.js": "a8fab28ede77890b8101e878c5596dc06e0ceab6bbbda4a986ca5e364bf34ad9",
+    "helpdesk/templates/helpdesk/mudancas/lista.html": "e7fe65abe2457727bfe01fa0aef71edb55e1a540a50132a5c872c875ef77e747",
+    "helpdesk/templates/helpdesk/mudancas/contexto-revisao.html": "00bf47c359a8de069b2a6d959315137c43255bc6a5f749a955ba0b1a0d5f4f80",
+    "helpdesk/templates/helpdesk/mudancas/formulario.html": "ecde3b690df52867a2453e01e2f68420962ce89229070a0c7f66797c425f788a",
+    "helpdesk/static/helpdesk/js/mudancas-planejamento.js": "a423986529c91d20e03454871673e7c43c418e69cb2e8c5a45ce722f819e37bc"
+  },
+  "fontes": [
+    {
+      "id": "preparar-massa.py",
+      "sha256": "329f625984f0bbe453c8ab3f5bff64776a3ab6d39c39d5cef720f404156d411e",
+      "conteudo_publicado": false
+    },
+    {
+      "id": "servir.py",
+      "sha256": "d7c3f24d3dd10cd4bf7ce2c70f505999bbc5e2afaeddf843d329578d215a92ee",
+      "conteudo_publicado": false
+    },
+    {
+      "id": "compose.yml",
+      "sha256": "5ae04ad3e52132bc53ada4d30e3cd329d37e07195ac270980745a78b7204b4ab",
+      "conteudo_publicado": false
+    },
+    {
+      "id": "conferir-resultados.py",
+      "sha256": "92c868609739b87798b3a68862111fc26e71986c618fa79b31a322fd3616156d",
+      "conteudo_publicado": false
+    },
+    {
+      "id": "conferir-preservacao.ps1",
+      "sha256": "2c94df0a74aa05f734365f40f7368cbca9d05b6844a1d95ce2b10b7e6236c787",
+      "conteudo_publicado": false
+    },
+    {
+      "id": "massa.json",
+      "sha256": "b6d3c7e39c5783efeed89c325bf5194cba64bf4dff8da263b9989affd144417f",
+      "conteudo_publicado": false
+    },
+    {
+      "id": "observacoes-interface.json",
+      "sha256": "08fc209c57da004adab43e6e5f358eaf97d7336132aacee7bbb319c64d410903",
+      "conteudo_publicado": false
+    },
+    {
+      "id": "sessao-navegador.json",
+      "sha256": "d907cc30285755e56d6dd31e5ed2470f6d6a4a8cfde6dfd2a13e9aeaedc2cbf1",
+      "conteudo_publicado": false
+    },
+    {
+      "id": "logs-navegador.json",
+      "sha256": "921669b8f315c4155e758603585078038549742831ec823d79085d693530ce27",
+      "conteudo_publicado": false
+    },
+    {
+      "id": "resultado-exploracao.json",
+      "sha256": "47fc90113e1373169f745bad5f21fbdcd2e9d49121ce7862f750f20b2a534662",
+      "conteudo_publicado": false
+    },
+    {
+      "id": "original-antes.json",
+      "sha256": "a4c881802f9aa6be78132dd879dddb89221dc61d6c1a0452ef08be0a69215f88",
+      "conteudo_publicado": false
+    },
+    {
+      "id": "original-apos-exploracao.json",
+      "sha256": "a4c881802f9aa6be78132dd879dddb89221dc61d6c1a0452ef08be0a69215f88",
+      "conteudo_publicado": false
+    },
+    {
+      "id": "original-apos-parada.json",
+      "sha256": "a4c881802f9aa6be78132dd879dddb89221dc61d6c1a0452ef08be0a69215f88",
+      "conteudo_publicado": false
+    },
+    {
+      "id": "preservacao-apos-exploracao.json",
+      "sha256": "d411b209afc08bf7fc1e061cded2dfcfa4e0c1aabee86682dc9a69d4f4dbfbc0",
+      "conteudo_publicado": false
+    },
+    {
+      "id": "preservacao-apos-parada.json",
+      "sha256": "ee70d1793873137e4f87ff7f68f3c4302e77aaa10eb517cf54f05ccd672ed48c",
+      "conteudo_publicado": false
+    },
+    {
+      "id": "encerramento.json",
+      "sha256": "d9ce366069e356d57f0372d665d4620472dade75a3f8c5670fe885a1c05f33b5",
+      "conteudo_publicado": false
+    },
+    {
+      "id": "mudancas-aprovadas.csv",
+      "sha256": "0819e871a29d69c80fd69ca56446fef500deaf11c59fec45edd535a249c021c7",
+      "conteudo_publicado": false
+    }
+  ],
+  "limites": [
+    "Não é nova execução dos 855 testes/55 cenários da atualização anterior.",
+    "Sem carga, concorrência simultânea PostgreSQL ou relógio simulado; conflito entre abas sequencial.",
+    "Sem JavaScript desativado, viewport móvel, paginação acima de 20 itens ou snapshots legados.",
+    "Sem revogação cadastral real de aprovador, SMTP/OAuth, intervenção física ou ensaio de recuperação.",
+    "403/404 no perfil local de testes com DEBUG; não valida apresentação de produção.",
+    "Consultas finais de console nas sete abas de conta sem entradas error; não constituem rastreamento completo de rede.",
+    "Erros de seleção da automação e ajuste do identificador criado na conferência foram corrigidos; não são defeitos do produto."
+  ],
+  "publicacao": {
+    "registro_local": true,
+    "pr_aberto": false,
+    "release_alterada": false,
+    "versao_preservada": true
+  }
+}

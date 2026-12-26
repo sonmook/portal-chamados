@@ -1,6 +1,6 @@
 # Progresso da evolução do Nexaltri
 
-**Atualizado em:** 19/12/2026. v1.25.0 integrada no PR #99, publicada e instalada no Docker/Windows. Resultados históricos conservam sua origem.
+**Atualizado em:** 26/12/2026. v1.25.0 integrada no PR #99, publicada e instalada no Docker/Windows. Resultados históricos conservam sua origem.
 
 **Versão do código:** 1.25.0, conforme plano integrado no PR #98 e implementação no PR #99. MEL-M13–16 entregues e validações de implementação próprias. [Notas](releases/v1.25.0.md) · [32 critérios e limites](relatorios/v1.25.0-2026-12-16.md) · [Capturas](imagens/v1.25.0/README.md).
 
@@ -43,6 +43,8 @@
 **Revisão local informada na correção do clone:** [`31a7318`](https://github.com/sonmook/portal-chamados/commit/31a7318565f8e24530fed97a7a9033293ccfda43).
 
 ## Decisões do projeto
+
+**Exploração concluída em 26/12/2026:** v1.25.0 percorrida com sete contas fictícias independentes e seis finais, sete revisões, seis decisões, três execuções e 48 eventos. Duas comparações integrais confirmaram `.env`, 54 tabelas, 53 sequências e arquivo privado originais preservados. MEL-M17–20 propõem confirmação após transferência que retira acesso, retomada de reprovação, filtro temporal e comparação do rascunho em conflito. [Relatório, capturas, fontes e limites](relatorios/v1.25.0-exploracao-mudancas-2026-12-26.md). Registro local para planejar v1.26.0; sem implementação, publicação ou nova atualização Docker.
 
 - PostgreSQL é o banco escolhido para a futura instalação operacional.
 - Em 02/12/2026, o operador definiu uso individual e local no próprio Windows, com Docker/PostgreSQL e dados fictícios. Outras pessoas testarão em uma etapa futura, quando o acesso for planejado. A evolução funcional segue no ambiente local; a preparação da instalação operacional permanece planejada para adoção futura.
