@@ -263,6 +263,10 @@ class VinculoMudancaForm(MotivoMudancaForm):
 class FiltrosMudancas(forms.Form):
     q = forms.CharField(label='Buscar mudança', max_length=200, required=False, widget=forms.TextInput(attrs={'placeholder': 'Número ou título da mudança'}))
     estado = forms.ChoiceField(label='Situação', choices=[('', 'Todas'), *ESTADOS], required=False)
+    janela = forms.ChoiceField(label='Condição da janela', required=False, choices=[
+        ('', 'Todas as condições'), ('futura', 'Futura'), ('aberta', 'Aberta'),
+        ('encerrada', 'Encerrada'), ('indisponivel', 'Informação indisponível')],
+        help_text='As quatro condições consideram somente mudanças Aprovadas. Combinações incompatíveis com outros filtros produzem uma fila vazia.')
     risco = forms.ChoiceField(label='Risco', choices=[('', 'Todos'), *RISCOS], required=False)
     equipe = forms.ModelChoiceField(queryset=Equipe.objects.none(), label='Equipe', required=False, empty_label='Todas as equipes acessíveis')
     responsavel = UsuarioAtivoChoice(queryset=User.objects.none(), label='Executor', required=False, empty_label='Todos os executores acessíveis')
@@ -277,6 +281,9 @@ class FiltrosMudancas(forms.Form):
 
     def clean(self):
         dados = super().clean()
+        for nome in ('janela', 'inicio_de', 'inicio_ate'):
+            if hasattr(self.data, 'getlist') and len(set(self.data.getlist(nome))) > 1:
+                self.add_error(nome, 'Informe apenas um valor para este filtro temporal.')
         if dados.get('inicio_de') and dados.get('inicio_ate') and dados['inicio_de'] > dados['inicio_ate']:
             self.add_error('inicio_ate', 'O fim do filtro deve ser igual ou posterior ao início.')
         return dados

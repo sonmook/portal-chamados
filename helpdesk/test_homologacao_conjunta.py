@@ -101,7 +101,7 @@ class HomologacaoConjuntaTests(SimpleTestCase):
             with self.assertRaisesRegex(ValueError, 'Revisão Git'):
                 conjunto.conferir_relatorio(caminho, self.codigos, 'postgresql', time.time(), '1.20.0')
 
-    def test_conjunto_exige_26_mudancas_e_totaliza_55_cenarios(self):
+    def test_conjunto_exige_30_mudancas_e_totaliza_59_cenarios(self):
         with TemporaryDirectory() as tmp:
             raiz = Path(tmp); (raiz/'VERSION').write_text('1.23.0\n')
             pasta = raiz/'artifacts/homologacao-funcional'
@@ -113,6 +113,7 @@ class HomologacaoConjuntaTests(SimpleTestCase):
                 r['execucao_revisoes'] = dict(inicio=True, acoes=True, encerramento=True, comparacao=True)
                 r['consulta_relatos'] = dict(relatos=True, retomada=True, contexto=True, janela=True)
                 r['orientacao_consulta'] = dict(conflito=True, diagnostico=True, diferencas=True, aceite=True)
+                r['navegacao_planejamento'] = dict(transferencia=True, retomada=True, janela=True, rascunho=True)
                 r['resultados'] = [{'codigo': c, 'resultado': 'aprovado'} for c in sorted(codigos)]
                 alvo = pasta/arquivo; alvo.parent.mkdir(parents=True, exist_ok=True)
                 alvo.write_text(json.dumps(r))
@@ -121,8 +122,8 @@ class HomologacaoConjuntaTests(SimpleTestCase):
                     patch.object(conjunto.subprocess, 'run', side_effect=executar):
                 conjunto.main()
             resumo = json.loads((pasta/'resumo.json').read_text())
-            self.assertEqual((resumo['status'], resumo['total_cenarios']), ('aprovado', 55))
-            self.assertEqual([r['cenarios'] for r in resumo['roteiros']], [21, 8, 26])
+            self.assertEqual((resumo['status'], resumo['total_cenarios']), ('aprovado', 59))
+            self.assertEqual([r['cenarios'] for r in resumo['roteiros']], [21, 8, 30])
             mud = pasta/'mudancas/resultados.json'
             r = json.loads(mud.read_text()); r['resultados'].pop()
             mud.write_text(json.dumps(r))
@@ -175,3 +176,29 @@ class HomologacaoConjuntaTests(SimpleTestCase):
             caminho.write_text(json.dumps(r))
             with self.assertRaisesRegex(ValueError,'Revisão Git diferente'):
                 conjunto.conferir_relatorio(caminho,conjunto.ROTEIROS[2][3],'sqlite',time.time(),'1.20.0','a'*40)
+
+    def test_navegacao_planejamento_exige_todos_booleanos_e_cenarios_novos(self):
+        completo=dict(transferencia=True,retomada=True,janela=True,rascunho=True)
+        invalidos=[None,{},*[{k:v for k,v in completo.items() if k!=c} for c in completo],
+            *[{**completo,c:valor} for c in completo for valor in (False,1,'true',None)],
+            {**completo,'extra':True}]
+        with TemporaryDirectory() as tmp:
+            caminho=Path(tmp)/'resultados.json'
+            r=self.relatorio('sqlite')
+            r['resultados']=[dict(codigo=c,resultado='aprovado') for c in sorted(conjunto.ROTEIROS[2][3])]
+            r['execucao_revisoes']=dict(inicio=True,acoes=True,encerramento=True,comparacao=True)
+            r['consulta_relatos']=dict(relatos=True,retomada=True,contexto=True,janela=True)
+            r['orientacao_consulta']=dict(conflito=True,diagnostico=True,diferencas=True,aceite=True)
+            for flags in invalidos:
+                r['navegacao_planejamento']=flags
+                caminho.write_text(json.dumps(r))
+                with self.subTest(flags=flags),self.assertRaisesRegex(ValueError,'navegação e planejamento'):
+                    conjunto.conferir_relatorio(caminho,conjunto.ROTEIROS[2][3],'sqlite',time.time(),'1.20.0','a'*40)
+            r['navegacao_planejamento']=completo
+            caminho.write_text(json.dumps(r))
+            self.assertEqual(conjunto.conferir_relatorio(caminho,conjunto.ROTEIROS[2][3],'sqlite',time.time(),'1.20.0','a'*40),r)
+            for codigo in ('MUD-27','MUD-28','MUD-29','MUD-30'):
+                copia={**r,'resultados':[c for c in r['resultados'] if c['codigo']!=codigo]}
+                caminho.write_text(json.dumps(copia))
+                with self.subTest(codigo=codigo),self.assertRaises(ValueError):
+                    conjunto.conferir_relatorio(caminho,conjunto.ROTEIROS[2][3],'sqlite',time.time(),'1.20.0','a'*40)

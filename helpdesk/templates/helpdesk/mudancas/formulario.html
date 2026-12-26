@@ -18,6 +18,7 @@
 <section class="card card-body mb-4" aria-label="Recuperar o planejamento em conflito">
   <h2 class="h5">Conserve seu rascunho enviado</h2>
   <p>O formulário abaixo mantém os valores e a versão que você enviou. Copie os trechos úteis antes de sair desta página. Consultar a versão salva não reserva nem renova a versão do rascunho e não salva alterações.</p>
+  {% include 'helpdesk/mudancas/rascunho.html' %}
   <details id="versao-salva-planejamento"><summary>Versão atual salva</summary><div class="pt-3">
     <p>MUD #{{ plano_salvo.mudanca.pk }} · Registro {{ plano_salvo.mudanca.versao }} · {{ plano_salvo.mudanca.get_estado_display }} · Consulta em {{ plano_salvo.avaliado_em|date:'d/m/Y H:i:s' }} (São Paulo).</p>
     {% include 'helpdesk/mudancas/plano.html' with campos=plano_salvo.campos %}

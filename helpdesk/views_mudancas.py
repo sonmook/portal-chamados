@@ -22,21 +22,22 @@ from .forms_mudancas import (PlanoMudancaForm, AcaoMudancaForm, NotaMudancaForm,
 from .forms_problemas import _id
 from .indicadores import celula_csv
 from .inventario import erros_form, exigir_ti
-from .models import Mudanca, ExecucaoMudanca, VinculoMudancaProblema, VinculoMudancaAtivo
+from .models import Mudanca, RevisaoMudanca, ExecucaoMudanca, VinculoMudancaProblema, VinculoMudancaAtivo
 from .mudancas import (PLANO, ACOES, ConflitoMudanca, administrador, mudancas_acessiveis,
-    permissoes, avaliar_prontidao, avaliar_inicio, classificar_janela, autorizacao_vigente, orientar_aceite, referencias,
+    permissoes, avaliar_prontidao, avaliar_inicio, classificar_janela, filtrar_janela, autorizacao_vigente, orientar_aceite, referencias,
     criar_mudanca, editar_mudanca, distribuir_mudanca, transicionar_mudanca,
     registrar_nota_mudanca, vincular_mudanca)
 from .problemas import problemas_acessiveis
 from .views_problemas import _pagina
 from .revisao_mudancas import comparar_revisoes, campos_plano_revisao, contexto_revisao
+from .planejamento_mudancas import comparar_rascunho
 
 
 def visivel(u, pk):
     return get_object_or_404(mudancas_acessiveis(u).select_related('equipe', 'responsavel', 'criado_por', 'revisao_atual'), pk=pk)
 
 
-def selecionar(u, parametros):
+def selecionar(u, parametros, agora=None):
     form = FiltrosMudancas(u, parametros)
     base = mudancas_acessiveis(u).select_related('equipe', 'responsavel', 'revisao_atual')
     if not form.is_valid():
@@ -55,25 +56,25 @@ def selecionar(u, parametros):
         base = base.filter(janela_inicio__date__gte=d['inicio_de'])
     if d['inicio_ate']:
         base = base.filter(janela_inicio__date__lte=d['inicio_ate'])
-    return form, base
+    return form, filtrar_janela(base, d['janela'], agora if agora is not None else timezone.now())
 
 
 @login_required
 @require_GET
 @never_cache
-def listar(request):
+def listar(request, *, agora=None):
     exigir_ti(request.user)
-    form, base = selecionar(request.user, request.GET)
+    agora = agora if agora is not None else timezone.now()
+    form, base = selecionar(request.user, request.GET, agora)
     resumo = base.aggregate(total=Count('pk'), planejamento=Count('pk', filter=Q(estado__in=(PLANEJAMENTO, APROVACAO, REPROVADA))),
         aprovadas=Count('pk', filter=Q(estado=APROVADA)), execucao=Count('pk', filter=Q(estado__in=EM_EXECUCAO)),
         finais=Count('pk', filter=Q(estado__in=FINAIS)))
     parametros = request.GET.copy()
     parametros.pop('page', None)
     pagina = Paginator(base, 20).get_page(request.GET.get('page'))
-    agora = timezone.now()
     rotulos = {'futura': 'Janela futura', 'aberta': 'Janela aberta',
         'encerrada': 'Janela encerrada', 'indisponivel': 'Janela indisponível'}
-    tem_janelas = False
+    tem_janelas = bool(form.is_valid() and form.cleaned_data['janela'])
     for m in pagina:
         if m.estado == APROVADA:
             codigo = classificar_janela(m, agora)
@@ -119,6 +120,14 @@ def contexto(request, m):
     u = request.user
     agora = timezone.now()
     p = permissoes(u, m)
+    retomada = None
+    if m.estado == REPROVADA:
+        revisao = RevisaoMudanca.objects.filter(pk=m.revisao_atual_id, mudanca_id=m.pk).select_related(
+            'submetido_por', 'decisao__autor').first()
+        retomada = contexto_revisao(revisao) if revisao else {}
+        if retomada.get('decisao') and retomada['decisao']['resultado'] != 'Reprovada':
+            retomada['decisao'] = None
+        retomada['pode_replanejar'] = p['replanejar']
     revisoes = _pagina(request, m.revisoes.select_related('submetido_por', 'decisao__autor'), 'revisoes_page')
     for r in revisoes:
         r.campos_plano = campos_plano(r.plano)
@@ -164,6 +173,7 @@ def contexto(request, m):
         'problemas_mud': vinculos_prb, 'ativos_mud': vinculos_ativos, 'execucao_mud': e,
         'participantes_mud': e.participantes.select_related('usuario') if e else [], 'avisos_mud': avisos,
         'orientacao_aceite': orientar_aceite(u, m, p, e),
+        'retomada_mud': retomada,
         'prontidao_mud': prontidao, 'inicio_mud': inicio,
         'acao_form': AcaoMudancaForm(u, m, prontidao=prontidao, inicio=inicio), 'tem_acoes': bool(acoes_disponiveis(u, m)),
         'nota_form': NotaMudancaForm(m, nome='nota'), 'remover_form': MotivoMudancaForm(m, nome='remover'),
@@ -286,7 +296,8 @@ def editar(request, mudanca_id=None):
         # Nunca usar a instância do ModelForm: _post_clean pode conter o POST antigo.
         atual = visivel(request.user, m.pk)
         plano_salvo = dict(mudanca=atual, campos=campos_plano({c: getattr(atual, c) for c in PLANO}),
-            avaliado_em=timezone.now(), pode_editar=permissoes(request.user, atual)['editar'])
+            avaliado_em=timezone.now(), pode_editar=permissoes(request.user, atual)['editar'],
+            comparacao=comparar_rascunho(form, atual))
         m = atual
     return render(request, 'helpdesk/mudancas/formulario.html', {'form': form, 'mudanca': m,
         'plano_salvo': plano_salvo, 'retomar_planejamento': status in (400, 409),
@@ -324,6 +335,8 @@ def distribuir(request, mudanca_id):
                 status = _erro(form, erro)
             else:
                 messages.success(request, 'Responsabilidade registrada.' if mudou else 'Nenhuma alteração necessária.')
+                if not mudancas_acessiveis(request.user).filter(pk=salvo.pk).exists():
+                    return redirect('listar_mudancas')
                 return redirect('detalhe_mudanca', mudanca_id=salvo.pk)
     return render(request, 'helpdesk/mudancas/formulario.html', {'form': form, 'mudanca': m,
         'equipes_selecao': form.fields['equipe'].queryset, 'equipe_selecionada': form['equipe'].value(),
@@ -413,9 +426,10 @@ def vincular(request, mudanca_id, tipo, vinculo_id=None):
 def exportar(request):
     if not administrador(request.user):
         raise PermissionDenied
-    form, base = selecionar(request.user, request.GET)
+    agora = timezone.now()
+    form, base = selecionar(request.user, request.GET, agora)
     if not form.is_valid():
-        return listar(request)
+        return listar(request, agora=agora)
     resposta = HttpResponse(content_type='text/csv; charset=utf-8')
     resposta['Content-Disposition'] = 'attachment; filename="mudancas.csv"'
     resposta.write('\ufeff')
@@ -425,7 +439,7 @@ def exportar(request):
         data = lambda d: timezone.localtime(d).isoformat() if d else ''
         valores = [m.pk, m.titulo, m.get_estado_display(), m.get_risco_display(), m.equipe.nome,
             (m.responsavel.get_full_name() or m.responsavel.username) if m.responsavel else '',
-            data(m.janela_inicio), data(m.janela_fim), m.revisao_numero, 'Sim' if autorizacao_vigente(m) else 'Não']
+            data(m.janela_inicio), data(m.janela_fim), m.revisao_numero, 'Sim' if autorizacao_vigente(m, agora) else 'Não']
         writer.writerow([celula_csv(v) for v in valores])
     resposta['Cache-Control'] = 'private, no-store'
     return resposta

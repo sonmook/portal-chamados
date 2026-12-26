@@ -1,0 +1,17 @@
+{% if retomada_mud %}
+<section class="card card-body border-warning mb-4" aria-labelledby="retomada-mud">
+  <h2 class="h5" id="retomada-mud">Retomar um plano reprovado</h2>
+  <p>Confira o parecer da revisão atual. Antes de editar o plano, é necessário registrar o retorno ao planejamento.</p>
+  {% if retomada_mud.numero %}<p>Revisão {{ retomada_mud.numero }} · {{ retomada_mud.situacao }}</p>
+  {% else %}<p>A revisão atual não está disponível neste registro.</p>{% endif %}
+  {% if retomada_mud.decisao %}
+  <p>{{ retomada_mud.decisao.autor }} · {{ retomada_mud.decisao.criado_em }} (São Paulo).</p>
+  <h3 class="h6">Parecer da revisão atual</h3>
+  <p class="text-break">{{ retomada_mud.decisao.parecer|linebreaksbr }}</p>
+  {% else %}<p>A decisão de reprovação ou seu parecer não está disponível neste registro. Consulte o histórico preservado.</p>{% endif %}
+  {% if retomada_mud.pode_replanejar %}
+  <p><a href="#id_mud_transicao_acao">Ir à ação Retornar ao planejamento</a></p>
+  <p class="small mb-0">Selecione a ação, informe o motivo e confirme em Registrar ação. Visitar este atalho não altera a situação nem substitui o que você já preencheu.</p>
+  {% else %}<p class="mb-0">Sua permissão atual permite consultar o parecer, mas não registrar o retorno ao planejamento.</p>{% endif %}
+</section>
+{% endif %}

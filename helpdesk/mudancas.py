@@ -365,6 +365,21 @@ def classificar_janela(m, agora):
     return 'futura' if agora < inicio else ('aberta' if agora < fim else 'encerrada')
 
 
+def filtrar_janela(base, codigo, agora):
+    """Equivalente SQL da classificação, antes da agregação e paginação."""
+    if not codigo:
+        return base
+    valida = Q(janela_inicio__isnull=False, janela_fim__isnull=False,
+        janela_fim__gt=F('janela_inicio'))
+    condicoes = {
+        'futura': valida & Q(janela_inicio__gt=agora),
+        'aberta': valida & Q(janela_inicio__lte=agora, janela_fim__gt=agora),
+        'encerrada': valida & Q(janela_fim__lte=agora),
+        'indisponivel': ~valida,
+    }
+    return base.filter(estado=APROVADA).filter(condicoes[codigo])
+
+
 def avaliar_inicio(m, *, agora=None, usuarios=None, prbs=None, ativos=None):
     """Condições da mudança; a permissão do leitor é conferida separadamente."""
     agora = agora if agora is not None else timezone.now()

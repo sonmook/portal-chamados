@@ -1,0 +1,17 @@
+<details id="comparacao-rascunho-mud" open>
+  <summary>Comparar rascunho e versão salva</summary>
+  <div class="pt-3">
+    <p>{{ plano_salvo.comparacao.diferentes }} diferentes · {{ plano_salvo.comparacao.iguais }} iguais · {{ plano_salvo.comparacao.indisponiveis }} com comparação indisponível.</p>
+    <p class="small">Comparação dos valores enviados com a consulta salva abaixo. Textos válidos conservam espaços e quebras recebidos; isso não prevê a normalização de uma futura gravação. Valores inválidos permanecem no formulário.</p>
+    {% if not plano_salvo.comparacao.diferentes and not plano_salvo.comparacao.indisponiveis %}<p>Não há diferenças nos campos comparados. A versão enviada continua desatualizada; use um formulário novo para reaplicar manualmente.</p>{% endif %}
+    {% for linha in plano_salvo.comparacao.linhas %}
+    <article class="border rounded p-3 mb-3{% if linha.situacao != 'igual' %} border-warning{% endif %}" data-comparacao="{{ linha.situacao }}" data-campo="{{ linha.campo }}">
+      <h3 class="h6"><a href="#{{ linha.destino }}">{{ linha.rotulo }}</a> · {{ linha.estado }}</h3>
+      <dl class="row mb-0">
+        <dt class="col-sm-3">Rascunho enviado</dt><dd class="col-sm-9 mud-valor-bruto">{{ linha.enviado }}</dd>
+        <dt class="col-sm-3">Versão salva</dt><dd class="col-sm-9 mud-valor-bruto">{{ linha.salvo }}</dd>
+      </dl>
+    </article>
+    {% endfor %}
+  </div>
+</details>

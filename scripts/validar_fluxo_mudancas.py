@@ -1,4 +1,4 @@
-"""Vinte e seis cenários Chromium de mudanças em processo, massa e recuperação próprios."""
+"""Trinta cenários Chromium de mudanças em processo, massa e recuperação próprios."""
 from contextlib import contextmanager
 from datetime import datetime, timedelta
 import argparse
@@ -42,6 +42,7 @@ def main():
     execucao_revisoes = dict(inicio=False, acoes=False, encerramento=False, comparacao=False)
     consulta_relatos = dict(relatos=False, retomada=False, contexto=False, janela=False)
     orientacao_consulta = dict(conflito=False, diagnostico=False, diferencas=False, aceite=False)
+    navegacao_planejamento = dict(transferencia=False, retomada=False, janela=False, rascunho=False)
     concluido, dados = False, None
     commit = os.environ.get('NEXALTRI_VALIDACAO_COMMIT')
     if not commit:
@@ -1025,6 +1026,191 @@ def main():
                         membro_ctx.close()
                         orientacao_consulta['aceite']=True
                         assert not erros_js, erros_js
+                    with etapa('MUD-27', 'Transferência confirma na fila sem ampliar acesso; administrador mantém detalhe, teclado e sem JavaScript'):
+                        for sem_javascript in (False, True):
+                            transferida = nova('V126: transferência '+str(sem_javascript))
+                            transferida, _ = vincular_mudanca(transferida.pk, usuarios['autor'], dict(
+                                versao_atual=transferida.versao, motivo='Referência de origem fictícia'), 'problema', prb.pk)
+                            ctx, pagina = entrar(browser, base, 'coord', java_script_enabled=not sem_javascript)
+                            pagina.set_viewport_size({'width':390,'height':844})
+                            pagina.goto(base+reverse('distribuir_mudanca', args=[transferida.pk]))
+                            pagina.locator('#id_mud_distribuir_motivo').fill('Transferência fictícia por teclado')
+                            pagina.locator('#id_mud_distribuir_equipe').select_option(str(destino.pk))
+                            pagina.get_by_role('button', name='Carregar executores', exact=True).click()
+                            expect(pagina.locator('#id_mud_distribuir_motivo')).to_have_value('Transferência fictícia por teclado')
+                            pagina.locator('#id_mud_distribuir_responsavel').select_option(str(usuarios['destino'].pk))
+                            quantidade, versao = transferida.eventos.count(), transferida.versao
+                            pagina.get_by_role('button', name='Salvar responsabilidade', exact=True).focus()
+                            pagina.keyboard.press('Enter')
+                            expect(pagina).to_have_url(base+reverse('listar_mudancas'))
+                            expect(pagina.get_by_text('Responsabilidade registrada.',exact=True)).to_be_visible()
+                            expect(pagina.get_by_role('row').filter(has_text=transferida.titulo)).to_have_count(0)
+                            transferida.refresh_from_db()
+                            assert (transferida.versao,transferida.eventos.count()) == (versao+1,quantidade+1)
+                            antes = estado_mudancas()
+                            pagina.reload()
+                            assert estado_mudancas() == antes
+                            if sem_javascript:
+                                capturar(pagina,'24-transferencia-confirmada-celular',inteira=False)
+                            assert ver(pagina,base,transferida).status == 404
+                            assert ver(destino_page,base,transferida).status == 200
+                            assert prb.titulo not in destino_page.locator('main').inner_text()
+                            ctx.close()
+                        mantida = nova('V126: administrador conserva acesso')
+                        ver(admin,base,mantida)
+                        admin.get_by_role('link',name='Responsabilidade',exact=True).click()
+                        admin.locator('#id_mud_distribuir_equipe').select_option(str(destino.pk))
+                        admin.get_by_role('button',name='Carregar executores',exact=True).click()
+                        admin.locator('#id_mud_distribuir_responsavel').select_option(str(usuarios['destino'].pk))
+                        admin.locator('#id_mud_distribuir_motivo').fill('Transferência administrativa fictícia')
+                        admin.get_by_role('button',name='Salvar responsabilidade',exact=True).click()
+                        expect(admin.get_by_role('heading',name='Plano de trabalho',exact=True)).to_be_visible()
+                        navegacao_planejamento['transferencia'] = True
+                    with etapa('MUD-28', 'Parecer atual, orientação por permissão e retorno explícito com teclado e sem JavaScript'):
+                        membro_ctx,membro = entrar(browser,base,'membro')
+                        for sem_javascript in (False,True):
+                            retomada=nova('V126: retomada '+str(sem_javascript))
+                            retomada=transicionar_mudanca(retomada.pk,usuarios['autor'],dict(versao_atual=retomada.versao,
+                                acao='submeter',motivo='Plano fictício a revisar'))
+                            retomada=transicionar_mudanca(retomada.pk,usuarios['coord'],dict(versao_atual=retomada.versao,
+                                acao='reprovar',motivo='<b>Parecer V126 da revisão atual</b>'))
+                            revisao = retomada.revisao_atual_id
+                            ctx,pagina=entrar(browser,base,'autor',java_script_enabled=not sem_javascript)
+                            pagina.set_viewport_size({'width':390,'height':844})
+                            antes=estado_mudancas()
+                            ver(pagina,base,retomada)
+                            bloco=pagina.locator('#retomada-mud').locator('..')
+                            expect(bloco).to_contain_text('<b>Parecer V126 da revisão atual</b>')
+                            expect(bloco.locator('b')).to_have_count(0)
+                            ver(membro,base,retomada)
+                            expect(membro.locator('#retomada-mud').locator('..')).to_contain_text('não registrar o retorno')
+                            expect(membro.get_by_role('link',name='Ir à ação Retornar ao planejamento')).to_have_count(0)
+                            pagina.locator('#id_mud_transicao_acao').select_option('cancelar')
+                            pagina.locator('#id_mud_transicao_motivo').fill('Motivo já preenchido e preservado')
+                            bloco.get_by_role('link',name='Ir à ação Retornar ao planejamento').focus()
+                            pagina.keyboard.press('Enter')
+                            expect(pagina.locator('#id_mud_transicao_acao')).to_be_focused()
+                            expect(pagina.locator('#id_mud_transicao_acao')).to_have_value('cancelar')
+                            expect(pagina.locator('#id_mud_transicao_motivo')).to_have_value('Motivo já preenchido e preservado')
+                            assert estado_mudancas() == antes
+                            if sem_javascript:
+                                bloco.scroll_into_view_if_needed()
+                                capturar(pagina,'25-retomada-sem-javascript-celular',inteira=False)
+                            pagina.locator('#id_mud_transicao_acao').select_option('replanejar')
+                            pagina.get_by_role('button',name='Preparar ação',exact=True).click()
+                            expect(pagina.locator('#id_mud_transicao_motivo')).to_have_value('Motivo já preenchido e preservado')
+                            assert estado_mudancas() == antes
+                            pagina.get_by_role('button',name='Registrar ação',exact=True).click()
+                            expect(pagina.locator('#retomada-mud')).to_have_count(0)
+                            retomada.refresh_from_db()
+                            assert retomada.estado=='planejamento'
+                            assert DecisaoMudanca.objects.get(revisao_id=revisao).parecer=='<b>Parecer V126 da revisão atual</b>'
+                            ctx.close()
+                        membro_ctx.close()
+                        navegacao_planejamento['retomada']=True
+                    with etapa('MUD-29', 'Filtro temporal SQL antes da página, CSV completo, estados incompatíveis e uso sem JavaScript'):
+                        instante = timezone.now()
+                        def aprovada_filtro(titulo):
+                            item = nova(titulo)
+                            for ac,ator in (('submeter','autor'),('aprovar','coord')):
+                                item=transicionar_mudanca(item.pk,usuarios[ator],dict(versao_atual=item.versao,acao=ac,motivo='Massa temporal isolada'))
+                            return item
+                        for i in range(22):
+                            aprovada_filtro('=V126-JANELA futura '+str(i))
+                        for codigo,ini,fim in (('aberta',instante-timedelta(hours=1),instante+timedelta(hours=1)),
+                                ('encerrada',instante-timedelta(hours=2),instante-timedelta(hours=1)),('indisponivel',None,None)):
+                            item=aprovada_filtro('V126-JANELA '+codigo)
+                            # Fixtures próprias, representáveis pelas constraints; não simulam autorização vigente.
+                            Mudanca.objects.filter(pk=item.pk).update(janela_inicio=ini,janela_fim=fim)
+                        nova('V126-JANELA planejamento')
+                        ctx,pagina=entrar(browser,base,'admin',java_script_enabled=False)
+                        pagina.set_viewport_size({'width':390,'height':844})
+                        antes=estado_mudancas()
+                        pagina.goto(base+reverse('listar_mudancas')+'?q=V126-JANELA&janela=futura')
+                        expect(pagina.locator('tbody tr')).to_have_count(20)
+                        expect(pagina.get_by_role('link',name='Próxima',exact=True)).to_have_attribute('href',re.compile('janela=futura'))
+                        pagina.get_by_role('link',name='Próxima',exact=True).click()
+                        expect(pagina.locator('tbody tr')).to_have_count(2)
+                        with pagina.expect_download() as baixado:
+                            pagina.get_by_role('link',name='Exportar CSV',exact=True).click()
+                        conteudo=Path(baixado.value.path()).read_bytes()
+                        assert conteudo.startswith(b'\xef\xbb\xbf')
+                        linhas=list(csv.reader(io.StringIO(conteudo.decode('utf-8-sig')),delimiter=';'))
+                        assert len(linhas)==23 and all(len(linha)==10 for linha in linhas)
+                        assert all(linha[1].startswith('\t=') for linha in linhas[1:])
+                        for codigo in ('aberta','encerrada','indisponivel'):
+                            pagina.locator('#id_janela').select_option(codigo)
+                            pagina.get_by_role('button',name='Aplicar filtros',exact=True).focus()
+                            pagina.keyboard.press('Enter')
+                            expect(pagina.locator('tbody tr')).to_have_count(1)
+                            expect(pagina.locator('[data-janela]')).to_have_attribute('data-janela',codigo)
+                        pagina.locator('#id_janela').scroll_into_view_if_needed()
+                        capturar(pagina,'26-filtro-janela-celular',inteira=False)
+                        pagina.goto(base+reverse('listar_mudancas')+'?q=V126-JANELA&janela=aberta&estado=planejamento')
+                        expect(pagina.locator('tbody')).to_contain_text('Nenhuma mudança encontrada')
+                        for sufixo in ('?janela=forjada','?janela=futura&janela=aberta'):
+                            assert ctx.request.get(base+reverse('listar_mudancas')+sufixo).status==400
+                            assert ctx.request.get(base+reverse('exportar_mudancas')+sufixo).status==400
+                        pagina.get_by_role('link',name='Limpar',exact=True).click()
+                        expect(pagina.locator('#id_janela')).to_have_value('')
+                        expect(pagina.locator('#id_q')).to_have_value('')
+                        assert estado_mudancas()==antes
+                        ctx.close()
+                        navegacao_planejamento['janela']=True
+                    with etapa('MUD-30', 'Resumo do conflito compara valores autorizados, inválidos e zero diferenças sem renovar versão'):
+                        for sem_javascript in (False,True):
+                            rasc = nova('V126: conflito '+str(sem_javascript))
+                            rasc,_=editar_mudanca(rasc.pk,usuarios['autor'],dict(versao_atual=rasc.versao,
+                                janela_inicio=inicio.replace(second=0,microsecond=0),janela_fim=(inicio+timedelta(hours=1)).replace(second=0,microsecond=0)))
+                            ctx,pagina=entrar(browser,base,'autor',java_script_enabled=not sem_javascript)
+                            editar_url=base+reverse('editar_mudanca',args=[rasc.pk])
+                            pagina.goto(editar_url)
+                            versao=pagina.locator('#id_versao_atual').input_value()
+                            texto='  Árvore <b>local</b>\nEspaços e linhas preservados  '
+                            pagina.locator('#id_objetivo').fill(texto)
+                            pagina.locator('#id_janela_inicio').evaluate("el => el.type='text'")
+                            pagina.locator('#id_janela_inicio').fill('data-inválida')
+                            segunda=ctx.new_page(); segunda.goto(editar_url)
+                            segunda.locator('#id_titulo').fill('V126: título salvo por outra aba')
+                            segunda.get_by_role('button',name='Salvar planejamento',exact=True).click()
+                            expect(segunda.get_by_role('heading',name='Plano de trabalho',exact=True)).to_be_visible()
+                            antes=estado_mudancas()
+                            with pagina.expect_response(lambda r:r.request.method=='POST' and r.url.endswith('/editar/')) as resposta:
+                                pagina.get_by_role('button',name='Salvar planejamento',exact=True).click()
+                            assert resposta.value.status==409
+                            expect(pagina.locator('#id_objetivo')).to_have_value(texto)
+                            expect(pagina.locator('#id_versao_atual')).to_have_value(versao)
+                            painel=pagina.locator('#comparacao-rascunho-mud')
+                            expect(painel.locator('[data-campo="titulo"]')).to_have_attribute('data-comparacao','diferente')
+                            expect(painel.locator('[data-campo="objetivo"]')).to_have_attribute('data-comparacao','diferente')
+                            expect(painel.locator('[data-campo="objetivo"] b')).to_have_count(0)
+                            expect(painel.locator('[data-campo="janela_inicio"]')).to_have_attribute('data-comparacao','indisponivel')
+                            for largura,altura,nome in ((1366,900,'27-comparacao-rascunho-desktop'),(390,844,'28-comparacao-rascunho-celular')):
+                                pagina.set_viewport_size({'width':largura,'height':altura})
+                                painel.scroll_into_view_if_needed()
+                                assert pagina.evaluate('document.documentElement.scrollWidth <= innerWidth')
+                                if not sem_javascript:
+                                    capturar(pagina,nome,inteira=False)
+                            painel.locator('a[href="#id_objetivo"]').focus()
+                            pagina.keyboard.press('Enter')
+                            expect(pagina.locator('#id_objetivo')).to_be_focused()
+                            assert estado_mudancas()==antes
+                            pagina.goto(editar_url)
+                            versao=pagina.locator('#id_versao_atual').input_value()
+                            rasc.refresh_from_db()
+                            impacto_original=rasc.impacto
+                            for valor in ('Alteração intermediária fictícia',impacto_original):
+                                rasc,_=editar_mudanca(rasc.pk,usuarios['autor'],dict(versao_atual=rasc.versao,impacto=valor))
+                            antes=estado_mudancas()
+                            with pagina.expect_response(lambda r:r.request.method=='POST' and r.url.endswith('/editar/')) as resposta:
+                                pagina.get_by_role('button',name='Salvar planejamento',exact=True).click()
+                            assert resposta.value.status==409
+                            expect(pagina.locator('#comparacao-rascunho-mud')).to_contain_text('Não há diferenças nos campos comparados')
+                            expect(pagina.locator('#id_versao_atual')).to_have_value(versao)
+                            assert estado_mudancas()==antes
+                            ctx.close()
+                        navegacao_planejamento['rascunho']=True
+                        assert not erros_js,erros_js
                 except Exception:
                     for i, ctx in enumerate(browser.contexts):
                         for j, page in enumerate(ctx.pages):
@@ -1067,11 +1253,12 @@ def main():
         assert not Path(temp).exists()
         if args.postgresql:
             assert dados.informacoes['bancos_temporarios_criados'] == dados.informacoes['bancos_temporarios_removidos'] == 2
-        assert len(resultados) == 26 and {r['codigo'] for r in resultados} == {f'MUD-{n:02}' for n in range(1, 27)}
+        assert len(resultados) == 30 and {r['codigo'] for r in resultados} == {f'MUD-{n:02}' for n in range(1, 31)}
         assert all(preparacao_revisao.values())
         assert all(execucao_revisoes.values())
         assert all(consulta_relatos.values())
         assert all(type(v) is bool and v for v in orientacao_consulta.values())
+        assert all(type(v) is bool and v for v in navegacao_planejamento.values())
         assert all(r['resultado'] == 'aprovado' for r in resultados)
         concluido = True
     finally:
@@ -1085,10 +1272,11 @@ def main():
             'execucao_revisoes': execucao_revisoes,
             'consulta_relatos': consulta_relatos,
             'orientacao_consulta': orientacao_consulta,
+            'navegacao_planejamento': navegacao_planejamento,
             'limites': ['Relatos textuais e relógio controlado; nenhuma intervenção física em infraestrutura.',
                 'Sem SMTP/OAuth externos, carga ou políticas de aprovação múltipla.']}
         (saida/'resultados.json').write_text(json.dumps(relatorio, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-    print('PASS: 26 cenários de Gestão de Mudanças no Chromium, incluindo restauração isolada.', flush=True)
+    print('PASS: 30 cenários de Gestão de Mudanças no Chromium, incluindo restauração isolada.', flush=True)
 
 
 if __name__ == '__main__':
