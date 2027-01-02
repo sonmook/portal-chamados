@@ -1,5 +1,11 @@
 # Histórico de atualizações
 
+## Documentação — v1.26.0 no Docker/Windows (02/01/2027)
+
+- Publicação integrada no PR #102 instalada com `.env`/volumes existentes e backup criado/verificado pela imagem v1.25.0 antes do checkout/rebuild; imagem anterior e cópia local mantidas.
+- Igualdade integral de 54 tabelas/53 sequências/um arquivo após atualização e testes; **911 testes PostgreSQL sem ignorados e 59 cenários Chromium**, recuperação isolada e seis bancos temporários removidos. [Evidências e limites](docs/relatorios/v1.26.0-windows-2027-01-02.md).
+- Auditoria real do Pillow **bloqueada** após expirar a exceção em 02/01/2027 00h UTC; alerta explícito, política/prazo mantidos. Documentação não altera dependências, guardas, VERSION ou instalação.
+
 ## v1.26.0 — Navegação e recuperação em Gestão de Mudanças (26/12/2026)
 
 - MEL-M17–20: destino autorizado após transferência, parecer e retorno explícito do plano reprovado, filtro temporal na fila/CSV e resumo dos valores enviados no conflito.

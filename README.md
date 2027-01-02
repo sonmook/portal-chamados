@@ -21,22 +21,26 @@ Portal de atendimento de TI desenvolvido com Python e Django. Reúne chamados, e
 
 | Área | Situação |
 | --- | --- |
-| Versão publicada | [v1.25.0](docs/releases/v1.25.0.md), integrada no [PR #99](https://github.com/sonmook/portal-chamados/pull/99), [publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.25.0) e [instalada no Docker em 19/12/2026](docs/relatorios/v1.25.0-windows-2026-12-19.md) |
-| Produto | Gestão de Mudanças com retorno autorizado após transferência, retomada da reprovação, filtro temporal e comparação do rascunho em conflito; código v1.26.0 em revisão |
+| Versão publicada | [v1.26.0](docs/releases/v1.26.0.md), integrada no [PR #102](https://github.com/sonmook/portal-chamados/pull/102), [publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.26.0) e [instalada no Docker em 02/01/2027](docs/relatorios/v1.26.0-windows-2027-01-02.md) |
+| Produto | Gestão de Mudanças com retorno autorizado após transferência, retomada da reprovação, filtro temporal e comparação do rascunho; v1.26.0 publicada e instalada |
 | Desenvolvimento local | SQLite, perfil `core.settings`, porta 8000 |
 | PostgreSQL | Ambiente isolado de testes na porta 8001; banco, migração fictícia e recuperação automatizada validados |
 | Homologação Docker/HTTPS existente | Gunicorn e Caddy com SQLite; depende da infraestrutura e configuração do operador |
-| Instalação local | v1.25.0 no Docker desde 19/12/2026; `.env`/volumes reutilizados, backup anterior verificado e preservação novamente conferida na exploração de 26/12. [Atualização](docs/relatorios/v1.25.0-windows-2026-12-19.md) · [Exploração](docs/relatorios/v1.25.0-exploracao-mudancas-2026-12-26.md) |
+| Instalação local | v1.26.0 no Docker desde 02/01/2027, `.env`/volumes reutilizados, backup anterior verificado e dados preservados. [Atualização e pendência de auditoria](docs/relatorios/v1.26.0-windows-2027-01-02.md) |
 | Exploração de Mudanças | v1.25.0 em 26/12/2026: sete contas fictícias, seis finais, sete revisões, seis decisões e 48 eventos; dados originais preservados e MEL-M17–20 registradas. [Relatório, capturas e limites](docs/relatorios/v1.25.0-exploracao-mudancas-2026-12-26.md) |
-| Entrega atual | v1.26.0 implementada e validada localmente; [36 critérios, testes e limites](docs/relatorios/v1.26.0-2026-12-26.md). CI final no PR; publicação/instalação têm etapas próprias |
+| Entrega atual | v1.26.0 integrada no PR #102, publicada e instalada; [implementação/CI](docs/relatorios/v1.26.0-2026-12-26.md) e [atualização Docker](docs/relatorios/v1.26.0-windows-2027-01-02.md) com registros próprios |
 | Planejamento atual | [v1.26.0](docs/planejamento-gestao-mudancas-v1.26.0.md), integrado no PR #101 e implementado nesta entrega; MEL-M17–20 e MUD-27–30 |
-| Plano da entrega | [Planejamento v1.26.0](docs/planejamento-gestao-mudancas-v1.26.0.md), 36 critérios; [validação funcional](docs/relatorios/v1.26.0-2026-12-26.md) e preservação da instalação v1.25.0 |
+| Plano da entrega | [Planejamento v1.26.0](docs/planejamento-gestao-mudancas-v1.26.0.md), integrado no PR #101; 36 critérios implementados no PR #102 e instalação com [evidências próprias](docs/relatorios/v1.26.0-windows-2027-01-02.md) |
 | Validação da implementação | v1.26.0: 911 testes PostgreSQL sem ignorados; 911 Linux/SQLite com 37 exclusivos PostgreSQL ignorados; 59 cenários por backend. [Revisões e limites](docs/relatorios/v1.26.0-2026-12-26.md) |
-| Validação da instalação | v1.25.0: 855 testes PostgreSQL sem ignorados, 55 cenários Chromium, recuperação isolada, seis bancos temporários removidos e dados preservados. [Registro Windows](docs/relatorios/v1.25.0-windows-2026-12-19.md) |
+| Validação da instalação | v1.26.0: 911 testes PostgreSQL sem ignorados, 59 cenários Chromium, recuperação e dados preservados. [Registro Windows](docs/relatorios/v1.26.0-windows-2027-01-02.md). Auditoria do Pillow bloqueada pela exceção expirada |
 
-O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O uso atual é individual e local, com dados fictícios. A instalação PostgreSQL foi atualizada para a v1.25.0 em 19/12/2026, reutilizando `.env` e volumes, com backup anterior verificado e comparação integral após atualização/testes. Aprovados 855 testes sem ignorados e 55 cenários. [Registro local e limites](docs/relatorios/v1.25.0-windows-2026-12-19.md). A abertura a outros testadores e a preparação operacional serão planejadas posteriormente.
+O perfil `core.settings_production` ainda usa SQLite. A preparação PostgreSQL não muda automaticamente o banco de uma instalação existente. O uso atual é individual e local, com dados fictícios. A v1.26.0 foi instalada em 02/01/2027, reutilizando `.env` e volumes, com backup anterior verificado e dados preservados; 911 testes e 59 cenários aprovados. A auditoria do Pillow ficou bloqueada pela exceção vencida, sem renovação. [Registro local e limites](docs/relatorios/v1.26.0-windows-2027-01-02.md). A entrada de outros testadores e a preparação operacional continuam em etapas próprias.
 
 ## Atualizações do projeto
+
+### 02/01/2027 — Atualização da v1.26.0 no Docker/Windows
+
+Tag oficial instalada com `.env` e volumes existentes, backup verificado pela imagem v1.25.0 antes da troca do código e reconstrução. Mesmas 54 tabelas, 53 sequências e um arquivo privado preservados após atualização e após **911 testes PostgreSQL e 59 cenários Chromium**. App/banco saudáveis e HTTP 200/versão 1.26.0. **Auditoria do Pillow bloqueada pela exceção expirada, sem prorrogação.** [Registro, evidências e limites](docs/relatorios/v1.26.0-windows-2027-01-02.md). Este PR documenta a execução concluída.
 
 ### 26/12/2026 — Implementação da v1.26.0
 
