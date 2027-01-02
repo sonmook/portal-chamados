@@ -4,6 +4,7 @@
 
 | Registro | Escopo e origem da evidência |
 | --- | --- |
+| [v1.26.0 no Docker/Windows — 02/01/2027](v1.26.0-windows-2027-01-02.md) | `.env`/volumes reutilizados, backup anterior verificado, 54 tabelas/53 sequências/um arquivo preservados, 911 testes/59 cenários; auditoria do Pillow bloqueada pela exceção expirada, sem renovação |
 | [v1.26.0 — navegação e recuperação — 26/12/2026](v1.26.0-2026-12-26.md) | 36 critérios, 911 testes PostgreSQL sem ignorados, 911 Linux/SQLite com 37 exclusivos PostgreSQL ignorados, 59 cenários por backend, ensaio/backup/recuperação, consultas e cinco capturas; `.env` e instalação v1.25.0 mantidos |
 | [Exceção temporária do Pillow — PR #101, 26/12/2026](triagem-pillow-pr101-2026-12-26.md) | Ativação autorizada, alerta mantido, prazo/guardas e 27 testes de condições de segurança; validações de ativação e CI da revisão separadas da proposta original |
 | [Conferência do plano v1.26.0 — 26/12/2026](evidencias/planejamento-v1.26.0-2026-12-26.json) | Validação somente documental, 36 critérios e quatro cenários previstos; fontes/capturas da exploração reconferidas e instalação preservada. CI do código atual registrada separadamente no PR |

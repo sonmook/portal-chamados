@@ -1,14 +1,14 @@
 # Versões e notas de Release
 
-**Implementação em revisão:** [v1.26.0 — navegação e recuperação de mudanças](v1.26.0.md), conforme o plano do PR #101. Publicação e atualização Docker têm etapas próprias; instalada/publicada permanece v1.25.0.
+**Versão publicada e instalada:** [v1.26.0](v1.26.0.md), integrada no PR #102 e atualizada no Docker/Windows em 02/01/2027. [Dados preservados, backup, validações e pendência da auditoria](../relatorios/v1.26.0-windows-2027-01-02.md).
 
 [Voltar à documentação](../README.md) · [Releases no GitHub](https://github.com/sonmook/portal-chamados/releases) · [Versionamento e publicação](../versionamento.md)
 
-A versão do código é **1.26.0**, definida em [VERSION](../../VERSION), com [validação funcional própria](../relatorios/v1.26.0-2026-12-26.md). A versão oficial publicada e instalada continua [v1.25.0](v1.25.0.md). Notas e evidências históricas permanecem preservadas.
+A versão do código é **1.26.0**, definida em [VERSION](../../VERSION), com [implementação/CI de 26/12](../relatorios/v1.26.0-2026-12-26.md) e [atualização local de 02/01](../relatorios/v1.26.0-windows-2027-01-02.md). Notas publicadas e evidências anteriores conservam sua data e não foram reescritas; a pendência atual do Pillow está explícita no registro da atualização.
 
 | Versão | Principais atualizações |
 | --- | --- |
-| [v1.26.0](v1.26.0.md) | Navegação após transferência, retomada da reprovação, filtro temporal e resumo do rascunho; 911 testes/59 cenários por backend em QA, com preservação. Em revisão; sem atualização da instalação nesta etapa |
+| [v1.26.0](v1.26.0.md) | Navegação/recuperação de Mudanças, integrada no PR #102, publicada e [instalada no Docker/Windows em 02/01/2027](../relatorios/v1.26.0-windows-2027-01-02.md), com 911 testes/59 cenários, dados preservados e auditoria do Pillow bloqueada por prazo vencido |
 | [v1.25.0](v1.25.0.md) | Conflito recuperável, diagnóstico causal, recorte e aceite orientado; integrada no PR #99, publicada e [instalada no Docker/Windows em 19/12](../relatorios/v1.25.0-windows-2026-12-19.md), com 855 testes/55 cenários e dados preservados. |
 | [v1.24.0](v1.24.0.md) | Relatos com confirmação fiel, retomada acessível, contexto de revisões e condição da janela na fila; integrada no PR #96, publicada e [instalada no Docker/Windows em 11/12](../relatorios/v1.24.0-windows-2026-12-11.md), com dados preservados, 826 testes/51 cenários aprovados. |
 | [v1.23.0](v1.23.0.md) | Condições para iniciar, ações orientadas, encerramento claro e comparação de revisões; integrada nos PRs #93/#91, publicada e [instalada no Docker/Windows em 11/12](../relatorios/v1.23.0-windows-2026-12-11.md), com dados preservados, 805 testes/47 cenários aprovados. |

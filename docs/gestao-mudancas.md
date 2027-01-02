@@ -12,11 +12,11 @@ No conflito de **Editar planejamento**, abra **Comparar rascunho e versão salva
 
 [Capturas reais](imagens/v1.26.0/README.md) · [Testes, critérios e limites](relatorios/v1.26.0-2026-12-26.md)
 
-**Código em revisão: v1.26.0**, conforme o [planejamento integrado no PR #101](planejamento-gestao-mudancas-v1.26.0.md). MEL-M17–20 implementadas; a instalação local permanece v1.25.0 até sua atualização própria.
+**Código publicado e instalado: v1.26.0**, conforme o plano do PR #101 e implementação no [PR #102](https://github.com/sonmook/portal-chamados/pull/102). A [atualização local de 02/01/2027](relatorios/v1.26.0-windows-2027-01-02.md) preservou os dados e registra a pendência do Pillow.
 
 [Documentação](README.md) · [Plano v1.26.0](planejamento-gestao-mudancas-v1.26.0.md) · [Notas v1.26.0](releases/v1.26.0.md) · [Validações e limites](relatorios/v1.26.0-2026-12-26.md)
 
-Este guia descreve o código v1.26.0 em revisão. A versão publicada e [instalada no Docker/Windows](relatorios/v1.25.0-windows-2026-12-19.md) continua v1.25.0; implementação/CI e instalação têm registros independentes.
+Este guia descreve a v1.26.0 publicada e instalada. [Implementação/CI](relatorios/v1.26.0-2026-12-26.md) e [atualização Docker/Windows](relatorios/v1.26.0-windows-2027-01-02.md) mantêm evidências próprias; os resultados funcionais não eliminam o bloqueio da auditoria do Pillow.
 
 O módulo registra intervenções normais planejadas por uma equipe. O portal conserva plano, autorização, fatos e aceite; a equipe realiza a intervenção nos equipamentos. Não há execução automática, agendamento de comandos, aprovação emergencial, anexos próprios ou aprovação por vários revisores neste MVP.
 

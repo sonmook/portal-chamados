@@ -1,0 +1,183 @@
+{
+  "schema": 1,
+  "data": "2027-01-02",
+  "status": "atualizada_com_pendencia_de_auditoria",
+  "versao": "1.26.0",
+  "commit": "61519627f18f76b8b604c05c3819943459790dfe",
+  "origem": {
+    "versao": "1.25.0",
+    "commit": "a673b633e13fbd09e1abaa5fb61ad7a70e4d9825"
+  },
+  "ambiente": {
+    "perfil": "core.settings_postgres_test",
+    "docker": "Docker Desktop Linux",
+    "sistema_inicializador": "Windows/PowerShell",
+    "porta_local": 8001
+  },
+  "env_original_reutilizado_e_inalterado": true,
+  "volumes_originais_reutilizados": true,
+  "backup": {
+    "versao_imagem_origem": "1.25.0",
+    "antes_checkout_e_reconstrucao": true,
+    "verificado": true,
+    "copia_local_verificada_por_lista_exata_e_hashes": true,
+    "formato_dump_custom_conferido": true,
+    "referencias_conferidas": true,
+    "imagem_anterior_preservada": true,
+    "arquivos_manifesto": 2
+  },
+  "preservacao": {
+    "tabelas": 54,
+    "sequencias": 53,
+    "arquivos": 1,
+    "comparacao_integral": true,
+    "metadados_django_incluidos": true,
+    "apos_atualizacao": true,
+    "apos_regressao_e_navegador": true
+  },
+  "regressao": {
+    "status": "aprovado",
+    "backend": "postgresql",
+    "commit": "61519627f18f76b8b604c05c3819943459790dfe",
+    "versao": "1.26.0",
+    "testes": 911,
+    "falhas": 0,
+    "erros": 0,
+    "ignorados": 0,
+    "duracao_django_segundos": 224.25,
+    "duracao_runner_segundos": 227.616
+  },
+  "navegador": {
+    "status": "aprovado",
+    "backend": "postgresql",
+    "commit": "61519627f18f76b8b604c05c3819943459790dfe",
+    "versao": "1.26.0",
+    "cenarios": 59,
+    "roteiros": {
+      "atendimento_inventario": {
+        "cenarios": 21,
+        "recuperacao_verificada": true,
+        "bancos_criados": 2,
+        "bancos_removidos": 2
+      },
+      "problemas": {
+        "cenarios": 8,
+        "recuperacao_verificada": true,
+        "bancos_criados": 2,
+        "bancos_removidos": 2
+      },
+      "mudancas": {
+        "cenarios": 30,
+        "recuperacao_verificada": true,
+        "bancos_criados": 2,
+        "bancos_removidos": 2
+      }
+    },
+    "indicadores": {
+      "rascunho_sem_executor": {
+        "cadastro_e_detalhe": true,
+        "fila": true,
+        "atribuicao_posterior": true
+      },
+      "preparacao_revisao": {
+        "checklist": true,
+        "preenchimento": true,
+        "independencia": true,
+        "historico": true
+      },
+      "execucao_revisoes": {
+        "inicio": true,
+        "acoes": true,
+        "encerramento": true,
+        "comparacao": true
+      },
+      "consulta_relatos": {
+        "relatos": true,
+        "retomada": true,
+        "contexto": true,
+        "janela": true
+      },
+      "orientacao_consulta": {
+        "conflito": true,
+        "diagnostico": true,
+        "diferencas": true,
+        "aceite": true
+      },
+      "navegacao_planejamento": {
+        "transferencia": true,
+        "retomada": true,
+        "janela": true,
+        "rascunho": true
+      }
+    },
+    "bancos_temporarios_criados": 6,
+    "bancos_temporarios_removidos": 6
+  },
+  "auditoria": {
+    "status": "bloqueado",
+    "avaliado_em_utc": "2027-01-02T04:19:27.705711+00:00",
+    "excecao_aplicada": false,
+    "alertas": [
+      {
+        "pacote": "pillow",
+        "versao": "13.0.0",
+        "id": "CVE-2026-137940",
+        "aliases": [
+          "GHSA-rr9w-vmjp-9cg9"
+        ],
+        "versoes_corrigidas": []
+      }
+    ],
+    "motivo": "Exceção expirada ou prazo/aprovação inválidos."
+  },
+  "consulta_correcao_oficial": {
+    "conferido_em_utc": "2027-01-02T04:20:19.3761240Z",
+    "fonte": "https://pypi.org/pypi/pillow/json",
+    "fonte_correcao": "https://pypi.org/pypi/pillow/13.1.0/json",
+    "versao_atual": "13.0.0",
+    "release_13_1_0_presente": false,
+    "arquivos_13_1_0": 0,
+    "http_correcao": 404
+  },
+  "prazo_original_excecao_utc": "2027-01-02T00:00:00Z",
+  "prazo_ou_politica_alterados": false,
+  "runtime": {
+    "versao": "1.26.0",
+    "django": "6.0.11",
+    "pillow": "13.0.0"
+  },
+  "final": {
+    "conferido_em_utc": "2027-01-02T04:28:12.6714338Z",
+    "app": "healthy",
+    "banco": "healthy",
+    "http": 200,
+    "versao_confirmada": "1.26.0",
+    "checkout_limpo": true
+  },
+  "fontes_sha256": {
+    "execucao.txt": "d399bf094686734914e6dc3251b29e28e139e5c642a424d020c79752ea56838a",
+    "resultado.json": "4dffde4d2fea7f0d48cc64c612dc8db988e4065ae0d4d8aa0ba1e04e87625931",
+    "regressao.json": "366df21490560a2b6d2f955f24ba1b7e0ec63d3c31f7d8c5fb94da8cd2670970",
+    "navegador.json": "863af320bbda9d0bf399d305ce746b5ffff96152cfabd004be22341ae1aef6c0",
+    "preservacao-dados.json": "04e9107f7c55eb29404baf5fd6ba9f88d74a4a570cf53aa560b21bc7182e4bf9",
+    "preservacao-dados-final.json": "04e9107f7c55eb29404baf5fd6ba9f88d74a4a570cf53aa560b21bc7182e4bf9",
+    "navegador/resumo.json": "863af320bbda9d0bf399d305ce746b5ffff96152cfabd004be22341ae1aef6c0",
+    "navegador/resultados.json": "886aa362ab6473c4fb9e8f014c3e39527e49a7def97467013f9d4d85fe185ee0",
+    "navegador/prbs/resultados.json": "d380e9369ed0881f18725de354289965345e4152265ae6ad45cb76e738ba7033",
+    "navegador/mudancas/resultados.json": "968fdfd1b359e1387bf28a1a230c51c2c86a900939ba3bbc02042e77283ed02c",
+    "manifesto_backup": "fcac134521183c1dbdde6baf2d022e814a2e7d5c47b90c0dba593349a6fb0441",
+    "auditoria_dependencias": "4895631c84fb1204cb03b54123842cce7a3e67248953bec2c57557d41d1f18e0",
+    "consulta_pypi": "e92dba6d2083f20ddd844f5fdaffb2066fb263a6969d2cc62378879364179fbc",
+    "runtime": "974b47a506cb7e7bae63f745e90549f71d69068208f488121bd80259bee9f542",
+    "saude_final": "b9133f479395c15d3d179013b7700b1535971bf33c7fe50a6df1d794a1579a98",
+    "roteiro_atualizacao": "177bc2326fa964116c8ab7abec81273548a02a9bc2d5b18d5747e151874a5edb",
+    "conferencia_documental": "c881b4df43750c692d40c0469245a91e6ab12e68bce25033be16f7c997108275"
+  },
+  "limites": [
+    "Resultado funcional aprovado nao significa auditoria de dependencias aprovada; excecao do Pillow vencida e nao renovada.",
+    "Recuperacoes de navegador usam massas ficticias e destinos novos; backup da instalacao verificado sem restaurar sobre a origem.",
+    "Copia no mesmo computador nao comprova copia externa; uso individual/local, sem carga ou SMTP/OAuth externos.",
+    "Este PR documental usa as evidencias da atualizacao concluida; nao repete a atualizacao, suites locais ou inventario do banco ativo.",
+    "Resultados de CI do PR documental serao registrados no proprio PR, com revisao e links efetivos."
+  ]
+}

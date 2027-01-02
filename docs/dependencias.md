@@ -1,5 +1,11 @@
 # Dependências e auditorias
 
+## Pendência atual — Pillow, 02/01/2027
+
+A auditoria real da atualização v1.26.0 retornou **bloqueado**, com `excecao_aplicada=false`: a exceção do PR #101 venceu em **02/01/2027 00h UTC (01/01 às 21h São Paulo)**. Mantido o alerta CVE-2026-137940/GHSA-rr9w-vmjp-9cg9 em Pillow 13.0.0. A consulta oficial registrada às 04:20 UTC ainda mostrou a versão atual 13.0.0 e o endpoint 13.1.0 ausente (404). [Horários, fontes e limites](relatorios/v1.26.0-windows-2027-01-02.md#pendência-da-auditoria-do-pillow).
+
+Prazo, política, dependências e guardas não foram alterados. Resultados funcionais de 911 testes/59 cenários não constituem aprovação da auditoria. Os 7/7 checks de 26/12 pertencem àquela data, anterior à expiração. Este PR documental preserva o bloqueio; a correção exige manutenção específica e novas validações.
+
 [Índice](README.md) · [Desenvolvimento](desenvolvimento.md) · [Validação](validacao-atualizacoes.md)
 
 ## Manutenção atual

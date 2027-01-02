@@ -1,6 +1,8 @@
 # Homologação funcional no navegador
 
-**v1.26.0 em revisão:** o comando conjunto exige **59 cenários** (21 atendimento/inventário, oito PRBs e 30 Mudanças). MUD-27–30 e o grupo `navegacao_planejamento` exigem `transferencia`, `retomada`, `janela` e `rascunho` estritamente booleanos e verdadeiros, além dos contratos anteriores. Relatórios novos devem ter revisão/versão/backend efetivos, recuperação e, no PostgreSQL, seis bancos temporários criados/removidos. [Resultados locais e limites](relatorios/v1.26.0-2026-12-26.md). Os registros abaixo preservam suas versões históricas.
+**Atualização local v1.26.0 em 02/01/2027:** 911 testes PostgreSQL sem ignorados e 59 cenários Chromium, com recuperação e seis bancos temporários criados/removidos. `.env`/volumes e dados preservados. **Auditoria do Pillow bloqueada por exceção expirada**, sem prorrogação. [Revisão instalada, backup, resultados e limites](relatorios/v1.26.0-windows-2027-01-02.md). Esses resultados são distintos da CI da implementação e deste PR documental.
+
+**Contrato da v1.26.0 integrada no PR #102:** o comando conjunto exige **59 cenários** (21 atendimento/inventário, oito PRBs e 30 Mudanças). MUD-27–30 e o grupo `navegacao_planejamento` exigem `transferencia`, `retomada`, `janela` e `rascunho` estritamente booleanos e verdadeiros, além dos contratos anteriores. Relatórios novos devem ter revisão/versão/backend efetivos, recuperação e, no PostgreSQL, seis bancos temporários criados/removidos. [Resultados locais e limites](relatorios/v1.26.0-2026-12-26.md). Os registros abaixo preservam suas versões históricas.
 
 Na **v1.25.0**, integrada no PR #99 e publicada, o orquestrador exige **55 cenários**: 21 atendimento/inventário, oito PRBs e 26 mudanças, com MUD-23–26 e os quatro indicadores booleanos de `orientacao_consulta`. Confere revisão esperada, versão/backend, recuperação e contratos anteriores. [Resultados e limites](relatorios/v1.25.0-2026-12-16.md).
 

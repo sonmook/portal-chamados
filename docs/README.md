@@ -1,6 +1,6 @@
 # Documentação do Nexaltri
 
-**Código em revisão: v1.26.0.** [Notas](releases/v1.26.0.md) · [Implementação, 36 critérios e limites](relatorios/v1.26.0-2026-12-26.md) · [Capturas](imagens/v1.26.0/README.md). Versão publicada/instalada: v1.25.0; `.env` atual preservado.
+**Código publicado e instalado: v1.26.0.** [Notas](releases/v1.26.0.md) · [Implementação/CI](relatorios/v1.26.0-2026-12-26.md) · [Atualização Docker/Windows em 02/01/2027](relatorios/v1.26.0-windows-2027-01-02.md). `.env`/dados preservados; auditoria do Pillow bloqueada pelo prazo vencido.
 
 [Apresentação do projeto](../README.md) · [Versão e Releases](releases/README.md) · [Progresso](progresso.md)
 
@@ -40,7 +40,7 @@ Exploração mais recente: [Gestão de Mudanças v1.25.0 em 26/12/2026](relatori
 | --- | --- |
 | [Arquitetura](arquitetura.md) | Componentes, módulos, dados e contratos de integração |
 | [Contribuição](../CONTRIBUTING.md) | Branches, PRs, validação e documentação |
-| [v1.26.0 — navegação e recuperação](planejamento-gestao-mudancas-v1.26.0.md) | Plano integrado no PR #101; MEL-M17–20 e 36 critérios implementados, com [911 testes/59 cenários e preservação](relatorios/v1.26.0-2026-12-26.md). Publicação e atualização Docker têm etapas próprias |
+| [v1.26.0 — navegação e recuperação](planejamento-gestao-mudancas-v1.26.0.md) | Plano PR #101 implementado no PR #102; versão publicada e instalada. [Implementação/CI](relatorios/v1.26.0-2026-12-26.md) e [atualização/pendência da auditoria](relatorios/v1.26.0-windows-2027-01-02.md) com registros próprios |
 | [v1.25.0 — conflitos, diagnósticos e leitura de mudanças](planejamento-gestao-mudancas-v1.25.0.md) | Plano do PR #98 implementado no PR #99, publicado e instalado: 32 critérios, [implementação/CI](relatorios/v1.25.0-2026-12-16.md) e [instalação Docker](relatorios/v1.25.0-windows-2026-12-19.md) com resultados e preservação próprios |
 | [v1.24.0 — relatos, navegação, revisões e janela](planejamento-gestao-mudancas-v1.24.0.md) | Plano do PR #95 implementado no PR #96, publicado e instalado; [implementação/CI](relatorios/v1.24.0-2026-12-11.md) e [atualização Docker/Windows](relatorios/v1.24.0-windows-2026-12-11.md), com dados preservados, 826 testes e 51 cenários aprovados |
 | [v1.23.0 — execução, encerramento e comparação](planejamento-gestao-mudancas-v1.23.0.md) | MEL-M05–08 integradas e publicadas; [implementação/CI](relatorios/v1.23.0-2026-12-11.md) e [atualização Docker/Windows](relatorios/v1.23.0-windows-2026-12-11.md), com dados preservados, 805 testes e 47 cenários aprovados |
@@ -52,7 +52,7 @@ Exploração mais recente: [Gestão de Mudanças v1.25.0 em 26/12/2026](relatori
 | [Homologação funcional](homologacao-funcional.md) | Roteiro Chromium compartilhado, cobertura e evidências históricas SQLite |
 | [Chromium com PostgreSQL](homologacao-postgresql.md) | Execução Docker no Windows, bancos temporários e navegação após recuperação |
 | [Auditoria visual](auditoria-visual.md) | Verificação responsiva de desktop, tablet e celular |
-| [Dependências](dependencias.md) | Auditorias, lockfiles e [exceção temporária controlada do Pillow](relatorios/triagem-pillow-pr101-2026-12-26.md), com prazo e condições explícitos |
+| [Dependências](dependencias.md) | Lockfiles/auditorias e [bloqueio atual do Pillow](relatorios/v1.26.0-windows-2027-01-02.md#pendência-da-auditoria-do-pillow): exceção expirada sem renovação; [triagem histórica](relatorios/triagem-pillow-pr101-2026-12-26.md) |
 
 ## Operar e recuperar
 
@@ -64,6 +64,8 @@ Exploração mais recente: [Gestão de Mudanças v1.25.0 em 26/12/2026](relatori
 | [Configuração](configuracao.md) | Comparação dos perfis e variáveis de infraestrutura |
 
 ## Evidências, versões e identidade
+
+- [Atualização v1.26.0 no Docker/Windows — 02/01/2027](relatorios/v1.26.0-windows-2027-01-02.md): `.env`/volumes, backup anterior, dados preservados, 911 testes/59 cenários e auditoria do Pillow bloqueada por prazo vencido.
 
 - [Atualização v1.25.0 no Docker/Windows — 19/12/2026](relatorios/v1.25.0-windows-2026-12-19.md): `.env`/volumes reutilizados, backup anterior, dados preservados, 855 testes e 55 cenários aprovados.
 

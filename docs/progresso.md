@@ -1,18 +1,20 @@
 # Progresso da evolução do Nexaltri
 
-**Preservação desta implementação:** ensaio fictício v1.25 → v1.26 e cópia recuperada preservaram integralmente 54 tabelas/53 sequências/um arquivo após atualização e suítes. `.env` e código da instalação v1.25.0 mantidos; QA usou volumes próprios. A instalação continua disponível ao operador; não foi atualizada nesta etapa.
+**Pendência em 02/01/2027:** a exceção do Pillow expirou em 02/01 às 00h UTC; a auditoria atual retorna bloqueado e não aplica a exceção. Prazo/política preservados. Os 7/7 checks do PR #102 em 26/12 são históricos. [Evidências da atualização e da auditoria](relatorios/v1.26.0-windows-2027-01-02.md).
 
-**Atualizado em:** 26/12/2026. Código v1.26.0 implementado/validado localmente em branch; a versão publicada e instalada continua v1.25.0. Resultados históricos conservam suas revisões e origens.
+**Preservação da implementação em 26/12:** ensaio fictício v1.25 → v1.26 e cópia recuperada mantiveram integralmente os dados; a instalação ainda era v1.25.0 naquela etapa. [Registro histórico](relatorios/v1.26.0-2026-12-26.md). A atualização posterior tem registro próprio abaixo.
+
+**Atualizado em:** 02/01/2027. v1.26.0 integrada no PR #102, publicada e instalada no Docker/Windows. Validações funcionais e preservação aprovadas; auditoria do Pillow bloqueada pela exceção expirada.
 
 **Planejamento v1.26.0 em 26/12/2026:** integrado no [PR #101](https://github.com/sonmook/portal-chamados/pull/101). MEL-M17–20 implementadas nesta entrega: retorno após transferência, retomada, filtro temporal e resumo do conflito. [36 critérios e validações](relatorios/v1.26.0-2026-12-26.md).
 
 **Auditoria do PR #101 em 26/12/2026:** exceção temporária do Pillow autorizada e datada, com prazo máximo 02/01/2027 00:00 UTC. Auditoria completa mantém o alerta explícito e bloqueia alterações fora da triagem; correção definitiva exige a distribuição oficial. [Regras, fontes e evidências](relatorios/triagem-pillow-pr101-2026-12-26.md). Mudança de CI/ferramentas; VERSION, `.env` e instalação mantidos.
 
-**Versão do código:** 1.26.0 em revisão. Aprovados 911 testes PostgreSQL sem ignorados, 911 Linux/SQLite com 37 exclusivos PostgreSQL ignorados, 35 focados Windows e 59 cenários Chromium por backend. [Notas](releases/v1.26.0.md) · [Revisões e limites](relatorios/v1.26.0-2026-12-26.md) · [Capturas](imagens/v1.26.0/README.md).
+**Versão do código:** 1.26.0, integrada no [PR #102](https://github.com/sonmook/portal-chamados/pull/102) conforme o plano do PR #101, publicada e instalada. [Implementação/CI de 26/12](relatorios/v1.26.0-2026-12-26.md) · [Atualização e pendência em 02/01](relatorios/v1.26.0-windows-2027-01-02.md). Resultados conservam revisões/datas próprias.
 
 **Preservação em 16/12:** origem fictícia v1.24.0 e cópia recuperada mantiveram integralmente tabelas/metadados/sequências/arquivo após atualização e suítes. Instalação original continuou parada, com `.env`/checkout preservados e dois volumes idênticos em comparação somente leitura. QA próprio parado mantendo volumes. Sem implantação da v1.25.0 nesta etapa.
 
-**Versão publicada e instalada localmente:** 1.25.0, [publicada](https://github.com/sonmook/portal-chamados/releases/tag/v1.25.0) e confirmada no Docker/Windows em 19/12/2026. Commit `a673b633e13fbd09e1abaa5fb61ad7a70e4d9825`. `.env`/volumes reutilizados, backup verificado pela imagem v1.24.0 antes da troca do código, mesmas 54 tabelas/53 sequências/1 arquivo preservados, 855 testes PostgreSQL sem ignorados e 55 cenários aprovados. HTTP 200 e app/banco saudáveis. [Registro, evidências e limites](relatorios/v1.25.0-windows-2026-12-19.md).
+**Versão publicada e instalada localmente:** 1.26.0, commit `61519627f18f76b8b604c05c3819943459790dfe`, confirmada em 02/01/2027. `.env`/volumes reutilizados, backup anterior verificado, mesmas 54 tabelas/53 sequências/um arquivo preservados; 911 testes PostgreSQL sem ignorados e 59 cenários. HTTP 200 e app/banco saudáveis. Auditoria do Pillow bloqueada por prazo vencido. [Registro e limites](relatorios/v1.26.0-windows-2027-01-02.md).
 
 **Planejamento v1.25.0 em 15/12/2026:** integrado no [PR #98](https://github.com/sonmook/portal-chamados/pull/98), incluindo as quatro melhorias MEL-M13–16, 32 critérios e preservação. A implementação integrada no PR #99 tem [validações próprias de 16/12](relatorios/v1.25.0-2026-12-16.md); o plano não é evidência antecipada dos testes. Django 6.0.11 da manutenção do PR #98 continua aplicado.
 
